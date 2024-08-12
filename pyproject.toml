@@ -1,0 +1,45 @@
+[tool.poetry]
+name = "pfc-llm"
+version = "0.1.0"
+description = "Political Filing Clerk using Large Language Models (PFC-LLM)."
+authors = ["Michael Doyle <michaeldoyle1994@gmail.com>"]
+license = "GPL-3.0"
+readme = "README.md"
+homepage = "https://github.com/doyled-it/pfc-llm"
+
+packages = [
+    { include = "pfc" },
+]
+
+[tool.poetry.scripts]
+pfc = "pfc.cli:cli"
+
+[tool.poetry.dependencies]
+python = ">=3.12, <3.13"
+langchain = "^0.2.12"
+langchain-community = "^0.2.11"
+langchain-chroma = "^0.1.2"
+typer = "^0.12.3"
+rich = "^13.7.1"
+unstructured = "^0.15.1"
+langchain-text-splitters = "^0.2.2"
+matplotlib = "^3.9.1.post1"
+langchain-openai = "^0.1.21"
+
+[tool.poetry.group.dev.dependencies]
+black = "^24.4.2"
+isort = "^5.13.2"
+flake8 = "^7.1.0"
+pytest = "^8.2.2"
+pytest-cov = "^5.0.0"
+
+[tool.isort]
+profile = "black"
+
+[tool.black]
+line-length = 90
+target-version = ['py312']
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

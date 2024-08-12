@@ -1,0 +1,253 @@
+import json
+import os
+from pathlib import Path
+from typing import Annotated
+
+import typer
+from chromadb import Client
+from chromadb.config import Settings
+from dotenv import load_dotenv
+from langchain_chroma import Chroma
+from langchain_community.document_loaders import (
+    TextLoader,
+    UnstructuredHTMLLoader,
+    UnstructuredMarkdownLoader,
+    UnstructuredPDFLoader,
+    UnstructuredPowerPointLoader,
+    UnstructuredWordDocumentLoader,
+)
+from langchain_openai import OpenAIEmbeddings
+from rich import print
+
+from pfc.chain.classifier import Classifier
+from pfc.plot import plot_results
+from pfc.utils.log import create_logger
+
+load_dotenv()
+
+os.environ["ANONYMIZED_TELEMETRY"] = "False"
+
+log = create_logger(__name__)
+
+if os.environ.get("PFC_DIR", None) is not None:
+    pfc_dir = Path(os.environ["PFC_DIR"]).expanduser()
+else:
+    homedir = Path.home().expanduser()
+    pfc_dir = homedir / ".pfc-llm"
+
+if not pfc_dir.exists():
+    pfc_dir.mkdir(parents=True)
+
+db_loc = pfc_dir / "chroma"
+
+
+def _version_callback(value: bool) -> None:
+    if value:
+        from . import __version__ as version
+
+        print(f"PFC-LLM CLI [blue]v{version}[/blue]")
+        raise typer.Exit()
+
+
+cli = typer.Typer(
+    help=(
+        "[bold][dark_orange]PFC LLM (pfc)[/dark_orange] is a CLI for using an LLM to "
+        "classify documents (HTML, PDF, Markdown, or text) with a political score "
+        "according to the Left/Right, Libertarian/Authoritarian political square.[/bold]"
+    ),
+    add_completion=False,
+    no_args_is_help=True,
+    context_settings={"help_option_names": ["-h", "--help"]},
+    rich_markup_mode="rich",
+)
+
+
+@cli.callback()
+def common(
+    ctx: typer.Context,
+    version: bool = typer.Option(
+        None,
+        "--version",
+        "-v",
+        callback=_version_callback,
+        help="Print the version and exit.",
+    ),
+) -> None:
+    """A function for getting the app version
+
+    This will call the version_callback function to print the version and exit.
+
+    Arguments:
+        ctx: The typer context
+        version: A boolean flag for the version
+    """
+    pass
+
+
+@cli.command(
+    "upload",
+    help="Upload a file to a Chroma DB collection.",
+    context_settings={"help_option_names": ["-h", "--help"]},
+)
+def upload(
+    file: Annotated[
+        str,
+        typer.Option("--file", "-f", help="Path to the file to upload to the Chroma DB."),
+    ],
+    collection: Annotated[
+        str, typer.Argument(help="The name of the collection to upload the file to.")
+    ],
+) -> None:
+    """Upload a file to a Chroma DB collection.
+
+    Arguments:
+        file: Path to the file to upload to the Chroma DB.
+        collection: The name of the collection to upload the file to.
+    """
+    if not Path(file).exists():
+        message = f"File not found: {file}"
+        log.error(message)
+        raise FileNotFoundError(message)
+
+    log.info(f"Uploading {file} to {collection}...")
+    embedding_function = OpenAIEmbeddings(model="text-embedding-3-small")
+    chroma = Chroma(
+        collection_name=collection,
+        persist_directory=str(db_loc),
+        embedding_function=embedding_function,
+    )
+    if file.lower().endswith(".html"):
+        chroma.add_documents(UnstructuredHTMLLoader(file).load_and_split())
+    elif file.lower().endswith(".md"):
+        chroma.add_documents(UnstructuredMarkdownLoader(file).load_and_split())
+    elif file.lower().endswith(".pdf"):
+        chroma.add_documents(UnstructuredPDFLoader(file).load_and_split())
+    elif file.lower().endswith(".pptx"):
+        chroma.add_documents(UnstructuredPowerPointLoader(file).load_and_split())
+    elif file.lower().endswith(".docx"):
+        chroma.add_documents(UnstructuredWordDocumentLoader(file).load_and_split())
+    elif file.lower().endswith(".txt"):
+        chroma.add_documents(TextLoader(file).load_and_split())
+    else:
+        message = f"Unsupported file type: {file}"
+        log.error(message)
+        raise ValueError(message)
+
+
+@cli.command(
+    "classify",
+    help="Classify a collection with an LLM.",
+    context_settings={"help_option_names": ["-h", "--help"]},
+)
+def classify(
+    collection: Annotated[
+        str,
+        typer.Argument(help="The name of the collection to classify."),
+    ],
+    llm: Annotated[
+        str,
+        typer.Option(help="The name of the OpenAI LLM to use for classification."),
+    ] = "gpt-4o-mini",
+    save_results: Annotated[
+        str,
+        typer.Option(
+            "--save-results",
+            "-s",
+            help="Save the classification results to a figure and JSON.",
+        ),
+    ] = True,
+) -> None:
+    """Classify a document with the Chroma LLM.
+
+    Arguments:
+        collection: The name of the collection to classify.
+        llm: The name of the OpenAI LLM to use for classification.
+        save_results: Save the classification results to a figure.
+    """
+    classifier = Classifier(chroma_location=str(db_loc), openai_model=llm)
+    score_dict = classifier.classify(collection)
+    print(f"\nClassification results for collection: [blue]{collection}[/blue]")
+    print(f"\t- Economic: {score_dict['economic']}")
+    print(f"\t- Social: {score_dict['social']}")
+    if save_results:
+        plot_results(
+            score_dict["economic"], score_dict["social"], save_path=f"./{collection}.png"
+        )
+        with open(f"{collection}.json", "w") as f:
+            json.dump(score_dict, f, indent=2)
+
+
+@cli.command(
+    "ls",
+    help="List the collections in the Chroma DB.",
+    context_settings={"help_option_names": ["-h", "--help"]},
+)
+def ls() -> None:
+    """List the collections in the Chroma DB."""
+    db = Client(settings=Settings(persist_directory=str(db_loc), is_persistent=True))
+    collections = db.list_collections()
+    print(f"\nFound {len(collections)} collection(s):")
+    [print(f"\t- [blue]{collection.name}[/blue]") for collection in collections]
+
+
+@cli.command(
+    "plot",
+    help="Plot the classification results for multiple collections.",
+    context_settings={"help_option_names": ["-h", "--help"]},
+)
+def plot(
+    collections: Annotated[
+        list[str],
+        typer.Argument(
+            help="The file paths to the JSON results to plot the results for."
+        ),
+    ],
+    save_path: Annotated[
+        str,
+        typer.Option(
+            "--save-path",
+            "-s",
+            help="The path to save the plot to.",
+        ),
+    ] = "./plot.png",
+) -> None:
+    """Plot the classification results for multiple collections.
+
+    Arguments:
+        collections: The file paths to the JSON results to plot the results for.
+        save_path: The path to save the plot to.
+    """
+    econ_scores = []
+    soc_scores = []
+    collection_names = []
+    for collection in collections:
+        with open(collection, "r") as f:
+            results = json.load(f)
+            econ_scores.append(results["economic"])
+            soc_scores.append(results["social"])
+            collection_names.append(results["collection"])
+    plot_results(econ_scores, soc_scores, collection_names, save_path=save_path)
+
+
+@cli.command(
+    "rm",
+    help="Remove a collection from the Chroma DB.",
+    context_settings={"help_option_names": ["-h", "--help"]},
+)
+def rm(
+    collection: Annotated[
+        str, typer.Argument(help="The name of the collection to remove.")
+    ],
+) -> None:
+    """Remove a collection from the Chroma DB.
+
+    Arguments:
+        collection: The name of the collection to remove.
+    """
+    db = Chroma(collection_name=collection, persist_directory=str(db_loc))
+    db.delete_collection()
+    print(f"Removed collection: [blue]{collection}[/blue]")
+
+
+if __name__ == "__main__":
+    cli()
