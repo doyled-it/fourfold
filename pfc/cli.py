@@ -8,18 +8,14 @@ from chromadb import Client
 from chromadb.config import Settings
 from dotenv import load_dotenv
 from langchain_chroma import Chroma
-from langchain_community.document_loaders import (
-    TextLoader,
-    UnstructuredHTMLLoader,
-    UnstructuredMarkdownLoader,
-    UnstructuredPDFLoader,
-    UnstructuredPowerPointLoader,
-    UnstructuredWordDocumentLoader,
-)
+from langchain_community.document_loaders import TextLoader
+from langchain_community.vectorstores.utils import filter_complex_metadata
 from langchain_openai import OpenAIEmbeddings
+from langchain_unstructured import UnstructuredLoader
 from rich import print
+from unstructured.cleaners.core import clean_extra_whitespace
 
-from pfc.chain.classifier import Classifier
+from pfc.chain.classifier import Algorithm, Classifier
 from pfc.plot import plot_results
 from pfc.utils.log import create_logger
 
@@ -116,16 +112,24 @@ def upload(
         persist_directory=str(db_loc),
         embedding_function=embedding_function,
     )
-    if file.lower().endswith(".html"):
-        chroma.add_documents(UnstructuredHTMLLoader(file).load_and_split())
-    elif file.lower().endswith(".md"):
-        chroma.add_documents(UnstructuredMarkdownLoader(file).load_and_split())
-    elif file.lower().endswith(".pdf"):
-        chroma.add_documents(UnstructuredPDFLoader(file).load_and_split())
-    elif file.lower().endswith(".pptx"):
-        chroma.add_documents(UnstructuredPowerPointLoader(file).load_and_split())
-    elif file.lower().endswith(".docx"):
-        chroma.add_documents(UnstructuredWordDocumentLoader(file).load_and_split())
+    if (
+        file.lower().endswith(".html")
+        or file.lower().endswith(".md")
+        or file.lower().endswith(".pdf")
+        or file.lower().endswith(".pptx")
+        or file.lower().endswith(".docx")
+    ):
+        import nltk
+
+        nltk.download("punkt_tab")
+        nltk.download("averaged_perceptron_tagger_eng")
+        chroma.add_documents(
+            filter_complex_metadata(
+                UnstructuredLoader(
+                    file, post_processors=[clean_extra_whitespace]
+                ).load_and_split()
+            )
+        )
     elif file.lower().endswith(".txt"):
         chroma.add_documents(TextLoader(file).load_and_split())
     else:
@@ -146,16 +150,27 @@ def classify(
     ],
     llm: Annotated[
         str,
-        typer.Option(help="The name of the OpenAI LLM to use for classification."),
+        typer.Option(
+            "--llm", "-l", help="The name of the OpenAI LLM to use for classification."
+        ),
     ] = "gpt-4o-mini",
     save_results: Annotated[
-        str,
+        bool,
         typer.Option(
             "--save-results",
             "-s",
             help="Save the classification results to a figure and JSON.",
         ),
     ] = True,
+    algorithm: Annotated[
+        Algorithm,
+        typer.Option(
+            "--algorithm",
+            "-a",
+            help="The algorithm to use for classification.",
+            case_sensitive=False,
+        ),
+    ] = Algorithm.compass,
 ) -> None:
     """Classify a document with the Chroma LLM.
 
@@ -165,16 +180,24 @@ def classify(
         save_results: Save the classification results to a figure.
     """
     classifier = Classifier(chroma_location=str(db_loc), openai_model=llm)
-    score_dict = classifier.classify(collection)
+    score_dict = classifier.classify(collection, algorithm=algorithm)
     print(f"\nClassification results for collection: [blue]{collection}[/blue]")
-    print(f"\t- Economic: {score_dict['economic']}")
-    print(f"\t- Social: {score_dict['social']}")
+    print(f"\t- Economic: {score_dict['economic']:0.2f}")
+    print(f"\t- Social: {score_dict['social']:0.2f}")
+    if score_dict["progressive"] is not None:
+        print(f"\t- Progressive: {score_dict['progressive']:0.2f}")
+
     if save_results:
-        plot_results(
-            score_dict["economic"], score_dict["social"], save_path=f"./{collection}.png"
-        )
-        with open(f"{collection}.json", "w") as f:
+        with open(f"{collection}-{algorithm.value}.json", "w") as f:
             json.dump(score_dict, f, indent=2)
+
+        plot_results(
+            [score_dict["economic"]],
+            [score_dict["social"]],
+            [collection],
+            progressive_values=[score_dict["progressive"]],
+            save_path=f"./{collection}-{algorithm.value}.png",
+        )
 
 
 @cli.command(
