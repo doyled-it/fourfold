@@ -1,5 +1,6 @@
+from pathlib import Path
+
 import matplotlib.pyplot as plt
-import numpy as np
 
 
 def plot_results(
@@ -107,6 +108,7 @@ def plot_results(
             )
 
     # Save the plot to the specified path
+    Path(save_path).parent.mkdir(parents=True, exist_ok=True)
     plt.savefig(save_path, dpi=300, bbox_inches="tight")
     plt.close()
 

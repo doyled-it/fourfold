@@ -175,3 +175,10 @@ test_data/
 
 # Chroma
 chroma
+
+# Output data
+sapply-outputs/
+compass-outputs/
+
+# input data
+input-files/

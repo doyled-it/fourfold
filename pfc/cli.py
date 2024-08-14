@@ -222,7 +222,7 @@ def classify(
             [score_dict["social"]],
             [collection],
             progressive_values=[score_dict["progressive"]],
-            save_path=f"./{collection}-{algorithm.value}.png",
+            save_path=f"./{algorithm.value}-outputs/{collection}-{algorithm.value}.png",
         )
 
 
