@@ -1,14 +1,14 @@
 import json
 import os
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Optional
 
 import typer
 from chromadb import Client
 from chromadb.config import Settings
 from dotenv import load_dotenv
 from langchain_chroma import Chroma
-from langchain_community.document_loaders import TextLoader
+from langchain_community.document_loaders import TextLoader, UnstructuredURLLoader
 from langchain_community.vectorstores.utils import filter_complex_metadata
 from langchain_openai import OpenAIEmbeddings
 from langchain_unstructured import UnstructuredLoader
@@ -86,13 +86,17 @@ def common(
     context_settings={"help_option_names": ["-h", "--help"]},
 )
 def upload(
-    file: Annotated[
-        str,
-        typer.Option("--file", "-f", help="Path to the file to upload to the Chroma DB."),
-    ],
     collection: Annotated[
         str, typer.Argument(help="The name of the collection to upload the file to.")
     ],
+    file: Annotated[
+        Optional[str],
+        typer.Option("--file", "-f", help="Path to the file to upload to the Chroma DB."),
+    ] = None,
+    url: Annotated[
+        Optional[str],
+        typer.Option("--url", "-u", help="Webpage to upload to the Chroma DB."),
+    ] = None,
 ) -> None:
     """Upload a file to a Chroma DB collection.
 
@@ -100,42 +104,64 @@ def upload(
         file: Path to the file to upload to the Chroma DB.
         collection: The name of the collection to upload the file to.
     """
-    if not Path(file).exists():
-        message = f"File not found: {file}"
+    if file is None and url is None:
+        message = "Please provide either a file or a URL."
         log.error(message)
-        raise FileNotFoundError(message)
+        raise ValueError(message)
 
-    log.info(f"Uploading {file} to {collection}...")
+    if file is not None and url is not None:
+        message = "Please provide only one of file or URL."
+        log.error(message)
+        raise ValueError(message)
+
+    if file is not None:
+        if not Path(file).exists():
+            message = f"File not found: {file}"
+            log.error(message)
+            raise FileNotFoundError(message)
+
     embedding_function = OpenAIEmbeddings(model="text-embedding-3-small")
     chroma = Chroma(
         collection_name=collection,
         persist_directory=str(db_loc),
         embedding_function=embedding_function,
     )
-    if (
-        file.lower().endswith(".html")
-        or file.lower().endswith(".md")
-        or file.lower().endswith(".pdf")
-        or file.lower().endswith(".pptx")
-        or file.lower().endswith(".docx")
-    ):
-        import nltk
 
-        nltk.download("punkt_tab")
-        nltk.download("averaged_perceptron_tagger_eng")
+    if file is not None:
+        log.info(f"Uploading {file} to {collection}...")
+        if (
+            file.lower().endswith(".html")
+            or file.lower().endswith(".md")
+            or file.lower().endswith(".pdf")
+            or file.lower().endswith(".pptx")
+            or file.lower().endswith(".docx")
+        ):
+            import nltk
+
+            nltk.download("punkt_tab")
+            nltk.download("averaged_perceptron_tagger_eng")
+            chroma.add_documents(
+                filter_complex_metadata(
+                    UnstructuredLoader(
+                        file=file, post_processors=[clean_extra_whitespace]
+                    ).load_and_split()
+                )
+            )
+        elif file.lower().endswith(".txt"):
+            chroma.add_documents(TextLoader(file).load_and_split())
+        else:
+            message = f"Unsupported file type: {file}"
+            log.error(message)
+            raise ValueError(message)
+    else:
+        log.info(f"Uploading {url} to {collection}...")
         chroma.add_documents(
             filter_complex_metadata(
-                UnstructuredLoader(
-                    file, post_processors=[clean_extra_whitespace]
+                UnstructuredURLLoader(
+                    urls=[url], post_processors=[clean_extra_whitespace]
                 ).load_and_split()
             )
         )
-    elif file.lower().endswith(".txt"):
-        chroma.add_documents(TextLoader(file).load_and_split())
-    else:
-        message = f"Unsupported file type: {file}"
-        log.error(message)
-        raise ValueError(message)
 
 
 @cli.command(
@@ -242,14 +268,22 @@ def plot(
     """
     econ_scores = []
     soc_scores = []
+    prog_scores = []
     collection_names = []
     for collection in collections:
         with open(collection, "r") as f:
             results = json.load(f)
             econ_scores.append(results["economic"])
             soc_scores.append(results["social"])
+            prog_scores.append(results["progressive"])
             collection_names.append(results["collection"])
-    plot_results(econ_scores, soc_scores, collection_names, save_path=save_path)
+    plot_results(
+        econ_scores,
+        soc_scores,
+        collection_names,
+        progressive_values=prog_scores,
+        save_path=save_path,
+    )
 
 
 @cli.command(
