@@ -1,1 +1,154 @@
-# Political Filing Clerk (PFC) using Large Language Models (LLMs)
+# PFC-LLM
+
+PFC-LLM (Political Filing Clerk using Large Language Models) is a command-line interface (CLI) tool designed to classify documents (HTML, PDF, Markdown, or text) with a political score according to the Left/Right, Libertarian/Authoritarian political compass, based on the Sapply test. This tool leverages Large Language Models (LLMs) to analyze and categorize documents into collections stored in a Chroma DB.
+
+## Features
+
+- **Upload Documents**: Upload files or URLs to Chroma DB collections for classification.
+- **Classify Documents**: Classify documents in a collection using an OpenAI LLM with configurable algorithms.
+- **List Collections**: List all existing collections in the Chroma DB.
+- **Plot Results**: Visualize classification results for multiple collections in a graphical format.
+- **Remove Collections**: Remove unwanted collections from the Chroma DB.
+
+## Installation
+
+PFC-LLM is managed using [Poetry](https://python-poetry.org/), which handles dependencies and packaging. Ensure you have Poetry installed, then run the following command to install PFC-LLM and its dependencies:
+
+```shell
+poetry install
+```
+
+## Usage
+
+PFC-LLM is a CLI tool with various commands. Below is a summary of the available commands:
+
+### General Usage
+
+```shell
+pfc --help
+```
+
+Displays the help message with details on how to use each command.
+
+### Upload a Document
+
+```shell
+pfc upload [OPTIONS] COLLECTION
+```
+
+- `COLLECTION`: The name of the collection to upload the file or URL to.
+- Options:
+  - `--file, -f`: Path to the file to upload.
+  - `--url, -u`: URL of the webpage to upload.
+
+Example:
+
+```shell
+pfc upload my_collection --file /path/to/document.pdf
+```
+
+### Classify a Collection
+
+```shell
+pfc classify [OPTIONS] COLLECTION
+```
+
+- `COLLECTION`: The name of the collection to classify.
+- Options:
+  - `--llm, -l`: The name of the OpenAI LLM to use for classification (default: `gpt-4o-mini`).
+  - `--save-results, -s`: Save the classification results to a figure and JSON file (default: `True`).
+  - `--algorithm, -a`: The algorithm to use for classification (`compass`, `sapplyvalues`).
+
+Example:
+
+```shell
+pfc classify my_collection --llm gpt-4o-mini --save-results
+```
+
+### List Collections
+
+```shell
+pfc ls
+```
+
+Lists all existing collections in the Chroma DB.
+
+### Plot Classification Results
+
+```shell
+pfc plot [OPTIONS] COLLECTIONS...
+```
+
+- `COLLECTIONS...`: File paths to the JSON results to plot the classification results for.
+- Options:
+  - `--save-path, -s`: The path to save the plot (default: `./plot.png`).
+
+Example:
+
+```shell
+pfc plot my_collection-results.json --save-path ./my_plot.png
+```
+
+### Remove a Collection
+
+```shell
+pfc rm [OPTIONS] COLLECTION
+```
+
+- `COLLECTION`: The name of the collection to remove.
+
+Example:
+
+```shell
+pfc rm my_collection
+```
+
+## Project Structure
+
+- `pfc/`: Contains the core modules for the CLI.
+  - `chain/classifier.py`: Implements the classification logic.
+  - `plot.py`: Handles plotting of classification results.
+  - `utils/log.py`: Utility for creating loggers.
+- `pyproject.toml`: Configuration for Poetry, including dependencies and project metadata.
+- `README.md`: This file, which provides an overview of the project.
+
+## Development
+
+For development, Poetry is used to manage dependencies. To set up the development environment, run:
+
+```shell
+poetry install --with dev
+```
+
+### Running Tests
+
+PFC-LLM uses `pytest` for testing. To run the tests, use:
+
+```shell
+poetry run pytest
+```
+
+### Code Formatting
+
+This project uses `black` for code formatting and `isort` for sorting imports. To format the code, run:
+
+```shell
+poetry run black .
+poetry run isort .
+```
+
+## License
+
+PFC-LLM is licensed under the GNU General Public License v3.0. See the [LICENSE](https://www.gnu.org/licenses/gpl-3.0.en.html) file for more information.
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit issues or pull requests to improve the project.
+
+## Contact
+
+For any inquiries, please contact Michael Doyle at michaeldoyle1994@gmail.com.
+
+## Acknowledgments
+
+Special thanks to the contributors of the libraries and tools used in this project, including [LangChain](https://github.com/langchain-ai/langchain), [Typer](https://typer.tiangolo.com/), and [Rich](https://rich.readthedocs.io/).
