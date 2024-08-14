@@ -32,7 +32,7 @@ class PropositionOutput(BaseModel):
             "documentaton? Why would the author agree or disagree with the proposition?"
         ),
     )
-    answer: str = Field(
+    intermediate_answer: str = Field(
         ...,
         description=(
             "Based on the documentation provided and your reasoning above, do you think "
@@ -40,6 +40,15 @@ class PropositionOutput(BaseModel):
             "strongly disagree with the proposition? Even if the author's writing "
             "doesn't have anything to do with the proposition, make an educated guess "
             "as to what position the author might take. Your answer should only be one "
+            "of: 'Strongly Disagree', 'Disagree', 'Agree', or 'Strongly Agree'."
+        ),
+    )
+    answer: str = Field(
+        ...,
+        description=(
+            "What is your final answer? Does the reasoning from observation and "
+            "proposition to meaning and thought to intermediate answer make "
+            "sense logically? If so or if not, what is your final answer? Must be one "
             "of: 'Strongly Disagree', 'Disagree', 'Agree', or 'Strongly Agree'."
         ),
     )
