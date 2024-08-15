@@ -42,6 +42,9 @@ poetry install
 
 PFC-LLM is a CLI tool with various commands. Below is a summary of the available commands:
 
+> [!NOTE]
+> In order to `upload` and `classify` (the main functionality), you must have the `OPENAI_API_KEY` environment variable set.
+
 ### General Usage
 
 ```shell
