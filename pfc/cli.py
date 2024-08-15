@@ -234,7 +234,7 @@ def classify(
     if save_results or output_path is not None:
         if output_path is None:
             output_path = f"./{collection}-{algorithm.value}.json"
-        with open(f"{output_path}.json", "w") as f:
+        with open(f"{output_path}", "w") as f:
             json.dump(score_dict, f, indent=2)
 
         plot_results(
@@ -242,7 +242,7 @@ def classify(
             [score_dict["social"]],
             [collection],
             progressive_values=[score_dict["progressive"]],
-            save_path=f"{output_path}.png",
+            save_path=f"{output_path.parent / output_path.stem}.png",
         )
 
 

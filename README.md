@@ -79,7 +79,8 @@ pfc classify [OPTIONS] COLLECTION
 - `COLLECTION`: The name of the collection to classify.
 - Options:
   - `--llm, -l`: The name of the OpenAI LLM to use for classification (default: `gpt-4o-mini`).
-  - `--save-results, -s`: Save the classification results to a figure and JSON file (default: `True`).
+  - `--save-results, -s`: Save the classification results to a figure and JSON file (default: `False`).
+  - `--output-path, -o`: The path to save the classification results to (default: `./`).
   - `--algorithm, -a`: The algorithm to use for classification (`compass`, `sapply`).
 
 Example:
