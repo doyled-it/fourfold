@@ -220,6 +220,8 @@ def classify(
         collection: The name of the collection to classify.
         llm: The name of the OpenAI LLM to use for classification.
         save_results: Save the classification results to a figure.
+        output_path: The path to save the classification results to.
+        algorithm: The algorithm to use for classification.
     """
     classifier = Classifier(chroma_location=str(db_loc), openai_model=llm)
     score_dict = classifier.classify(collection, algorithm=algorithm)
