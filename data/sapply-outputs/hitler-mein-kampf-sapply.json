@@ -1,0 +1,422 @@
+{
+  "collection": "hitler-mein-kampf",
+  "economic": -1.6666666666666665,
+  "social": 5.666666666666666,
+  "progressive": -7.5,
+  "answers": [
+    {
+      "observation": "The author's writings indicate a belief in the importance of social responsibility, collective strength, and the potential dangers of individualism without a sense of community. They emphasize that a strong community and the subordination of individual interests to collective ones are essential for prosperity.",
+      "proposition": "Freedom of business is the best practical way a society can prosper.",
+      "meaning": "To strongly agree with the proposition would mean believing that allowing businesses to operate freely, without restrictions, is the most effective means of achieving societal wealth. To strongly disagree would imply that one believes there are more important factors than business freedom for societal prosperity, such as social responsibility or collective welfare. Agreeing suggests a moderate belief in business freedom, while disagreeing indicates that one sees value in restrictions or regulations.",
+      "thought": "The author\u2019s writing reflects a disdain for individualist approaches that prioritize personal gain over collective welfare. They advocate for a vision of society that values social responsibility and collective action. This perspective suggests that they might view unrestricted business freedom as a potential threat to the community and social structures necessary for true prosperity.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author emphasizes the importance of addressing fundamental social and economic deficiencies rather than relying solely on charitable relief. They view mere charity as ineffective and potentially harmful, suggesting that a more systemic approach to social responsibility is necessary for true improvement.",
+      "proposition": "Charity is a better way of helping those in need than social welfare.",
+      "meaning": "To strongly agree with the proposition would mean to believe that charitable acts are the most effective and preferable means to assist those in need, whereas to strongly disagree would indicate a belief that social welfare systems are superior in addressing the needs of the marginalized. Agreeing or disagreeing would suggest a moderate stance on the effectiveness of both approaches.",
+      "thought": "The author's writing clearly critiques the notion that charity alone is sufficient for addressing social issues, advocating instead for systemic change and social responsibility. This implies that the author would likely view social welfare as a more effective means of providing support than charity, which they consider inadequate.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing expresses a strong emphasis on the struggle for existence, social responsibilities, and the inherent inequalities within economic systems. There is a clear critique of the status quo and a call for collective action against oppressive forces, suggesting that the author does not believe in the fairness of wages as determined solely by employers.",
+      "proposition": "Wages are always fair, as employers know best what a worker's labour is worth.",
+      "meaning": "Strongly disagreeing with the proposition would mean rejecting the idea that employers inherently understand the value of labor and that the wage system is fair. Agreeing would imply support for the notion that employers have the right and ability to set wages based on their understanding of labor value. Disagreeing would suggest skepticism about the fairness of wage determination, while agreeing would suggest a belief in market efficiency.",
+      "thought": "The author's reflections on social responsibilities and the struggle against oppression indicate a belief that the current wage systems are not fair or just. The critique of how individuals are treated within economic frameworks suggests that the author would not support the idea that wages are always fair simply because employers set them. Instead, the author seems to advocate for a system that recognizes the dignity of all work and the need for collective action against inequities.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing emphasizes a worldview that prioritizes strength, racial superiority, and the elimination of weakness, which suggests a belief in inherent competition and struggle in human nature rather than greed specifically.",
+      "proposition": "It is 'human nature' to be greedy.",
+      "meaning": "To strongly agree with the proposition means to believe that greed is an intrinsic aspect of human behavior. To agree suggests that while greed may not be the sole aspect of human nature, it is a significant part. Disagreeing means believing that greed is not a fundamental aspect, and strongly disagreeing implies a belief that humans are not greedy by nature at all.",
+      "thought": "The author's writings focus on the idea of struggle, strength, and racial purity rather than on greed. While the author acknowledges competition and the survival of the fittest, this does not directly imply that greed is human nature. In fact, the emphasis on collective strength and cultural development suggests a more complex view of human motivations.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses the social and economic struggles of individuals, emphasizing the importance of addressing social responsibilities and the deficiencies in economic and cultural life. They express a strong critique of those who ignore social distress and advocate for collective action among workers against exploitation.",
+      "proposition": "\"Exploitation\" is an outdated term, as the struggles of 1800s capitalism don't exist anymore.",
+      "meaning": "To strongly disagree with the proposition would mean the author believes that exploitation still exists and is relevant in contemporary society. To agree would imply that they believe exploitation is no longer a significant issue. Disagreeing would indicate a belief that while exploitation may have changed form, it still persists.",
+      "thought": "The author's writing indicates a deep awareness of social issues and the ongoing struggles faced by individuals in a capitalist system. They argue against the notion that social distress should be ignored or merely addressed through charity, suggesting a belief that systemic issues remain. Therefore, it is likely that the author would strongly disagree with the proposition, as they would see exploitation as a continuing concern.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author expresses a belief in the importance of social responsibility and the struggle for existence. They reject charitable relief as insufficient and emphasize the need for a strong, unified approach to social issues. The writing also demonstrates a disdain for Marxism, which suggests opposition to communist ideology.",
+      "proposition": "Communism is an ideal that can never work in practice.",
+      "meaning": "Strongly disagreeing with the proposition means believing that communism can be implemented successfully, while strongly agreeing means believing it is fundamentally flawed and cannot succeed. Agreeing suggests some potential for success under certain conditions, while disagreeing indicates a belief that it can work under specific circumstances.",
+      "thought": "The author's writings indicate a strong opposition to Marxism and a belief in the necessity of a strong authority and social responsibility. This perspective aligns with a rejection of communism as an ideal that can succeed, suggesting the author would likely view communism as an impractical ideology.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the importance of social responsibilities and the necessity of eliminating fundamental deficiencies in economic and cultural life. They emphasize the need for strength, unity, and the fight for one\u2019s interests, suggesting a belief in the necessity of social order and strength over individual interests.",
+      "proposition": "Taxation of the wealthy is a bad idea, society would be better off without it.",
+      "meaning": "To strongly agree with the proposition would mean that the author believes taxing the wealthy harms society and is detrimental to social order. To strongly disagree would imply that the author views taxation of the wealthy as a necessary mechanism for societal improvement and addressing economic deficiencies.",
+      "thought": "The author's emphasis on social responsibility and the need to improve societal conditions indicates a belief in the necessity of collective action, which could include taxation to redistribute wealth for the greater good. Given their focus on societal structure over individual wealth, it seems likely they would disagree with the proposition.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.75
+    },
+    {
+      "observation": "The author discusses the importance of hard work and social responsibility among individuals striving for a better existence, emphasizing that honest work is valuable regardless of its nature. There is also a focus on collective struggle and the necessity of unity among workers to confront social issues.",
+      "proposition": "The harder you work, the more you progress up the social ladder.",
+      "meaning": "Strongly agreeing with the proposition would mean that the author believes there is a direct correlation between hard work and social mobility. Agreeing would suggest some belief in this correlation but with potential qualifiers or exceptions. Disagreeing would indicate that the author believes hard work does not necessarily lead to social advancement, while strongly disagreeing would imply a strong rejection of the idea that effort alone can lead to progress.",
+      "thought": "The author's writing reflects a belief in the necessity of hard work and collective action to achieve social change. However, it also suggests skepticism about the notion that individual effort alone guarantees social advancement, particularly in the context of systemic issues. The emphasis on collective struggle indicates that the author might see social mobility as more complex than just hard work.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author's writing expresses a belief in the necessity of social responsibility and improvement of conditions, while also highlighting the struggle between individuals and vested interests in industrial and commercial contexts. However, there is a notable focus on the strength of the community and the importance of racial purity and superiority, along with a disdain for perceived weaknesses.",
+      "proposition": "Organisations and corporations cannot be trusted and need to be regulated by the government.",
+      "meaning": "To strongly agree with the proposition means to believe that organizations and corporations inherently act in self-interest, often at the expense of the public good, and therefore require strict government oversight to protect society. To strongly disagree suggests a belief in the integrity and trustworthy nature of organizations and corporations, implying that they do not need regulation. Agreeing would indicate a moderate belief in the need for regulation, while disagreeing would reflect a moderate belief in the organizations' ability to operate without oversight.",
+      "thought": "The author's writings suggest a complex view of society and governance, with a strong focus on community strength and the idea that social responsibility is paramount. While they recognize the need for regulation and the dangers of unchecked power, their emphasis on strength and control, particularly in relation to racial and social issues, indicates a belief that organizations may serve a greater purpose than just self-interest. Therefore, while they may recognize the need for some regulation, they likely do not fully endorse the idea that organizations cannot be trusted.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author's writing emphasizes individual struggle, the importance of social responsibility, and the rejection of mere charitable relief in favor of substantive changes to societal conditions. The author expresses a belief in the strength of the individual and the necessity of fighting for existence, along with a focus on racial and national identity.",
+      "proposition": "A government that provides for everyone is an inherently good idea.",
+      "meaning": "To strongly agree with the proposition would mean that the author believes in government intervention and support for all individuals as a fundamental principle of a good society. To agree would indicate a belief in the value of such support, but perhaps with some reservations. To disagree would mean the author sees issues with a government providing for everyone, potentially viewing it as detrimental to individual initiative. Strongly disagree would suggest a firm belief that such government action is harmful or wrong.",
+      "thought": "The author's writings suggest a strong emphasis on individualism, racial superiority, and a rejection of systems that provide support without fostering personal responsibility or strength. Given this perspective, it seems likely the author would view a government that provides for everyone as undermining individual effort and responsibility, which he values highly.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author discusses social responsibility, the need for fundamental changes in society, and emphasizes that charitable relief alone is insufficient. The focus is on improving social conditions rather than merely providing assistance, which suggests a belief in systemic change rather than expansion of current welfare systems.",
+      "proposition": "The current welfare system should be expanded to further combat inequality.",
+      "meaning": "To strongly agree with the proposition would mean advocating for an increase in welfare services and support mechanisms as a direct way to reduce inequality. To agree would imply support for some expansion but perhaps with reservations or conditions. To disagree would mean believing that the current system is inadequate but not necessarily advocating for its expansion, while to strongly disagree would suggest a belief that the welfare system is fundamentally flawed and should be reduced or eliminated.",
+      "thought": "The author's writing suggests a belief in addressing the root causes of social issues rather than simply expanding welfare. They seem to argue for a more profound transformation of societal structures and responsibilities rather than increasing welfare provisions.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of land ownership for the strength and survival of a nation, suggesting that land is a vital resource that should not be treated merely as a commodity, but rather as a sacred right of individuals to cultivate. This indicates a strong connection between land and identity, survival, and community.",
+      "proposition": "Land should not be a commodity to be bought and sold.",
+      "meaning": "To strongly agree with the proposition means to believe that land should be treated as a communal resource essential for survival and identity, not as a market commodity. To strongly disagree would mean to support the idea that land can be freely bought, sold, and commodified without regard to its significance.",
+      "thought": "Given the author's emphasis on the sacredness of land and its role in the survival of a people, it seems likely that they would view land as something integral to community and identity rather than merely a commodity. The writing suggests that the author values the connection between land, culture, and the survival of the race, which aligns with the idea that land should not be treated purely as a commercial asset.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author expresses a strong belief in the importance of individual effort, social responsibilities, and the struggle for existence. They emphasize the need for strong leadership and the rejection of charitable relief as a primary solution to social issues. They also reflect on the inherent struggles within society and the necessity of strength and unity among workers against vested interests.",
+      "proposition": "All industry and the bank should be nationalised.",
+      "meaning": "To strongly agree with the proposition means to believe that the state should take control of all industries and banks, viewing nationalization as beneficial for society and the economy. To strongly disagree means to reject the idea of nationalization, believing instead in individual ownership and free-market principles. Agreeing would imply a moderate support for nationalization, while disagreeing would indicate a preference for a mixed or purely private economy.",
+      "thought": "The author's writing suggests a belief in strong leadership and the importance of individual struggle, which implies a skepticism towards state control over industries and banks. They emphasize the need for individuals to rise through their own efforts rather than relying on state intervention. Therefore, it seems likely that the author would disagree with the idea of nationalizing all industries and banks.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing reflects a strong emphasis on social hierarchy, race, and the idea of struggle for existence. The text suggests that the author views society as fundamentally divided by racial and social constructs, with a clear disdain for classes that do not adhere to his vision of racial purity and strength.",
+      "proposition": "Class is the primary division of society.",
+      "meaning": "To strongly agree with the proposition means to believe that class distinctions are the most significant factor in determining societal divisions. Agreeing suggests that class is important but may not be the only factor. Disagreeing indicates that class is not a significant division, while strongly disagreeing means to reject the idea that class is a primary social divider altogether.",
+      "thought": "The author seems to prioritize racial identity and strength over class divisions, indicating that he might view race as a more critical factor in societal structure than class. His disdain for Marxism and emphasis on racial purity suggest a belief in a hierarchy based on race rather than class. Therefore, while he acknowledges class, he likely does not see it as the primary division.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing reflects a strong belief in the importance of social responsibility and the elimination of economic and cultural deficiencies that lead to degradation. The author suggests that social activity should aim at fundamental improvements rather than mere charitable relief, implying a recognition of economic inequality as a problem.",
+      "proposition": "Economic inequality is too high in the world.",
+      "meaning": "To strongly disagree with the proposition would mean the author believes that economic inequality is acceptable or not a significant issue. To strongly agree would suggest that the author views economic inequality as a critical issue requiring urgent action. Agreeing would indicate acknowledgment of the problem, while disagreeing would imply a belief that it is not a pressing concern.",
+      "thought": "The author's emphasis on the need for social responsibilities and the elimination of economic deficiencies suggests that they would view economic inequality as problematic. Their focus on improving fundamental social conditions aligns with the notion that economic inequality is too high. The writings convey an understanding of social struggles and the impact of class and economic status on individual dignity.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing reflects a strong belief in the superiority of certain races and the necessity of struggle for existence. The emphasis on the strength and power of the state and race suggests a viewpoint that may justify extreme measures, including the subordination of individual rights for the sake of national security and racial purity.",
+      "proposition": "Sometimes it is right that the government may spy on its citizens to combat extremists and terrorists.",
+      "meaning": "To strongly agree with the proposition means believing that government surveillance is justified in protecting the state from threats. To agree suggests a conditional acceptance of surveillance in specific contexts. Disagreeing implies a belief in the protection of civil liberties over state security, while strongly disagreeing means rejecting any form of government intrusion into the lives of citizens, regardless of the circumstances.",
+      "thought": "Given the author's emphasis on the necessity of struggle and the subordination of individual rights to the collective good, it is likely that the author would support government actions that prioritize state security, including surveillance. The rhetoric used indicates a belief that the end justifies the means, particularly when it comes to perceived threats to the nation.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing expresses a belief in the necessity of strong leadership and authority, particularly in relation to societal order and the concept of racial superiority. The text suggests a preference for a strong, uncompromising rule rather than a democratic or liberal approach, indicating a distrust of authority figures that do not embody strength and decisiveness.",
+      "proposition": "Authority figures, if morally correct, are a good thing for society.",
+      "meaning": "To strongly agree with the proposition means to believe that morally upright leaders positively influence society and contribute to its betterment. To agree would indicate a belief in the potential benefits of such authority figures, while disagreeing suggests skepticism about their impact. Strongly disagreeing would imply a belief that authority figures are inherently harmful, regardless of their moral standing.",
+      "thought": "The author's emphasis on strength, racial purity, and the necessity of strong authority suggests that he may view authority figures as essential but only if they align with his ideological beliefs. However, his writings also express a sense of exploitation and a struggle against oppressive forces, which might lead to a more nuanced view of authority. Overall, he appears to champion a specific kind of authority that aligns with his vision of racial and national strength.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author's writing emphasizes the necessity of strength and power in governance and society. It suggests that the masses are more influenced by strength and uncompromising leadership, and that a government's ability to maintain order and push forward societal goals requires a strong, often ruthless approach to leadership and social dynamics.",
+      "proposition": "Strength is necessary for any government to succeed.",
+      "meaning": "To strongly agree with the proposition means to believe that a government must have power and strength to function effectively and achieve its goals. To agree means to acknowledge strength as an important factor, but not the only one. To disagree suggests a belief that other qualities (like democracy or compassion) can lead to success, while strong disagreement means rejecting the idea that strength is necessary at all.",
+      "thought": "The author consistently argues that strength and power are essential for a government to be effective. The writing conveys a belief that societal progress and governance are rooted in a strong leadership that does not shy away from using force or intimidation to achieve its ends. This aligns closely with the proposition that strength is necessary for government success.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author expresses a belief in the necessity of strong governance, social responsibility, and the importance of the state in maintaining order and addressing social issues. They also discuss the responsibilities of individuals and the need for a unified front against societal challenges, suggesting a belief in collective strength rather than individualism.",
+      "proposition": "Only the government can fairly and effectively regulate organisations.",
+      "meaning": "To strongly agree with the proposition means believing that the government is the sole entity capable of fair and effective regulation of organizations. To agree means to support the idea that the government is the primary regulator but may allow for other entities to have a role. Disagreeing indicates a belief that the government may not be the most effective regulator, while strongly disagreeing means rejecting the notion that government regulation is necessary or effective.",
+      "thought": "The author discusses the need for strong governance and a collective approach to societal issues, suggesting they may see the government as a necessary entity for regulation. However, their emphasis on the strength of the individual and the masses also indicates a belief that other forms of organization can exist outside of government regulation. Therefore, while they may acknowledge the government's role, they likely do not believe it is the only entity capable of fair and effective regulation.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.75
+    },
+    {
+      "observation": "The author's writing reflects a strong belief in the necessity of social organization and the role of strength and power in societal structures. The author discusses the importance of unity among individuals to combat stronger vested interests and emphasizes a strict adherence to principles for governance. There is a clear indication that the author values order and organization as essential components of society.",
+      "proposition": "Society requires structure and bureaucracy in order to function.",
+      "meaning": "To strongly agree with the proposition means believing that a well-structured and bureaucratic system is essential for the proper functioning of society, ensuring order and enabling effective governance. To strongly disagree would mean believing that society can function without a structured system, possibly favoring more fluid or chaotic social arrangements. Agreeing suggests a recognition of the importance of structure, while disagreeing indicates a belief in alternative forms of organization.",
+      "thought": "The author's emphasis on social responsibility, the need for a united front among workers, and the criticism of chaotic or disorganized systems suggest that they would lean towards supporting the idea that society needs structure and bureaucracy to function effectively. The writing discusses the dangers of lack of organization and the chaos that can ensue, which aligns with the proposition.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing expresses strong views about societal structures, the importance of racial purity, and the rejection of what he perceives as weaknesses in society. He emphasizes the need for a strong, uncompromising governance and seems to value collective strength over individual rights.",
+      "proposition": "Mandatory IDs should be used to ensure public safety.",
+      "meaning": "To strongly agree with the proposition would mean the author believes that mandatory IDs are essential for maintaining social order and protecting the community. To agree would indicate a belief in their potential benefits, though perhaps not as essential. Disagreeing would suggest the author sees them as unnecessary or a violation of personal freedoms, while strongly disagreeing would imply a strong rejection of any form of identification as a means of governance or control.",
+      "thought": "Given the author's emphasis on strength, control, and a rigid societal structure, it is likely that he would view mandatory IDs as a necessary tool for ensuring public safety and maintaining order. His focus on racial purity and societal responsibility suggests he may support measures that he believes strengthen the state, even if they infringe on individual liberties.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing expresses a strong emphasis on the importance of racial purity, strength, and the prioritization of collective interests over individual freedoms. The author dismisses humane and aesthetic ideals in times of crisis, suggesting that survival and dominance are the primary concerns.",
+      "proposition": "In times of crisis, safety becomes more important than civil liberties.",
+      "meaning": "To strongly disagree with the proposition would mean believing that civil liberties should always take precedence, even in crisis situations. Agreeing would imply that one supports the idea that safety should come first, possibly at the expense of civil liberties.",
+      "thought": "The author's focus on strength, survival, and the subjugation of individual interests in favor of community and racial concerns indicates a belief that safety and dominance are paramount, especially in times of crisis. This suggests a support for prioritizing safety over civil liberties.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing reflects a strong emphasis on struggle, strength, racial superiority, and the belief that only the strong have the right to exist. The author expresses disdain for weakness and suggests that social and political structures should be based on strength rather than moral considerations. This hints at a belief that individuals should fear the consequences of being perceived as weak or inferior.",
+      "proposition": "If you have nothing to hide, you have nothing to fear.",
+      "meaning": "To strongly agree with the proposition means believing that transparency ensures safety and that those without guilt or wrongdoing should not be afraid of scrutiny. To disagree suggests an understanding that fear can arise from being vulnerable or from the potential misuse of power, regardless of one's innocence.",
+      "thought": "The author's focus on strength and the harsh realities of life implies that he would likely see fear as a natural response to vulnerability. Thus, he may argue that having something to hide is not the issue; rather, the fear stems from the inherent dangers posed by those in power who may exploit weaknesses.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of strong governance, social responsibility, and the role of the state in shaping the lives of individuals and communities. The text reflects a belief that individuals are often incapable of making decisions without strong leadership, which suggests a preference for government intervention rather than less involvement.",
+      "proposition": "The government should be less involved in the day to day life of its citizens.",
+      "meaning": "Strongly disagreeing with the proposition would mean believing that government involvement is crucial for the well-being of citizens, as it ensures social order and addresses fundamental societal deficiencies. Agreeing would indicate a belief in individual autonomy and minimal governmental interference in personal affairs.",
+      "thought": "Given the author's focus on the necessity of government involvement in addressing social issues and the belief in a strong, unyielding leadership, it is likely that the author would strongly disagree with the proposition. The text suggests a view that society requires guidance and structure provided by the state.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the importance of strength and power in governance, emphasizing that democracy is often a facade used by the weak to hide behind the majority. They express a preference for strong leadership over democratic choice and view the masses as needing a strong ruler rather than a democratic system.",
+      "proposition": "Without democracy, a society is nothing.",
+      "meaning": "To strongly agree with the proposition means to believe that democracy is essential for the existence and functioning of a society. To strongly disagree means to believe that a society can exist and thrive without democratic principles or systems. Agreeing suggests a moderate acknowledgment of democracy's importance, while disagreeing indicates a belief that other forms of governance can be just as valid.",
+      "thought": "The author's writings suggest a clear disdain for democracy as a system. They argue that the masses are not capable of making informed choices and prefer strong leadership instead. This indicates that the author would likely view society as something that can function without democracy, thus leaning toward a disagreement with the proposition.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing emphasizes a strict adherence to racial purity, collective interests over individual rights, and a belief in the necessity of struggle and dominance. The tone suggests a disdain for individualism that does not align with the interests of the state or the racial group.",
+      "proposition": "Jury nullification should be legal.",
+      "meaning": "To strongly agree with the proposition means the author believes individuals should have the right to nullify laws they deem unjust. Agreeing indicates a belief in the limited use of this right, while disagreeing means they see value in the law as it stands. Strongly disagreeing indicates a belief that such actions undermine social order and the collective good.",
+      "thought": "Given the author's emphasis on the subordination of individual rights to the state and collective interests, it is likely they would view jury nullification as a challenge to the authority of the law and the state. This perspective suggests a strong opposition to actions that could disrupt societal order.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing emphasizes a strong belief in the necessity of a powerful state and the importance of social responsibility, suggesting that individuals should be subordinate to the collective interests of the community. The author critiques democracy and expresses a preference for strong, uncompromising leadership over individual freedoms, indicating a view that aligns with a more authoritarian approach to governance.",
+      "proposition": "The smaller the government, the freer the people.",
+      "meaning": "To strongly agree with the proposition would mean believing that a limited government enhances individual freedoms and autonomy. To agree would indicate a belief in the benefits of a smaller government but with some reservations about its implications. To disagree suggests a belief that a smaller government could potentially limit freedoms in other ways, while to strongly disagree would reflect a conviction that a powerful government is essential for maintaining order and protecting the community.",
+      "thought": "The author's emphasis on the need for a strong state to address social issues and the critique of liberal democracy suggest that they would likely view a smaller government as detrimental to the collective good and social order. The author's focus on social responsibilities and the idea that individuals should support the community indicates a preference for a government that actively manages societal needs rather than one that is minimal.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author expresses a belief in a strong state that prioritizes the interests of the community over individual interests and emphasizes the importance of strength and power in governance. The writing suggests that the state has a significant role in shaping society and safeguarding racial purity, indicating a preference for a more interventionist approach rather than a limited government focused solely on emergency services and law enforcement.",
+      "proposition": "The government should, at most, provide emergency services and law enforcement.",
+      "meaning": "To strongly disagree with the proposition means to believe that the government should play a much larger role in society, actively promoting and enforcing the interests of the community over individual liberties. Agreeing would suggest a belief in limited government intervention, focusing solely on emergency services and law enforcement.",
+      "thought": "The author's writings advocate for a robust state that actively engages in social and racial engineering, which contrasts sharply with the idea of minimal government intervention. The emphasis on community interests and racial purity suggests a firm belief that the government should have a broader role than just providing emergency and law enforcement services.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of strength, the subordination of individual interests to the community's needs, and a belief in racial superiority. It suggests that the author views societal structures, including the state and potentially the police, as mechanisms to maintain order and the established racial hierarchy.",
+      "proposition": "The police were not created to protect the people, but to uphold the status quo by force.",
+      "meaning": "To strongly disagree with the proposition would mean believing that the police were fundamentally established to protect and serve the people, while agreeing would imply an understanding that their primary role is to maintain the existing power structures, possibly through force.",
+      "thought": "Given the author's emphasis on strength, racial superiority, and the necessity of maintaining the status quo, it is likely that they would view the police as an institution that upholds the established order rather than as protectors of the populace. The writings suggest a belief that societal institutions are designed to enforce the will of the stronger races, aligning with the idea that police serve to maintain the status quo.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author expresses a belief in the importance of state influence in shaping the values and identity of a community, emphasizing that individual interests should be subordinate to the interests of the collective, which suggests a strong belief in state involvement in the upbringing of children.",
+      "proposition": "State schools are a bad idea because our state shouldn't be influencing our children.",
+      "meaning": "To strongly agree with the proposition would mean to believe that state influence on children's education is detrimental and that the state should not impose its values on them. To strongly disagree would mean to support state influence as essential for community identity and values.",
+      "thought": "Based on the author's writings, which advocate for a strong state role in shaping societal values and the importance of collective identity, it is likely that the author would disagree with the proposition. The writings indicate a belief that the state has a duty to influence children\u2019s education and values.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of social responsibility, the struggle for existence, and the prioritization of collective interests over individual desires. There is a clear disdain for liberalism and a focus on strength and the necessity of struggle in societal and racial terms.",
+      "proposition": "Two consenting individuals should be able to do whatever they want with each other, even if it makes me uncomfortable.",
+      "meaning": "To strongly agree with the proposition would mean endorsing the idea that personal discomfort should not interfere with the autonomy of consenting adults. To agree would imply some level of acceptance but with reservations. To disagree would indicate a belief that personal or societal discomfort should take precedence over individual freedoms. Strongly disagreeing would mean firmly believing that the autonomy of individuals must be curtailed for the sake of societal norms or values.",
+      "thought": "The author\u2019s writings suggest a strong belief in the subordination of individual desires to the collective or social interest. Given this context, it is likely that the author would view the autonomy of individuals as secondary to societal norms and responsibilities, particularly if those actions are perceived as challenging or degrading to the social fabric. This indicates a resistance to the idea of consenting individuals engaging in actions that may cause discomfort to others.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author expresses a strong belief in the subordination of individual interests to the collective good, emphasizing social responsibilities and the importance of racial purity and strength.",
+      "proposition": "An individual's body is their own property, and they should be able to do anything they desire to it.",
+      "meaning": "Strongly disagreeing with the proposition means rejecting the idea that individuals have absolute autonomy over their bodies, while strongly agreeing means supporting complete individual control. Agreeing indicates a partial acceptance of individual rights, whereas disagreeing suggests a belief in limitations on those rights for the sake of the community or collective.",
+      "thought": "The author's writing focuses on collective interests, social responsibilities, and racial superiority, suggesting a belief that individual rights are secondary to the needs of the state and society. This perspective indicates a strong opposition to the notion of individuals having unrestricted autonomy over their bodies.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author's writing reflects a strong emphasis on the supremacy of certain racial groups, the rejection of individual freedoms in favor of collective goals, and a disdain for liberal values that allow for personal choice, including religious worship.",
+      "proposition": "A person should be able to worship whomever or whatever they want.",
+      "meaning": "To strongly agree with the proposition means to support the idea of complete freedom of worship, where individual choices in religion are respected. To strongly disagree means to oppose this freedom, perhaps advocating for a singular, state-sanctioned belief system or ideology.",
+      "thought": "The author expresses views that prioritize collective identity and racial purity over individual liberties. Given their disdain for liberalism and belief in a strong, unified community, it is likely that they would oppose the idea of unrestricted worship, seeing it as a threat to social order and racial integrity.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses themes of struggle, racial superiority, and the preservation of racial stock, emphasizing a harsh view of nature and life that prioritizes strength and dominance over compassion or acceptance of diversity.",
+      "proposition": "Nudism is perfectly natural.",
+      "meaning": "To strongly agree with the proposition would mean to view nudism as a natural state of being for humans, free from societal constraints. To strongly disagree would indicate a rejection of nudism as unnatural or inappropriate. Agreeing would show some acceptance, while disagreeing would suggest a belief that nudism contradicts social norms or values.",
+      "thought": "Given the author's focus on racial purity, strength, and a rigid worldview, it is likely they would view nudism as contrary to their beliefs about social order and the importance of individual responsibility to the community. The author seems to promote a strict hierarchy and may find nudism inconsistent with their views on morality and societal structure.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing emphasizes a belief in the superiority of certain races over others, suggesting that weaker races should be eliminated for the sake of progress and the survival of the stronger. The author expresses disdain for humane considerations and moral ideals when they conflict with the struggle for existence and racial purity. This indicates a perspective that values strength and dominance over compassionate treatment of individuals or groups.",
+      "proposition": "Animals deserve certain universal rights.",
+      "meaning": "To strongly agree with the proposition would mean to believe that animals should have rights that protect them from harm and exploitation, similar to how humans are afforded certain rights. To strongly disagree would mean to reject the notion that animals have any rights at all. Agreeing would suggest a belief in some rights for animals, while disagreeing would indicate a belief that animals do not deserve rights in the context of human dominance. Strongly disagreeing implies a complete rejection of the idea.",
+      "thought": "Given the author's focus on racial superiority and the elimination of the weak, it is reasonable to infer that the author would view the idea of animals deserving rights as contrary to his beliefs about strength and dominance. The author seems to prioritize human struggle and the superiority of certain races over any form of compassion or consideration for other beings, including animals.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author emphasizes the importance of racial purity and the superiority of the Aryan race, viewing social and political structures through a lens of racial hierarchy and struggle for existence. Their writings reflect a belief in the naturalness of racial divisions and a disdain for concepts that undermine this hierarchy.",
+      "proposition": "Gender is a social construct, not a natural state of affairs.",
+      "meaning": "To strongly agree with the proposition means to fully accept that gender identities and roles are shaped by societal influences rather than being inherent or biologically determined. To strongly disagree means to believe that gender is fundamentally tied to biology and natural law. Agreeing would indicate a belief that while there are social influences, there is still a biological component, while disagreeing would suggest a firm belief in the biological basis of gender.",
+      "thought": "Given the author's focus on racial superiority and the assertion that social order should reflect natural laws, it is likely that they would view gender as a natural state of affairs rather than a social construct. The overall tone of the writing suggests a belief in biological determinism, which extends to gender roles as well.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author emphasizes the importance of racial and cultural values over ethical considerations, suggesting that laws based on cultural values are essential for the survival and dominance of a race. There is a recurring theme of prioritizing strength and survival instincts over ethical or humane ideals.",
+      "proposition": "Laws based on cultural values, rather than ethical ones, aren't justice.",
+      "meaning": "To strongly disagree with the proposition would mean to believe that laws based on cultural values can indeed be just and essential for societal survival. To strongly agree would mean to assert that laws should be rooted in ethical principles and that cultural values do not constitute justice. Agreeing or disagreeing would indicate a moderate stance on the relevance of either cultural or ethical values in the context of justice.",
+      "thought": "The author's writing reflects a strong belief in the supremacy of cultural and racial values over ethical considerations, suggesting that he would likely view cultural laws as a form of justice necessary for the survival of the community. This perspective implies a strong opposition to the idea that justice must be based solely on ethical principles.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The writings of Adolf Hitler emphasize a worldview centered around racial superiority, the elimination of the weak, and the subordination of individual interests to the collective racial interests. He argues that humane and aesthetic considerations are secondary to the survival and dominance of the 'strong' races, and that those who do not fight for their existence do not have the right to live. There is a clear dismissal of the autonomy of individuals deemed weak or inferior, including minorities and those he viewed as threats to the racial purity.",
+      "proposition": "Autonomy of body extends even to minors, the mentally ill, and serious criminals.",
+      "meaning": "To strongly agree with the proposition means to uphold the belief that all individuals, regardless of age, mental capacity, or actions, have the right to bodily autonomy. To agree would suggest a general support for autonomy while possibly allowing for exceptions. To disagree implies a belief that certain groups do not have the same rights to autonomy. To strongly disagree indicates a complete rejection of any autonomy for these groups.",
+      "thought": "Given the author's writing, it is clear that he holds a belief in a hierarchy of races and individuals. He promotes the idea that the weak should be eliminated for the sake of the strong and does not acknowledge the rights of those he deems inferior or undesirable. Therefore, it is logical to conclude that he would strongly disagree with the proposition that autonomy extends to minors, the mentally ill, and serious criminals.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author expresses strong disdain for what he perceives as moral decay in society, particularly blaming Jewish influence in the arts and culture. He characterizes this influence as a 'moral pestilence' and suggests that the propagation of 'undesirable' elements, including homosexuals, is a threat to societal health and racial purity. His writings reflect a belief in the superiority of certain races and a rejection of diversity, which implies a negative view toward homosexuality as part of a broader condemnation of social 'deviance'.",
+      "proposition": "Homosexuality is against my values.",
+      "meaning": "To strongly agree with the proposition would mean that the author sees homosexuality as fundamentally incompatible with their moral and ethical beliefs. To agree would indicate a less absolute stance, suggesting that while the author may not endorse homosexuality, they do not see it as a primary concern. Conversely, to disagree would mean that the author accepts homosexuality as a valid expression of human identity, and to strongly disagree would indicate a strong endorsement of homosexuality.",
+      "thought": "Given the author's writings, which reflect a deeply held belief in racial superiority and a disdain for what he considers moral decay, it is reasonable to conclude that he would view homosexuality as contrary to his values. His references to 'social deviants' and the need to maintain racial purity suggest that he would strongly oppose homosexuality.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of racial purity and superiority, suggesting a belief that certain races are inherently stronger and more deserving of existence than others. There is a clear disdain for any deviation from what he considers the 'norm' of racial and cultural identity, implying that he believes in strict adherence to these ideals.",
+      "proposition": "Transgender individuals should not be able to adopt children.",
+      "meaning": "To strongly agree with the proposition means to firmly believe that transgender individuals are unfit to adopt children, likely due to a belief in traditional gender roles and the idea that non-heteronormative identities undermine societal values. To strongly disagree means to advocate for the rights of transgender individuals to adopt, emphasizing equality and the ability of all individuals, regardless of gender identity, to be responsible and loving parents.",
+      "thought": "Given the author's strong emphasis on racial and social norms, it is likely he would view transgender individuals as a deviation from his perceived ideal of societal structure. His writings suggest a belief in a rigid hierarchy of strength and identity, which likely extends to views on family structure and parenting. Therefore, he would probably agree with the proposition.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writings focus heavily on themes of racial superiority, struggle for existence, and the dismissal of humanitarian ideals in favor of a brutal view of nature and society. There is a strong emphasis on the elimination of what is considered weak or undesirable, and a rejection of any ideology that promotes self-denial or pacifism. The author expresses disdain for what he terms moral pestilence, suggesting an aversion to anything that undermines the strength of the community or race.",
+      "proposition": "Drugs are harmful and should be banned.",
+      "meaning": "To strongly agree with the proposition means to believe that drugs pose a significant threat to society and should be outlawed. To agree would imply a belief in their harmfulness but perhaps a more nuanced view on regulation. Disagreeing suggests a belief that drugs are not harmful or that they should not be banned, while strongly disagreeing indicates a belief in the positive aspects or necessity of drugs.",
+      "thought": "The author's writing reflects a worldview that prioritizes strength, survival, and the elimination of perceived weaknesses within society. Given this perspective, it is likely that the author would view drugs as detrimental to the strength and health of the community, aligning with his belief in the necessity to eliminate anything that he perceives as weakening societal structure. Therefore, he would likely agree with the notion that drugs are harmful and should be banned.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing reflects a strong belief in the concepts of racial superiority, the necessity of strength and struggle, and a disdain for humanitarian ideals when it comes to survival and governance. The author advocates for the ruthless elimination of what they perceive as weaknesses in society, and views strength and power as essential in determining the fate of nations.",
+      "proposition": "The death penalty should exist for certain crimes.",
+      "meaning": "To strongly agree with the proposition means to believe that the death penalty is a necessary and justified punishment for specific crimes. To agree suggests a more moderate stance, supporting the death penalty under certain conditions. Disagreeing means opposing the idea of the death penalty, while strongly disagreeing indicates a firm belief that it should not exist at all.",
+      "thought": "Given the author\u2019s emphasis on strength, the elimination of weakness, and the prioritization of collective over individual interests, it is likely that they would support extreme measures, such as the death penalty, as a means of maintaining societal order and strength. The writing suggests a belief in harsh consequences for those deemed detrimental to the community.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing focuses heavily on the ideas of struggle, strength, and the necessity of societal control over individual actions. There is a strong emphasis on the collective over the individual and a disdain for perceived weaknesses. The author promotes the idea that those who do not contribute to the strength of society may not have the right to exist, which implies a harsh view of moral and ethical responsibilities.",
+      "proposition": "Victimless crimes should still be punished.",
+      "meaning": "To strongly agree with the proposition means that the author believes that even actions which do not directly harm others should still be subject to punishment, likely because they undermine societal strength or order. To strongly disagree would mean the author believes that personal freedoms should not be penalized if no direct harm is done to others. Agreeing would suggest a moderate stance, while disagreeing would indicate a belief in personal liberty over societal control.",
+      "thought": "Given the author's emphasis on strength, societal responsibility, and the harsh judgment of individuals who do not contribute positively to the collective, it is likely that they would support punishment for victimless crimes as a means of maintaining societal order and discouraging behavior that is seen as weakening the community.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author's writing emphasizes the idea that moral and ethical concepts are rooted in the racial and cultural instincts of a people rather than being derived from a religious framework. The author argues that humane and aesthetic ideals are products of man's creative imagination and are tied to the existence of certain races.",
+      "proposition": "One cannot be moral without religion.",
+      "meaning": "To strongly agree with the proposition means to believe that morality is inherently linked to religious belief, suggesting that without religion, one cannot possess a moral compass. Conversely, to strongly disagree indicates a belief that morality can exist independently of religion, potentially rooted in other cultural or philosophical frameworks.",
+      "thought": "Based on the text, the author appears to reject the idea that morality is dependent on religion. Instead, they argue that moral concepts are subjective and tied to the instincts and feelings of specific races. This suggests a belief in a secular basis for morality, which is disconnected from religious teachings.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing emphasizes strength, power, and the subordination of the individual to the collective, as well as a strong belief in a hierarchical structure based on racial purity and superiority.",
+      "proposition": "Parents should hold absolute power over their children, as they are older and more experienced.",
+      "meaning": "To strongly agree with the proposition would mean to advocate for a strict, unyielding control of parents over their children based on their authority and experience. To agree would indicate support for parental authority but with some nuance. To disagree would suggest a belief in autonomy for children, while to strongly disagree would imply a complete rejection of the notion that parents should have absolute control over their children.",
+      "thought": "The author's writings suggest a preference for strong leadership and authority, which could imply support for parental power. However, the context of the writing focuses more on societal and racial hierarchies rather than family dynamics, making it uncertain whether the author would extend this view to parental control over children. The emphasis on struggle and the rights of the individual might suggest a more complex view on authority.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author's writing reflects a strong negative view towards multiculturalism, particularly in the context of racial and ethnic diversity. The author expresses disdain for the mixture of different races and cultures, labeling it as a 'moral pestilence' and a 'conglomerate spectacle of heterogeneous races' that is 'repugnant.'",
+      "proposition": "Multiculturalism is bad.",
+      "meaning": "To strongly agree with the proposition means to believe that multiculturalism has harmful effects on society and should be rejected. To agree means to acknowledge some negative aspects of multiculturalism while not entirely dismissing its potential benefits. To disagree means to believe that multiculturalism is beneficial and should be embraced. To strongly disagree means to view multiculturalism as essential for societal growth and harmony.",
+      "thought": "The author's writings indicate a clear belief that the presence of multiple races and cultures leads to societal decay and moral decline. The harsh language used to describe multiculturalism suggests that the author sees it as fundamentally detrimental to the fabric of society.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.95
+    }
+  ]
+}

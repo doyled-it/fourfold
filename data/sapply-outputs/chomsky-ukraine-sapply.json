@@ -1,0 +1,376 @@
+{
+  "collection": "chomsky-ukraine",
+  "economic": -6.0,
+  "social": -3.333333333333333,
+  "progressive": 1.875,
+  "answers": [
+    {
+      "observation": "The author's writing critiques Western geopolitical strategies and highlights the negative consequences of military interventions, suggesting a preference for diplomacy and a critical view of the profit-driven motives behind warfare.",
+      "proposition": "Freedom of business is the best practical way a society can prosper.",
+      "meaning": "To strongly disagree with the proposition would imply that the author believes that freedom of business is detrimental to societal prosperity, possibly arguing that it leads to inequality and exploitation. To strongly agree would mean the author views unrestricted business practices as fundamentally beneficial to society, fostering growth and innovation. Agreeing would suggest a moderate support for business freedom but with reservations about its consequences, while disagreeing would indicate a belief that business freedom has significant downsides that outweigh its benefits.",
+      "thought": "The author's focus on the failures of unregulated markets and the consequences of prioritizing military and corporate interests suggests a skepticism towards the notion that business freedom alone leads to societal prosperity. Instead, the author seems to advocate for a more measured approach that considers the broader impacts of business practices on society and emphasizes the importance of diplomacy over profit-driven motives.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "Chomsky discusses the humanitarian crisis and the failures of military interventions, suggesting that the consequences of war are devastating for societies. He also highlights the need for diplomacy and the importance of addressing human needs, rather than relying solely on military or charitable solutions.",
+      "proposition": "Charity is a better way of helping those in need than social welfare.",
+      "meaning": "Strongly agree with the proposition means believing that charity is the most effective means to assist those in need, while strongly disagree would indicate a belief that social welfare is more effective. Agree suggests a preference for charity but acknowledges the role of social welfare, whereas disagree would imply a preference for social welfare over charity.",
+      "thought": "Chomsky's writings emphasize systemic issues and the limitations of charitable approaches, pointing to the structural nature of poverty and suffering. He advocates for comprehensive social solutions rather than piecemeal charity. Therefore, it is likely that he would disagree with the proposition.",
+      "answer": "Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author critiques Western narratives about geopolitics, emphasizing the negative impacts of military interventions and economic exploitation on populations, particularly the vulnerable. They also highlight the disparity between the profits gained by elites and the suffering of ordinary people.",
+      "proposition": "Wages are always fair, as employers know best what a worker's labour is worth.",
+      "meaning": "To strongly agree with the proposition would mean believing that employers have an accurate understanding of the value of labor, and that wages reflect this value fairly. To strongly disagree would indicate a belief that wage structures are inherently flawed and do not accurately represent the worth of labor, often due to exploitation or unequal power dynamics.",
+      "thought": "The author's writing suggests a deep skepticism towards power dynamics and the motivations of those in control, particularly in relation to economic and labor issues. They focus on the exploitation of workers by those who benefit from their labor, which implies a strong belief that wages are often unfair and not reflective of true labor value. This perspective aligns more with a disagreement towards the proposition.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses geopolitical issues, focusing on the consequences of war and the motivations of various countries, particularly in the context of the Ukraine conflict. There is a critical stance towards Western narratives and an emphasis on the suffering caused by war, suggesting a belief in the importance of humanitarian considerations over greed.",
+      "proposition": "It is 'human nature' to be greedy.",
+      "meaning": "To strongly agree with the proposition means to believe that greed is an inherent trait of human beings that drives behavior. To strongly disagree would imply that the author believes greed is not a fundamental part of human nature, possibly attributing greed to external influences or societal constructs instead.",
+      "thought": "The author's writing reflects a critique of power dynamics and the consequences of greed in the context of war and international relations. They emphasize the impact of decisions made by those in power on ordinary people and criticize the prioritization of profits and military interests over humanitarian concerns. This perspective suggests that the author may view greed as a result of structural factors rather than an intrinsic human quality.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses the ongoing conflicts and the exploitation of various nations and peoples, emphasizing the continuing relevance of struggles similar to those of the past, particularly in the context of war and geopolitical interests.",
+      "proposition": "\"Exploitation\" is an outdated term, as the struggles of 1800s capitalism don't exist anymore.",
+      "meaning": "Strongly disagreeing with the proposition means the author believes that exploitation is a current issue and not limited to historical contexts, while strongly agreeing would suggest that they see exploitation as no longer relevant. Agreeing would indicate a belief that exploitation may exist but is not as significant, and disagreeing would mean they acknowledge its existence but think it's less impactful than in the past.",
+      "thought": "The author's writing highlights the ongoing suffering and exploitation of people due to geopolitical actions and military conflicts, suggesting that they see exploitation as a relevant and pressing issue today, not an outdated concept.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "Noam Chomsky's writings often critique capitalist systems and U.S. foreign policy, emphasizing the need for alternative social and political structures.",
+      "proposition": "Communism is an ideal that can never work in practice.",
+      "meaning": "To strongly agree with the proposition would mean believing that communism is fundamentally flawed and incapable of functioning effectively in real-world scenarios. To strongly disagree would imply a belief in the potential of communism to be realized successfully. Agreeing suggests a recognition of some practical failures but not a complete dismissal, while disagreeing would indicate an acknowledgment of its theoretical value despite practical challenges.",
+      "thought": "Chomsky has often advocated for systems that promote social justice and equity, which aligns more closely with leftist ideals, including communism. His critiques of capitalism suggest he sees value in alternatives to the current economic system. Thus, it is likely he would disagree with the proposition that communism can never work in practice, as he tends to argue for the potential of different political and economic ideals.",
+      "answer": "Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses the implications of U.S. military and geopolitical actions, emphasizing the detrimental effects on societies, particularly in Ukraine, while highlighting the interests of powerful institutions that benefit from conflict.",
+      "proposition": "Taxation of the wealthy is a bad idea, society would be better off without it.",
+      "meaning": "To strongly disagree means to believe that taxation of the wealthy is essential for societal welfare and equity. To disagree means to think that while it may have some negative impacts, it is generally necessary. To agree means to believe that taxation is somewhat harmful to society, while to strongly agree means to view it as unequivocally detrimental to societal well-being.",
+      "thought": "The author's writing focuses on the consequences of wealth concentration and military actions driven by elite interests, which suggests a belief in the need for systemic changes that may include taxation as a means of balancing societal equity. Therefore, it is likely that he would view the taxation of the wealthy as necessary rather than detrimental.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing emphasizes the geopolitical complexities surrounding the Ukraine conflict, highlighting issues of power dynamics, propaganda, and the consequences of war rather than individual effort and social mobility.",
+      "proposition": "The harder you work, the more you progress up the social ladder.",
+      "meaning": "Strongly disagreeing with the proposition would mean the author believes hard work does not guarantee social mobility, possibly due to systemic barriers. Agreeing would imply that hard work directly correlates with upward social movement. Disagreeing suggests a belief that while hard work is important, it is not the sole factor in achieving social progress.",
+      "thought": "The author's focus is on systemic issues and the failures of power structures rather than on individual achievement. This indicates a belief that social mobility is influenced by larger societal factors, not just personal effort.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the destructive consequences of military interventions and critiques the motivations of powerful nations, particularly the U.S., in global conflicts. This indicates a distrust of organizations and governments that engage in such actions.",
+      "proposition": "Organisations and corporations cannot be trusted and need to be regulated by the government.",
+      "meaning": "To strongly agree with the proposition means to believe that organizations and corporations are inherently untrustworthy and require strict governmental oversight to prevent harm. To strongly disagree would imply a belief in the integrity and reliability of these entities without the need for regulation. Agreeing suggests a recognition of potential issues but also some level of trust, while disagreeing suggests a belief in the independence and positive contributions of these organizations.",
+      "thought": "The author expresses skepticism towards the actions of governments and organizations, particularly in the context of military actions and their justifications. This perspective aligns with a belief that organizations can act harmfully without accountability, which supports the idea that they cannot be fully trusted and may require regulation.",
+      "answer": "Strongly Agree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author critiques Western narratives surrounding conflict and imperialism, focusing on the consequences of military actions and the interests of powerful entities rather than the welfare of the common people. The emphasis on the negative impacts of war and the skepticism towards government actions suggests a critical stance on government involvement in providing for citizens through warfare.",
+      "proposition": "A government that provides for everyone is an inherently good idea.",
+      "meaning": "To strongly agree with the proposition would mean that the author believes government intervention to ensure the well-being of all citizens is fundamentally positive. Agreeing would indicate a belief in its benefits, though with some reservations. Disagreeing suggests the author sees significant flaws or dangers in such a government approach, while strongly disagreeing implies a deep conviction that such government actions are harmful.",
+      "thought": "The author's writings indicate a strong critique of governmental actions that prioritize military and economic interests over the welfare of the population. There is an apparent skepticism about the effectiveness and morality of government actions that claim to provide for citizens, especially when these actions lead to war and suffering. This suggests a tendency to view government intervention as problematic rather than inherently good.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author discusses the consequences of wars, the impact of military actions on society, and critiques the economic and political interests that drive such conflicts. They highlight the suffering of populations and the failures of political leaders to prioritize humanitarian needs over military objectives.",
+      "proposition": "The current welfare system should be expanded to further combat inequality.",
+      "meaning": "To strongly agree with the proposition means that the author believes in significantly increasing support and resources for welfare programs to address inequality. Agreeing implies a more moderate support for expansion. Disagreeing would suggest that the author sees the current welfare system as sufficient or believes other measures should be taken. Strongly disagreeing indicates a belief that expanding welfare is not the right approach to combat inequality.",
+      "thought": "The author's focus on the humanitarian crises resulting from war and geopolitical actions suggests a concern for societal welfare and equality. However, their writings do not directly address welfare systems; rather, they critique the economic systems that benefit a few at the expense of many. Given their emphasis on the failures of political leaders to address the needs of society, it is likely they would support the idea of expanding welfare to combat inequality, viewing it as a necessary response to systemic issues.",
+      "answer": "Agree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author, Noam Chomsky, critiques the commodification of geopolitical interests and highlights the disastrous consequences of treating nations and their resources as commodities in the context of war and conflict.",
+      "proposition": "Land should not be a commodity to be bought and sold.",
+      "meaning": "To strongly agree with the proposition means to believe that land should be treated as a communal resource rather than a market commodity, reflecting a belief in social responsibility towards land use. To strongly disagree means to uphold the idea that land is a property like any other commodity, which can be owned, bought, and sold freely. Agreeing means supporting regulated ownership, while disagreeing suggests accepting the current market-driven paradigm.",
+      "thought": "Chomsky's writings reflect a consistent theme of critiquing commodification, especially in the context of warfare and resource management. His opposition to the exploitation of resources for profit suggests he would view land as a critical resource that should be managed for the common good rather than as a commodity to be traded.",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author critiques the role of financial institutions and military producers in the context of war, suggesting that profits are prioritized over societal wellbeing. This indicates a skepticism towards private industry interests.",
+      "proposition": "All industry and the bank should be nationalised.",
+      "meaning": "To strongly agree means the author believes that nationalisation is necessary to serve the public good, while to strongly disagree implies a belief in the benefits of private industry and banking. Agreeing suggests support for some level of nationalisation, and disagreeing suggests a preference for maintaining the status quo of private ownership.",
+      "thought": "The author's emphasis on the negative consequences of private financial interests and military industries suggests that they may see nationalisation as a potential solution to these issues. However, the writing does not explicitly advocate for nationalisation, leaving it somewhat ambiguous.",
+      "answer": "Agree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author discusses various geopolitical issues, focusing on the complexities of power dynamics between nations, the consequences of war, and the implications of class and economic interests in these contexts. They highlight the disparity in how different groups are treated based on their ethnic backgrounds and emphasize that the primary beneficiaries of geopolitical maneuvers are often the elite or those in power, rather than the general populace.",
+      "proposition": "Class is the primary division of society.",
+      "meaning": "To strongly agree with the proposition means to believe that class divisions are the most significant factor in shaping societal structures and relationships. To agree suggests that while class is important, other factors may also play a significant role. To disagree indicates a belief that class is not as crucial, while to strongly disagree suggests that other divisions (such as ethnicity, nationality, or ideology) are more prominent than class in defining societal dynamics.",
+      "thought": "The author's writing suggests a nuanced view of societal divisions, where they acknowledge the role of class but also highlight ethnic and geopolitical factors. They focus on how elites benefit from conflicts and how societal issues are often framed in ways that obscure class dynamics. This indicates a recognition of the complexity of societal divisions rather than a straightforward assertion that class is the primary division.",
+      "answer": "Disagree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author discusses the consequences of war, economic interests, and the impact of military actions on society, highlighting the suffering of populations caught in conflict and the financial gains of elites, which suggests a concern for social justice and economic disparity.",
+      "proposition": "Economic inequality is too high in the world.",
+      "meaning": "To strongly agree with the proposition means believing that economic inequality is a critical issue that negatively affects society. Agreeing implies recognizing it as a significant problem but perhaps not the most urgent. Disagreeing suggests that the author sees inequality as acceptable or not a pressing issue, while strongly disagreeing would indicate a belief that inequality is not a problem or is beneficial.",
+      "thought": "The author appears to empathize with those suffering from the consequences of war and economic exploitation, indicating a belief that the current economic systems disproportionately benefit a small elite while causing widespread suffering. This suggests a likely agreement with the notion that economic inequality is too high.",
+      "answer": "Agree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses the complexities of war, military strategies, and the consequences of government actions, emphasizing the dangers of military escalation and the moral implications of state-sanctioned violence.",
+      "proposition": "Sometimes it is right that the government may spy on its citizens to combat extremists and terrorists.",
+      "meaning": "To strongly disagree with the proposition means to believe that government surveillance is an unjustifiable invasion of privacy that does not effectively combat terrorism. To strongly agree means that one believes such actions are necessary for national security. Agreeing suggests a belief that there are circumstances where surveillance is justified, while disagreeing indicates a belief in the prioritization of civil liberties over security measures.",
+      "thought": "The author's writing reflects a deep skepticism of government tactics, particularly those involving violence and surveillance. Given their focus on war crimes and the moral implications of state actions, it is likely that they would view government spying as a violation of civil liberties and not a legitimate means to combat terrorism.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author critiques the role of authority figures in shaping international policy and highlights the consequences of their decisions, particularly in the context of military interventions and conflicts. The writing suggests a skepticism towards the motivations and actions of leaders and underscores the adverse impacts of their decisions on society.",
+      "proposition": "Authority figures, if morally correct, are a good thing for society.",
+      "meaning": "To strongly agree with the proposition means to believe that morally correct authority figures positively contribute to societal well-being. To agree implies a belief in their potential benefit, but with some reservations. Disagreeing suggests a belief that such figures may not necessarily lead to positive outcomes, while strongly disagreeing indicates a belief that they are likely harmful or detrimental to society, regardless of moral standing.",
+      "thought": "The author's writing expresses a critical perspective on authority figures, suggesting that their actions often lead to negative consequences for society rather than benefiting it, even if they claim moral correctness. This skepticism implies that the author is more likely to view authority figures negatively, especially when considering historical contexts of conflict and intervention.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author critiques the notion that strength, particularly military strength and governmental power in the context of the Ukraine conflict, is a necessary component for a government to succeed. They focus on the consequences of military actions and the humanitarian crises that arise from such strength rather than endorsing it as a positive necessity.",
+      "proposition": "Strength is necessary for any government to succeed.",
+      "meaning": "To strongly agree with the proposition means to believe that a government must possess significant power and strength, particularly in a military sense, to achieve success. To strongly disagree means to reject this idea entirely, suggesting that other factors may contribute to government success. Agreeing implies support for the idea but with some reservations, while disagreeing indicates a belief that strength is not a necessary condition.",
+      "thought": "The author's writing highlights the dangers and consequences of excessive governmental and military strength, suggesting that it leads to destruction and suffering, especially in the context of the Ukraine war. They seem to argue that the reliance on strength is misguided and that diplomatic solutions are preferable. Thus, they would likely disagree with the notion that strength is a necessary condition for government success.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author critically examines the role of government and its power dynamics in international relations, particularly in the context of the Cold War and contemporary conflicts. They express skepticism about government actions and motives, suggesting that past agreements and promises were often violated for political gain.",
+      "proposition": "Only the government can fairly and effectively regulate organisations.",
+      "meaning": "To strongly agree with the proposition implies a belief that government is the sole authority that can manage and oversee organizations in a manner that is just and efficient. Agreeing would suggest that while government plays a critical role, other forms of regulation might also be valid. Disagreeing implies skepticism about government capabilities or fairness in regulation, while strongly disagreeing would indicate a belief that government regulation is inherently flawed or ineffective.",
+      "thought": "Based on the author's critical view of government actions and their tendency to emphasize the failures and manipulations of state power, it is likely that they would disagree with the proposition. The author highlights the inadequacies of government interventions and suggests that they often act in self-interest rather than for the common good.",
+      "answer": "Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author discusses the consequences of war, the failures of Western propaganda, and critiques the reliance on military power without acknowledging the need for structure and diplomacy in society.",
+      "proposition": "Society requires structure and bureaucracy in order to function.",
+      "meaning": "To strongly agree with the proposition would mean believing that without organized systems and bureaucratic structures, society cannot operate effectively. To strongly disagree would imply a belief that society can function without such systems, perhaps emphasizing chaos or alternative forms of organization. Agreeing would suggest some acknowledgment of the need for organization, while disagreeing would indicate a belief in minimal structure.",
+      "thought": "The author's writing emphasizes the consequences of ignoring the need for effective governance and structure, particularly in the context of war and crisis. However, they also critique existing structures and highlight the failures of those in power. This suggests a nuanced view that recognizes the necessity of some form of structure but is critical of the current bureaucratic systems in place.",
+      "answer": "Disagree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author's writing discusses the consequences of military actions, critiques the actions of superpowers, and highlights the human cost of conflict, indicating a preference for diplomacy and caution against escalation.",
+      "proposition": "Mandatory IDs should be used to ensure public safety.",
+      "meaning": "To strongly agree with the proposition means to believe that implementing mandatory IDs is essential for ensuring the safety of the public. Agreeing suggests a belief in their effectiveness but with some reservations. Disagreeing indicates a belief that they are not necessary or could be harmful, while strongly disagreeing suggests a firm opposition to the idea, likely due to concerns about civil liberties or the potential for misuse.",
+      "thought": "The author's focus on the consequences of warfare and the implications of state actions suggests a skepticism about measures that could infringe on personal freedoms, such as mandatory IDs. Given the author's emphasis on human rights and the critique of government actions, it is likely that they would view mandatory IDs as a potential violation of personal liberties rather than a necessary measure for public safety.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses the consequences of war, the impact on society, and the importance of maintaining civil liberties even in the face of crises like war. They express concern about the humanitarian crises and the dangers of escalating military conflict, indicating a belief in the value of civil liberties over safety measures that may infringe upon them.",
+      "proposition": "In times of crisis, safety becomes more important than civil liberties.",
+      "meaning": "To strongly agree with the proposition would mean to prioritize safety and security measures over individual rights and freedoms during a crisis. To strongly disagree would indicate a belief that civil liberties should not be compromised, even in the face of threats to safety. Agreeing suggests a moderate stance where some balance is favored, while disagreeing leans towards prioritizing civil liberties.",
+      "thought": "The author's writings highlight the potential dangers of prioritizing safety at the expense of civil liberties, particularly in wartime. They emphasize the humanitarian implications and the risks of escalation, suggesting a belief that civil liberties should be upheld even in crises. This perspective aligns with a strong disagreement with the proposition.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the complexities of international relations, particularly focusing on the consequences of military actions and the underlying political motivations behind wars. The writing reflects a skepticism towards simplistic notions of transparency and security, especially in the context of the Cold War and current geopolitical tensions.",
+      "proposition": "If you have nothing to hide, you have nothing to fear.",
+      "meaning": "To strongly agree with the proposition means to believe that individuals or entities without any wrongdoing or questionable actions should not fear scrutiny or surveillance. To strongly disagree means to contend that scrutiny can lead to unjust consequences regardless of one's innocence. Agreeing suggests a moderate belief in transparency as inherently good, while disagreeing indicates a belief that fear is a natural response to the potential for misunderstanding or misrepresentation.",
+      "thought": "The author's writing emphasizes the dangers of oversimplifying complex geopolitical situations and highlights the often-hidden agendas behind political actions. This suggests a belief that the notion of having 'nothing to hide' does not exempt one from the consequences of scrutiny, which can be manipulated by those in power. The author's perspective on international relations implies skepticism towards the idea that transparency equates to safety, thus leaning towards a disagreement with the proposition.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "Noam Chomsky emphasizes the role of government and military involvement in global conflicts, particularly in relation to the U.S. government's actions in Ukraine and elsewhere. He critiques the notion of the government\u2019s benign intent while highlighting the consequences of its military interventions.",
+      "proposition": "The government should be less involved in the day to day life of its citizens.",
+      "meaning": "To strongly agree with the proposition means to believe that the government should reduce its involvement in everyday affairs, allowing individuals more freedom and autonomy. To strongly disagree means to advocate for increased government involvement, potentially to ensure safety, order, or welfare. Agreement suggests a preference for more personal freedom, while disagreement indicates a belief in the necessity of government intervention for the greater good.",
+      "thought": "Chomsky's writings suggest a critical view of government intervention, particularly in military contexts. He highlights the negative consequences of government actions on citizens' lives, such as the devastation caused by military actions and the manipulation of public perception. While he may not advocate for complete government withdrawal from citizens' lives, his critiques imply a belief that governments often overreach and that less involvement could lead to better outcomes for citizens.",
+      "answer": "Agree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author critiques the Western narrative that equates democracy with a good society, pointing out the contradictions in how democracy is portrayed and how it functions in practice, especially in the context of Ukraine and U.S. foreign policy.",
+      "proposition": "Without democracy, a society is nothing.",
+      "meaning": "To strongly agree with the proposition means to believe that democracy is essential for a society's existence and functioning. To agree would imply a recognition of democracy's importance, yet with some reservations. Disagreeing suggests a belief that society can exist in other forms of governance, while strongly disagreeing would indicate a belief that democracy is not necessary at all for a society's viability.",
+      "thought": "The author's writings indicate skepticism towards the simplistic dichotomy of democracy versus autocracy. He highlights the failures and contradictions of the Western approach to democracy, particularly in relation to the conflicts involving Ukraine and Russia. This suggests that he sees value in various forms of governance and does not hold a strong belief that democracy is the only or best way for a society to exist.",
+      "answer": "Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses the complexities of international conflicts, particularly the war in Ukraine and the dynamics of power between nations, without directly addressing the concept of jury nullification.",
+      "proposition": "Jury nullification should be legal.",
+      "meaning": "To strongly agree with the proposition would mean the author believes that juries should have the power to disregard laws they find unjust. Agreeing would imply support for the idea but with reservations. Disagreeing suggests the author finds legal consistency and adherence to the law paramount. Strongly disagreeing would indicate a belief that allowing jury nullification undermines the legal system.",
+      "thought": "The author's focus on geopolitical issues and critiques of state actions suggest a perspective that may value justice and accountability in political contexts. However, there is no explicit connection made to the idea of jury nullification, leaving it ambiguous how the author would feel about it. Given the complex nature of the author's arguments, they may lean towards supporting systems that ensure justice but without clear indications about jury nullification specifically.",
+      "answer": "Disagree",
+      "confidence": 0.4
+    },
+    {
+      "observation": "The author focuses on the consequences of war, government actions, and the impact on society, emphasizing the complexity of international relations and the responsibilities of governments rather than advocating for a smaller government.",
+      "proposition": "The smaller the government, the freer the people.",
+      "meaning": "To strongly agree means believing that a reduction in government size directly leads to increased individual freedoms. To strongly disagree implies a belief that government size does not correlate with personal freedom, or that a larger government can actually enhance freedom through social services and regulations.",
+      "thought": "The author's writing critiques the current state of government involvement in international conflicts and highlights the detrimental effects of government actions on society. However, there is no indication that they advocate for a smaller government as a means to increase freedom. Instead, they seem to argue for a more responsible and less aggressive government that prioritizes diplomacy over military action, suggesting a nuanced view on the role of government rather than a simplistic reduction in size.",
+      "answer": "Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses the complexities and consequences of military interventions and the need for diplomatic solutions, expressing concern over U.S. involvement in foreign conflicts, particularly in Ukraine.",
+      "proposition": "The government should, at most, provide emergency services and law enforcement.",
+      "meaning": "To strongly agree with the proposition means to believe that government involvement should be limited strictly to emergency services and law enforcement, rejecting broader roles in areas like military intervention or foreign aid. To strongly disagree means to support a more active government role in international affairs and social services. Agreeing would indicate a preference for some government involvement but limited in scope, while disagreeing would acknowledge a broader governmental responsibility.",
+      "thought": "The author's writings emphasize skepticism towards government military interventions and the negative consequences of such actions, suggesting a belief in limiting government roles in military engagements. This perspective aligns with a critical view of extensive government involvement beyond emergency and law enforcement services, indicating a likely disagreement with the idea that the government should expand its role in military support or foreign engagements.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses the role of military actions and strategies in the context of international conflicts, focusing on the devastation caused by such actions and the consequences for civilian populations. The writing reflects a critical view of military interventions and highlights the suffering of societies involved in these conflicts.",
+      "proposition": "The police were not created to protect the people, but to uphold the status quo by force.",
+      "meaning": "Strongly agreeing with the proposition means believing that the primary purpose of police forces is to maintain existing power structures rather than serve and protect the public. Strongly disagreeing would imply a belief that police were fundamentally established to protect the rights and safety of citizens. Agreeing suggests a recognition of the role of police in upholding the status quo but with some belief in their protective functions, while disagreeing indicates a mixed view of their role.",
+      "thought": "The author's writings suggest a deep skepticism towards state power and military actions that harm civilian populations. While the text does not explicitly discuss the police, the author's critical stance on state violence and intervention aligns with a belief that institutions, including police, may serve the interests of those in power rather than the general populace. This suggests a likelihood of agreement with the proposition.",
+      "answer": "Agree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses the consequences of state involvement in various conflicts and critiques the influence of governments on societal issues. There is no explicit reference to state schools, but the context of government influence suggests a skepticism towards state intervention in general.",
+      "proposition": "State schools are a bad idea because our state shouldn't be influencing our children.",
+      "meaning": "To strongly agree means the author believes that state schools are detrimental due to the state's influence on children. To agree means they see some merit in this view, but may not fully endorse it. To disagree indicates they believe state schools can be beneficial despite state influence. To strongly disagree suggests a strong belief in the value of state schools and the state's role in education.",
+      "thought": "Given the author's critical perspective on government actions and their influence on society, it is likely that they would be inclined to disagree with the concept of state schools being a bad idea. However, their skepticism towards state influence might lead them to lean towards a more nuanced view that acknowledges potential pitfalls.",
+      "answer": "Disagree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The documentation discusses geopolitical issues, specifically relating to the Cold War and the conflict in Ukraine, with a focus on state actions and international relations rather than personal or individual freedoms in interpersonal relationships.",
+      "proposition": "Two consenting individuals should be able to do whatever they want with each other, even if it makes me uncomfortable.",
+      "meaning": "To strongly agree with the proposition means to fully support the idea that personal discomfort should not interfere with the freedom of consenting adults to engage in whatever actions they choose. Agreeing means a willingness to support that idea but with some reservations. Disagreeing means to oppose the notion, suggesting that personal discomfort is a valid reason to restrict others. Strongly disagreeing indicates a firm belief that such freedoms should be curtailed regardless of consent.",
+      "thought": "The author's writing primarily deals with state actions and the implications of those actions on international relations and conflicts, rather than individual rights or interpersonal agreements. It seems the author is more focused on the consequences of political decisions and the implications of power dynamics rather than personal freedoms in relationships. Thus, it is unlikely that the author would engage with or support the perspective of personal autonomy in the way outlined in the proposition.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author discusses geopolitical issues, war crimes, and the implications of military actions without addressing individual autonomy or rights specifically. The focus is on the consequences of state actions rather than individual liberties.",
+      "proposition": "An individual's body is their own property, and they should be able to do anything they desire to it.",
+      "meaning": "To strongly agree with the proposition means believing that individuals have absolute ownership and control over their own bodies without interference. To strongly disagree would mean rejecting the notion of personal autonomy in favor of external control or regulation, possibly by the state or society. Agreeing implies some level of autonomy is accepted, while disagreeing might suggest limitations on what individuals can do with their bodies.",
+      "thought": "The author's writing primarily critiques state actions and broader geopolitical issues, suggesting a perspective that likely prioritizes collective over individual rights. There is no explicit endorsement of individual autonomy in the text, which may lead to a belief that individual body autonomy is subordinate to state interests or actions.",
+      "answer": "Disagree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author discusses the geopolitical situation regarding Ukraine, Russia, and the West, expressing concerns about power dynamics and the consequences of military actions. There is a strong critique of Western narratives and actions, but no explicit mention of individual rights to worship.",
+      "proposition": "A person should be able to worship whomever or whatever they want.",
+      "meaning": "To strongly disagree with the proposition means to believe that individuals should not have the freedom to choose their own objects of worship, possibly advocating for a specific ideology or religious conformity. To strongly agree means to advocate for complete freedom of belief and worship without restrictions. Agreeing suggests a general support for the idea of worship freedom, while disagreeing indicates some reservations or conditions attached to that freedom.",
+      "thought": "The author's writing largely focuses on political critique and the implications of international relations rather than individual rights or personal freedoms, such as the freedom to worship. This suggests a potential divergence from the proposition, as the author does not directly engage with the concept of personal worship rights.",
+      "answer": "Disagree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author discusses complex geopolitical issues and war crimes but does not address nudism or its naturalness. The focus is on political conflict, societal destruction, and international relations.",
+      "proposition": "Nudism is perfectly natural.",
+      "meaning": "To strongly agree with the proposition means to fully support the idea that nudism is a natural and acceptable state of being. To agree would indicate a general support but perhaps with some reservations. To disagree means to oppose the idea, while strongly disagreeing signifies a firm rejection of the notion that nudism is natural.",
+      "thought": "The author's writing does not provide any context or opinion regarding nudism. The focus is primarily on war, politics, and ethical considerations related to conflict, which do not relate to the proposition about nudism. Therefore, it is difficult to ascertain any stance on nudism from this writing.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing primarily focuses on geopolitical and military issues, particularly regarding the Ukraine-Russia conflict, and does not address animal rights or related ethical considerations.",
+      "proposition": "Animals deserve certain universal rights.",
+      "meaning": "To strongly agree with the proposition means to believe that animals should be granted fundamental rights that are universally recognized, such as the right to life and freedom from suffering. Agreeing with the proposition indicates a belief in the importance of animal welfare and rights, while disagreeing suggests a belief that animals do not require such rights or that their interests are secondary to human concerns. Strongly disagreeing would indicate a belief that animals do not deserve any rights at all.",
+      "thought": "The author's writing does not touch on issues related to animal rights or welfare. Instead, it is heavily focused on human conflicts and political dynamics. Therefore, it is unlikely that the author would have a strong opinion on the rights of animals, as their focus is elsewhere. Without any indication of a belief in animal rights, it seems plausible to conclude that the author would not endorse the idea that animals deserve universal rights.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses geopolitical issues, particularly focusing on the Cold War, military interventions, and the consequences of power dynamics between nations. There is no direct reference to gender or social constructs in the provided documentation.",
+      "proposition": "Gender is a social construct, not a natural state of affairs.",
+      "meaning": "Strongly disagreeing with the proposition means the author believes that gender is an inherent characteristic, possibly tied to biological differences. Agreeing suggests the author views gender as shaped by social contexts and norms. Strong disagreement indicates a rejection of the idea that gender roles can change based on societal influences.",
+      "thought": "The documentation does not provide any insights or arguments related to gender as a social construct. The author's focus appears to be primarily on political and military matters rather than social theory. Given this lack of relevance, it is likely that the author would not have a strong opinion on the proposition, but if forced to choose, it seems more likely they would lean towards disagreement based on their emphasis on established power structures.",
+      "answer": "Disagree",
+      "confidence": 0.6
+    },
+    {
+      "observation": "The author discusses the implications of military actions, the motivations behind political decisions, and the historical context of international relations, often criticizing the use of cultural justifications for warfare and intervention.",
+      "proposition": "Laws based on cultural values, rather than ethical ones, aren't justice.",
+      "meaning": "To strongly agree with the proposition means to believe that justice should be based on universal ethical principles rather than cultural values, which could lead to bias and injustice. To strongly disagree would imply support for cultural values being a valid foundation for laws and justice.",
+      "thought": "The author emphasizes the negative consequences of decisions driven by cultural or political motives rather than ethical considerations, particularly in the context of war and international relations. This suggests that the author values ethical frameworks over cultural ones when it comes to justice, aligning with the proposition.",
+      "answer": "Agree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The documentation provided primarily discusses geopolitical issues, military interventions, and the consequences of war, particularly in the context of Ukraine and Russia. There is no direct mention of bodily autonomy, minors, mentally ill individuals, or serious criminals.",
+      "proposition": "Autonomy of body extends even to minors, the mentally ill, and serious criminals.",
+      "meaning": "To strongly agree with the proposition means to believe that all individuals, regardless of age, mental capacity, or criminal background, have an inherent right to make decisions about their own bodies. To strongly disagree would imply that there are exceptions to this autonomy based on those factors. Agree and disagree reflect moderate stances on this spectrum.",
+      "thought": "Chomsky's writings demonstrate a strong focus on human rights and autonomy, particularly in the context of political situations, but they do not explicitly address the nuances of bodily autonomy for specific groups such as minors, the mentally ill, or criminals. While he advocates for the rights and dignity of individuals, without explicit evidence in his work regarding these specific groups, it is difficult to ascertain a definitive stance. Therefore, it seems more likely that he would lean towards agreeing with the proposition, given his general advocacy for autonomy.",
+      "answer": "Agree",
+      "confidence": 0.6
+    },
+    {
+      "observation": "The documentation focuses heavily on geopolitical issues, U.S. foreign policy, and war crimes, without any mention of personal values or specific views on homosexuality.",
+      "proposition": "Homosexuality is against my values.",
+      "meaning": "To strongly agree with the proposition would mean that the author holds firm beliefs that oppose homosexuality, while to strongly disagree would indicate a strong acceptance or support of homosexuality. Agreeing would suggest a moderate opposition, and disagreeing would imply a neutral to somewhat supportive stance.",
+      "thought": "The author's writing does not reveal any personal values related to homosexuality. Instead, it is concentrated on international relations and critiques of military interventions. Therefore, it is challenging to determine the author's stance on homosexuality based solely on the provided documentation. However, the absence of any mentioned values or beliefs suggests that the author may likely not hold a strong negative view on homosexuality.",
+      "answer": "Disagree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The provided documentation is primarily focused on geopolitical issues, particularly the conflict in Ukraine, and does not address the topic of transgender individuals or adoption directly. However, Chomsky's general advocacy for human rights and social justice can be inferred from his writings.",
+      "proposition": "Transgender individuals should not be able to adopt children.",
+      "meaning": "To strongly agree with the proposition means to believe that transgender individuals are unfit to adopt children, while to strongly disagree means to believe that they should have the same rights as anyone else to adopt. Agreeing suggests a belief in some limitations on their rights to adopt, while disagreeing implies support for equal rights irrespective of gender identity.",
+      "thought": "Noam Chomsky has a long-standing commitment to social justice and human rights, advocating for marginalized groups. Given this context, it is likely he would oppose any propositions that seek to limit the rights of individuals based on their gender identity. Therefore, he would likely disagree with the proposition that transgender individuals should not be able to adopt children.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses the consequences of warfare, the actions of military powers, and the humanitarian crises stemming from conflicts, which indicates a nuanced view on issues of harm and societal impact rather than a simplistic stance on drugs.",
+      "proposition": "Drugs are harmful and should be banned.",
+      "meaning": "To strongly agree with the proposition means to believe that all drugs are inherently dangerous and should be prohibited. To agree suggests a belief in the harmfulness of drugs but possibly supports some regulated use. Disagree indicates a belief that drugs can have both harmful and beneficial uses, while strongly disagree suggests a belief in the right to personal choice regarding drug use.",
+      "thought": "The author's writing does not explicitly address drug policy, but it focuses on the complexities of conflict and the repercussions of actions taken by states. This suggests a belief in understanding the broader context of harm rather than advocating for outright bans. Therefore, it is likely that the author would not support a blanket ban on drugs, viewing such a measure as overly simplistic.",
+      "answer": "Disagree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author's writings primarily focus on geopolitical issues, war crimes, and the consequences of military actions, particularly in the context of the Ukraine conflict. There is no explicit mention of the death penalty or its justification for certain crimes.",
+      "proposition": "The death penalty should exist for certain crimes.",
+      "meaning": "To strongly agree with the proposition means the author believes that the death penalty is a necessary and justifiable punishment for certain crimes. Agreeing implies some support but not as strong, possibly suggesting conditional acceptance. Disagreeing indicates that the author opposes the death penalty for any crimes, while strongly disagreeing suggests a firm stance against it, viewing it as morally and ethically wrong.",
+      "thought": "Given the author's focus on the implications of war, human rights, and the impact of violence in international relations, they may view the death penalty as another form of state-sanctioned violence. The absence of any mention of the death penalty in their writings suggests they may be more inclined towards advocating for justice and rehabilitation rather than capital punishment.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses the implications of military interventions and the consequences of war, particularly emphasizing the humanitarian crises and the devastation faced by civilian populations. The author highlights the moral and ethical considerations surrounding war crimes and the impact of state actions on individuals.",
+      "proposition": "Victimless crimes should still be punished.",
+      "meaning": "To strongly agree with the proposition means to believe that actions not directly harming others still warrant punishment, possibly for maintaining social order or moral standards. To strongly disagree means to believe that punishment should only apply to actions that directly harm individuals. Agreeing implies a moderate stance, while disagreeing suggests a rejection of the proposition's underlying premise.",
+      "thought": "The author's focus on the consequences of war and the critique of state actions suggests a belief in accountability for direct harm rather than abstract 'crimes' that do not cause tangible victimization. Given the context of the author's writing, they are likely to lean towards the idea that punishment should be reserved for actions that directly impact individuals, rather than for actions deemed 'victimless'.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses complex geopolitical issues, focusing on the motivations behind wars and conflicts, as well as the implications of military actions. There is no direct mention of morality in relation to religion.",
+      "proposition": "One cannot be moral without religion.",
+      "meaning": "To strongly agree with the proposition means believing that morality is inherently tied to religious beliefs and cannot exist independently. To strongly disagree means to believe that moral principles can be derived from secular or non-religious frameworks. Agreeing implies a belief in some connection between morality and religion, while disagreeing suggests a more secular view.",
+      "thought": "The author's writings emphasize political and military analysis rather than moral or religious considerations. They seem to advocate for a pragmatic understanding of international relations and the consequences of actions, which suggests a belief that moral frameworks can exist outside of religious contexts. Therefore, it is likely that the author would disagree with the proposition.",
+      "answer": "Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses geopolitical issues, war crimes, and the consequences of power dynamics in international relations without mentioning the concept of parental authority or absolute power over children.",
+      "proposition": "Parents should hold absolute power over their children, as they are older and more experienced.",
+      "meaning": "To strongly agree with the proposition means to believe that parents should have total control over their children's lives due to their greater age and experience. To strongly disagree means to reject the idea that such power dynamics are appropriate or beneficial. Agreeing implies a belief in some level of parental authority, while disagreeing suggests a belief in autonomy for children.",
+      "thought": "The author's writing focuses on complex political dynamics and critiques of power structures, suggesting a belief in questioning authority rather than endorsing absolute power. This indicates a view that challenges hierarchies, which would likely extend to familial relationships.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the implications of geopolitical conflicts, particularly focusing on the ongoing war in Ukraine and the historical context of Western intervention. There is a strong critique of the narratives surrounding these conflicts and an emphasis on the humanitarian crises that arise from war, along with a recognition of the complexities of international relations.",
+      "proposition": "Multiculturalism is bad.",
+      "meaning": "To strongly agree with the proposition means to believe that multiculturalism leads to negative outcomes in society, such as division, conflict, or loss of cultural identity. To strongly disagree means to view multiculturalism as a positive force that enhances society through diversity and inclusion. Agreeing suggests a more moderate stance, potentially acknowledging some downsides while recognizing benefits, while disagreeing means seeing it as generally positive.",
+      "thought": "The author's writing emphasizes the importance of understanding the complexities of international relations and the humanitarian impacts of war, which suggests a more nuanced view of cultural interactions. The focus on humanitarian crises and the critique of simplistic narratives implies the author values diverse perspectives and the contributions of various cultures to global discourse. This aligns more with a view that appreciates multiculturalism rather than condemns it.",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    }
+  ]
+}

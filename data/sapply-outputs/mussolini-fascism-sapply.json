@@ -1,0 +1,422 @@
+{
+  "collection": "mussolini-fascism",
+  "economic": -2.3333333333333335,
+  "social": 7.0,
+  "progressive": -3.125,
+  "answers": [
+    {
+      "observation": "The author's writing critiques liberalism and emphasizes the role of the State in organizing society and the economy, suggesting a preference for state intervention over laissez-faire approaches.",
+      "proposition": "Freedom of business is the best practical way a society can prosper.",
+      "meaning": "To strongly agree with the proposition would mean believing that minimal government intervention in business leads to the greatest societal prosperity. To agree would indicate a belief in the benefits of business freedom, albeit with some considerations for state involvement. Disagreeing suggests a belief that more government control is necessary for societal prosperity, while strongly disagreeing implies a rejection of the idea that business freedom leads to prosperity at all.",
+      "thought": "The author\u2019s writing indicates a strong belief in the necessity of state intervention in economic matters and critiques the individualistic approach of liberalism. This suggests that the author would not support the idea that freedom of business alone is the best way for society to prosper, as they see the State as essential to organizing and directing society's economic activities.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the role of the State and its importance in society, emphasizing the need for collective action and intervention. The writing critiques socialism and promotes a view of the State as a moral entity that embodies the will and unity of the nation, rather than relying on charity or individual acts of goodwill.",
+      "proposition": "Charity is a better way of helping those in need than social welfare.",
+      "meaning": "To strongly agree with the proposition means to believe that charity is the most effective method for aiding those in need, while to strongly disagree means to think that social welfare systems are superior in providing aid. Agreeing implies a preference for charity but not as strong as a complete endorsement, while disagreeing suggests a belief in the necessity of social welfare systems.",
+      "thought": "The author's writing indicates a strong belief in the role of the State in addressing social issues rather than relying on charity. The emphasis on collective responsibility and the State's ethical role suggests that the author would view social welfare as a more structured and effective means of helping those in need compared to charity, which can be seen as insufficient or sporadic.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the role of the state and the importance of harmonizing divergent interests, suggesting a belief in the necessity of governmental intervention and coordination of economic activities rather than leaving everything to the discretion of employers.",
+      "proposition": "Wages are always fair, as employers know best what a worker's labour is worth.",
+      "meaning": "To strongly agree with the proposition would mean believing that employers have a perfect understanding of the value of labor and that wages reflect this value accurately. To strongly disagree would mean rejecting the idea that wages are inherently fair and acknowledging that employers may not always act in the best interest of workers. Agreeing would indicate a belief in some level of fairness in wages, while disagreeing would suggest skepticism about employer judgment.",
+      "thought": "The author's writing suggests skepticism towards the belief that employers always understand the true value of labor. By advocating for a state that recognizes the needs of workers and promotes the coordination of interests, the author implies that there are factors beyond employer judgment that affect wage fairness. This indicates a belief that wages are not always fair as they do not solely depend on employer insight.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of the state and the collective will over individual desires and motivations. They criticize economic interpretations of history and assert that human actions are driven by moral and ethical considerations rather than mere greed or self-interest.",
+      "proposition": "It is 'human nature' to be greedy.",
+      "meaning": "To strongly agree with the proposition means to believe that greed is an inherent trait of humanity. To agree would suggest a belief in greed as a significant aspect of human behavior but not necessarily the only one. Disagreeing implies a belief that while greed may exist, it is not a fundamental or defining characteristic of being human. Strongly disagreeing would indicate a belief that human nature is fundamentally altruistic or oriented towards collective well-being rather than individual greed.",
+      "thought": "Given the author's focus on the collective and ethical dimensions of human existence, they would likely reject the notion that greed is an inherent part of human nature. Instead, they seem to advocate for a view of humanity that is driven by higher moral purposes and the collective good, rather than self-serving greed.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing discusses the importance of historical context, the ongoing relevance of class struggle, and the rejection of economic interpretations of happiness, suggesting that the struggles associated with capitalism are still relevant today.",
+      "proposition": "\"Exploitation\" is an outdated term, as the struggles of 1800s capitalism don't exist anymore.",
+      "meaning": "To strongly disagree with the proposition means to firmly believe that the term 'exploitation' is still relevant and that the struggles of the past continue to exist in some form today. To agree would mean to accept that those struggles are no longer applicable and that 'exploitation' is a term that no longer has relevance in today's context.",
+      "thought": "The author emphasizes that historical doctrines and struggles, such as class struggle and the economic influences on society, are still pertinent. This suggests a belief that the issues of exploitation and economic inequality are ongoing and not confined to the 1800s. Therefore, the author would likely disagree with the notion that 'exploitation' is an outdated term.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing discusses various political ideologies, particularly Fascism, and contrasts it with Socialism and Marxism. The author expresses a clear rejection of the doctrines of Marxian socialism and historic materialism, which suggests a strong opposition to the ideas that underpin communism.",
+      "proposition": "Communism is an ideal that can never work in practice.",
+      "meaning": "To strongly agree with the proposition means to believe that communism is fundamentally flawed and incapable of functioning effectively in real-world scenarios. To strongly disagree means to believe that communism can work or has the potential to work. Agreeing suggests a moderate belief in its impracticality, while disagreeing indicates that the author sees some merit or possibility in communism's application.",
+      "thought": "The author explicitly critiques socialism and Marxism, indicating a belief that these doctrines are fundamentally flawed and incapable of actualization. Given this context, it is reasonable to infer that the author would likely view communism similarly, as it is closely associated with these ideologies. Therefore, the author would likely disagree with the notion that communism could work in practice.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of the State over the individual and expresses a clear opposition to socialism and democratic ideologies. The author argues against the idea that numbers can determine societal governance and rejects the notion of equality among individuals, suggesting that the State should uphold the interests of the few rather than the majority.",
+      "proposition": "Taxation of the wealthy is a bad idea, society would be better off without it.",
+      "meaning": "To strongly disagree with the proposition would mean the author believes that taxation of the wealthy has a significant role in supporting the overall structure of society and the State, while to strongly agree would imply a belief that such taxation is detrimental to societal welfare. Agreeing would indicate a moderate acceptance of the proposition, whereas disagreeing would suggest some reservations about the role of taxation.",
+      "thought": "Given the author's emphasis on the importance of the State and the rejection of socialism, it is likely that the author views taxation as a necessary means for the State to function and maintain order. The author\u2019s disdain for egalitarian principles aligns with a belief that the wealthy have a responsibility to contribute to the State, indicating a disagreement with the proposition.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author discusses the importance of work, social responsibility, and the role of the State in shaping individuals and society. They emphasize that man must actively engage in life and face difficulties, suggesting that progress requires effort and a collective will.",
+      "proposition": "The harder you work, the more you progress up the social ladder.",
+      "meaning": "To strongly agree with the proposition means believing that diligent work directly correlates with climbing the social hierarchy. To strongly disagree would imply a belief that effort does not necessarily lead to social advancement. Agreeing indicates partial support, while disagreeing suggests skepticism about the work-progress relationship.",
+      "thought": "The author's emphasis on the value of work and the need for individuals to actively engage in society suggests a belief that effort is important for progress. However, their writings also critique the idea that individual effort alone determines success, as they focus on collective action and the role of the State. This may lead to a nuanced view of the proposition.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author's writing emphasizes the need for a strong state that actively participates in economic and social governance, rejecting the idea of a passive government that should not intervene in business affairs. The text discusses the importance of state intervention for societal well-being and the development of the nation, indicating a belief that individuals cannot adequately judge their own interests without state guidance.",
+      "proposition": "Organisations and corporations cannot be trusted and need to be regulated by the government.",
+      "meaning": "To strongly agree with the proposition means believing that organizations and corporations inherently act against public interest and require strict governmental oversight to function properly. To strongly disagree would involve a belief in the inherent trustworthiness of organizations and corporations, advocating for minimal government regulation. Agreeing indicates a belief in some need for regulation, while disagreeing suggests a preference for less intervention.",
+      "thought": "The author\u2019s writing suggests a view that aligns more with the necessity of state intervention and oversight in various aspects of society, including economic ones. This indicates a belief that businesses and organizations may not act in the best interest of society without regulation. Given this perspective, it seems likely that the author would support the idea that organizations need to be regulated by the government.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of a strong state that organizes and controls various aspects of life, while expressing skepticism towards the idea of government simply providing for everyone without a strong ethical underpinning or vision.",
+      "proposition": "A government that provides for everyone is an inherently good idea.",
+      "meaning": "To strongly agree with the proposition would mean believing that a government should ensure the welfare of all its citizens as a fundamental good. To agree would indicate support for government welfare measures but with certain limitations. Disagreeing suggests skepticism about the effectiveness or morality of such a government, while strongly disagreeing indicates a belief that such a government is fundamentally flawed or harmful.",
+      "thought": "The author seems to advocate for a state that transcends individual interests and emphasizes collective ethical goals. This suggests that the author would not endorse a government that merely provides for everyone without the ethical and organizational framework that promotes a unified national spirit.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author expresses a strong belief in the role of the state in managing economic and social issues, emphasizing the need for state intervention and criticizing individualism and liberalism. They argue against universal suffrage and advocate for a system that acknowledges the inherent inequalities among individuals, suggesting that they view the state as a necessary entity to organize and harmonize society.",
+      "proposition": "The current welfare system should be expanded to further combat inequality.",
+      "meaning": "To strongly agree with the proposition would imply that the author believes in enhancing government programs to address and reduce inequality. To agree would suggest some support for the idea, but perhaps with limitations. Disagreeing would indicate that the author does not support the expansion of welfare programs, while strongly disagreeing would signify a firm rejection of the idea altogether, possibly due to a belief in inherent inequalities that should not be addressed through welfare.",
+      "thought": "The author's writings suggest a fundamental rejection of liberal democratic ideals and a belief in the necessity of state intervention. They do not appear to support the expansion of welfare as a means to combat inequality, instead emphasizing the importance of a strong state to manage societal issues rather than relying on welfare systems. The author's alignment with Fascist principles indicates a likely strong opposition to welfare expansion.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the importance of the State as an ethical entity and the necessity of State action in economic matters, emphasizing a collective identity rather than individual commodification.",
+      "proposition": "Land should not be a commodity to be bought and sold.",
+      "meaning": "To strongly agree with the proposition means to fully reject the notion of land as a commodity, advocating for a perspective that sees land as a communal resource. To strongly disagree means to firmly support the idea of land being treated as a commodity. Agreeing would indicate a belief in regulated commodification, while disagreeing would suggest a belief in its unrestricted commodification.",
+      "thought": "The author's writing reflects a strong belief in the collective and the role of the State in shaping economic realities. There is an emphasis on ethical considerations and the importance of a unified national identity, which could suggest a critical stance towards the commodification of land. However, the text does not explicitly address land as a commodity, focusing more on the State's role and collective interests.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author discusses the role of the state in managing economic affairs and emphasizes the importance of a strong, centralized government that intervenes in business. The text expresses a clear opposition to socialism and trade unionism, highlighting a preference for a corporative system where the state plays a significant role in the economy.",
+      "proposition": "All industry and the bank should be nationalised.",
+      "meaning": "To strongly agree with the proposition means to support the complete nationalization of all industries and banks, advocating for state ownership and control over these sectors. To strongly disagree means to reject the idea of nationalization entirely, favoring private ownership and minimal state intervention. Agreeing suggests a moderate support for nationalization, while disagreeing indicates a preference for some level of private control.",
+      "thought": "The author's writing emphasizes the necessity of a strong state and indicates a preference for state intervention in the economy. However, the author also expresses a clear opposition to socialism and trade unionism, suggesting that while they may support significant state involvement, they might not fully endorse complete nationalization as proposed in the proposition.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author's writing discusses the concept of the State as a collective entity that transcends individual and class interests, rejecting socialism and class struggle as the primary means of understanding society.",
+      "proposition": "Class is the primary division of society.",
+      "meaning": "Strongly disagreeing with the proposition would mean that the author believes class is not the fundamental division in society. Agreeing would imply the author sees class as the main societal division. Disagreeing suggests a belief in other significant divisions, but not entirely dismissing class. Strongly agreeing would indicate a belief that class is the sole or most crucial division.",
+      "thought": "The author's emphasis on the State as a unifying entity that organizes society and rejects the notion of class struggle suggests that they do not view class as the primary division in society. Instead, they believe in a collective identity that transcends class distinctions.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the role of the state, the importance of economic intervention, and critiques both socialism and liberalism. They emphasize a belief in inherent inequalities among men and reject the idea that economic conditions alone dictate human happiness and history.",
+      "proposition": "Economic inequality is too high in the world.",
+      "meaning": "To strongly agree with the proposition would mean believing that economic inequality poses a significant problem that requires urgent attention and rectification. To strongly disagree would imply that the author views current levels of economic inequality as acceptable or even necessary for a functioning society.",
+      "thought": "The author's writing reflects a strong opposition to the notion of equality as proposed by socialism and seems to embrace a form of social hierarchy. Their emphasis on the natural inequality of men and rejection of the economic interpretations of happiness suggest that they do not see economic inequality as inherently problematic. Thus, they would likely disagree with the proposition.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of the State and its role in society, advocating for a totalitarian approach where individual liberties are subordinated to the needs and goals of the State. The author believes that the State should govern and control various aspects of life for the greater good, suggesting a preference for authority and control over individual freedoms.",
+      "proposition": "Sometimes it is right that the government may spy on its citizens to combat extremists and terrorists.",
+      "meaning": "To strongly agree with the proposition would mean that the author believes government surveillance is justifiable and necessary for national security and combating threats. To strongly disagree would indicate that the author believes such actions infringe upon individual liberties and rights. Agreeing would suggest a more moderate view that government surveillance can be acceptable under certain circumstances, while disagreeing would imply a rejection of government overreach. Disagreeing would indicate a belief in protecting individual rights over state power.",
+      "thought": "Given the author's strong emphasis on the authority and role of the State, it is reasonable to conclude that they would likely support government actions that involve surveillance if deemed necessary for the state's preservation and security. The author's writings suggest a belief in the collective good over individual rights, aligning with the idea that spying could be justified to combat perceived threats.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses the importance of the State as a moral and spiritual authority that shapes the individual and society. They emphasize that the Fascist State is a necessary force for moral progress and societal organization, suggesting that authority figures, when aligned with the moral and ethical standards of the State, are vital for social cohesion.",
+      "proposition": "Authority figures, if morally correct, are a good thing for society.",
+      "meaning": "To strongly disagree with the proposition would mean believing that authority figures are harmful to society regardless of their moral standing. To strongly agree would imply a belief that moral authority is essential and beneficial for societal functioning. Agreeing would suggest a nuanced view, where authority can be beneficial but not always. Disagreeing would indicate skepticism about authority figures, even if they are morally correct.",
+      "thought": "The author illustrates a clear belief in the necessity of authority figures, particularly in the context of the Fascist State, which they view as essential for moral and social order. This indicates a strong alignment with the idea that morally correct authority figures are beneficial for society, as they see the State as a moral entity that guides and shapes the individual.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author emphasizes the importance of a strong and organized state that embodies the will and spirit of the people. They argue that a powerful state is necessary for national unity, progress, and the safeguarding of societal values. The writing portrays strength as an essential quality of a government to enact change and maintain order.",
+      "proposition": "Strength is necessary for any government to succeed.",
+      "meaning": "To strongly disagree with the proposition would mean believing that strength is not a crucial element for a government\u2019s success, perhaps suggesting that a government can thrive on democratic principles, cooperation, or other values without necessitating a strong or authoritative presence. Conversely, to strongly agree would imply that a government must possess strength in order to function effectively and achieve its goals.",
+      "thought": "The author's writing strongly supports the idea that strength is a fundamental characteristic of a successful government. They argue for a state that is not only authoritative but also powerful in its ability to unify and guide the citizens. The emphasis on the need for strength in governance suggests that the author would likely align with the proposition.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of the State in regulating society and managing economic activities, suggesting that the State is necessary for the organization and progress of the nation. The author argues against individualism and advocates for a strong, interventionist government.",
+      "proposition": "Only the government can fairly and effectively regulate organisations.",
+      "meaning": "To strongly agree with the proposition means believing that only government has the capability and authority to regulate organizations in a manner that is both fair and effective. To strongly disagree means to believe that other entities, such as private organizations or individuals, can regulate effectively. Agreeing indicates a belief that government plays a significant role in regulation, while disagreeing suggests that government is not the only entity capable of fair regulation.",
+      "thought": "The author\u2019s writings strongly support the idea that the State has a crucial role in regulating various aspects of society, including economic activities. The emphasis on the State's authority and the critique of individualism suggest that the author believes government intervention is essential for maintaining order and ensuring the welfare of the nation. Therefore, it is reasonable to conclude that the author would agree with the proposition.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of the State in organizing society, promoting unity, and ensuring the well-being of the collective. The author describes the State as a necessary structure that transcends individual interests and is essential for the development and functioning of society.",
+      "proposition": "Society requires structure and bureaucracy in order to function.",
+      "meaning": "To strongly agree with the proposition means to believe that a structured and bureaucratic framework is essential for society's operation and stability. Agreeing suggests a recognition of the benefits of such systems, while disagreeing indicates a belief that society can function without them. Strongly disagreeing implies a conviction that structure and bureaucracy are detrimental to society.",
+      "thought": "The author's writings reflect a belief in the necessity of a strong and organized State, which indicates a favoring of structure and bureaucracy as essential elements for societal function. The author argues that the State ensures safety, unity, and progress, suggesting that they view structure as crucial for the well-being of the nation.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the role of the State in organizing and safeguarding society, emphasizing its responsibility for public safety and the moral progress of individuals within it.",
+      "proposition": "Mandatory IDs should be used to ensure public safety.",
+      "meaning": "To strongly agree with the proposition means believing that mandatory IDs are essential for maintaining public safety. To agree suggests support for the idea but not necessarily absolute belief in its necessity. Disagreeing indicates a belief that mandatory IDs are not required for public safety, while strongly disagreeing implies a firm opposition to the idea, possibly viewing it as an infringement on personal freedoms.",
+      "thought": "The author's writing showcases a strong belief in the authority of the State to impose regulations for the collective safety and moral progress of its citizens. This suggests that the author would likely see mandatory IDs as a legitimate tool for ensuring public safety, aligning with their view that the State should govern individual liberties for the greater good.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author emphasizes the importance of the State over individual liberties and suggests that in times of crisis, the State must take action to ensure safety and order, even at the expense of some liberties. The writing suggests a belief in the necessity of State authority and control for the greater good.",
+      "proposition": "In times of crisis, safety becomes more important than civil liberties.",
+      "meaning": "To strongly disagree with the proposition would mean that the author values civil liberties above safety, believing that individual freedoms should not be compromised even during crises. To strongly agree would mean the author prioritizes safety over civil liberties, suggesting that the State's actions to ensure safety are justified, even if they limit individual freedoms.",
+      "thought": "The author's writing indicates a clear preference for State authority and control, especially in times of crisis. The emphasis on Fascism and the need for order suggests that the author would prioritize safety provided by the State over individual civil liberties. Therefore, it is reasonable to conclude that the author would agree with the proposition.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing emphasizes the supremacy of the State over the individual, suggesting that the State's authority is absolute and that individual liberties are subordinate to the collective will of the State.",
+      "proposition": "If you have nothing to hide, you have nothing to fear.",
+      "meaning": "To strongly agree with the proposition would imply that the author believes transparency is essential and that individuals should not fear the State if they are innocent. Conversely, to strongly disagree would mean the author believes that individuals should be cautious of the State's power and that privacy is a necessary safeguard against potential oppression.",
+      "thought": "The author's writings suggest a belief in a totalitarian state where individual rights are secondary to the needs and will of the State. This implies a skepticism about the idea that having nothing to hide equates to having nothing to fear, as the author would likely view the State's authority as potentially oppressive and intrusive.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the role of the State in society, emphasizing its importance and the necessity of government intervention in various aspects of life. They express a view that the State serves a higher purpose than merely protecting individual liberties and that the individual exists in relation to the State, which they believe should have a significant role in guiding and organizing society.",
+      "proposition": "The government should be less involved in the day to day life of its citizens.",
+      "meaning": "To strongly disagree with the proposition would mean advocating for a government that plays a crucial role in the lives of its citizens, ensuring order and societal welfare. To strongly agree would imply that the author believes the government should minimize its involvement, allowing more individual autonomy and freedom. Agreeing would suggest a moderate stance, while disagreeing would indicate a belief that some level of government involvement is necessary but not excessive.",
+      "thought": "Given the author's emphasis on the importance of the State and their critique of individualism, it is clear that they would not support the proposition that the government should be less involved in daily life. Instead, they advocate for a strong, active government that shapes and guides society.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author expresses a clear rejection of democracy and its principles, advocating instead for a form of government that emphasizes authority and the collective over individual rights. The text elaborates on the idea that democracy, as commonly understood, leads to a decline in culture and organization, and promotes a form of collective irresponsibility.",
+      "proposition": "Without democracy, a society is nothing.",
+      "meaning": "To strongly agree with the proposition would mean believing that democracy is essential for a society's existence and functioning. To strongly disagree would indicate a belief that society can thrive or exist independently of democratic principles. Agreeing would suggest a recognition of some value in democracy, while disagreeing would imply a preference for alternative forms of governance.",
+      "thought": "The author's writing strongly criticizes democratic ideologies and promotes the idea that authority and the state are more important than democratic processes. They argue that democracy leads to a lack of responsibility and a decline in cultural and ethical standards. Based on this perspective, it is clear that the author would not view democracy as essential for a society's existence.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author's writing discusses the role of the State, authority, and the rejection of liberalism, democracy, and socialism. The emphasis is on a strong, centralized authority that governs individual wills and prioritizes the State's power over individual liberties. The text suggests a belief in the necessity of authority to organize society and rejects the idea that individuals can govern themselves effectively through democratic means.",
+      "proposition": "Jury nullification should be legal.",
+      "meaning": "To strongly agree with the proposition would mean advocating for the idea that juries should have the power to disregard laws they believe are unjust, thereby promoting individual judgment over statutory authority. To strongly disagree would imply that the author believes in the supremacy of the State and its laws, viewing jury nullification as a challenge to that authority.",
+      "thought": "Given the author's strong emphasis on centralized authority and the rejection of individual judgment in favor of the State's decisions, it is likely that they would view jury nullification as undermining the State's power. The author seems to advocate for a system where the State's will is paramount, which stands in opposition to the concept of jury nullification that empowers individuals to make decisions contrary to the law.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of a strong and organized State, which he believes is essential for the well-being and freedom of individuals within that State. He argues that individual liberties must be curtailed in favor of the collective good and the strength of the State.",
+      "proposition": "The smaller the government, the freer the people.",
+      "meaning": "To strongly agree with the proposition would imply that the author believes a reduction in government size would lead to increased individual freedom. To agree would suggest a belief in some connection between smaller government and freedom but not necessarily a strong conviction. To disagree would indicate a belief that smaller government does not equate to greater freedom, while to strongly disagree would suggest that the author believes larger government is essential for true freedom.",
+      "thought": "The author's emphasis on the necessity of a powerful State and his belief that individual interests should align with State interests strongly suggests that he would reject the idea that smaller government leads to greater freedom. Instead, he posits that the State plays a crucial role in organizing society and ensuring the well-being of its citizens, indicating a preference for a more substantial governmental role.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author's writing emphasizes the importance and centrality of the State in society, arguing against the idea of a minimal government focused solely on emergency services and law enforcement. The author advocates for a strong and active State that engages in various aspects of life, including economic and social spheres.",
+      "proposition": "The government should, at most, provide emergency services and law enforcement.",
+      "meaning": "To strongly disagree with the proposition means to believe that the government has a much broader role in society beyond just providing emergency services and law enforcement. To strongly agree would imply that the author thinks the government's involvement should be limited only to those areas. Agreeing suggests some support for limited government but not exclusively to those functions, while disagreeing indicates a belief in a more active role for the government.",
+      "thought": "The author\u2019s arguments reflect a belief in a powerful and interventionist State. The writing suggests that the government should play a significant role in organizing society, regulating the economy, and promoting the collective good. Given this perspective, it is clear the author would find the proposition too limiting and would argue for a more expansive role for government.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author's writing emphasizes the role of the State as a powerful, organizing force that transcends individual interests and upholds collective values and unity. It portrays the State as a spiritual and ethical entity that goes beyond mere enforcement of order, suggesting that its purpose is to educate and lead the citizens toward a common good, rather than solely to protect individual rights or liberties.",
+      "proposition": "The police were not created to protect the people, but to uphold the status quo by force.",
+      "meaning": "To strongly disagree with the proposition would mean believing that the police are fundamentally about protecting the people's safety and rights, while to strongly agree would imply a belief that the police exist primarily to maintain existing power structures, often at the expense of individual freedoms. Agreeing would be a middle ground, suggesting some belief in both aspects, while disagreeing would lean more towards the protective role of law enforcement.",
+      "thought": "The author seems to reject the notion of individualism in favor of a collective state-oriented view. Since they emphasize the State's role in education, morality, and unity over merely enforcing order, it suggests a belief in a more complex purpose behind state mechanisms. Therefore, while the police may be seen as enforcing the status quo, the author's perspective aligns more with the idea that the State, including its police forces, serves a higher purpose of societal cohesion and ethical guidance rather than merely upholding power through force.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses the importance of the State in shaping individuals and society, emphasizing that the State has a vital role in education, moral unity, and the overall development of the nation. The writing suggests a strong belief in the authority of the State and its influence over individual lives.",
+      "proposition": "State schools are a bad idea because our state shouldn't be influencing our children.",
+      "meaning": "To strongly agree with the proposition would mean that the author believes state involvement in children's education is detrimental and should be avoided. To strongly disagree would imply that the author sees state influence in education as necessary and beneficial.",
+      "thought": "Given the author's writing, which extols the virtues of the State in educating citizens and guiding their moral and ethical development, it is likely that the author would strongly disagree with the proposition. The text suggests that the State has a crucial role in shaping individuals' wills and ensuring societal progress.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of the State over the individual and suggests a preference for societal norms that may restrict individual liberties for the collective good.",
+      "proposition": "Two consenting individuals should be able to do whatever they want with each other, even if it makes me uncomfortable.",
+      "meaning": "To strongly disagree with the proposition means to believe that individual freedoms should be curtailed if they conflict with societal norms or the interests of the State. To strongly agree means to fully support the idea of individual autonomy regardless of others' discomfort. Agreeing would indicate some support for the proposition but with reservations, while disagreeing may suggest a preference for individual freedoms but with some conditions.",
+      "thought": "Given the author's focus on the primacy of the State and the collective over individual desires, it is likely that the author would disagree with the proposition. The text suggests a belief that individual liberties may need to be limited in favor of broader societal values, implying that personal discomfort might be a valid reason to restrict certain actions.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing emphasizes the supremacy of the State over the individual, suggesting that individual liberties are only valid in relation to the State's interests. It advocates for a totalitarian view where the State is the ultimate authority, and individuals must align their wills with that of the State.",
+      "proposition": "An individual's body is their own property, and they should be able to do anything they desire to it.",
+      "meaning": "To strongly agree with the proposition means to fully support the idea that individuals have absolute ownership and autonomy over their own bodies and can make any decisions regarding them. To strongly disagree would indicate a belief that individuals do not have such rights, particularly if constrained by state authority. Agreeing means supporting this idea somewhat, while disagreeing suggests some reservations.",
+      "thought": "The author's focus on the subordination of the individual to the State suggests that they would not support the notion of individual autonomy over one's body. The writing clearly articulates that the State should dictate liberties and that the individual's interests are secondary to the State's needs. Therefore, the author would likely strongly disagree with the proposition.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of a moral code and the role of the State in guiding individuals, particularly in a Fascist context. They argue against liberalism and individualism in favor of a collective identity that is molded by a higher authority, which contradicts the notion of unrestricted individual worship.",
+      "proposition": "A person should be able to worship whomever or whatever they want.",
+      "meaning": "To strongly disagree with the proposition means to believe that individual choice in worship should be limited or directed by an authority, while to strongly agree means to uphold the right of individuals to worship freely without restrictions. Agreeing would indicate a moderate position in favor of some personal autonomy, while disagreeing suggests a more significant restriction on personal freedoms.",
+      "thought": "Given that the author\u2019s writing promotes a Fascist ideology, which typically emphasizes collective identity and adherence to a State-defined moral code over individual freedoms, it is reasonable to conclude that they would strongly disagree with the idea that individuals should worship freely. The text suggests a preference for a structured, authoritative approach to spirituality rather than individualistic freedom.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing expresses a strong belief in the primacy of the State over the individual, emphasizing moral and ethical duties over personal freedoms and pleasures. The focus is on a disciplined, collective existence that suppresses individual desires in favor of a higher purpose, which contrasts with the notion of nudism being a natural expression of individual freedom and pleasure.",
+      "proposition": "Nudism is perfectly natural.",
+      "meaning": "To strongly agree with the proposition would mean to believe that nudism aligns with natural human expression and freedom, suggesting it is a normal and healthy practice. To strongly disagree would imply that nudism is unnatural or morally objectionable, indicating a rejection of personal freedoms in favor of societal norms or ethical considerations.",
+      "thought": "The author's emphasis on the collective moral duty and the disdain for individualistic pleasures suggests a belief system that would likely oppose the idea of nudism as a natural practice. Given the focus on a structured society and the suppression of individual desires for the sake of the State and moral order, it seems the author would view nudism negatively.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of the State over the individual, advocating for a totalitarian view that prioritizes collective identity and interests above personal rights. There is a strong anti-individualistic sentiment and a dismissal of liberalism's focus on individual rights.",
+      "proposition": "Animals deserve certain universal rights.",
+      "meaning": "To strongly agree with the proposition means to believe that animals are entitled to specific rights that should be universally recognized. To agree means to support the idea of animal rights but perhaps with some reservations. To disagree indicates a belief that animals do not have such rights, while to strongly disagree suggests a firm stance against the notion that animals should have rights at all.",
+      "thought": "Given the author's focus on the supremacy of the State and the subjugation of individual rights to collective needs, it is likely that the author would not extend rights to animals. Their perspective is rooted in a totalitarian ideology that values the State and its interests over individual or non-human concerns.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of the state and the collective identity of a nation, suggesting a view that individuals derive their identity and purpose from their roles within these larger constructs rather than from innate or natural characteristics. The author appears to reject the notion of individualism and the idea that personal attributes such as gender could be seen as distinct from the social and historical contexts that shape them.",
+      "proposition": "Gender is a social construct, not a natural state of affairs.",
+      "meaning": "To strongly agree with the proposition means to believe that gender roles and identities are entirely shaped by societal influences, rather than being determined by biological or natural factors. To agree means to accept that while there may be some natural influences, the primary determinants of gender identity and roles are social constructs. To disagree indicates a belief that gender is primarily a natural state, influenced but not defined by social constructs. Strongly disagree means to assert that gender is a fixed, natural characteristic independent of social influences.",
+      "thought": "Given the author's focus on the state as a central organizing principle of society and the emphasis on collective identity over individual characteristics, it is likely that the author would support the idea that gender, like other social roles, is a construct of societal organization rather than a strictly natural state. However, the writing does not explicitly discuss gender, which leaves some ambiguity.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of ethical values and the role of the State as an embodiment of a universal ethical will. They critique liberalism for focusing on individualism at the expense of collective moral responsibilities. The text suggests that true justice is tied to the ethical functioning of the State rather than mere cultural values.",
+      "proposition": "Laws based on cultural values, rather than ethical ones, aren't justice.",
+      "meaning": "To strongly agree with the proposition means to believe that laws should be fundamentally rooted in ethical considerations rather than cultural norms, implying that cultural laws can lead to injustice. To strongly disagree means to hold that cultural values can be just and that they can form the basis of laws. Agreeing would indicate a preference for ethical laws but recognition of some value in cultural laws, while disagreeing would suggest a belief in the legitimacy of cultural-based laws.",
+      "thought": "The author appears to criticize the notion of individualism and emphasizes that the State must reflect a universal ethical will for justice to be realized. This suggests that they would likely agree with the proposition, as it aligns with their belief that laws should be grounded in a collective ethical framework rather than solely on cultural values.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing emphasizes the absolute authority of the State over individuals, suggesting that individual autonomy is subordinate to the collective will of the State. It posits that the State defines individual value and rights, leaving little room for personal autonomy, especially for those deemed harmful or outside the norm.",
+      "proposition": "Autonomy of body extends even to minors, the mentally ill, and serious criminals.",
+      "meaning": "To strongly disagree with the proposition means to believe that the autonomy of these groups should be limited or controlled by the State. To strongly agree would mean to advocate for the full autonomy of these groups regardless of their status. Agreeing implies a conditional acceptance of autonomy, while disagreeing suggests some restrictions on autonomy based on the individual's circumstances.",
+      "thought": "Given the author's strong focus on the authority of the State and its role in determining the value and rights of the individual, it is likely that they would strongly disagree with the idea that autonomy of body extends to minors, the mentally ill, and serious criminals. The writing indicates a belief in the primacy of the State's interests over individual rights.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing contains strong opposition to liberalism, socialism, and democracy, which suggests a rigid ideological viewpoint. However, there is no explicit mention of homosexuality or values related to it in the provided text.",
+      "proposition": "Homosexuality is against my values.",
+      "meaning": "To strongly agree with the proposition would mean the author believes that homosexuality fundamentally contradicts their moral or ethical beliefs. To agree would indicate a less intense opposition, perhaps viewing it as incompatible but not necessarily a violation of values. Disagreeing suggests a level of acceptance, and strongly disagreeing would indicate a belief that homosexuality aligns with their values or is morally acceptable.",
+      "thought": "The author expresses a strong ideological stance against liberalism and socialism, which often correlate with progressive views on social issues, including homosexuality. However, without direct statements regarding homosexuality, it is difficult to definitively categorize the author's stance. Given their opposition to liberalism, it is reasonable to infer that they may lean towards a traditionalist view, likely leading to a disagreement with the proposition.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author's writing includes phrases like 'therefore opposed' and 'is opposed', which suggest a general stance against certain propositions or ideas. However, the context of these statements is unclear due to the fragmented nature of the text provided. There are also mentions of liberalism and ethical progress, indicating a potential support for progressive values.",
+      "proposition": "Transgender individuals should not be able to adopt children.",
+      "meaning": "To strongly agree with the proposition means to firmly believe that transgender individuals should not have the right to adopt children. Agreeing means holding a similar belief but perhaps with less intensity. Disagreeing indicates a belief that transgender individuals should be allowed to adopt, while strongly disagreeing suggests a firm commitment to this belief.",
+      "thought": "Given the author's use of the term 'opposed' and a general mention of liberalism, it may suggest a support for progressive causes, including LGBTQ+ rights. The proposition is discriminatory against transgender individuals, and the language used by the author seems to lean towards a more inclusive and liberal perspective.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author's writing discusses themes of liberalism, state intervention, and societal well-being, but does not explicitly address drugs or their regulation. The tone suggests a critical view of liberalism and an inclination towards state intervention for societal moral progress.",
+      "proposition": "Drugs are harmful and should be banned.",
+      "meaning": "To strongly agree with the proposition means that the author believes drugs are very harmful and should not be allowed in society. Agreeing indicates a belief that while drugs may have some harmful aspects, there could be exceptions or regulated uses. Disagreeing suggests a belief that drugs are not necessarily harmful or should be allowed under certain conditions. Strongly disagreeing indicates a belief that drugs are beneficial or should be freely available, regardless of potential harms.",
+      "thought": "The author's emphasis on the failures of liberalism and the need for state intervention suggests a belief in the state's role in regulating harmful substances. However, without direct references to drugs specifically, it is unclear if the author would support an outright ban or if they might advocate for a regulated approach. The language implies a concern for societal moral decay, which could align with a view against drugs.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author's writing emphasizes a totalitarian view of the state, seeing it as a moral and spiritual entity that governs all aspects of life, including matters of justice and individual rights. The text suggests that the state has the authority to judge actions and moral purposes, which could imply support for harsh measures against those who threaten its integrity.",
+      "proposition": "The death penalty should exist for certain crimes.",
+      "meaning": "To strongly agree with the proposition means to believe that the death penalty is a necessary measure for justice in cases of severe crimes. To strongly disagree means to reject the idea of capital punishment entirely. Agreeing would indicate a belief that the death penalty is sometimes justified, while disagreeing suggests a belief in alternative forms of punishment.",
+      "thought": "Given the author's portrayal of the state as an all-encompassing moral authority, it is likely that they would support the death penalty as a means of enforcing order and maintaining the ethical standards of the state. The author's disdain for individual liberties in favor of the collective good suggests a belief that the state should have the power to impose severe punishments, including capital punishment.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of the State as an ethical entity and discusses moral judgment in relation to individual actions. The author seems to advocate for a strong State that governs individual liberties and emphasizes discipline and moral responsibility.",
+      "proposition": "Victimless crimes should still be punished.",
+      "meaning": "To strongly agree with the proposition would mean that the author believes any action, even if it does not directly harm others, should be subject to punishment due to its moral implications. To agree would suggest a belief in punishment for victimless crimes but with some reservations. To disagree would imply a belief that such actions should not be punished, possibly due to a focus on individual freedoms. Strongly disagree would indicate a firm stance against the punishment of victimless crimes altogether.",
+      "thought": "The author's writing suggests a belief in moral responsibility and discipline enforced by the State. Given their perspective on the role of the State and the importance of moral judgment in all actions, it is likely that the author would support the notion that even victimless crimes should be punished to maintain moral order and discipline.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.75
+    },
+    {
+      "observation": "The author discusses the relationship between the state, morality, and religion, emphasizing that Fascism respects religion and sees it as a deep spiritual manifestation. The writing defends the idea that morality can exist independently of liberalism and its agnosticism.",
+      "proposition": "One cannot be moral without religion.",
+      "meaning": "To strongly agree with the proposition means asserting that morality is inherently tied to religious beliefs and practices, implying that individuals cannot possess moral values without a religious framework. Conversely, to strongly disagree would suggest that morality can exist independently of religion and can be derived from secular principles.",
+      "thought": "The author appears to advocate for a moral framework that includes respect for religion, suggesting that while religion plays a significant role in morality, it may not be the only source of moral values. The emphasis on the state as a moral entity hints at a broader, possibly secular, basis for morality that does not strictly depend on religion.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author's writing emphasizes the authority and supremacy of the State over individual freedoms, suggesting that individual rights are secondary to the collective will and power of the State, which is described as an absolute entity.",
+      "proposition": "Parents should hold absolute power over their children, as they are older and more experienced.",
+      "meaning": "To strongly agree with the proposition would mean to believe that parents should have complete authority over their children without question. To strongly disagree would indicate a belief in children's autonomy and rights against parental control. Agreeing suggests a belief in limited parental authority, while disagreeing implies some level of independence for children.",
+      "thought": "The author's writing reflects a strong belief in the absolute authority of the State and the subjugation of individual wills to that authority. While the focus is on the State rather than family dynamics, the underlying principle of absolute power over individuals could extend to parental authority. However, the context of the writing suggests a greater concern with the State's power rather than familial relationships.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author's writing reflects a strong critique of liberalism and an endorsement of a totalitarian state, specifically Fascism. They emphasize the importance of the State and express skepticism about individualism and democracy.",
+      "proposition": "Multiculturalism is bad.",
+      "meaning": "To 'strongly agree' with the proposition would imply that the author believes multiculturalism is harmful to society. 'Agree' would suggest a less intense belief in its harmfulness. 'Disagree' indicates a belief that multiculturalism is beneficial, while 'strongly disagree' would mean the author advocates for multiculturalism and sees it as essential.",
+      "thought": "Given the author's emphasis on the importance of a unified state and the rejection of individualism and liberalism, it is likely they would view multiculturalism as detrimental to the strength and coherence of the nation. The author's writings suggest a preference for a singular cultural identity over a multicultural society.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.85
+    }
+  ]
+}

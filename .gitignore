@@ -172,12 +172,12 @@ cython_debug/
 
 # Unit test data
 test_data/
+test_chroma_location/
 
 # Chroma
 chroma
 
 # Output data
-sapply-outputs/
 compass-outputs/
 
 # input data

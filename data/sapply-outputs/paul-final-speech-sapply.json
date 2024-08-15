@@ -1,0 +1,422 @@
+{
+  "collection": "paul-final-speech",
+  "economic": 3.6666666666666665,
+  "social": -7.0,
+  "progressive": 6.5625,
+  "answers": [
+    {
+      "observation": "The author emphasizes the importance of individual liberty and the dangers of government intervention in economic matters. They argue that a society based on freedom and personal responsibility leads to prosperity, while government involvement often leads to tyranny and poverty.",
+      "proposition": "Freedom of business is the best practical way a society can prosper.",
+      "meaning": "Strongly agreeing with the proposition means believing that allowing businesses to operate freely without government interference is the most effective way to achieve societal prosperity. Disagreeing or strongly disagreeing would suggest that government regulation or intervention is needed for prosperity, which the author appears to reject.",
+      "thought": "The author's consistent advocacy for individual liberty and a free market aligns with the proposition. They argue that government intervention leads to negative outcomes and that true prosperity comes from a system that allows businesses to operate freely. Therefore, it is reasonable to conclude that the author would strongly agree with the proposition.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author discusses the dangers of government intervention, the moral implications of using force, and emphasizes the importance of individual responsibility over reliance on government welfare systems. They argue against government-sanctioned violence and express a belief in self-reliance and virtue as the foundation for a free society.",
+      "proposition": "Charity is a better way of helping those in need than social welfare.",
+      "meaning": "To strongly agree with the proposition would imply that the author believes charity, as a voluntary act of helping others, is superior to government programs, which they likely view as coercive and ineffective. To strongly disagree would mean the author believes social welfare is a necessary and effective means of assistance, which contrasts with their expressed views on government intervention.",
+      "thought": "Given the author's emphasis on individual liberty, the rejection of government force, and the belief that people should take responsibility for themselves and their communities, it is reasonable to conclude that they would support the idea that charity\u2014rooted in voluntary action\u2014is preferable to government welfare. Their writings suggest a strong disdain for government intervention in personal and social matters.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author critiques government intervention in the economy and society, arguing that such actions lead to violence, inequality, and the erosion of liberty. They emphasize the importance of individual freedom, voluntary contracts, and the rejection of government force as a means of achieving fairness. The author suggests that the belief that government can create fairness through force is flawed and results in negative consequences.",
+      "proposition": "Wages are always fair, as employers know best what a worker's labour is worth.",
+      "meaning": "To strongly agree with the proposition would mean believing that the market, driven by employers' understanding of labor value, always results in fair wages. To agree would indicate a general belief in market fairness but with some reservations. To disagree suggests skepticism about the notion that employers inherently know the value of labor, and to strongly disagree would mean rejecting the idea that wages set by employers are fair at all, highlighting issues of power imbalance and exploitation.",
+      "thought": "The author's writing emphasizes the dangers of government intervention and the moral implications of using force to achieve economic and social outcomes. They argue against the legitimacy of force in determining economic fairness, which suggests a belief that wages set by employers may not inherently be fair. This perspective aligns more with skepticism regarding the fairness of wages determined solely by employers.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the moral implications of violence initiated by both government and individuals, arguing against the justification of aggression for the sake of achieving good. They emphasize the need for a society that rejects violence and promotes liberty, suggesting that greed and force lead to tyranny rather than moral governance. The author critiques the use of government power to redistribute wealth and instigate violence, indicating a belief in the importance of individual rights and self-reliance.",
+      "proposition": "It is 'human nature' to be greedy.",
+      "meaning": "To strongly agree with the proposition means to believe that greed is an inherent trait of all humans, suggesting that it is a fundamental aspect of human behavior. To agree means to acknowledge that while greed may be prevalent, it does not necessarily define all human interactions. To disagree implies a belief that greed is a learned behavior or response to external conditions rather than an innate quality. To strongly disagree suggests a belief in the inherent goodness of people and the possibility of altruism.",
+      "thought": "The author's writing emphasizes the immorality of initiating violence and suggests that societal issues stem from a failure to adhere to moral principles rather than an inherent greed within human nature. They argue for liberty and self-reliance, which implies a view that people are capable of moral behavior when not influenced by corrupt systems. Therefore, the author likely does not support the idea that greed is an unchangeable aspect of human nature.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the ongoing issues of economic intervention, government overreach, and the erosion of liberties, emphasizing the historical context and the need for a free society. The author explicitly critiques government policies that lead to economic disparities and dependency, indicating that the struggles of the past are still very relevant today.",
+      "proposition": "\"Exploitation\" is an outdated term, as the struggles of 1800s capitalism don't exist anymore.",
+      "meaning": "To strongly disagree with the proposition would mean the author believes that exploitation remains a relevant and pressing issue in contemporary society, reflecting ongoing struggles against government intervention and economic inequality. To agree with the proposition would imply that the author views the term as no longer applicable in today's context, suggesting that modern capitalism has resolved those issues.",
+      "thought": "The author's writing clearly highlights a belief that exploitation and economic struggles are ongoing, not outdated. The extensive references to government policies that favor the wealthy and the implications of economic crises suggest that the author sees a continuity of exploitation in modern times, rather than a resolution. Therefore, the author would likely disagree with the proposition.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author emphasizes the importance of individual freedom, self-reliance, and the dangers of government involvement in economic and social behavior. They argue that government actions often lead to tyranny and a loss of liberty, suggesting that coercive systems, such as communism, undermine personal achievement and satisfaction.",
+      "proposition": "Communism is an ideal that can never work in practice.",
+      "meaning": "To strongly agree with the proposition means believing that communism is fundamentally flawed and cannot be successfully implemented without leading to negative consequences. To strongly disagree would imply a belief that communism can work if properly implemented. Agreeing would suggest a belief that while communism may have potential, it is unlikely to succeed in practice. Disagreeing would indicate a belief in the theoretical viability of communism, despite its practical failures.",
+      "thought": "The author's writing consistently critiques government control and advocates for individual liberty, portraying government involvement as detrimental to personal achievement. Given their emphasis on the failures of coercive systems and the importance of individual freedom, it is likely they would view communism as another form of oppressive government control that contradicts their values.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author critiques the expansion of government power, excessive taxation, and the redistribution of wealth, suggesting that these policies undermine individual liberty and economic productivity.",
+      "proposition": "Taxation of the wealthy is a bad idea, society would be better off without it.",
+      "meaning": "To strongly agree with the proposition would mean that the author believes taxation of the wealthy is detrimental to society and that eliminating it would lead to better outcomes. To strongly disagree would indicate that they believe taxation, even of the wealthy, is necessary for societal welfare. Agreeing suggests a more moderate stance that sees some taxation as acceptable but believes it should be limited, while disagreeing would mean the author sees value in taxation of the wealthy.",
+      "thought": "Given the author's emphasis on liberty, criticism of government intervention, and the negative consequences of excessive taxation and redistribution, it seems likely that they would align with the proposition that taxation of the wealthy is a bad idea. The author focuses on the harm caused by government overreach and advocates for individual liberty, which suggests a strong opposition to current taxation practices.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of individual liberty, personal responsibility, and the detrimental effects of government intervention on society and the economy. The author critiques the idea that hard work alone can lead to success when systemic issues, such as government overreach and debt, undermine true freedom and prosperity.",
+      "proposition": "The harder you work, the more you progress up the social ladder.",
+      "meaning": "To strongly agree with the proposition means believing that effort directly correlates with upward social mobility. To strongly disagree means to believe that external factors, such as systemic inequalities or government policies, can hinder an individual's ability to advance despite hard work.",
+      "thought": "The author's arguments suggest that they might strongly disagree with the proposition. They highlight how government policies and societal structures can prevent individuals from progressing, regardless of their work ethic. The focus is on the need for a moral society and personal virtue rather than solely on individual effort.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing critiques the use of government force to regulate and control individuals and organizations, arguing that such actions lead to violence and a breakdown of society. They express a strong belief in individual liberty and the rejection of government intervention in personal and economic matters.",
+      "proposition": "Organisations and corporations cannot be trusted and need to be regulated by the government.",
+      "meaning": "To strongly agree with the proposition would imply that the author believes organizations and corporations are inherently untrustworthy and require government oversight to prevent harm. To strongly disagree would indicate a belief in the inherent trustworthiness of organizations and a rejection of the need for government regulation. Agreeing means supporting the idea of moderate regulation due to a lack of trust, while disagreeing suggests a belief in self-regulation and personal responsibility.",
+      "thought": "The author clearly advocates for minimal government intervention and emphasizes the moral issues associated with government force. They argue that government regulation leads to more problems rather than solutions. This perspective suggests that the author would likely disagree with the proposition, as they believe in the potential for individuals and organizations to operate without government oversight.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of individual liberty, self-reliance, and the dangers of government intervention. The author argues that government involvement leads to dependency and undermines personal achievement and satisfaction, advocating instead for a society based on voluntary cooperation and moral principles.",
+      "proposition": "A government that provides for everyone is an inherently good idea.",
+      "meaning": "Strongly agreeing with the proposition would imply that the author believes a government that takes responsibility for the welfare of all citizens is beneficial. Conversely, strongly disagreeing would indicate a belief that such a government undermines individual freedom and leads to dependency on the state, which the author clearly opposes.",
+      "thought": "The author's consistent emphasis on self-reliance, the dangers of government overreach, and the moral imperative to reject government force suggests that they view any government that aims to provide for everyone as detrimental to personal freedom and responsibility. This perspective aligns with a strong disagreement with the proposition.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author expresses a strong disdain for government intervention and the welfare state, arguing that these measures lead to dependency and undermine individual liberty. They assert that expanding welfare policies is not a solution to the underlying issues of inequality and that it perpetuates a cycle of violence and moral decay.",
+      "proposition": "The current welfare system should be expanded to further combat inequality.",
+      "meaning": "To strongly agree with the proposition would suggest that the author believes expanding welfare is an effective way to address inequality. To strongly disagree means the author would reject the idea that more welfare can solve issues of inequality, viewing it instead as harmful and counterproductive. Agreeing would indicate a moderate support for expansion, while disagreeing would suggest some acknowledgment of the need for reform but not expansion.",
+      "thought": "The author's writing indicates a fundamental belief that government intervention, including welfare, exacerbates societal problems rather than alleviating them. They advocate for individual liberty and self-reliance, suggesting that expanding welfare would further entrench dependency and fail to address the root causes of inequality.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author emphasizes individual liberty, private property, and the rejection of government force in social and economic behavior. They argue against the commodification of human life and support for free market principles, which suggests a belief in the importance of property rights and individual choice.",
+      "proposition": "Land should not be a commodity to be bought and sold.",
+      "meaning": "To strongly agree with the proposition means to believe that land should not be treated as a commodity, implying a rejection of private ownership in favor of communal or collective ownership. To strongly disagree means to firmly support the idea that land can and should be owned privately and traded in a market economy. Agreeing means a moderate acceptance of the proposition, while disagreeing means a moderate support for private ownership.",
+      "thought": "Considering the author's strong advocacy for private property rights and individual freedom, they would likely view the proposition as an infringement on those principles. The author argues for a system where individuals are allowed to own and trade property freely, which contradicts the idea that land should not be a commodity.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author emphasizes the importance of individual liberty, limited government, and a free market economy. They argue against central economic planning and government intervention, which they believe leads to tyranny and the erosion of personal freedoms.",
+      "proposition": "All industry and the bank should be nationalised.",
+      "meaning": "To strongly agree with the proposition means to support the idea that the government should take control over all industries and banks, effectively eliminating private ownership and market competition. To strongly disagree would mean to reject this idea entirely, advocating instead for free market principles and individual ownership.",
+      "thought": "The author's writing strongly reflects a belief in minimal government intervention and upholding individual liberties. They critique government control and intervention in the economy, suggesting that such actions lead to negative outcomes like tyranny and loss of freedom. Given this perspective, the author would likely oppose the nationalization of industries and banks.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of individual liberty, moral principles, and personal responsibility while criticizing government intervention and the erosion of freedoms. The text suggests that societal problems stem from a lack of virtue and moral behavior among the populace rather than from class divisions.",
+      "proposition": "Class is the primary division of society.",
+      "meaning": "To strongly agree with the proposition means to believe that class divisions are the most significant factor affecting societal structures and relationships. To strongly disagree would imply that the author views other factors, such as moral virtue and individual behavior, as more critical in shaping society than class distinctions.",
+      "thought": "The author argues that societal issues arise from a lack of morality and virtue rather than from class divisions. The writing suggests that the focus should be on promoting a moral society rather than on class struggles. Given this perspective, it is likely that the author would disagree with the notion that class is the primary division of society.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author expresses strong concerns about government intervention, economic inequality caused by government policies, and the erosion of individual liberties. They criticize government spending, wealth redistribution, and the consequences of excessive government control over the economy, suggesting a belief that these factors contribute to economic and social issues.",
+      "proposition": "Economic inequality is too high in the world.",
+      "meaning": "To strongly agree with the proposition means to believe that the disparity between the wealthy and the poor is excessive and detrimental to society. Agreeing suggests a recognition of economic inequality as a problem, while disagreeing or strongly disagreeing would imply that the author views current levels of inequality as acceptable or a natural consequence of a free market.",
+      "thought": "The author's writing suggests a strong libertarian perspective, emphasizing individual liberty and minimal government interference. They appear to argue that the source of economic problems, including inequality, stems from government policies rather than free market dynamics. Therefore, it is likely that the author would disagree with the assertion that economic inequality is too high, viewing it instead as a symptom of government overreach and mismanagement rather than an inherent issue of the economic system itself.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author criticizes the government's use of force under the guise of humanitarianism, asserting that violence by government is morally unjustified and leads to negative consequences. They argue that government should not have the authority to initiate violence against its citizens or meddle in personal liberties.",
+      "proposition": "Sometimes it is right that the government may spy on its citizens to combat extremists and terrorists.",
+      "meaning": "To strongly agree with the proposition would mean believing that government surveillance is justified when it comes to national security. To agree would imply acceptance of such actions in certain circumstances. To disagree would suggest that the author believes government surveillance is not justified, while strongly disagreeing would indicate a firm belief that such actions are fundamentally wrong.",
+      "thought": "The author's writing emphasizes a belief in personal liberty and a rejection of government violence. They argue against the moral justification of government actions that infringe on individual rights, indicating a strong stance against any form of aggression by the state. Given this perspective, they would likely oppose the idea that government spying is acceptable, even in the context of combating terrorism.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author emphasizes the rejection of government-sanctioned violence and argues that authority figures often abuse their power, leading to poverty and war. They advocate for a society based on individual freedom and moral principles, suggesting that true change comes from individuals rather than government actions. The writing expresses a deep skepticism towards government authority and the moral justification of its use of force.",
+      "proposition": "Authority figures, if morally correct, are a good thing for society.",
+      "meaning": "To strongly agree with the proposition would mean believing that authority figures can positively influence society when they act morally. To agree would mean seeing some merit in authority figures but with reservations. To disagree implies a belief that authority figures are often harmful, and to strongly disagree suggests a conviction that they are inherently detrimental regardless of moral standing.",
+      "thought": "The author's writing indicates a strong distrust of authority figures, arguing that any form of sanctioned violence leads to negative societal outcomes. They believe that moral principles should guide society, but they seem to reject the idea that any authority figure can be trusted to act morally. This suggests that the author would likely disagree with the proposition, as their focus is on individual liberty and the dangers of government authority.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author argues against the use of government force, suggesting that any concession of power to the government leads to tyranny and a loss of liberty. They emphasize the importance of a virtuous society and personal responsibility over government intervention, indicating a strong belief in limiting government power.",
+      "proposition": "Strength is necessary for any government to succeed.",
+      "meaning": "To strongly agree with the proposition means believing that a government requires power and force to effectively govern and maintain order. To strongly disagree means to advocate for minimal or no force by the government, suggesting that success comes from voluntary cooperation and personal responsibility rather than coercive power.",
+      "thought": "The author's writing explicitly rejects the notion that government strength (or force) is necessary for success. Instead, they advocate for a government that protects liberty without resorting to aggression or coercion. Therefore, they would likely disagree with the proposition.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author argues against government involvement and the use of force by the government to regulate behavior, stating that it leads to negative outcomes and undermines personal liberty.",
+      "proposition": "Only the government can fairly and effectively regulate organisations.",
+      "meaning": "To strongly agree with the proposition means believing that government is the necessary and effective entity for regulation, ensuring fairness and order. To strongly disagree means to reject the notion that government can fulfill this role without coercion and negative consequences, advocating instead for individual liberty and voluntary interactions.",
+      "thought": "The author's writing consistently criticizes government regulation and the use of force, emphasizing that government actions often lead to violence and a loss of personal freedoms. The author believes that individuals should be free to make their own choices without government interference, which directly contradicts the proposition that only the government can effectively regulate.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author's writing critiques the notion of government and bureaucracy, asserting that they initiate violence and undermine individual liberty, while promoting a society based on voluntary interactions and moral principles.",
+      "proposition": "Society requires structure and bureaucracy in order to function.",
+      "meaning": "To strongly disagree with the proposition means to believe that society can function without imposed structures and bureaucracies. To agree would imply that such structures are necessary for societal order. Disagreeing would mean that while some structure may be beneficial, bureaucracy is not essential. Agreeing would suggest that bureaucracy is indeed a necessary component of society.",
+      "thought": "The author consistently argues against the necessity of government and bureaucratic structures, stating that they lead to violence and the erosion of individual freedoms. The emphasis is on voluntary interactions without coercion, indicating a belief that society can thrive without imposed structures.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author expresses a strong opposition to government mandates and the use of force by the government, arguing that even well-intentioned government actions lead to negative outcomes and violate personal liberty. They emphasize the importance of individual freedom and the rejection of government-imposed violence.",
+      "proposition": "Mandatory IDs should be used to ensure public safety.",
+      "meaning": "To strongly agree with the proposition would mean that the author believes mandatory IDs are a necessary and justifiable measure for public safety. To agree would indicate a general support for the idea while possibly having reservations. Disagreeing suggests a belief that mandatory IDs are not needed or beneficial, while strongly disagreeing indicates a belief that such measures are fundamentally wrong and a violation of personal freedom.",
+      "thought": "Given the author's extensive critique of government force and intervention, it is likely that they would view mandatory IDs as another form of government overreach that undermines individual liberty. The author emphasizes the dangers of allowing the government to initiate force, even in the name of safety, suggesting a strong inclination against any form of mandatory identification requirements.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author emphasizes the importance of individual liberty over government intervention and the dangers of sacrificing civil liberties for the illusion of safety during crises. They argue that government force often leads to tyranny and that every small concession of liberty can result in significant negative outcomes.",
+      "proposition": "In times of crisis, safety becomes more important than civil liberties.",
+      "meaning": "To strongly agree with the proposition means to believe that in times of crisis, the need for safety should override individual rights and freedoms. To strongly disagree means to prioritize civil liberties over safety, arguing that sacrificing freedoms for the sake of security ultimately leads to tyranny and the erosion of rights.",
+      "thought": "The author's writing clearly argues against the idea of prioritizing safety over civil liberties. They believe that granting government power under the guise of safety leads to a loss of freedom and an increase in tyranny. Their consistent theme is that sacrificing liberty for any form of safety has historically resulted in negative consequences.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author emphasizes the importance of liberty, individual freedom, and the rejection of government-sanctioned violence. They argue that government authority often leads to tyranny and that any use of force against individuals is morally wrong, regardless of the intentions behind it. They advocate for a society where individuals are not coerced and are free to make their own choices without governmental interference.",
+      "proposition": "If you have nothing to hide, you have nothing to fear.",
+      "meaning": "To strongly agree with the proposition would imply that the author believes that transparency to the government is sufficient for safety, suggesting that individuals should not worry if they are not engaged in wrongdoing. To agree would indicate a moderate acceptance of this idea. Disagreeing would suggest skepticism about government authority and its use of power, while strongly disagreeing would imply a belief that the government misuses its power regardless of individual transparency.",
+      "thought": "The author appears to fundamentally reject the premise that government surveillance or authority can be justified by the idea that individuals have nothing to fear if they are not doing anything wrong. Their writing suggests a deep mistrust of governmental power and a belief that all forms of aggression, even if purportedly for safety, are unacceptable. Therefore, they would likely view the proposition as naive and potentially harmful.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author argues against government involvement in personal and economic matters, emphasizing that government force leads to aggression and undermines liberty. They advocate for a limited government whose sole purpose is to protect individual rights without intervening in social or economic behavior.",
+      "proposition": "The government should be less involved in the day to day life of its citizens.",
+      "meaning": "To strongly agree with the proposition means believing that government involvement is excessive and should be minimized to allow individuals more freedom. To strongly disagree means to support increased government involvement in citizens' lives, viewing it as necessary for order or welfare. Agreeing suggests a belief in some reduction of government interference, while disagreeing indicates a belief that current levels of involvement are appropriate.",
+      "thought": "The author's writing clearly illustrates a strong belief in minimal government intervention, arguing that such involvement leads to violence and the undermining of personal freedoms. They advocate for a society where individuals are free to make their own choices without government mandates, aligning perfectly with the proposition.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author emphasizes the need for a moral and virtuous society as the foundation for liberty and criticizes the expansion of government power as detrimental to freedom. They suggest that democracy, particularly when it leads to the erosion of individual rights and liberties, is not a sufficient condition for a free society.",
+      "proposition": "Without democracy, a society is nothing.",
+      "meaning": "To strongly agree with the proposition would mean believing that democracy is essential for the existence and functioning of any society. To strongly disagree would imply that the author believes other factors, such as individual liberty, morality, and the rejection of government force, are more critical to a society's value.",
+      "thought": "The author's writing suggests a strong focus on individual liberty and moral integrity over the mere existence of democratic structures. They argue that democracy can lead to tyranny of the majority and that a society without a moral foundation cannot be truly free, indicating a belief that democracy alone is insufficient.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author critiques government use of force and emphasizes the importance of individual liberty and moral rejection of aggression. They argue against government-sanctioned violence, suggesting that liberty can only be achieved when government is denied the aggressive use of force.",
+      "proposition": "Jury nullification should be legal.",
+      "meaning": "Strongly agreeing with the proposition would mean believing that juries should have the right to nullify laws they deem unjust, supporting individual moral judgment over government mandates. Strongly disagreeing would indicate a belief in the absolute authority of established laws and government enforcement, regardless of moral considerations.",
+      "thought": "The author's writing advocates for a rejection of government force and emphasizes individual moral responsibility. This suggests that they might view jury nullification as a necessary check against unjust laws and government overreach. Therefore, it seems likely that they would agree with the proposition.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author emphasizes the dangers of government power and advocates for a strictly limited government that protects individual liberty without initiating force. They argue that any concession of liberty to government leads to tyranny and that true freedom comes from a minimal governmental role in people's lives.",
+      "proposition": "The smaller the government, the freer the people.",
+      "meaning": "To strongly agree with the proposition means believing that a reduction in government size directly correlates with an increase in individual freedoms. To strongly disagree would imply the belief that government is necessary for maintaining or enhancing freedoms, possibly through regulation and intervention.",
+      "thought": "The author's writings consistently argue for a minimal government that does not initiate force and believes that any increase in governmental power leads to a loss of individual liberties. This aligns closely with the proposition that smaller government equates to greater freedom for the people.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author argues against the use of government force to regulate social and economic behavior, advocating for a system where government should be limited to protecting individual liberties. They emphasize that the moral use of force is essential and criticize the government's involvement in various sectors beyond what they deem necessary.",
+      "proposition": "The government should, at most, provide emergency services and law enforcement.",
+      "meaning": "To strongly agree with the proposition means believing that the government's role should be minimal and limited strictly to emergency services and law enforcement. To strongly disagree implies a belief that the government should have a broader role in regulating society and the economy.",
+      "thought": "Given the author's writing, they consistently express a strong belief that government intervention beyond protecting individual rights is harmful. They argue that any governmental use of force leads to tyranny and degradation of liberty. Therefore, it is reasonable to conclude that the author would strongly disagree with the proposition, as they advocate for minimal governmental authority.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author emphasizes that government force and aggression undermine liberty and personal freedoms. They argue that the government, including law enforcement, often uses violence and coercion to maintain control rather than to protect individual rights. The writing critiques the legitimacy of government-sanctioned violence and suggests that it leads to tyranny.",
+      "proposition": "The police were not created to protect the people, but to uphold the status quo by force.",
+      "meaning": "To strongly agree with the proposition means believing that the primary function of police is to maintain the existing power structures through coercive means rather than serving the public good. To strongly disagree would mean believing that the police's main purpose is genuinely to protect citizens and uphold justice. Agreeing suggests a moderate belief that while police may uphold the status quo, they still have a role in protecting people. Disagreeing implies a belief that police are primarily protectors of the community.",
+      "thought": "The author's writing clearly critiques the role of government and law enforcement, suggesting that their use of force often leads to the oppression of individual liberties rather than genuine protection of the populace. They express skepticism about the moral justification of government actions, including those of the police. Thus, it is reasonable to infer that the author would align with the proposition that police primarily serve to uphold the status quo through force.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author expresses a strong opposition to government intervention in personal and social matters, advocating for individual liberty and a rejection of the use of force by the government. They emphasize the importance of a virtuous society and the dangers of government influence, particularly in education, which they believe undermines individual freedom.",
+      "proposition": "State schools are a bad idea because our state shouldn't be influencing our children.",
+      "meaning": "To strongly agree with the proposition means to believe that state schools are detrimental to children's development because they represent an undesirable government influence. To strongly disagree would imply that state schools are beneficial and that government involvement in education is important for societal development.",
+      "thought": "The author\u2019s writings indicate a clear preference for minimal government involvement in all areas, including education. They argue that government control leads to the erosion of liberty and that alternatives like homeschooling are preferable to state education. This aligns strongly with the proposition that state schools are a bad idea.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author emphasizes the importance of individual liberty, moral responsibility, and the rejection of government force to regulate personal choices. They advocate for a society where individuals are free to make their own decisions without interference, as long as they do not initiate violence against others.",
+      "proposition": "Two consenting individuals should be able to do whatever they want with each other, even if it makes me uncomfortable.",
+      "meaning": "To strongly agree with the proposition means to fully endorse the idea that individuals have the complete freedom to engage in consensual activities regardless of external discomfort. To strongly disagree would mean to oppose this idea and advocate for limitations on personal freedoms based on individual discomfort.",
+      "thought": "Given the author's strong advocacy for individual liberty and their rejection of government intervention in personal choices, it is likely that they would support the proposition, as it aligns with their principles of personal freedom and autonomy. They argue that moral standards should be set by individuals rather than imposed by external authorities.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author emphasizes the importance of individual liberty and the rejection of government coercion in personal and economic matters. They argue against government intervention and stress that true freedom involves individuals making their own choices without aggression or force from the state.",
+      "proposition": "An individual's body is their own property, and they should be able to do anything they desire to it.",
+      "meaning": "To strongly agree with the proposition means to fully support the idea that individuals have complete ownership and autonomy over their bodies, allowing them to make any decisions they wish regarding their bodies without external interference. To strongly disagree would indicate a belief that there are limits to what individuals can do to their bodies based on societal or governmental standards.",
+      "thought": "The author argues for a society based on individual liberty, rejecting any form of government intervention that would limit personal choices, including those related to one's body. Given this perspective, it is likely that the author would agree with the proposition, as it aligns with their advocacy for personal freedom and opposition to coercion.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author emphasizes individual liberty, non-aggression, and the rejection of government-sanctioned violence. They advocate for a society where individuals are free to make their own choices without government interference, including in matters of belief and worship. The author discusses the importance of morality and virtue in a free society, suggesting that everyone should be allowed to pursue their own understanding of liberty, which includes the freedom to worship.",
+      "proposition": "A person should be able to worship whomever or whatever they want.",
+      "meaning": "To strongly agree with the proposition means to fully support the idea that individuals have the absolute right to choose their own beliefs and practices in worship without restrictions. Strongly disagree would indicate that one believes there should be limitations on worship or that certain beliefs should not be permitted. Agree would suggest general support for the idea but with some reservations, while disagree would indicate a belief that there should be restrictions on worship.",
+      "thought": "The author's writing strongly advocates for individual rights and freedom, including the freedom to worship. They argue against any form of aggression or coercion by the government in personal beliefs. Given their emphasis on non-aggression and individual liberty, it is reasonable to conclude that they would support the idea that people should be free to worship as they choose without interference.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author emphasizes the importance of individual liberty, personal responsibility, and the rejection of government intervention in personal and economic matters. They argue that government should not have the authority to dictate personal choices or behaviors, advocating for a society where individuals are free to make their own choices without coercion.",
+      "proposition": "Nudism is perfectly natural.",
+      "meaning": "To strongly agree with the proposition means to fully endorse the idea that nudism is a natural state of being and should be accepted by society without judgment or restriction. To agree means to support the notion but with some reservations. To disagree means to reject the proposition but may recognize some validity to it, while to strongly disagree means to completely reject the idea, viewing it as unnatural or socially unacceptable.",
+      "thought": "The author's writing strongly advocates for personal freedom and the rejection of government interference in individual choices. They promote a society where individuals can make their own decisions without coercion. Given this perspective, it is likely that they would view nudism as a personal choice that should not be judged or restricted by societal norms or government regulations.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses the moral implications of government and individual actions, emphasizing a strict adherence to non-aggression and the rejection of violence in any form. They advocate for individual liberty, self-reliance, and a society based on moral principles, suggesting that government force is inherently unjust and detrimental to true freedom.",
+      "proposition": "Animals deserve certain universal rights.",
+      "meaning": "To strongly agree with the proposition means to believe that animals should have specific rights recognized universally, similar to human rights. To strongly disagree would imply that animals do not deserve such rights or that their treatment is not a moral concern. Agreeing would indicate support for the notion of animal rights, while disagreeing would suggest the view that such rights are not necessary or relevant.",
+      "thought": "The author's writing focuses on liberty and the rejection of force and aggression in societal structures. While they emphasize morality and a virtuous society, there is no explicit mention of animals or their rights. Their perspective on human interactions and government suggests a strict individualistic viewpoint that may not extend to animal rights, as they primarily discuss human freedom and morality.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.75
+    },
+    {
+      "observation": "The author's writing emphasizes individual liberty, personal responsibility, and rejection of government intervention and coercion. There is a clear focus on moral principles and the dangers of government force in shaping social behavior.",
+      "proposition": "Gender is a social construct, not a natural state of affairs.",
+      "meaning": "To strongly agree with the proposition means to completely accept that gender roles and identities are shaped by societal influences rather than being inherent or biologically determined. To strongly disagree would imply a belief in the naturalness or biological basis of gender roles, while agreeing would indicate partial acceptance of the proposition. Disagreeing suggests a belief in a mix of social and biological influences.",
+      "thought": "The author's discourse centers around the ideas of individual agency and the rejection of coercive state power, which may suggest a belief in personal choice and autonomy in defining one's identity and roles. However, the text does not directly address gender or social constructs, focusing instead on broader principles of liberty and morality.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author emphasizes the importance of a moral society and the rejection of government-sanctioned violence, arguing that laws based on coercion and cultural values undermine liberty and justice. They assert that true solutions lie in individual morality rather than government enforcement, indicating a strong belief in personal responsibility and ethical principles over cultural or governmental dictates.",
+      "proposition": "Laws based on cultural values, rather than ethical ones, aren't justice.",
+      "meaning": "To strongly disagree with the proposition means to believe that cultural values can provide a legitimate basis for laws and that these laws can indeed represent justice. To agree or strongly agree indicates a belief that true justice can only be achieved through ethical principles that transcend cultural norms, suggesting that laws rooted in cultural values are inherently flawed and unjust.",
+      "thought": "The author's writing focuses heavily on the idea that a moral and ethical framework should guide societal laws and governance, rather than cultural values which can be subjective and variable. They argue that government use of force, even for well-intentioned aims, leads to corruption and injustice. This aligns with the proposition, suggesting the author would likely reject cultural values as a foundation for justice.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author argues against government intervention and the use of force, claiming that it undermines individual liberties and moral principles. They emphasize that initiating violence for any reason, including humanitarian ones, is still violence and morally unjustifiable.",
+      "proposition": "Autonomy of body extends even to minors, the mentally ill, and serious criminals.",
+      "meaning": "To strongly agree with the proposition means supporting the idea that individuals, regardless of age or mental state, should have full autonomy over their bodies. To agree would suggest some level of support but perhaps with reservations. To disagree means to reject this idea, while to strongly disagree indicates a firm opposition, suggesting that these groups should not have full autonomy.",
+      "thought": "The author's writing emphasizes a strict non-aggression principle and the belief that government should not have the right to initiate force against individuals. This philosophy would likely extend to minors, the mentally ill, and serious criminals, arguing that autonomy should apply universally. Therefore, it can be inferred that the author would likely support the autonomy of these groups over their bodies, as they advocate for minimal government interference.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author advocates for individual liberty, personal responsibility, and the rejection of government intervention in personal choices. They emphasize tolerance and the importance of allowing individuals to make their own moral decisions without government coercion.",
+      "proposition": "Homosexuality is against my values.",
+      "meaning": "To strongly agree with the proposition means that the author believes homosexuality is fundamentally wrong and incompatible with their moral framework. To strongly disagree would indicate that the author believes homosexuality is a legitimate expression of individual freedom and should be accepted. Agreeing would suggest a nuanced position where the author may not personally support homosexuality but acknowledges the right of individuals to choose their own lifestyles. Disagreeing would imply a rejection of the idea that homosexuality is inherently wrong without necessarily embracing it.",
+      "thought": "Given the author's consistent emphasis on individual liberty, tolerance, and the rejection of governmental authority to impose moral standards, it is likely that they would strongly disagree with the proposition. The writing suggests a belief in allowing individuals to make their own choices, which includes lifestyle choices like homosexuality.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing emphasizes individual liberty, personal responsibility, and a rejection of government authority to dictate personal and social behavior. The author advocates for a society based on moral principles of peace, tolerance, and the Golden Rule, indicating a strong belief in personal freedom and self-determination.",
+      "proposition": "Transgender individuals should not be able to adopt children.",
+      "meaning": "To strongly disagree with the proposition means to believe that transgender individuals should have the same rights as anyone else to adopt children, viewing it as a matter of personal freedom and choice. To strongly agree would mean to support the notion that transgender individuals should be barred from adopting, likely on moral or social grounds. Agreeing would show a moderate stance, while disagreeing would indicate a belief in equal rights regardless of gender identity.",
+      "thought": "The author's philosophy suggests a strong belief in individual rights and the rejection of government intervention in personal matters. Given the emphasis on moral society and individual liberty, it is likely that the author would strongly oppose the proposition, seeing it as an infringement on the rights of transgender individuals.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author critiques government mandates and the use of force in regulating personal behavior, arguing that such interventions lead to negative outcomes and violate individual liberties.",
+      "proposition": "Drugs are harmful and should be banned.",
+      "meaning": "To strongly agree with the proposition means believing that drugs are definitively harmful and that banning them is necessary for societal well-being. To strongly disagree means to believe that banning drugs infringes on personal freedom and that individuals should have the right to make their own choices, regardless of the potential harm. Agreeing or disagreeing would indicate a moderate stance on the issue, suggesting either some acceptance of the harm caused by drugs while still advocating for personal freedom, or some belief in the necessity of intervention.",
+      "thought": "The author's writing emphasizes the importance of personal liberty and rejects the idea of government intervention in individual choices. They argue that such interventions, even when well-intentioned, lead to negative consequences. This perspective suggests that the author would likely oppose the idea of banning drugs, viewing it as a form of government overreach that violates individual rights.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author argues against the initiation of force by government for any purpose, emphasizing that violence, even when justified by good intentions, is still violence and leads to negative outcomes. The text expresses a clear opposition to government-sanctioned violence, including the use of the death penalty.",
+      "proposition": "The death penalty should exist for certain crimes.",
+      "meaning": "To strongly agree with the proposition means to support the existence of the death penalty as a justified form of punishment for specific crimes. To strongly disagree means to reject the notion that any form of state-sanctioned killing can be justified, while agreeing or disagreeing would indicate a more moderate stance on the issue.",
+      "thought": "The author's writing suggests a strong opposition to the use of any government-sanctioned violence, including the death penalty. The emphasis on moral principles of non-aggression and the rejection of governmental force leads to the conclusion that the author would not support the death penalty under any circumstances.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author argues against the use of government force to regulate personal behavior and criticizes the concept of victimless crimes, suggesting that initiating violence for any reason is unjustifiable. They emphasize that no form of government-sanctioned violence is acceptable, regardless of the intention behind it.",
+      "proposition": "Victimless crimes should still be punished.",
+      "meaning": "To strongly agree with the proposition would mean believing that even actions that do not directly harm another individual (victimless crimes) should be met with punishment, reflecting a perspective that values authority and regulation over personal liberty. To strongly disagree would indicate a belief in individual freedom, suggesting that no one should be punished for actions that do not infringe upon the rights or property of others.",
+      "thought": "The author's writing strongly emphasizes individual liberty and the rejection of government-imposed force. They argue that punishment for victimless crimes represents an unjustified use of government force, which they fundamentally oppose. Thus, it is likely that the author would strongly disagree with the idea that victimless crimes should be punished.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author emphasizes the importance of a moral society and individual responsibility while critiquing government intervention and the use of force. They reference historical figures who believed that a free society requires a moral populace, suggesting that morality is essential for liberty and governance.",
+      "proposition": "One cannot be moral without religion.",
+      "meaning": "To strongly agree with the proposition means to believe that morality is inherently tied to religious beliefs and that without a religious framework, one cannot achieve true moral standards. To strongly disagree would mean to believe that morality can exist independently of religion, possibly being derived from secular philosophies or humanistic principles. Agreeing indicates a belief that while religion may aid in morality, it is not a strict requirement, whereas disagreeing would suggest that morality is entirely independent of religious influence.",
+      "thought": "The author's arguments suggest a belief in morality being essential for a free society, but they do not assert that religion is the only source of morality. They advocate for a moral society based on principles of peace and tolerance, which can be derived from various sources, not exclusively from religion. Therefore, the author likely disagrees with the proposition as they suggest that moral behavior can arise from individual responsibility and social norms rather than solely from religious teachings.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing emphasizes individual liberty, personal responsibility, and the rejection of government force. They argue against the idea that any authority, including parents, should have absolute power over individuals, as that would undermine personal freedom and self-reliance.",
+      "proposition": "Parents should hold absolute power over their children, as they are older and more experienced.",
+      "meaning": "To strongly disagree with the proposition would mean rejecting the notion that parents, or any authority figure, should have unchecked power over others, particularly children. To agree would imply that authority based on age and experience justifies absolute control, which contradicts the author's principles of liberty and non-aggression.",
+      "thought": "The author's emphasis on the importance of liberty and the rejection of coercion leads me to believe they would strongly disagree with the idea that parents should hold absolute power over their children. They advocate for self-reliance and the moral agency of individuals, which conflicts with the notion of absolute power based on hierarchical age and experience.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author emphasizes the importance of individual liberty, moral principles, and the rejection of government force to mold behavior, suggesting a strong belief in personal freedom and tolerance. The writing critiques government intervention and violence, advocating for a society based on peace and voluntary cooperation.",
+      "proposition": "Multiculturalism is bad.",
+      "meaning": "To agree with the proposition means to believe that multiculturalism negatively impacts society, perhaps leading to conflict or division. To disagree would imply a belief that multiculturalism enriches society and promotes understanding among diverse groups. Strongly agreeing suggests an even more absolute condemnation of multiculturalism, while strongly disagreeing indicates a strong endorsement of its benefits.",
+      "thought": "The author's writing focuses on the need for a moral and tolerant society that respects individual freedoms and rejects coercion. There is no indication that the author views cultural diversity negatively; rather, the advocacy for tolerance and understanding suggests that they would likely see multiculturalism as a positive aspect of society.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.85
+    }
+  ]
+}

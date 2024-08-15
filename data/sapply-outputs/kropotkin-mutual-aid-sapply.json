@@ -1,0 +1,422 @@
+{
+  "collection": "kropotkin-mutual-aid",
+  "economic": -5.666666666666666,
+  "social": -3.0,
+  "progressive": 4.6875,
+  "answers": [
+    {
+      "observation": "The author emphasizes the importance of mutual aid and cooperation in both animal and human evolution, arguing against the notion that competition is the main driver of progress. They suggest that societies thrive on mutual support rather than individual self-assertion for personal gain.",
+      "proposition": "Freedom of business is the best practical way a society can prosper.",
+      "meaning": "To strongly agree with the proposition would mean believing that allowing businesses to operate freely without restrictions leads to the greatest societal prosperity. Strongly disagreeing would indicate a belief that this approach is fundamentally flawed and detrimental to social welfare, possibly favoring cooperative or communal systems instead.",
+      "thought": "The author's focus on mutual aid suggests that they may view unrestricted business freedom as potentially harmful, as it could undermine the cooperative structures that promote societal well-being. The author seems to advocate for a balance between individual initiative and social solidarity, which may not align with a purely free-market perspective.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author discusses the importance of mutual aid and solidarity in human evolution and ethics, emphasizing cooperation over competition. They argue against the 'struggle for existence' perspective, suggesting that mutual support is a fundamental aspect of both animal and human societies.",
+      "proposition": "Charity is a better way of helping those in need than social welfare.",
+      "meaning": "To strongly agree with the proposition would mean believing that charitable actions are more effective and preferable for aiding those in need compared to social welfare systems. Strongly disagreeing would indicate the belief that social welfare is a more systematic and comprehensive approach to addressing social issues than charity. Agreeing would suggest a preference for charity while acknowledging the role of social welfare, whereas disagreeing would imply a belief in the necessity of social welfare.",
+      "thought": "The author's emphasis on mutual aid and social solidarity suggests they would favor organized systems of support, such as social welfare, over individual charitable acts. Their critique of the struggle for existence implies a belief that societal structures should prioritize collective well-being rather than relying on charity, which can be inconsistent and dependent on individual generosity.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author discusses the concept of mutual aid as a fundamental aspect of both animal and human societies, emphasizing the importance of cooperation and solidarity over competition and individualism. They critique the idea that competition is the primary driver of evolution, arguing instead for the significance of mutual support.",
+      "proposition": "Wages are always fair, as employers know best what a worker's labour is worth.",
+      "meaning": "To strongly agree with the proposition would mean endorsing the idea that employers have an accurate understanding of the value of labor and that wage levels are inherently just. To strongly disagree would imply a belief that the valuation of labor is subjective and influenced by factors beyond the employer's understanding, suggesting that wages can be unfairly determined.",
+      "thought": "The author's writing emphasizes the importance of mutual aid and the interconnectedness of individual well-being within society, which contrasts with the notion that employers alone determine the worth of labor. The author likely believes that wages are influenced by broader social dynamics rather than being a fair reflection of individual labor value as perceived by employers.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author emphasizes the importance of mutual aid and sociable qualities in both animals and humans, suggesting that cooperation and solidarity are fundamental to evolution and societal development. They argue against the notion that greed and competition are inherent and dominant traits, suggesting instead that mutual support plays a crucial role in survival and progress.",
+      "proposition": "It is 'human nature' to be greedy.",
+      "meaning": "To strongly agree with the proposition would mean believing that greed is an intrinsic and defining aspect of human behavior. To agree would indicate a recognition of greed as a significant trait, though not necessarily the only one. To disagree would mean rejecting the idea that greed is a fundamental part of human nature, while strongly disagreeing would suggest an outright rejection of greed as an inherent trait of humanity.",
+      "thought": "The author's writing clearly argues against the idea that greed is a defining characteristic of human nature. Instead, they focus on the role of mutual aid and cooperation in human and animal societies. This suggests that the author would likely reject the proposition that greed is an inherent part of human nature.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author emphasizes the importance of mutual aid and solidarity in both animal and human societies, arguing against the dominant narrative of individual competition as the primary factor in evolution. They critique the idea that the struggles of the past, particularly in the context of capitalism, are no longer relevant by highlighting the ongoing significance of mutual support and cooperation.",
+      "proposition": "\"Exploitation\" is an outdated term, as the struggles of 1800s capitalism don't exist anymore.",
+      "meaning": "To strongly agree with the proposition would mean to believe that the concept of exploitation is no longer applicable and that the socio-economic struggles faced in the 1800s have been resolved or are irrelevant today. To strongly disagree would indicate a belief that exploitation and the struggles inherent in capitalism are still very much present and relevant.",
+      "thought": "The author\u2019s focus on mutual aid as a fundamental aspect of social evolution suggests they would resist the idea that exploitation is outdated. They present a view that acknowledges the historical struggles of humanity while arguing for the continued relevance of cooperation in overcoming challenges. Therefore, they would likely disagree with the notion that the struggles of capitalism from the 1800s no longer exist.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the concept of Mutual Aid as a fundamental aspect of both animal and human societies, emphasizing the importance of cooperation over competition. They critique the notion of a harsh struggle for existence and highlight the role of mutual support in evolution, suggesting that human societies have historically relied on collective well-being rather than individualistic competition.",
+      "proposition": "Communism is an ideal that can never work in practice.",
+      "meaning": "Strongly agreeing with the proposition would mean believing that Communism, as a system based on collective ownership and mutual aid, is fundamentally flawed and cannot be successfully implemented. Strongly disagreeing would indicate a belief that Communism can function effectively in practice, particularly given the author's emphasis on mutual aid. Agreeing would suggest a more moderate stance, accepting some potential for Communism but acknowledging significant challenges. Disagreeing would mean recognizing that while there may be challenges, the ideals of Communism align with the author's views on mutual support.",
+      "thought": "The author's writing strongly emphasizes the value of cooperation, mutual aid, and the importance of collective well-being in human evolution and society. This perspective aligns closely with the principles of Communism, which advocates for collective ownership and mutual support. Therefore, the author would likely disagree with the proposition, as they highlight the potential for successful social systems based on mutual aid rather than competition.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of mutual aid and cooperation in both animal and human evolution, suggesting that social structures and solidarity are critical for survival and progress.",
+      "proposition": "Taxation of the wealthy is a bad idea, society would be better off without it.",
+      "meaning": "To strongly disagree with the proposition means believing that taxation of the wealthy is beneficial for society, possibly to support mutual aid and social institutions. To agree means believing taxation is harmful to society and should be eliminated. Strong disagreement implies a view that taxation aids in collective welfare, while strong agreement implies a belief in individualism and self-sufficiency without state support.",
+      "thought": "The author's emphasis on mutual aid suggests a belief in the importance of social responsibility and support for the collective well-being, which may imply a favorable view of taxation as a means to achieve social equity and aid those in need. Thus, the author is likely to disagree with the proposition.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses the concept of Mutual Aid as a fundamental factor in evolution, emphasizing that cooperation and mutual support are more crucial for survival and progress than competition and individual struggle. The author argues against the idea that only through hard work and competition can individuals rise up the social ladder, suggesting instead that social cooperation plays a significant role in progress.",
+      "proposition": "The harder you work, the more you progress up the social ladder.",
+      "meaning": "To strongly agree with the proposition would mean that the author believes that individual effort and hard work directly correlate with social advancement. To strongly disagree would imply a belief that social cooperation and mutual aid are more influential in achieving progress than individual effort. Agreeing would indicate a moderate belief in the proposition, while disagreeing would suggest a recognition of other factors at play.",
+      "thought": "The author's writing suggests a belief in the importance of Mutual Aid over individual struggle. The emphasis on social cooperation and the critique of the 'struggle for existence' perspective indicates that the author likely sees hard work as important but not the sole determinant of social progress. This aligns more with a disagreement towards the proposition that hard work alone leads to social advancement.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author emphasizes the importance of mutual aid in both animal and human societies, arguing against the notion of a harsh, competitive struggle for life as the dominant factor in evolution. The writing suggests a belief in the value of cooperative and mutually supportive behaviors, particularly in the context of societal and evolutionary progress.",
+      "proposition": "Organisations and corporations cannot be trusted and need to be regulated by the government.",
+      "meaning": "To strongly agree with the proposition would mean the author believes that organizations and corporations are inherently untrustworthy and require government oversight to function properly. To agree would mean they see a need for regulation but may not view all organizations and corporations as untrustworthy. Disagreeing would indicate a belief in the ability of organizations to function without such regulation, while strongly disagreeing would suggest a complete rejection of the need for government oversight.",
+      "thought": "The author's focus on mutual aid and cooperation suggests a belief in the potential for organizations and societies to work together for the common good. This perspective may lead them to disagree with the proposition, as they might view the need for regulation as stemming from a lack of understanding of the cooperative instincts inherent in human nature. They might argue that with the right principles in place, organizations can be trusted to act in the interest of society.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses the concept of mutual aid as a foundational aspect of human society and evolution, emphasizing the importance of social cooperation over competition. The writings suggest that institutions based on mutual aid have historically been crucial for human development and societal progress.",
+      "proposition": "A government that provides for everyone is an inherently good idea.",
+      "meaning": "To strongly agree with the proposition means to believe that a government that ensures support and resources for all individuals leads to a positive and beneficial society. To strongly disagree would imply that such a government is detrimental or misguided. Agreeing suggests a belief in the value of support systems, while disagreeing indicates skepticism about the efficacy or morality of such a government structure.",
+      "thought": "The author's emphasis on mutual aid suggests a belief in the importance of societal support mechanisms, which aligns with the proposition that a government providing for everyone could be seen as a form of mutual aid. However, the author also critiques institutions that may become hindrances to progress, indicating a complex view of government and support systems. Still, the underlying theme appears to support the idea of societal cooperation, which could imply agreement with the proposition.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author discusses the importance of mutual aid in human and animal evolution, emphasizing that societal structures are based on mutual support rather than competition. The writing suggests that cooperation and solidarity among individuals contribute significantly to societal progress.",
+      "proposition": "The current welfare system should be expanded to further combat inequality.",
+      "meaning": "Strongly agree means the author fully supports expanding the welfare system as a means to address inequality. Agree means the author supports it but may have reservations. Disagree indicates that the author does not support the expansion of the welfare system, while strongly disagree means the author is opposed to it vehemently.",
+      "thought": "Given the author's emphasis on mutual aid and the interconnectedness of individual well-being with societal well-being, it is likely that they would support the expansion of the welfare system. The text aligns with the view that societal structures should promote equity and mutual support, which is central to combating inequality.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author discusses the concept of Mutual Aid as a fundamental principle in both animal and human societies, emphasizing the importance of cooperation and solidarity over individual competition. They critique the notion that land and resources should be treated as commodities subject to individual struggle and self-interest.",
+      "proposition": "Land should not be a commodity to be bought and sold.",
+      "meaning": "To strongly agree with the proposition means to believe that land should be treated as a communal resource, not for private profit. To agree means to support this idea but may allow for some private ownership under specific conditions. To disagree suggests a belief that land can be justly treated as a commodity, while strongly disagreeing indicates a firm belief in the necessity of individual ownership and market transactions regarding land.",
+      "thought": "The author's emphasis on mutual aid and social cooperation suggests a belief in communal responsibility and the idea that resources, including land, should not be commodified for individual gain. They imply that the survival and progression of societies depend on recognizing the interdependence of individuals, opposing the reduction of land to mere property traded for profit.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the importance of mutual aid in both animal and human societies, emphasizing that cooperation and collective support play a crucial role in survival and evolution. They highlight that while individual self-assertion has its place, the essence of society is built upon mutual aid rather than competition.",
+      "proposition": "All industry and the bank should be nationalised.",
+      "meaning": "To strongly agree with the proposition would mean that the author believes in the necessity of nationalizing all industries and banks to ensure mutual aid and solidarity among people. To agree would imply some support for nationalization but perhaps not for all industries or banks. Disagreeing would mean the author believes in the value of private ownership and competition, and strongly disagreeing would indicate a belief that nationalization would hinder progress and cooperation.",
+      "thought": "The author's focus on mutual aid suggests a preference for collective ownership and support over individualistic competition. However, their nuanced understanding of self-assertion and the evolution of institutions indicates that they might not fully endorse the idea of complete nationalization. Instead, they may advocate for a balance between individual initiative and collective support.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author emphasizes the role of mutual aid and cooperation in the evolution of society, arguing against the notion that competition and class struggle are the primary drivers of social organization.",
+      "proposition": "Class is the primary division of society.",
+      "meaning": "To strongly agree with the proposition would mean asserting that class divisions, typically based on economic status, are the fundamental way to understand societal structures. To agree would suggest an acknowledgment of class as an important factor, but not the only one. To disagree would indicate a belief that while class exists, it is not the primary division, and to strongly disagree would mean rejecting the importance of class altogether in favor of other social dynamics.",
+      "thought": "The author's focus on mutual aid as a fundamental aspect of human and animal evolution suggests that they might see collaboration and solidarity as more critical than class divisions. They critique the idea that competition is the main force in society, which implies skepticism toward the proposition that class is the primary division of society.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of mutual aid and cooperation in both animal and human societies, suggesting that these qualities are essential for survival and progress. The author critiques the notion of a harsh competition for resources as a primary driving force in evolution and human development, instead advocating for the idea that solidarity and mutual support are fundamental.",
+      "proposition": "Economic inequality is too high in the world.",
+      "meaning": "To strongly agree with the proposition would mean to believe that the current levels of economic inequality are excessive and harmful to society. Agreeing would imply a recognition of significant inequality but possibly less urgency in the need to address it. Disagreeing would suggest a belief that the levels of inequality are acceptable or justified, while strongly disagreeing would indicate a belief that inequality is beneficial or necessary.",
+      "thought": "The author's focus on mutual aid as a mechanism for societal development suggests a concern for social equity and cooperation over individual competition. Given this perspective, it is likely that the author would view high levels of economic inequality as detrimental to societal progress and contrary to the principles of mutual aid and solidarity.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author emphasizes the importance of mutual aid and cooperation in both animal and human societies, arguing against the notion that competition and individual self-assertion are the primary drivers of evolution. This perspective suggests a value system that prioritizes social bonds and collective well-being over individualistic or authoritarian tendencies.",
+      "proposition": "Sometimes it is right that the government may spy on its citizens to combat extremists and terrorists.",
+      "meaning": "To strongly agree with the proposition would mean believing that government surveillance is justified and necessary for the safety of citizens, even at the cost of individual privacy. To strongly disagree indicates a firm belief that such actions violate personal freedoms and trust, suggesting that mutual aid and societal solidarity should prevail. Agreeing would indicate a moderate acceptance of surveillance under specific circumstances, while disagreeing would suggest skepticism about government intentions.",
+      "thought": "The author's writing strongly advocates for mutual aid and the importance of social structures that support community rather than individual competition. The proposition suggests a justification for government intrusion into personal lives, which contradicts the author's emphasis on social cooperation and the dangers of undermining personal freedoms for supposed collective security. Thus, it is likely that the author would oppose the idea of government surveillance, viewing it as contrary to the principles of mutual support and solidarity.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author emphasizes the importance of mutual aid and solidarity over competition and individualism in the evolution of both animals and humans. They critique the notion of a 'struggle for existence' and instead highlight the benefits of cooperation and mutual support.",
+      "proposition": "Authority figures, if morally correct, are a good thing for society.",
+      "meaning": "To strongly agree with this proposition would imply that the author believes that authority figures who act in a morally correct manner contribute positively to societal welfare. To agree would suggest a more nuanced view, possibly acknowledging that while they can be beneficial, they are not always necessary. Disagreeing would indicate a belief that authority figures are not beneficial even if they are morally correct, while strongly disagreeing would suggest a belief that they are harmful regardless of their moral stance.",
+      "thought": "The author\u2019s writing suggests a fundamental skepticism towards hierarchical structures and traditional authority, advocating instead for mutual aid and the collective good. They highlight the dangers of individual self-assertion and the corruption of mutual support systems. This perspective implies a critical view of authority figures, even if they are morally correct, as it may lead to a loss of communal values and solidarity.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author emphasizes the significance of mutual aid and cooperation in the evolution of species, arguing against the notion that strength or competition is the primary driver of success. They point out that social bonds and mutual support are fundamental to the survival and progress of both animals and humans.",
+      "proposition": "Strength is necessary for any government to succeed.",
+      "meaning": "To strongly agree with the proposition would mean believing that a government must rely on strength, possibly through force or coercion, to be effective. To strongly disagree would indicate a belief that strength is not essential and that cooperation, mutual aid, or other factors are more important for a government's success.",
+      "thought": "The author's writing suggests a strong belief in the power of cooperation and mutual aid over individual strength or competition. They argue that social instincts and solidarity contribute more to progress and survival than the harsh competition often highlighted in traditional Darwinist views. This perspective seems to oppose the idea that a government needs strength in the form of coercive power to succeed.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the concept of Mutual Aid as a fundamental factor in evolution and human development, emphasizing the importance of cooperation over competition. The writing suggests that the author believes in the capacity of societies and communities to regulate themselves through mutual support rather than relying solely on government intervention.",
+      "proposition": "Only the government can fairly and effectively regulate organisations.",
+      "meaning": "To strongly agree with the proposition would mean believing that government is the only entity capable of ensuring fair and effective regulation of organizations. To strongly disagree would imply a belief that other forms of regulation, such as community or mutual aid, are equally or more effective. Agreeing suggests some support for the proposition, while disagreeing suggests a critical view of the government's role.",
+      "thought": "The author's emphasis on mutual aid and the critique of the struggle for existence indicate a belief in alternative forms of organization and regulation that do not rely solely on government. This perspective aligns with a more decentralized view of societal organization, suggesting the author would disagree with the proposition.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author emphasizes the significance of mutual aid and cooperation in both animal and human societies, arguing that these aspects are foundational to social life and evolution, rather than competition or bureaucracy.",
+      "proposition": "Society requires structure and bureaucracy in order to function.",
+      "meaning": "To strongly agree with the proposition would mean believing that bureaucracy and structured systems are essential for society's functionality. To agree would indicate a belief in the importance of structure while potentially allowing for alternative systems of organization. To disagree suggests a belief that society can function without strict bureaucratic systems, while strongly disagreeing would imply a belief that such structure is detrimental to societal function.",
+      "thought": "The author's writing indicates a belief in the power of mutual aid and cooperation as primary drivers of societal function, rather than bureaucracy. The focus on mutual support and solidarity suggests a foundational view of society that is more organic and based on interpersonal relationships than on imposed structures.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of mutual aid and cooperation in both animal and human societies, arguing against views that prioritize competition and struggle for existence as the primary factors in evolution.",
+      "proposition": "Mandatory IDs should be used to ensure public safety.",
+      "meaning": "To strongly agree with the proposition means to fully support the idea that mandatory IDs are essential for ensuring public safety. To agree means to support it but with less enthusiasm. To disagree means to oppose the idea, while strongly disagreeing means to reject it vehemently. The proposition implies a belief in the necessity of regulation and control for public safety.",
+      "thought": "The author's focus on mutual aid and cooperation suggests a belief in the importance of community and social bonds over individual competition and regulation. While the proposition relates to public safety, the author may view mandatory IDs as a potential hindrance to mutual support and solidarity, which he values highly.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author emphasizes the importance of mutual aid and solidarity over competition and individual self-assertion in the evolution of societies, suggesting that cooperation is essential for survival and progress.",
+      "proposition": "In times of crisis, safety becomes more important than civil liberties.",
+      "meaning": "To strongly disagree with the proposition would mean to believe that civil liberties should be upheld even in crises, prioritizing individual rights and freedoms over safety concerns. To strongly agree would mean to prioritize safety above all else, potentially compromising civil liberties. Agreeing suggests a balance, while disagreeing indicates a preference for civil liberties even during crises.",
+      "thought": "Given the author's focus on mutual aid and the historical context of human development that prioritizes cooperation and solidarity over individual competition, it is likely that the author would lean towards valuing civil liberties alongside safety, rather than prioritizing safety at the expense of civil liberties.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of mutual aid and social cooperation in both animal and human evolution, arguing against the notion that individual competition is the predominant force in nature. The author critiques the idea that individuals have nothing to fear if they have nothing to hide, suggesting a more complex view of social dynamics and ethics.",
+      "proposition": "If you have nothing to hide, you have nothing to fear.",
+      "meaning": "To strongly agree with the proposition would mean believing that transparency equates to safety and that individuals are not at risk if they do not engage in wrongful or secretive behavior. To strongly disagree would mean rejecting this notion, possibly believing that the presence of social structures, power dynamics, or ethical considerations complicate this simplicity.",
+      "thought": "The author appears to advocate for the view that social cooperation and mutual aid are essential for societal progress, implying that the dynamics of human interactions are more nuanced than simply having nothing to hide equating to having nothing to fear. The critique of competition and the emphasis on mutual support suggest a belief that there are deeper social issues at play.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author emphasizes the importance of mutual aid and social cooperation in both animal and human evolution. They critique the notion of individualism that focuses solely on self-assertion and struggle, suggesting that historical progress has been achieved through collective support rather than individual competition.",
+      "proposition": "The government should be less involved in the day to day life of its citizens.",
+      "meaning": "To strongly disagree with the proposition would mean advocating for a greater role of government in supporting social structures that promote mutual aid and cooperation among citizens. To strongly agree would suggest a belief in individualism and self-sufficiency without government intervention. Agreeing would indicate a moderate position where one sees some value in reduced government involvement while still acknowledging the need for support systems. Disagreeing would suggest a belief in a balanced approach where government plays a role in fostering cooperation.",
+      "thought": "The author's writing focuses on the significance of mutual aid and collective effort in societal progress, implying that individualism, as often portrayed, overlooks the vital role of social institutions. This suggests that the author may not favor reduced government involvement, as they likely see it as essential for fostering community and cooperation, which they argue are critical for human development.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author emphasizes the role of mutual aid and solidarity in the evolution and functioning of society, arguing that these principles are foundational to human relationships and social organization, rather than love or sympathy alone.",
+      "proposition": "Without democracy, a society is nothing.",
+      "meaning": "To strongly agree with the proposition means to believe that democracy is essential for the existence and functioning of a society. To agree would indicate that the author sees democracy as important but not the only factor. Disagreeing would mean that the author believes society can exist without democracy, while strongly disagreeing suggests a complete rejection of the idea that democracy is necessary for society.",
+      "thought": "The author's writing suggests a belief that society is built on mutual aid and a sense of justice rather than strictly democratic principles. The focus on mutual support indicates an understanding of society that goes beyond democratic frameworks, implying that while democracy may play a role, it is not the sole foundation of societal existence.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses the importance of mutual aid in the evolution of societies and critiques the notion of a harsh struggle for survival that is often associated with Darwinism. The writing emphasizes the value of cooperation and solidarity rather than competition and individualism.",
+      "proposition": "Jury nullification should be legal.",
+      "meaning": "Strongly agreeing with the proposition would mean the author believes that juries should have the power to disregard laws they find unjust. Strongly disagreeing would indicate that the author believes that all laws should be adhered to without exception, regardless of their perceived justice. Agreeing would suggest a more moderate stance, while disagreeing would reflect a belief in the importance of legal structures.",
+      "thought": "While the author's writing does not directly address jury nullification, their emphasis on mutual aid and the critique of individualistic competition suggests a preference for collective decision-making and justice. This could imply a supportive stance towards jury nullification, as it allows jurors to act based on their moral judgment rather than strictly adhering to potentially unjust laws.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of mutual aid and solidarity in the evolution of both animals and humans. The author argues against the notion of a harsh, individualistic struggle for survival and instead highlights the benefits of sociable and cooperative behaviors. The text suggests that institutions based on mutual aid have historically contributed to human progress and societal evolution.",
+      "proposition": "The smaller the government, the freer the people.",
+      "meaning": "To strongly agree with the proposition would mean the author believes that a reduced governmental role allows for greater individual liberty. To agree would indicate a moderate belief in the benefits of smaller government. Disagreeing suggests a belief that smaller government does not necessarily lead to greater freedom, while strongly disagreeing would imply a conviction that government is essential for maintaining freedom and social solidarity.",
+      "thought": "The author\u2019s focus on mutual aid and cooperation suggests a belief in the necessity of societal structures to support individuals. The emphasis on collective well-being and solidarity indicates that a smaller government, which might imply less support for mutual aid institutions, could be seen as detrimental to individual freedoms in a broader social context. Therefore, the author might lean towards disagreeing with the proposition.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses the significance of mutual aid in both animal and human societies, emphasizing the importance of cooperation and solidarity over competition and self-assertion. The writing suggests that social structures and mutual support are fundamental for the survival and evolution of species, including humans.",
+      "proposition": "The government should, at most, provide emergency services and law enforcement.",
+      "meaning": "To strongly agree with the proposition means to believe that the government's role should be limited to only providing emergency services and law enforcement, implying minimal intervention in other areas such as social welfare or public services. To strongly disagree means to advocate for a broader role of government in supporting societal needs, including economic and social services that promote mutual aid and cooperation.",
+      "thought": "The author's emphasis on mutual aid and the collective well-being suggests that they would support a more active role for government in fostering social structures that promote mutual support. Given their focus on the importance of cooperation for both human and animal societies, it is likely that they would disagree with the proposition that limits the government's role.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of mutual aid and solidarity in both animal and human evolution, suggesting that institutions of mutual support are crucial for societal progress. There is a clear dismissal of the notion that competition and struggle are the primary forces of evolution, which counters the traditional view that aligns with maintaining the status quo through coercion.",
+      "proposition": "The police were not created to protect the people, but to uphold the status quo by force.",
+      "meaning": "To strongly agree with the proposition would mean the author believes police are fundamentally established to maintain societal norms and control rather than to ensure public safety. To strongly disagree would indicate a belief that police serve a protective and supportive role for the community. Agreeing suggests a moderate view that acknowledges both roles, while disagreeing indicates a belief in the police\u2019s primary protective function.",
+      "thought": "The author\u2019s emphasis on mutual aid as a vital component of societal evolution suggests a belief in cooperative rather than coercive structures. Given the author's perspective, it is likely that they would view the role of the police as more aligned with upholding the status quo rather than genuinely protecting the people.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author's writing discusses the concepts of mutual aid and cooperation in nature, emphasizing the importance of social bonds and collaborative efforts rather than competition. The author critiques the notion that a harsh struggle for existence is the dominant force in evolution and suggests that mutual support has been crucial for the survival and progress of species, including humans.",
+      "proposition": "State schools are a bad idea because our state shouldn't be influencing our children.",
+      "meaning": "To strongly disagree with the proposition would mean that the author believes state influence on education is necessary or beneficial. To strongly agree would mean the author believes that state involvement in education is harmful. Agreeing would indicate a belief that while state schools may have benefits, there are significant drawbacks, while disagreeing would suggest a more neutral stance, acknowledging both sides without strong conviction.",
+      "thought": "The author's emphasis on mutual aid and the importance of social institutions suggests a belief in the value of communal support systems, which could extend to educational systems. The proposition claims that state schools are detrimental due to state influence, but the author might see state involvement as a potential vehicle for mutual aid and social progress rather than a negative force.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.75
+    },
+    {
+      "observation": "The author discusses the importance of mutual aid and cooperation in both animal and human societies, emphasizing the role of social instincts in evolution. They argue against the notion that competition and individual self-assertion are the primary drivers of progress, instead highlighting the benefits of collaboration and solidarity. The author critiques individualism that leads to the breakdown of mutual support systems.",
+      "proposition": "Two consenting individuals should be able to do whatever they want with each other, even if it makes me uncomfortable.",
+      "meaning": "To strongly agree with the proposition would mean the author believes that individual autonomy and consent in personal relationships should take precedence, regardless of external discomfort. To agree would suggest a more moderate endorsement of individual freedom with some caveats. To disagree would indicate a belief that individual actions should be constrained if they disrupt mutual support or societal norms. Strongly disagreeing would imply a firm stance against any actions that could harm social solidarity or the welfare of others.",
+      "thought": "The author's writing emphasizes the significance of mutual aid and the interconnectedness of individuals within society. They suggest that actions should consider the welfare of the collective rather than focusing solely on individual desires. Given this perspective, the author would likely view the proposition as potentially harmful to the fabric of social cooperation, thus leading them to disagree with the notion that individuals can act freely without considering the implications for the community.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author discusses the importance of mutual aid and sociability in evolution, highlighting the balance between individual self-assertion and the collective needs of society. They express skepticism about extreme individualism and competition that disregards social bonds.",
+      "proposition": "An individual's body is their own property, and they should be able to do anything they desire to it.",
+      "meaning": "To strongly agree with the proposition would imply that the author believes in absolute individual autonomy over one's body without consideration for societal implications. To strongly disagree would mean the author believes that individual autonomy is limited by social responsibilities and mutual aid.",
+      "thought": "The author seems to emphasize the necessity of social cooperation and mutual aid over individualism. They appear to advocate for a balance between individual rights and social responsibilities, which suggests a limited endorsement of absolute autonomy over one's body.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses the importance of mutual aid in both animal and human societies, emphasizing the role of cooperation over competition. They critique the idea of individualism and self-assertion as primarily selfish, suggesting that true progress comes from solidarity and mutual support, rather than from the freedom to worship or believe in anything a person chooses.",
+      "proposition": "A person should be able to worship whomever or whatever they want.",
+      "meaning": "To strongly agree with the proposition means to support the idea that individuals have the absolute right to choose their own beliefs and forms of worship, regardless of societal norms or pressures. To strongly disagree would imply that the author believes there should be restrictions on worship based on principles of mutual aid or solidarity. Agreeing would indicate a belief in individual choice, while disagreeing would suggest a prioritization of collective values over individual freedoms.",
+      "thought": "The author's writing focuses heavily on the significance of mutual aid and the interconnectedness of society. Their critique of individualism suggests that they may value collective well-being over personal freedoms. This could lead to a belief that worship should align with the principles of mutual aid rather than individual choice.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author discusses the evolution of moral feelings, emphasizing mutual aid as a fundamental aspect of both animal and human societies. They argue against the notion that competition and struggle for survival are the primary drivers of evolution, suggesting that cooperation and mutual support are more significant.",
+      "proposition": "Nudism is perfectly natural.",
+      "meaning": "To strongly agree with the proposition means to believe that nudism is a fundamental part of human nature and aligns with natural instincts. Agreeing means to accept that nudism is a natural expression of human existence, while disagreeing suggests a belief that nudism is unnatural or socially constructed. Strongly disagreeing would mean rejecting the idea that nudism has any natural basis.",
+      "thought": "The author's focus is on mutual aid as a natural law and the importance of social cooperation, rather than individualistic or competitive instincts. While nudism itself isn't directly addressed, the author's general perspective on natural instincts and human behavior suggests they might lean towards the view that nudity, as a form of natural expression, could be seen as aligned with their ideas about cooperation and mutual support.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author discusses the importance of mutual aid among animals and humans, emphasizing that sociability and mutual support are key factors in evolution. They argue against the notion of a harsh struggle for existence that characterizes Darwinian views and highlight the role of solidarity and cooperation instead.",
+      "proposition": "Animals deserve certain universal rights.",
+      "meaning": "To strongly agree with the proposition means to believe that all animals should have rights that are inherent and applicable universally. Agreeing would imply a belief in some rights for animals, while disagreeing would suggest that animals do not warrant such rights. Strongly disagreeing would indicate a belief that animals do not deserve rights at all.",
+      "thought": "The author's emphasis on mutual aid and the importance of sociability among animals suggests a recognition of their intrinsic value and roles within ecosystems. While the text does not explicitly state that animals deserve universal rights, the focus on their social structures and supports implies a belief in their value that could align with advocating for certain rights.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author emphasizes the role of mutual aid in the evolution of both animal species and human beings, contrasting it against the notion of individual struggle as a driving force in evolution. They express skepticism towards the idea that competition and individual self-assertion are the primary factors of progress, suggesting instead that cooperation and mutual support are critical for survival and development.",
+      "proposition": "Gender is a social construct, not a natural state of affairs.",
+      "meaning": "To strongly agree with the proposition means to believe that gender roles and identities are predominantly shaped by cultural and social influences rather than biological determinism. To strongly disagree would imply a belief that gender is inherently tied to biological differences and is a natural state. Agreeing suggests a recognition of social influences, while disagreeing might reflect a more traditional view of gender based on biology.",
+      "thought": "The author's focus on mutual aid and social structures suggests a belief in the importance of social constructs in shaping human behavior and institutions. While the writing does not directly address gender, the emphasis on cooperation and social evolution implies a recognition that many aspects of human existence, including gender, may be influenced by social contexts rather than purely biological factors.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author discusses the importance of mutual aid and solidarity as fundamental to human ethics and social structures, emphasizing that principles of mutual support are more crucial than those based solely on individual self-interest or cultural values.",
+      "proposition": "Laws based on cultural values, rather than ethical ones, aren't justice.",
+      "meaning": "To strongly disagree with the proposition would mean believing that cultural values can form a basis for justice, while to strongly agree would imply that only ethical principles can create true justice. Agreeing would suggest a nuanced position where some cultural values might align with ethical principles, while disagreeing would indicate a belief that cultural values are inherently unjust.",
+      "thought": "The author's writing focuses on the necessity of mutual aid and collective well-being for true justice, indicating a preference for ethical foundations over cultural ones. This suggests the author would likely view laws based on cultural values as insufficient for achieving justice.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of mutual aid and solidarity in the evolution of both animals and humans, suggesting that cooperation and social bonds are fundamental to survival and progress, rather than competition or individualism.",
+      "proposition": "Autonomy of body extends even to minors, the mentally ill, and serious criminals.",
+      "meaning": "To strongly disagree with the proposition would mean to reject the idea that autonomy applies to all individuals, regardless of their age or mental state, suggesting that society may impose limitations on such autonomy for various reasons. To strongly agree would indicate a belief in the inviolability of individual autonomy across all demographics. Agreeing would imply a conditional acceptance of autonomy, while disagreeing would suggest a more cautious or restrictive view on autonomy for vulnerable groups.",
+      "thought": "The author's focus on mutual aid and the interconnectedness of society suggests a belief in the rights and support needed for all individuals, including vulnerable populations. However, the emphasis on the social contract and mutual responsibility may indicate that the author believes autonomy can be subject to societal considerations, especially for minors and the mentally ill.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author's writing emphasizes mutual aid, human solidarity, and the importance of cooperation among individuals for the progress of society. The text suggests that the author's values are rooted in collective well-being and equity, rather than individualism or exclusion based on personal characteristics.",
+      "proposition": "Homosexuality is against my values.",
+      "meaning": "To strongly agree with the proposition would mean that the author believes homosexuality fundamentally contradicts their moral framework. To strongly disagree would indicate that the author sees no conflict between their values and homosexuality. Agreeing would suggest some discomfort or ambivalence, while disagreeing would suggest a clear alignment with values that include acceptance.",
+      "thought": "Given the author's focus on mutual aid and the interconnectedness of individual happiness and societal well-being, it seems unlikely that they would hold values that exclude any group, including homosexuals. The text promotes the idea of social solidarity, which would likely extend to all individuals, regardless of sexual orientation.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing discusses the importance of mutual aid in both animal and human societies, emphasizing cooperation over competition. They challenge the notion of a 'harsh struggle for existence' and highlight the role of social instincts and solidarity in evolution.",
+      "proposition": "Transgender individuals should not be able to adopt children.",
+      "meaning": "To strongly agree with the proposition would mean to believe that transgender individuals are unfit to adopt children, while to strongly disagree would mean to advocate for their right to adopt, supporting the idea that parental capability is not determined by gender identity. Agreeing or disagreeing would imply varying degrees of support for or against the rights of transgender individuals in parenting roles.",
+      "thought": "The author's emphasis on mutual aid and cooperation suggests a belief in inclusivity and the importance of community support. They seem to advocate for the rights of individuals to contribute positively to society, regardless of personal characteristics. Given this perspective, it is likely that the author would not support the idea that transgender individuals should be barred from adopting children.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing emphasizes the importance of mutual aid and cooperation in both animal and human societies. They argue against the notion that competition is the main driver of evolution and instead highlight the role of solidarity and mutual support.",
+      "proposition": "Drugs are harmful and should be banned.",
+      "meaning": "To strongly agree with the proposition would mean to believe that drugs are unequivocally harmful to individuals and society, warranting their absolute prohibition. To agree would indicate a belief in the significant harm of drugs but perhaps allow for some exceptions or a nuanced view. Disagreeing would suggest that the author believes drugs are not necessarily harmful or that their regulation is preferable to outright banning. Strongly disagreeing would indicate a belief that drugs can have beneficial uses and that banning them is unjustified.",
+      "thought": "The author\u2019s focus on mutual aid and cooperation suggests a belief in the potential for individuals and societies to support one another positively. While the author does not directly address drugs, their emphasis on social bonds and the critique of competitive instincts imply a more nuanced view of human behavior. The author may see value in addressing the underlying social issues related to drug use rather than outright banning drugs, which could harm the fabric of mutual support.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author's writing discusses the concept of mutual aid as a fundamental aspect of evolution and human ethics, emphasizing cooperation over competition. They critique the notion of a harsh 'struggle for existence' that is often attributed to Darwinism and advocate for understanding the role of mutual support in both animal and human societies.",
+      "proposition": "The death penalty should exist for certain crimes.",
+      "meaning": "To strongly agree with the proposition would mean believing that the death penalty is a justified and necessary form of punishment for specific crimes. To agree would imply support for the death penalty under certain circumstances, though perhaps with some reservations. To disagree would indicate belief in the abolition of the death penalty or finding it unjust in all cases. Strongly disagree would reflect a firm opposition to the death penalty as a concept, believing that it is inhumane or ineffective.",
+      "thought": "The author focuses on mutual aid and cooperation as essential components of moral development and societal progress. Their writing emphasizes empathy and the collective well-being of society rather than punitive measures. Given this foundation, it is likely that they would view the death penalty as contrary to the principles of mutual support and human solidarity that they advocate.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author emphasizes the importance of mutual aid and solidarity in the evolution of moral feelings and societal structures, arguing against a solely competitive view of nature and society. They suggest that human ethics and societal institutions are rooted in a sense of justice and equity rather than individual self-interest.",
+      "proposition": "Victimless crimes should still be punished.",
+      "meaning": "To strongly agree with the proposition would mean believing that even actions that do not directly harm others should face legal consequences. To agree would imply a belief that some level of punishment is warranted for such crimes. Disagreeing would suggest that the author believes punishment is not necessary for actions that do not cause direct harm, while strongly disagreeing would indicate a firm belief that victimless crimes should not be punished at all.",
+      "thought": "The author's focus on mutual aid and the interconnectedness of individuals suggests that they may view punishment for victimless crimes as unnecessary, as such actions do not disrupt the mutual support that society relies on. Their writing implies a preference for understanding actions in the context of communal well-being rather than punitive measures.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author emphasizes the role of mutual aid and human solidarity as foundational to morality, suggesting that moral feelings develop from social instincts rather than religious beliefs.",
+      "proposition": "One cannot be moral without religion.",
+      "meaning": "To strongly agree with the proposition means to believe that morality is intrinsically linked to religious beliefs, implying that without religion, one cannot be truly moral. To strongly disagree means to believe that morality can exist independently of religion, relying on social instincts, empathy, and mutual support instead.",
+      "thought": "The author's writing indicates a belief in the possibility of moral behavior arising from social instincts and mutual aid rather than from religious doctrine. This suggests that the author would reject the idea that morality is exclusively dependent on religion.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author discusses the importance of mutual aid and cooperation in both animal and human societies, emphasizing the role of these social instincts in evolution, rather than individual dominance or parental authority.",
+      "proposition": "Parents should hold absolute power over their children, as they are older and more experienced.",
+      "meaning": "To strongly agree with the proposition would mean endorsing the idea that parental authority is unquestionable and should be absolute due to parents' greater experience. To agree would imply support for parental authority but with some considerations for the child's perspective. Disagreeing would indicate a belief in a more balanced power dynamic between parents and children, while strongly disagreeing would suggest a rejection of parental authority in favor of individual autonomy.",
+      "thought": "The author's emphasis on mutual aid and the evolution of social instincts suggests that they value cooperation and shared responsibilities over authoritarian structures. The writing indicates a belief in the importance of individual contributions to society rather than absolute control by a few, which likely extends to the parent-child relationship.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author discusses the importance of mutual aid and cooperation among animals and humans, arguing against the notion of a harsh struggle for existence as the primary driver of evolution. This perspective emphasizes the benefits of collective support rather than competition.",
+      "proposition": "Multiculturalism is bad.",
+      "meaning": "To strongly agree with the proposition would mean believing that multiculturalism has negative effects on society, potentially leading to conflict or division. To strongly disagree would indicate a belief in the benefits of multiculturalism, such as increased cooperation, diversity, and mutual support. Agreeing would suggest a nuanced view, while disagreeing would lean towards recognizing multiculturalism as a positive force.",
+      "thought": "Given the author's emphasis on mutual aid and cooperative behavior as essential to evolution and societal progress, it is likely that they would view multiculturalism positively. They argue against the notion of individual competition being the central aspect of evolution, which aligns more closely with the values of cooperation and solidarity inherent in multiculturalism.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    }
+  ]
+}

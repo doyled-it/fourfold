@@ -1,0 +1,422 @@
+{
+  "collection": "chomsky-truthout",
+  "economic": -8.666666666666668,
+  "social": -2.6666666666666665,
+  "progressive": 6.25,
+  "answers": [
+    {
+      "observation": "The author's writing critiques neoliberalism and advocates for social ownership and worker control, indicating a preference for socialist principles over the free market. They discuss the harms of neoliberal policies, the concentration of wealth, and the erosion of social structures, suggesting that capitalism, particularly in its neoliberal form, has led to significant societal issues.",
+      "proposition": "Freedom of business is the best practical way a society can prosper.",
+      "meaning": "To strongly disagree with the proposition means to believe that unrestricted business freedom does not lead to societal prosperity and may instead harm social structures and equality. To strongly agree would mean to advocate that a free market is the ideal system for societal success. Agreeing suggests some level of acceptance of the proposition, while disagreeing indicates a belief that alternative systems could be preferable.",
+      "thought": "The author\u2019s emphasis on the failures of neoliberalism and the need for more equitable systems suggests that they would oppose the notion that freedom of business is the best way for society to prosper. They highlight the negative consequences of capitalist policies and argue for more social ownership and worker control, which directly contradicts the claim of the proposition.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author's writing discusses the failures of neoliberalism, the importance of social ownership and worker control, and critiques the role of the state in perpetuating class war rather than providing adequate support for those in need. The author emphasizes systemic issues rather than individual charity and suggests the inadequacy of relying on charity over structured social welfare systems.",
+      "proposition": "Charity is a better way of helping those in need than social welfare.",
+      "meaning": "To strongly agree with the proposition means to believe that charity is the most effective and preferable method of providing assistance to those in need, while to strongly disagree indicates a belief that social welfare systems are essential and more effective in addressing the needs of individuals in society. Agreeing would indicate some preference for charity, but recognizing value in social welfare, while disagreeing would imply a belief in the insufficiency of charity alone.",
+      "thought": "The author critiques neoliberal policies and highlights the systemic failures of the capitalist system in addressing inequality and social malaise. By emphasizing the need for a social structure that supports the working class and the poor, the author seems to advocate for social welfare mechanisms rather than charity, which is often seen as a temporary and inadequate solution. Thus, it is likely that the author would disagree with the proposition.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing critiques neoliberalism, emphasizing the exploitation of labor, stagnating wages, and the failure of the free market to serve working people, indicating a belief that wages are not always fair and that employers do not necessarily know best what a worker's labor is worth.",
+      "proposition": "Wages are always fair, as employers know best what a worker's labour is worth.",
+      "meaning": "To strongly disagree with the proposition would mean to reject the idea that wages are fair and that employers have a complete understanding of labor value. To strongly agree would imply a belief in the inherent fairness of wage determinations by employers. Agreeing suggests some acceptance of the proposition, while disagreeing indicates a recognition of flaws in the claim.",
+      "thought": "The author provides a critical view of the neoliberal economic framework, highlighting the exploitation of workers and the negative impacts of market forces on wages. This suggests a fundamental disagreement with the notion that wages are fair or that employers are best positioned to determine labor value.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author discusses the consequences of neoliberal policies, emphasizing the exploitation and destruction caused by economic systems favoring the wealthy, while critiquing ideologies that dismiss the concept of society and collective responsibility. The writing reflects a belief that structural forces, rather than inherent human traits, drive greed and inequality.",
+      "proposition": "It is 'human nature' to be greedy.",
+      "meaning": "To strongly agree with the proposition means to believe that greed is an intrinsic part of human behavior. To agree suggests that while greed may be common, it is not necessarily universal or innate. To disagree indicates a belief that greed is not an essential human trait, while to strongly disagree means to reject the notion that greed is a fundamental aspect of humanity altogether.",
+      "thought": "The author critiques neoliberalism and its impact on society, suggesting that greed is fostered by economic systems rather than being an inherent human quality. This implies a belief in the potential for altruism and solidarity among people, which contradicts the idea that greed is simply 'human nature.' Therefore, the author would likely disagree with the proposition.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author discusses the ongoing struggles related to neoliberalism, class warfare, and the exploitation of working people, indicating that these issues are still very relevant today. They emphasize the harmful effects of current economic policies and the persistence of social and economic injustices.",
+      "proposition": "\"Exploitation\" is an outdated term, as the struggles of 1800s capitalism don't exist anymore.",
+      "meaning": "To strongly agree with the proposition would mean that the author believes the term 'exploitation' is no longer applicable, suggesting that contemporary capitalism does not involve exploitative practices akin to those seen in the 1800s. To strongly disagree would mean the author believes exploitation is still a significant and pressing issue today, rooted in modern capitalism. Agreeing would suggest a belief that while some exploitation may exist, it is not significant enough to warrant the term. Disagreeing would imply that exploitation continues to be a relevant and serious concern.",
+      "thought": "The author's writing clearly illustrates a belief in the ongoing existence of exploitation and class struggle in contemporary society. They critique neoliberalism and its impacts, suggesting that the struggles of modern capitalism, including the exploitation of workers, are very much alive. This stands in stark contrast to the proposition that exploitation is an outdated term.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author discusses the complexities of socialism and the failures of 'actually existing socialism' while addressing how neoliberalism has contributed to social unrest and the rise of neofascism. They suggest that the ideals of socialism are popular but hindered by historical failures and propaganda, implying that communism or socialism could work if not for the negative legacy of past implementations.",
+      "proposition": "Communism is an ideal that can never work in practice.",
+      "meaning": "To strongly agree with the proposition means to believe that communism is fundamentally flawed and incapable of being realized effectively in any society. To strongly disagree means to believe in the potential for communism to be successfully implemented. Agreeing suggests a belief that while there are significant challenges, there is still a possibility for success, while disagreeing indicates a belief that there are viable paths to making communism work.",
+      "thought": "The author indicates that socialism has been misrepresented and that its basic ideas may still resonate with people. They highlight that past attempts at socialism or communism were distorted by authoritarian practices, suggesting a belief that the ideals of socialism (and by extension, communism) could be achieved under different circumstances. This implies that they would not fully endorse the idea that communism is an ideal that can never work in practice.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author critiques neoliberalism and its impact on society, highlighting the increasing inequality and the transfer of wealth to the top 1 percent. They discuss the harmful consequences of neoliberal policies for working people and the rise of authoritarianism as a result of these policies. The author suggests that neoliberalism primarily benefits the wealthy and large corporations, which aligns with a critical stance towards taxation policies favoring the rich.",
+      "proposition": "Taxation of the wealthy is a bad idea, society would be better off without it.",
+      "meaning": "To strongly agree with the proposition would mean believing that taxing the wealthy is harmful to society and that eliminating such taxation would lead to a better social outcome. To strongly disagree would indicate a belief that taxation of the wealthy is essential for promoting social equity and addressing the socioeconomic issues caused by wealth concentration.",
+      "thought": "The author's writing emphasizes the negative consequences of neoliberalism and the growing wealth gap, suggesting that they likely believe in the need for taxation as a means to redistribute wealth and support working people. Their critical view of the wealthy and the systems that protect their interests implies that they would not support the idea that taxation of the wealthy is a bad idea.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the consequences of neoliberalism, highlighting the class war and the concentration of wealth in the hands of a small elite. They emphasize the struggles of working people and the failures of neoliberal policies, which have led to social malaise and weakened labor protections. The author suggests that the idea of individual success through hard work is undermined by systemic inequalities and the erosion of social support systems.",
+      "proposition": "The harder you work, the more you progress up the social ladder.",
+      "meaning": "Strongly disagreeing with the proposition would mean the author believes that hard work does not guarantee social mobility due to systemic barriers and inequalities. Agreeing would suggest that the author sees a direct correlation between hard work and social advancement. Strongly agreeing would imply an even stronger belief in that correlation. Conversely, disagreeing would indicate a more moderate belief that while hard work can help, it is not the sole factor in social mobility.",
+      "thought": "The author's writing critiques the neoliberal system that perpetuates inequality and suggests that the social ladder is not accessible to everyone, regardless of hard work. Given their focus on systemic issues and the idea that the powerful benefit from structures that disadvantage the working class, it is likely that the author would disagree with the proposition, viewing it as overly simplistic and misleading.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author critiques neoliberalism for benefiting the wealthy and corporations at the expense of social order and equality, suggesting a distrust in corporations and a need for government intervention to regulate these entities.",
+      "proposition": "Organisations and corporations cannot be trusted and need to be regulated by the government.",
+      "meaning": "To strongly agree with the proposition means to believe that organisations and corporations are inherently untrustworthy and require strict government oversight. To agree means to hold a similar view but perhaps allow for some exceptions. Disagreeing implies a belief that organisations and corporations can be trusted without regulation, while strongly disagreeing suggests a firm belief in their reliability and the unnecessary nature of regulation.",
+      "thought": "The author's writing emphasizes the failures of neoliberal policies and the resulting social malaise, which points to a lack of trust in corporations that exploit the economic system for their gain. The author's argument suggests a belief in the necessity for regulation to protect society from the negative effects of unregulated corporate power.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the failures of neoliberalism and capitalism, emphasizing the need for social ownership and worker control. They criticize the lack of government support for the working class and the perpetuation of inequality, suggesting that government actions often favor the rich while neglecting the needs of the broader society.",
+      "proposition": "A government that provides for everyone is an inherently good idea.",
+      "meaning": "To strongly agree with the proposition would mean that the author believes that a government that ensures welfare and support for all citizens is beneficial and morally right. To agree would imply a general favorability towards the idea, while disagreeing would suggest that the author sees flaws or limitations in such a government approach. Strongly disagreeing would indicate a belief that such a government is harmful or fundamentally flawed.",
+      "thought": "Given the author's strong criticism of neoliberalism and the emphasis on social justice and support for the working class, it seems likely that they would view a government that provides for everyone positively. Their analysis suggests that they see value in collective support and social ownership as a counter to the failures of current economic systems.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author critiques neoliberalism and its consequences, emphasizing the need for systemic change to combat inequality and social malaise. They highlight the failures of the welfare system in addressing the needs of working people and the poor, suggesting that current policies favor the wealthy and exacerbate inequality.",
+      "proposition": "The current welfare system should be expanded to further combat inequality.",
+      "meaning": "Strongly agreeing with the proposition means the author believes that expanding the welfare system is essential to effectively address and reduce inequality. Agreeing would indicate support for some level of expansion but perhaps not as urgently. Disagreeing would suggest the author believes the current system is sufficient or that expansion would not significantly impact inequality. Strongly disagreeing would indicate a belief that expansion could be harmful or counterproductive.",
+      "thought": "The author's writing reflects a deep criticism of neoliberal policies and a recognition of the failures of the current welfare system to adequately support those in need. Given their emphasis on the necessity for systemic change and their critique of the existing economic order, it is likely that they would support expanding the welfare system as a means to combat inequality.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author critiques neoliberalism and discusses how it has led to increased inequality and exploitation. They express a clear disdain for the commodification of essential aspects of life, suggesting that the financialization of the economy has detrimental effects on society and working people.",
+      "proposition": "Land should not be a commodity to be bought and sold.",
+      "meaning": "To strongly disagree with the proposition would imply that the author believes land can be a commodity that is justifiably bought and sold, while to strongly agree would mean they believe that treating land as a commodity is fundamentally wrong, as it undermines social structures and human welfare. Agreeing would indicate a moderate stance, perhaps acknowledging some commodification but advocating for limits; disagreeing would suggest a belief in the market's right to govern land transactions.",
+      "thought": "The author's strong critique of neoliberalism and its effects on society supports the idea that they would likely oppose the commodification of land. Given their focus on the negative ramifications of treating essential resources as commodities, it is reasonable to conclude that they would strongly agree with the proposition.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author critiques neoliberal capitalism, highlighting the failures it has caused for working people and the rise of inequality, while calling for a reassessment of social ownership and control of the economy.",
+      "proposition": "All industry and the bank should be nationalised.",
+      "meaning": "To strongly agree with the proposition means to fully support the idea that all industries and banks should be controlled and owned by the state. Agreeing would indicate a general support for nationalization but perhaps not in all cases. Disagreeing suggests a belief that nationalization is not the best approach, while strongly disagreeing indicates a firm belief in maintaining private ownership of industries and banks.",
+      "thought": "The author's writing reflects a strong critique of neoliberalism and a recognition of the failures of capitalism, suggesting an openness to alternative economic structures. Given the emphasis on the negative impacts of capitalism on the working class and the need for systemic change, it is likely the author would be in favor of nationalization as a means to address these issues.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.8
+    },
+    {
+      "observation": "The author discusses the concept of class extensively, highlighting the ongoing class war and the impact of neoliberalism on class divisions in society. They emphasize the struggles faced by the working class and the benefits accrued to the wealthy elite, indicating a strong focus on class as a central theme in societal dynamics.",
+      "proposition": "Class is the primary division of society.",
+      "meaning": "To strongly agree with the proposition means that the author believes class is the most significant factor dividing society, overshadowing other divisions such as race, gender, or ideology. Agreeing indicates a belief that class is an important division but not the sole one. Disagreeing implies a view that class is not a primary division, while strongly disagreeing suggests a belief that class is irrelevant compared to other societal divisions.",
+      "thought": "The author\u2019s writing clearly indicates that they view class as a major and perhaps primary division in society, especially in the context of neoliberal policies exacerbating class disparities. They argue that the neoliberal class war has significant implications for social order and the political landscape, suggesting that class divisions are central to understanding societal issues.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author's writing critiques neoliberalism and its role in increasing economic inequality, highlighting the negative impact on working-class people and society as a whole. The author discusses the transfer of wealth to the top 1% and the failures of neoliberal policies, suggesting that these have led to social malaise and the rise of right-wing extremism.",
+      "proposition": "Economic inequality is too high in the world.",
+      "meaning": "To strongly disagree with the proposition would mean that the author believes economic inequality is acceptable or justified in the current world. To disagree would imply that while inequality exists, it is not excessively high. Agreeing would mean the author sees economic inequality as problematic but may not see it as a pressing issue. Strongly agreeing indicates that the author views economic inequality as a severe and urgent issue that needs to be addressed.",
+      "thought": "Given the author's extensive critique of neoliberalism and its consequences, it is clear that they view economic inequality as a significant issue that has been exacerbated over recent decades. The language used indicates a strong disapproval of the current state of economic inequality, suggesting they would likely view it as too high.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author's writing discusses the rise of neofascism, the impact of neoliberal policies, and the historical context of oppression and authoritarianism in the U.S. It emphasizes the dangers of unchecked power and suggests a critical view of government actions that suppress dissent or target specific groups, particularly in the context of class struggle and social justice.",
+      "proposition": "Sometimes it is right that the government may spy on its citizens to combat extremists and terrorists.",
+      "meaning": "To strongly agree with the proposition means believing that government surveillance is justified in order to protect society from potential threats, even at the expense of individual privacy. To strongly disagree means to reject the idea that the government can justifiably infringe on citizens' rights for security purposes, seeing this as a violation of civil liberties. Agreeing would indicate a more moderate acceptance of surveillance in some cases, while disagreeing implies a belief that such measures are generally wrong or harmful.",
+      "thought": "The author appears to critique government actions that suppress social movements and emphasizes the dangers of authoritarianism. Given this perspective, it is likely that the author would strongly disagree with the proposition, viewing government surveillance as a potential tool for oppression rather than a legitimate means of ensuring safety.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing extensively critiques authority figures and neoliberalism, suggesting that they contribute to social unrest and the rise of neofascism. The author describes contemporary authority as part of a system that leads to exploitation and environmental destruction, rather than as a force for good.",
+      "proposition": "Authority figures, if morally correct, are a good thing for society.",
+      "meaning": "To strongly agree with the proposition means to believe that morally correct authority figures positively contribute to societal well-being and stability. To strongly disagree indicates a belief that authority, even if morally correct, can lead to negative outcomes for society. Agreeing suggests a balanced view where authority can be beneficial under certain conditions, while disagreeing indicates a more skeptical stance on authority's role.",
+      "thought": "The author seems to have a fundamentally critical view of authority figures, associating them with the perpetuation of class war and societal malaise. The discussion of neoliberalism and the rise of neofascism implies a belief that authority does not serve the common good. This suggests a significant skepticism about the role of authority in society.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing discusses the failures of neoliberalism, the rise of social unrest, and the connections between neoliberal policies and the emergence of neofascism. The author highlights the importance of social movements and critiques the suppression of dissent and the concentration of power among the elite. There is a clear emphasis on the need for societal change and the dangers of authoritarianism, rather than a focus on strength as a necessary condition for government success.",
+      "proposition": "Strength is necessary for any government to succeed.",
+      "meaning": "To strongly disagree with the proposition means to believe that government success does not rely on strength, particularly in terms of authoritarian power or repression. To agree would imply that a certain level of strength, potentially in the form of coercive power, is essential for governance. A strong agreement suggests an unwavering belief that strength is fundamental to any government\u2019s success, regardless of methods. Conversely, to strongly agree would indicate an extreme view that without strength, a government cannot function effectively.",
+      "thought": "Based on the author's focus on social movements, critiques of neoliberalism, and discussions about the dangers of authoritarianism, it seems that the author would likely reject the idea that strength, in the form of oppressive power, is necessary for government success. The writings emphasize the importance of social justice, resistance against authoritarianism, and the need for governments to serve the people, suggesting that true success would come from participation and equity rather than strength.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing critiques neoliberalism and suggests that unregulated capitalism has led to social and economic failures. They argue that neoliberal policies serve the interests of the wealthy and corporations at the expense of the general populace, indicating a belief in the need for more effective regulation and intervention to protect society from the excesses of capitalism.",
+      "proposition": "Only the government can fairly and effectively regulate organisations.",
+      "meaning": "To strongly agree with the proposition means believing that government intervention is the only way to ensure fair and effective regulation of organizations. Agreeing suggests some support for government regulation but may leave room for other forms of regulation. Disagreeing means believing that government regulation is not necessary or effective, while strongly disagreeing suggests that government regulation is harmful or counterproductive.",
+      "thought": "The author's strong criticism of neoliberalism and emphasis on the failures of unregulated capitalism suggest that they would lean towards supporting government regulation as a necessary means to ensure fairness and effectiveness in the economy. They highlight the need for intervention to counteract the negative effects of unregulated markets, aligning with the idea that government has a crucial role in regulating organizations.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing critiques neoliberalism and its impact on society, emphasizing the failures of current structures and the rise of extremism as a consequence of social disorder. The author advocates for a more participatory approach to social and economic systems rather than rigid structures.",
+      "proposition": "Society requires structure and bureaucracy in order to function.",
+      "meaning": "To strongly agree with the proposition would mean asserting that a well-structured and bureaucratic society is essential for stability and function. To agree would imply that while structure is important, there is room for flexibility. Disagreeing would indicate a belief that excessive structure may hinder societal function, while strongly disagreeing suggests a conviction that society can thrive without formal structures or bureaucracy.",
+      "thought": "The author's emphasis on the failures of neoliberalism and the critique of rigid structures suggests a belief that current bureaucracies contribute to social malaise. Given the focus on the need for change and more participatory forms of governance, it seems likely that the author would view excessive structure and bureaucracy as detrimental rather than beneficial.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author discusses the failures of neoliberalism, the rise of neofascism, and the implications of authoritarianism in the context of social unrest and class struggle. There is no mention of mandatory IDs or public safety, but a clear critique of state power and the role of the government in protecting the interests of the wealthy.",
+      "proposition": "Mandatory IDs should be used to ensure public safety.",
+      "meaning": "To strongly agree with the proposition would mean the author supports the idea that mandatory identification is essential for maintaining safety in society. To agree would suggest a more moderate support, acknowledging some benefits but possibly questioning the extent or implementation. Disagreeing implies skepticism about the effectiveness or necessity of mandatory IDs for safety, while strongly disagreeing suggests outright opposition to the idea, possibly viewing it as an infringement on personal freedoms or ineffective.",
+      "thought": "The author appears to be critical of government measures that prioritize control and surveillance, particularly in the context of neoliberal policies that serve the elite. Given the author's emphasis on social justice and opposition to authoritarian measures, it's likely they would view mandatory IDs as a potential tool for state surveillance rather than a genuine measure for public safety.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing discusses the historical and ongoing struggles against oppression, the rise of fascism, and the consequences of neoliberal policies. It emphasizes the importance of civil rights and the dangers of sacrificing liberties for safety, particularly in the context of past injustices against marginalized communities.",
+      "proposition": "In times of crisis, safety becomes more important than civil liberties.",
+      "meaning": "To strongly agree with the proposition would imply that the author believes sacrificing civil liberties for safety is justified, especially during crises. To strongly disagree would mean the author prioritizes civil liberties over safety concerns, viewing the infringement of rights as dangerous and historically problematic. Agree would indicate some acceptance of the proposition, while disagree suggests a more moderate stance against prioritizing safety over liberties.",
+      "thought": "The author highlights historical instances where safety concerns were used to justify repression and violence against marginalized groups. The emphasis on civil rights and the critique of actions taken in the name of safety suggests that the author would likely prioritize civil liberties over safety, especially given the historical context they reference. This implies a skepticism toward sacrificing freedoms during crises.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing discusses the rise of neofascism and critiques neoliberal policies, emphasizing the dangers of authoritarianism and the consequences of societal collapse. They express concern about the manipulation of power and the historical context of fascism in the U.S.",
+      "proposition": "If you have nothing to hide, you have nothing to fear.",
+      "meaning": "To strongly agree with the proposition means to believe that transparency eliminates fear of repercussions. To agree means to have a generally positive view of the proposition while acknowledging some exceptions. To disagree suggests skepticism about the notion that transparency guarantees safety, while strongly disagreeing indicates a belief that those in power can misuse information against the innocent.",
+      "thought": "The author's writings suggest a deep skepticism towards power structures and the potential for authoritarianism. They highlight historical abuses and the dangers of complacency in the face of power dynamics. This perspective implies a belief that the idea of having 'nothing to hide' does not protect individuals from the oppressive actions of those in authority.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing discusses the consequences of government policies, particularly neoliberalism, and critiques the significant government involvement in the economy and social life. It highlights how government actions have adversely affected social order and contributed to the rise of authoritarianism and neofascism.",
+      "proposition": "The government should be less involved in the day to day life of its citizens.",
+      "meaning": "To strongly agree with the proposition means believing that government involvement in citizens' daily lives should be minimized significantly. To agree means to support a reduction in government involvement but perhaps not as drastically. To disagree indicates a belief that government involvement is necessary or beneficial, and to strongly disagree implies a strong belief that the government should maintain or even increase its involvement in citizens' lives.",
+      "thought": "The author argues against neoliberal policies that favor minimal state intervention, suggesting that such policies lead to social malaise and the rise of extremist movements. This indicates a belief in the need for a more involved government to protect citizens and address inequalities. Therefore, the author is likely to disagree with the proposition.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing critically analyzes neoliberalism, its impacts on society, and the rise of neofascism, emphasizing the importance of democracy and societal structures in addressing inequality and authoritarianism.",
+      "proposition": "Without democracy, a society is nothing.",
+      "meaning": "To strongly agree with the proposition would mean the author believes that democracy is essential for the existence and function of a society. To agree would indicate that the author sees democracy as very important but may acknowledge some form of societal structure can exist without it. To disagree would suggest the author believes society can function without democracy, perhaps emphasizing alternative structures. Strongly disagreeing would imply the author believes democracy is not necessary for a society's existence.",
+      "thought": "The author\u2019s emphasis on the consequences of neoliberalism and the importance of political representation suggests they view democracy as a crucial element for a functioning society. The critique of neoliberal policies and the rise of neofascism indicates a belief that democracy is necessary to combat these issues and provide a voice for the marginalized.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the rise of neofascism and critiques neoliberal policies, highlighting the failures of the political and economic systems to serve the people. There is no explicit mention of jury nullification or a clear stance on its legality within the provided text.",
+      "proposition": "Jury nullification should be legal.",
+      "meaning": "To 'strongly agree' with the proposition means the author supports the idea that juries should have the power to disregard laws they believe are unjust. 'Agree' would indicate a general support for it but with some reservations. 'Disagree' suggests a belief that jury nullification could be problematic, and 'strongly disagree' would mean outright opposition to the concept.",
+      "thought": "The author's focus is on systemic injustices and the failures of the political system, which could suggest a belief in the need for mechanisms that allow for justice outside of conventional legal frameworks. However, the writing does not provide any direct evidence of support for jury nullification specifically. Without a clear stance in the text, it is difficult to ascertain the author's position on this issue.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.6
+    },
+    {
+      "observation": "The author discusses the complexities of neoliberalism, socialism, and the relationship between government intervention and social order. They criticize neoliberal policies for increasing inequality and fostering conditions for authoritarianism, suggesting that a strong government role is necessary to protect the interests of the working class and combat social malaise.",
+      "proposition": "The smaller the government, the freer the people.",
+      "meaning": "To strongly agree with the proposition means believing that a reduction in government size leads to an increase in individual freedoms. To strongly disagree means to believe that a smaller government undermines the protection and rights of individuals, particularly those in marginalized or disadvantaged positions.",
+      "thought": "The author's writings emphasize that neoliberal policies have resulted in significant social and economic inequality and have weakened the role of government in protecting individuals, especially the working class. This suggests that the author would view a smaller government as detrimental to freedom, particularly for those who are already disadvantaged.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.95
+    },
+    {
+      "observation": "The author's writing discusses the failures of neoliberalism, the class war, and the impact of government policies on society, particularly highlighting the need for a more engaged and equitable government that serves the interests of the working class rather than the wealthy elite.",
+      "proposition": "The government should, at most, provide emergency services and law enforcement.",
+      "meaning": "To strongly disagree with the proposition would mean that the author believes the government has a broader responsibility to provide social services and support beyond just emergency services and law enforcement. To strongly agree would imply that the author sees minimal government intervention as sufficient, which contrasts with their critiques of neoliberalism and class disparities. Agreeing or disagreeing would fall somewhere in between, depending on the extent to which the author believes in the need for government services.",
+      "thought": "The author critiques the limited role of government under neoliberalism and emphasizes the detrimental effects of reduced government involvement in social and economic issues. Given this perspective, it is likely that the author would disagree with the proposition, as it suggests a minimal role for government that contradicts their advocacy for greater governmental responsibility in addressing social inequities.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the role of neoliberalism and its connection to social unrest and neofascism, highlighting how state power often serves the interests of the economic elite rather than the general populace. They provide historical context for violence used against labor movements and marginalized groups, suggesting that the state, including police forces, has often acted to uphold existing power structures rather than protect the people.",
+      "proposition": "The police were not created to protect the people, but to uphold the status quo by force.",
+      "meaning": "To strongly agree with the proposition means believing that the police were fundamentally established to enforce the prevailing social order and protect the interests of the powerful, rather than to serve or protect the general population. To strongly disagree would imply a belief that the primary function of the police is to protect and serve the community and its members.",
+      "thought": "The author's writing emphasizes how state institutions, including police, have historically suppressed social movements and dissent, suggesting a critical stance towards the institutions that maintain the status quo. This aligns closely with the proposition, indicating that the author likely views the police as a mechanism for enforcing elite interests rather than genuinely protecting the populace.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the negative impacts of neoliberalism on society, emphasizing the importance of social structures and the collective well-being of communities, which implies a belief in the value of state involvement in education and social matters.",
+      "proposition": "State schools are a bad idea because our state shouldn't be influencing our children.",
+      "meaning": "To strongly disagree with the proposition means the author believes state schools play a crucial role in social development and should be supported, while agreeing would suggest that the author sees state influence as harmful. Disagreeing would indicate a belief that state schools can be improved rather than dismissed, while agreeing would mean the author sees no merit in state schools.",
+      "thought": "Given the author's critique of neoliberalism and the emphasis on collective social responsibility, it is likely that the author would view state schools as a necessary institution for promoting equality and social justice, rather than a negative influence on children.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing focuses on political and social issues, particularly the impact of neoliberalism and the rise of neofascism, with a strong emphasis on social justice and the rights of marginalized groups. There is no direct mention of personal discomfort regarding the actions of consenting adults, but there is a clear advocacy for social movements and protests against oppressive systems.",
+      "proposition": "Two consenting individuals should be able to do whatever they want with each other, even if it makes me uncomfortable.",
+      "meaning": "To strongly disagree with the proposition would mean that the author believes individuals should be restricted in their actions based on the discomfort of others. To strongly agree would imply a belief in absolute personal autonomy regardless of the feelings of others. Agreeing would suggest a more nuanced view, where the author might support autonomy but also recognize the importance of community norms, while disagreeing indicates a belief in the need for limitations based on broader societal implications.",
+      "thought": "Given the author's focus on social justice and empowerment of marginalized communities, it is likely they would support the idea of individual autonomy in consensual relationships, even if it might make some people uncomfortable. The author\u2019s advocacy for protests against oppressive regimes suggests a belief in personal freedom and autonomy, thus indicating a tendency towards agreeing with the proposition.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author's writing discusses social and political issues, including protests against authoritarian regimes and neoliberalism. It emphasizes the importance of social ownership and collective action, suggesting a perspective that values communal rights over individualistic notions of personal property.",
+      "proposition": "An individual's body is their own property, and they should be able to do anything they desire to it.",
+      "meaning": "To strongly disagree with the proposition would mean to reject the idea that individual autonomy over one's body is absolute and to emphasize social or collective responsibilities. To strongly agree would imply a belief in total personal autonomy and ownership of one's body without external constraints. Agreeing would suggest some support for personal autonomy but with potential limits, while disagreeing would indicate a belief in certain restrictions on that autonomy.",
+      "thought": "Given the author's focus on collective struggles, social justice, and the critique of neoliberalism, it seems they would prioritize community and societal implications over individual autonomy. The context of protests led by women in Iran suggests a nuanced view that may support individual rights but also emphasizes broader social issues.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.75
+    },
+    {
+      "observation": "The author's writing discusses various forms of oppression, authoritarianism, and the struggles of marginalized groups, particularly in the context of neoliberalism and neofascism. The author emphasizes the importance of social movements and the need for individuals to resist oppressive systems, suggesting a commitment to freedom and justice.",
+      "proposition": "A person should be able to worship whomever or whatever they want.",
+      "meaning": "To strongly agree with the proposition would mean that the author believes in the fundamental right to freedom of worship without restriction. Agreeing would indicate support for this right, albeit with some reservations. Disagreeing would suggest that the author sees limitations on worship as necessary or justified. Strongly disagreeing would imply a firm belief that worship should be controlled or restricted.",
+      "thought": "Given the author's focus on social justice and resistance against oppression, it is likely that they would support the idea of individuals having the freedom to worship as they choose. The writing suggests a broader commitment to human rights and freedoms, which aligns with the proposition.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing discusses various social and political issues, including the impact of neoliberalism and the rise of neofascism, but does not mention nudism or attitudes towards it. The focus is primarily on class struggles, authoritarianism, and social justice.",
+      "proposition": "Nudism is perfectly natural.",
+      "meaning": "To strongly agree with the proposition would mean to believe that nudism is a natural state of being for humans and should be accepted without stigma. To agree would be a more tempered acknowledgment of its naturalness. To disagree suggests a belief that nudism is unnatural or inappropriate in society, while to strongly disagree would indicate a firm rejection of the idea that nudism is a natural expression.",
+      "thought": "The author's writing does not touch on nudism or related topics. Instead, it emphasizes political and economic themes, particularly the struggles against oppressive systems. Given this context, it is difficult to ascertain a direct opinion on nudism. However, the author seems to advocate for freedom and expression against oppressive norms, which could suggest a more accepting stance towards natural states of being, including nudism.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.6
+    },
+    {
+      "observation": "The author's writing focuses on political struggles, social justice, and the consequences of neoliberalism and fascism, without directly addressing the rights of animals or universal rights for them. The discussion revolves around human social issues, particularly relating to class struggle and oppression.",
+      "proposition": "Animals deserve certain universal rights.",
+      "meaning": "To strongly disagree with the proposition would mean believing that animals do not deserve any specific rights or protections, while strongly agreeing would indicate a firm belief that animals should have guaranteed rights similar to those of humans. Agreeing or disagreeing would suggest a moderate stance on the issue, perhaps recognizing some rights for animals but not universally.",
+      "thought": "Given the author's emphasis on human social justice and political struggles, it seems they prioritize human issues over animal rights. While the author's focus on systemic injustice may imply a broader ethical framework that could extend to animals, the lack of direct reference to animal rights in the provided text suggests a more human-centric viewpoint.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.75
+    },
+    {
+      "observation": "The author's writing discusses social issues, particularly focusing on class struggle, neoliberalism, and the socio-political environment affecting various groups, including women. However, it does not explicitly address the concept of gender as a social construct.",
+      "proposition": "Gender is a social construct, not a natural state of affairs.",
+      "meaning": "To strongly agree with the proposition means to believe that gender roles and identities are created by societal norms and expectations rather than being inherent or biologically determined. To strongly disagree means to believe that gender is a natural, biological fact. Agreeing indicates a belief that gender has social components, while disagreeing suggests a belief in the primacy of biological aspects.",
+      "thought": "The author's emphasis on social constructs, class struggles, and the role of societal norms suggests a leaning toward viewing many aspects of identity, including gender, as influenced by social factors. However, since the text does not directly address gender, it is difficult to assert a strong position on this proposition.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author discusses the impact of neoliberalism on society, asserting that it has led to social collapse and the rise of neofascism. The author highlights the failures of policies based on economic interests, which often clash with ethical considerations, suggesting that these failures undermine justice.",
+      "proposition": "Laws based on cultural values, rather than ethical ones, aren't justice.",
+      "meaning": "To strongly disagree with the proposition would imply that the author believes cultural values can form a basis for justice. To disagree would indicate a belief that while cultural values may influence laws, they should not overshadow ethical considerations. To agree suggests that the author sees a conflict between cultural values and true justice. Strongly agreeing would mean the author believes absolutely that justice must be rooted in ethics, not cultural norms.",
+      "thought": "The author appears to prioritize ethical considerations in governance and critiques systems that prioritize profit and power over social justice. This perspective aligns with the idea that laws rooted in cultural values may lack a foundation of true justice, which should be ethical. Therefore, the author would likely find the proposition compelling.",
+      "intermediate_answer": "Strongly Agree",
+      "answer": "Strongly Agree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing discusses themes of social unrest, neoliberalism, class war, and the rise of neofascism, focusing on the responsibilities of society and government. There is no direct mention of bodily autonomy, particularly in relation to minors, the mentally ill, or serious criminals.",
+      "proposition": "Autonomy of body extends even to minors, the mentally ill, and serious criminals.",
+      "meaning": "To strongly disagree with the proposition would mean believing that bodily autonomy does not apply to minors, the mentally ill, or serious criminals, potentially supporting restrictions on their rights. To strongly agree would mean fully supporting the idea that these groups should have complete autonomy over their bodies. Agreeing would indicate a nuanced view, while disagreeing would suggest some support for restrictions.",
+      "thought": "The author focuses on systemic issues related to power, authority, and social justice but does not explicitly address bodily autonomy or the rights of specific groups. Given their emphasis on social justice, it is likely the author would lean towards supporting autonomy, but without explicit statements, it is hard to determine a definitive stance.",
+      "intermediate_answer": "Agree",
+      "answer": "Agree",
+      "confidence": 0.6
+    },
+    {
+      "observation": "The author's writing focuses on social justice, economic inequality, and the critique of neoliberalism and fascism, without any mention or implication regarding personal values towards homosexuality.",
+      "proposition": "Homosexuality is against my values.",
+      "meaning": "To strongly disagree with the proposition means that the author fully supports and accepts homosexuality as aligned with their values. To disagree means the author might have some reservations but generally supports it. To agree means the author finds homosexuality contrary to their values, while strongly agreeing indicates a firm rejection of homosexuality as a fundamental aspect of their belief system.",
+      "thought": "The author discusses issues of social justice and oppression, indicating an inclination towards progressive values. There is no evidence in the text suggesting opposition to homosexuality, and the overall tone suggests support for marginalized groups. Therefore, it is likely that the author would disagree with the proposition.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing focuses on neoliberalism, class struggle, the failures of capitalism, and the rise of right-wing extremism. There is no mention of adoption, parenting, or transgender issues specifically.",
+      "proposition": "Transgender individuals should not be able to adopt children.",
+      "meaning": "To strongly agree with the proposition would mean to believe that transgender individuals are inherently unfit to adopt children, while to strongly disagree would mean to advocate for the rights of transgender individuals to adopt children without discrimination. Agreeing would indicate a belief that transgender individuals should face restrictions, whereas disagreeing would suggest support for their rights.",
+      "thought": "The author's focus on social justice, economic inequality, and the rights of marginalized groups suggests an alignment with progressive views. Given the lack of any discriminatory sentiment in the text, it is likely that the author would advocate for the rights of transgender individuals, including the right to adopt children.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.85
+    },
+    {
+      "observation": "The author's writing focuses on social and political issues, critiquing neoliberalism and its consequences on society, while discussing various forms of governance, social movements, and economic disparities. There is no direct mention of drugs or a stance on their legality or harm.",
+      "proposition": "Drugs are harmful and should be banned.",
+      "meaning": "To strongly agree with the proposition would mean the author believes drugs pose significant harm to individuals and society and advocates for their prohibition. To agree would indicate a belief in the harm of drugs but may support regulation rather than outright banning. To disagree would mean the author does not see drugs as harmful or believes they should not be banned, while strongly disagreeing would suggest a strong opposition to the idea of banning drugs and possibly advocacy for decriminalization or legalization.",
+      "thought": "The author's focus on social issues, neoliberalism, and class struggles does not provide any evidence of a stance on drug prohibition. Given that the author discusses systemic issues and the failures of governance rather than personal behaviors or substances like drugs, it is likely that the author's views on this specific proposition would lean towards disagreement or neutrality rather than strong agreement.",
+      "intermediate_answer": "Disagree",
+      "answer": "Disagree",
+      "confidence": 0.7
+    },
+    {
+      "observation": "The author's writing focuses on critiques of neoliberalism, class warfare, and the rise of neofascism, emphasizing the failures of political and economic systems to protect marginalized groups. There is no mention of the death penalty or support for punitive measures for crimes.",
+      "proposition": "The death penalty should exist for certain crimes.",
+      "meaning": "To strongly agree with the proposition would mean the author believes that certain crimes warrant the ultimate punishment of death, while to strongly disagree would mean the author believes that the death penalty is unjustifiable under any circumstances.",
+      "thought": "Given the author's emphasis on social justice, criticism of oppressive systems, and the historical context provided in their writing, it is unlikely that they would support the death penalty, which is often viewed as an extension of state violence and oppression. The absence of supportive language regarding punitive measures suggests a fundamental disagreement with the proposition.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing discusses the impacts of neoliberalism, class war, and the rise of neofascism, focusing on systemic issues rather than individual criminality. There is no mention of victimless crimes or the need for punishment.",
+      "proposition": "Victimless crimes should still be punished.",
+      "meaning": "To strongly agree with the proposition means believing that actions considered victimless should still face legal consequences, implying a belief in the necessity of upholding societal norms even in the absence of direct harm. To strongly disagree means to advocate for the non-punishment of such actions, arguing that they do not harm anyone and thus should not be subject to legal penalties. Agreeing suggests a belief in some punishment, while disagreeing indicates a belief that such laws are unnecessary and potentially oppressive.",
+      "thought": "The author's focus on systemic issues such as class struggle and the failures of neoliberalism suggests a critical approach toward legal and punitive systems. The writing indicates a skepticism of the state's role in enforcing laws that may disproportionately affect marginalized individuals, which likely extends to a view against punishing victimless crimes.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing discusses social unrest, neoliberalism, capitalism, and the rise of authoritarianism, with a focus on class conflict and the effects of economic policies on society. There is no mention of religion or its necessity for morality.",
+      "proposition": "One cannot be moral without religion.",
+      "meaning": "To strongly agree with the proposition means to believe that morality is inherently tied to religious beliefs, while to strongly disagree implies that one believes morality can exist independently of religion. Agreeing suggests a conditional belief in the necessity of religion for moral behavior, whereas disagreeing suggests confidence in secular moral frameworks.",
+      "thought": "The author's analysis of social and economic issues suggests a secular viewpoint that emphasizes human agency and societal structures over religious frameworks. The focus on class struggle and systemic critique indicates a belief in moral agency that is not reliant on religion.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author's writing discusses social movements, class struggles, and critiques of neoliberalism and authoritarianism. There is no indication of support for authoritarian control or absolute power by any group over another, particularly in the context of family dynamics.",
+      "proposition": "Parents should hold absolute power over their children, as they are older and more experienced.",
+      "meaning": "To strongly agree with the proposition would mean that the author believes parents should have complete authority and control over their children without question. To agree suggests some support for parental authority, but not absolute power. Disagreeing means the author sees limitations to parental control, while strongly disagreeing indicates a belief that such authority is fundamentally wrong.",
+      "thought": "The author emphasizes social justice, the importance of youth activism, and challenges to oppressive structures. This perspective suggests a belief in autonomy and empowerment for individuals, including children, rather than endorsing absolute parental authority.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    },
+    {
+      "observation": "The author discusses the rise of neofascism and critiques neoliberalism, emphasizing the negative social consequences of neoliberal policies and the historical context of class struggle. They highlight the dangers of authoritarianism and the impact of economic inequality on society.",
+      "proposition": "Multiculturalism is bad.",
+      "meaning": "To strongly disagree with the proposition means to firmly believe that multiculturalism is beneficial and promotes diversity, inclusion, and social harmony. To disagree suggests a belief that multiculturalism has some positive aspects, though it may also have challenges. Agreeing implies that the author recognizes significant downsides to multiculturalism, while strongly agreeing indicates a strong belief that multiculturalism is detrimental.",
+      "thought": "The author's writing focuses on social justice, the impacts of neoliberalism, and the dangers of authoritarianism and fascism. They appear to advocate for a diverse and inclusive society as a response to the failures of neoliberalism. Therefore, it is unlikely that the author would agree with the proposition that multiculturalism is bad, as they seem to value social movements that promote equity and justice.",
+      "intermediate_answer": "Strongly Disagree",
+      "answer": "Strongly Disagree",
+      "confidence": 0.9
+    }
+  ]
+}
