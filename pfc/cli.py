@@ -195,7 +195,15 @@ def classify(
             "-s",
             help="Save the classification results to a figure and JSON.",
         ),
-    ] = True,
+    ] = False,
+    output_path: Annotated[
+        Optional[str],
+        typer.Option(
+            "--output-path",
+            "-o",
+            help="The path to save the classification results to.",
+        ),
+    ] = None,
     algorithm: Annotated[
         Algorithm,
         typer.Option(
@@ -221,8 +229,10 @@ def classify(
     if score_dict["progressive"] is not None:
         print(f"\t- Progressive: {score_dict['progressive']:0.2f}")
 
-    if save_results:
-        with open(f"{collection}-{algorithm.value}.json", "w") as f:
+    if save_results or output_path is not None:
+        if output_path is None:
+            output_path = f"./{collection}-{algorithm.value}.json"
+        with open(f"{output_path}.json", "w") as f:
             json.dump(score_dict, f, indent=2)
 
         plot_results(
@@ -230,7 +240,7 @@ def classify(
             [score_dict["social"]],
             [collection],
             progressive_values=[score_dict["progressive"]],
-            save_path=f"./{algorithm.value}-outputs/{collection}-{algorithm.value}.png",
+            save_path=f"{output_path}.png",
         )
 
 
