@@ -3,12 +3,17 @@ import os
 from pathlib import Path
 from typing import Annotated, Optional
 
+import nltk
 import typer
 from chromadb import Client
 from chromadb.config import Settings
 from dotenv import load_dotenv
 from langchain_chroma import Chroma
-from langchain_community.document_loaders import TextLoader, UnstructuredURLLoader
+from langchain_community.document_loaders import (
+    TextLoader,
+    UnstructuredMarkdownLoader,
+    UnstructuredURLLoader,
+)
 from langchain_community.vectorstores.utils import filter_complex_metadata
 from langchain_openai import OpenAIEmbeddings
 from langchain_unstructured import UnstructuredLoader
@@ -131,24 +136,27 @@ def upload(
         log.info(f"Uploading {file} to {collection}...")
         if (
             file.lower().endswith(".html")
-            or file.lower().endswith(".md")
             or file.lower().endswith(".pdf")
             or file.lower().endswith(".pptx")
             or file.lower().endswith(".docx")
         ):
-            import nltk
-
             nltk.download("punkt_tab")
             nltk.download("averaged_perceptron_tagger_eng")
-            chroma.add_documents(
-                filter_complex_metadata(
-                    UnstructuredLoader(
-                        file=file, post_processors=[clean_extra_whitespace]
-                    ).load_and_split()
-                )
+            docs = filter_complex_metadata(
+                UnstructuredLoader(
+                    file_path=file,
+                    post_processors=[clean_extra_whitespace],
+                ).load_and_split()
             )
+            chroma.add_documents(docs)
         elif file.lower().endswith(".txt"):
             chroma.add_documents(TextLoader(file).load_and_split())
+        elif file.lower().endswith(".md"):
+            chroma.add_documents(
+                UnstructuredMarkdownLoader(
+                    file_path=file, post_processors=[clean_extra_whitespace]
+                ).load_and_split()
+            )
         else:
             message = f"Unsupported file type: {file}"
             log.error(message)

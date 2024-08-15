@@ -63,7 +63,7 @@ def plot_results(
         ax2 = fig.add_axes(
             [1.0, 0.1, 0.05, 0.8]
         )  # Position of the color bar moved to the right
-        cmap = plt.cm.get_cmap("RdYlGn")
+        cmap = plt.get_cmap("RdYlGn")
         norm = plt.Normalize(-10, 10)
         cb = plt.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), cax=ax2)
 

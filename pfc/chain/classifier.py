@@ -1,12 +1,11 @@
 from enum import Enum
 from typing import Any
 
-from langchain.chains.base import Chain
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_core.output_parsers import JsonOutputParser
 from langchain_core.prompts import PromptTemplate
-from langchain_core.runnables import RunnablePassthrough
+from langchain_core.runnables import RunnablePassthrough, RunnableSequence
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
 from pfc.chain.models import PropositionOutput
@@ -33,7 +32,7 @@ class Classifier:
         self.embedding_function = OpenAIEmbeddings(model="text-embedding-3-small")
 
     def classify(
-        self, collection: str, algorithm: Algorithm = Algorithm.compass
+        self, collection: str, algorithm: Algorithm | str = Algorithm.compass
     ) -> dict[str, Any]:
         """Classify a collection with an LLM.
 
@@ -55,6 +54,8 @@ class Classifier:
         elif algorithm == Algorithm.sapply:
             propositions = SAPPLY_PROPOSITIONS
             desc = "Sapply"
+        else:
+            raise NotImplementedError(f"Unknown algorithm: {algorithm}")
 
         for proposition in track(
             propositions, description=f"Evaluating {desc} propositions:"
@@ -67,6 +68,8 @@ class Classifier:
             econ_score, soc_score, prog_score = self._calculate_compass_scores(answers)
         elif algorithm == Algorithm.sapply:
             econ_score, soc_score, prog_score = self._calculate_sapply_scores(answers)
+        else:
+            raise NotImplementedError(f"Unknown algorithm: {algorithm}")
 
         return {
             "collection": collection,
@@ -76,7 +79,7 @@ class Classifier:
             "answers": answers,
         }
 
-    def _load_chain(self, collection: str) -> Chain:
+    def _load_chain(self, collection: str) -> RunnableSequence:
         """Load a chain from the Chroma DB.
 
         Arguments:
