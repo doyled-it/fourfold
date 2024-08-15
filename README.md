@@ -2,6 +2,26 @@
 
 PFC-LLM (Political Filing Clerk using Large Language Models) is a command-line interface (CLI) tool designed to classify documents (HTML, PDF, Markdown, or text) with a political score according to the Left/Right, Libertarian/Authoritarian political compass, based on the Sapply test. This tool leverages Large Language Models (LLMs) to analyze and categorize documents into collections stored in a Chroma DB.
 
+## Table of Contents
+
+- [Features](#features)
+- [Installation](#installation)
+- [Usage](#usage)
+  - [General Usage](#general-usage)
+  - [Upload a Document](#upload-a-document)
+  - [Classify a Collection](#classify-a-collection)
+  - [List Collections](#list-collections)
+  - [Plot Classification Results](#plot-classification-results)
+  - [Remove a Collection](#remove-a-collection)
+- [Project Structure](#project-structure)
+- [Development](#development)
+  - [Running Tests](#running-tests)
+  - [Code Formatting](#code-formatting)
+- [License](#license)
+- [Contributing](#contributing)
+- [Contact](#contact)
+- [Acknowledgments](#acknowledgments)
+
 ## Features
 
 - **Upload Documents**: Upload files or URLs to Chroma DB collections for classification.
@@ -143,11 +163,7 @@ PFC-LLM is licensed under the GNU General Public License v3.0. See the [LICENSE]
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit issues or pull requests to improve the project.
-
-## Contact
-
-For any inquiries, please contact Michael Doyle at michaeldoyle1994@gmail.com.
+Contributions are welcome! Feel free to open a [discussion](https://github.com/doyled-it/pfc-llm/discussions) for new features and an [issue](https://github.com/doyled-it/pfc-llm/issues) for any bugs.
 
 ## Acknowledgments
 
