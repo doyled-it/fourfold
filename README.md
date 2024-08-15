@@ -57,7 +57,7 @@ pfc classify [OPTIONS] COLLECTION
 - Options:
   - `--llm, -l`: The name of the OpenAI LLM to use for classification (default: `gpt-4o-mini`).
   - `--save-results, -s`: Save the classification results to a figure and JSON file (default: `True`).
-  - `--algorithm, -a`: The algorithm to use for classification (`compass`, `sapplyvalues`).
+  - `--algorithm, -a`: The algorithm to use for classification (`compass`, `sapply`).
 
 Example:
 
@@ -133,8 +133,8 @@ poetry run pytest
 This project uses `black` for code formatting and `isort` for sorting imports. To format the code, run:
 
 ```shell
-poetry run black .
-poetry run isort .
+poetry run black --config pyproject.toml .
+poetry run isort --sp pyproject.toml .
 ```
 
 ## License
