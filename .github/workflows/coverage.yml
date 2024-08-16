@@ -19,9 +19,16 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run tests with coverage
+      - name: Install Poetry
         run: |
-          poetry run pytest --cov=pfc
+          python --version
+          curl -sSkL https://install.python-poetry.org | python -
+          export PATH=$PATH:$HOME/.local/bin
+          poetry --version
+          poetry install
+
+      - name: Run tests
+        run: poetry run pytest --cov=pfc
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v3
