@@ -2,7 +2,9 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from langchain_community.document_loaders import UnstructuredMarkdownLoader
 from typer.testing import CliRunner
+from unstructured.cleaners.core import clean_extra_whitespace
 
 from pfc import cli
 from pfc.chain.classifier import Algorithm
@@ -17,23 +19,28 @@ class TestCLI(unittest.TestCase):
         self.assertEqual(result.exit_code, 0)
         self.assertIn("PFC-LLM CLI", result.stdout)
 
-    @mock.patch("pfc.cli.Path.exists", return_value=True)
-    def test_upload_file(self, mock_exists):
+    @mock.patch("pfc.cli.Chroma.add_documents")
+    def test_upload_file(self, mock_add_documents):
         result = self.runner.invoke(
             cli.cli, ["upload", "test_collection", "--file", "README.md"]
         )
         self.assertEqual(result.exit_code, 0)
+        docs = UnstructuredMarkdownLoader(
+            file_path="README.md", post_processors=[clean_extra_whitespace]
+        ).load_and_split()
         self.runner.invoke(cli.cli, ["rm", "test_collection"])
-        mock_exists.assert_called_once_with()
+        mock_add_documents.assert_called_once_with(docs)
 
-    @mock.patch("pfc.cli.Path.exists", return_value=True)
-    def test_upload_url(self, mock_exists):
+    @mock.patch("pfc.cli.Chroma.add_documents")
+    @mock.patch("pfc.cli.UnstructuredURLLoader")
+    def test_upload_url(self, mock_add_documents, mock_url_loader):
         result = self.runner.invoke(
             cli.cli, ["upload", "test_collection", "--url", "https://example.com"]
         )
         self.assertEqual(result.exit_code, 0)
         self.runner.invoke(cli.cli, ["rm", "test_collection"])
-        mock_exists.assert_not_called()
+        mock_add_documents.assert_called()
+        mock_url_loader.assert_called()
 
     @mock.patch("pfc.cli.Path.exists", return_value=False)
     def test_upload_file_not_found(self, mock_exists):
@@ -76,7 +83,8 @@ class TestCLI(unittest.TestCase):
 
     # Mock the nltk download
     @mock.patch("pfc.cli.nltk.download")
-    def test_upload_html_file(self, mock_nltk_download):
+    @mock.patch("pfc.cli.Chroma.add_documents")
+    def test_upload_html_file(self, mock_nltk_download, mock_add_documents):
         path = Path(__file__).parent / "test_files/test.html"
         result = self.runner.invoke(
             cli.cli, ["upload", "test_collection", "--file", f"{path}"]
@@ -84,6 +92,7 @@ class TestCLI(unittest.TestCase):
         print(result)
         self.assertEqual(result.exit_code, 0)
         self.runner.invoke(cli.cli, ["rm", "test_collection"])
+        mock_add_documents.assert_called()
 
     def test_classify(self):
         result = self.runner.invoke(cli.cli, ["classify", "test_collection"])
