@@ -9,6 +9,13 @@ PFC-LLM (Political Filing Clerk using Large Language Models) is a command-line i
     <img src="https://codecov.io/gh/doyled-it/pfc-llm/branch/main/graph/badge.svg" alt="Code Cov Percentage">
 </a>
 
+<br><br>
+
+<p align="center">
+  <img src="assets/readme-photo.png" alt="Readme Photo" height="200px">
+  <img src="assets/example-plot.png" alt="Example Plot" height="200px">
+</p>
+
 ## Table of Contents
 
 - [Features](#features)
