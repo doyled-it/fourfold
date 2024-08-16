@@ -1,8 +1,8 @@
 # 🗂️👨‍💼 PFC LLM
 
 <p align="center">
-  <img src="assets/readme-photo.png" alt="Readme Photo" height="200px">
-  <img src="assets/example-plot.png" alt="Example Plot" height="200px">
+  <img src="assets/readme-photo.png" alt="Readme Photo" height="300px">
+  <img src="assets/example-plot.png" alt="Example Plot" height="300px">
 </p>
 
 PFC-LLM (Political Filing Clerk using Large Language Models) is a command-line interface (CLI) tool designed to classify documents (HTML, PDF, Markdown, or text) with a political score according to the Left/Right, Libertarian/Authoritarian political compass, based on the Sapply test. This tool leverages Large Language Models (LLMs) to analyze and categorize documents into collections stored in a Chroma DB.
@@ -144,9 +144,11 @@ pfc rm my_collection
 ## Project Structure
 
 - `pfc/`: Contains the core modules for the CLI.
-  - `chain/classifier.py`: Implements the classification logic.
-  - `plot.py`: Handles plotting of classification results.
+  - `chain/classifier.py`: Implements the classification logic. Core functionality.
+  - `plot/plot.py`: Handles plotting of classification results.
   - `utils/log.py`: Utility for creating loggers.
+  - `cli.py`: Command-line interface (CLI) implementation. Plotting, classifying, uploading, etc.
+  - `propositions.py`: Propositions for the two political ideology tests.
 - `pyproject.toml`: Configuration for Poetry, including dependencies and project metadata.
 - `README.md`: This file, which provides an overview of the project.
 
@@ -163,7 +165,7 @@ poetry install --with dev
 PFC-LLM uses `pytest` for testing. To run the tests, use:
 
 ```shell
-poetry run pytest
+poetry run pytest --cov pfc pfc
 ```
 
 ### Code Formatting
