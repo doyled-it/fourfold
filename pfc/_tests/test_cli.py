@@ -1,3 +1,4 @@
+import os
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -12,6 +13,7 @@ from pfc.chain.classifier import Algorithm
 
 class TestCLI(unittest.TestCase):
     def setUp(self):
+        os.environ["OPENAI_API_KEY"] = "fake-key"
         self.runner = CliRunner()
 
     def test_version_callback(self):
