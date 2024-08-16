@@ -1,5 +1,10 @@
 # 🗂️👨‍💼 PFC LLM
 
+<p align="center">
+  <img src="assets/readme-photo.png" alt="Readme Photo" height="200px">
+  <img src="assets/example-plot.png" alt="Example Plot" height="200px">
+</p>
+
 PFC-LLM (Political Filing Clerk using Large Language Models) is a command-line interface (CLI) tool designed to classify documents (HTML, PDF, Markdown, or text) with a political score according to the Left/Right, Libertarian/Authoritarian political compass, based on the Sapply test. This tool leverages Large Language Models (LLMs) to analyze and categorize documents into collections stored in a Chroma DB.
 
 <a href="https://github.com/psf/black" target="_blank">
@@ -9,12 +14,7 @@ PFC-LLM (Political Filing Clerk using Large Language Models) is a command-line i
     <img src="https://codecov.io/gh/doyled-it/pfc-llm/branch/main/graph/badge.svg" alt="Code Cov Percentage">
 </a>
 
-<br><br>
-
-<p align="center">
-  <img src="assets/readme-photo.png" alt="Readme Photo" height="200px">
-  <img src="assets/example-plot.png" alt="Example Plot" height="200px">
-</p>
+<br>
 
 ## Table of Contents
 
