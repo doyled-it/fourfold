@@ -28,7 +28,7 @@ jobs:
           poetry install
 
       - name: Run tests
-        run: poetry run pytest --cov pfc pfc
+        run: poetry run pytest --cov-report xml:coverage.xml --cov pfc pfc
 
       - name: Upload results to Codecov
         uses: codecov/codecov-action@v4
