@@ -23,17 +23,18 @@ goes through a one-field `{"text": str}` model.
   `additionalProperties: false`, all fields required). On HTTP 400 or 422 it falls back
   once to `json_object` with the schema in the prompt, and remembers the fallback for
   later calls. Auth, permission, timeout and connection errors become `BackendError`
-  with fixed messages and `from None`, so no SDK exception text or request object
+  with fixed messages (an empty `choices` list is also a `BackendError`) and `from None`, so no SDK exception text or request object
   reaches a traceback.
-- Key lookup: explicit `api_key`, then `FOURFOLD_API_KEY`, then `OPENAI_API_KEY`. The
+- Key lookup: explicit `api_key`, then `FOURFOLD_API_KEY`, then `OPENAI_API_KEY`, but
+  `OPENAI_API_KEY` is read only with no `base_url` or host `api.openai.com`. For any
+  other endpoint (third party or local) only an explicit key, `--api-key-env` or
+  `FOURFOLD_API_KEY` is used, and the error says to pass `--api-key-env`. The
   placeholder `not-needed` is used only when `base_url` is localhost, loopback, private
   or link-local. Added beyond the brief: a real key is refused over plain `http` to a
   non-local host.
-- Note for the lead: `OPENAI_API_KEY` is also forwarded to any custom `--endpoint`
-  (as briefed). A user pointing at a third-party endpoint should use `--api-key-env`.
 - Harness: prompt on stdin, `shell=False`, fresh empty temp dir as cwd (the codex schema
   and output files sit in a sibling dir of the same temp tree, so cwd stays empty), env
-  built from an allowlist (`PATH HOME TERM LANG LC_ALL TMPDIR` plus the harness's own
+  built from an allowlist (`PATH HOME TERM LANG LC_ALL TMPDIR`, proxy and CA variables such as `HTTPS_PROXY` and `SSL_CERT_FILE`, plus the harness's own
   auth variables). Uses `Popen` with `start_new_session` and kills the process group on
   timeout, because `subprocess.run` leaves grandchildren holding the pipes (a fake
   `sleep` script hung the test that way). Non-zero exit gives status plus stderr, redacted and truncated to 500 chars.
@@ -63,7 +64,9 @@ goes through a one-field `{"text": str}` model.
 Red (before any implementation): `ModuleNotFoundError: No module named
 'fourfold.backends.base'`, 3 collection errors (base, factory, openai tests).
 
-Green: `uv run pytest --cov fourfold` gives 83 passed; backends coverage 85 to 100 percent.
+Review fixes (empty choices, mapping schemas, proxy env, key forwarding) went in test-first: 5 new failures, then green.
+
+Green: `uv run pytest --cov fourfold` gives 90 passed; backends coverage 85 to 100 percent.
 `uv run ruff check .` clean, `uv run ruff format --check .` clean.
 
 Tests: `test_backends_base.py` (redact, retry, fences, complete_text),

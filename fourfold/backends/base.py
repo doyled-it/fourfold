@@ -73,7 +73,8 @@ def strict_schema(model: type[BaseModel]) -> dict:
     def walk(node: object) -> None:
         if isinstance(node, dict):
             if node.get("type") == "object" or "properties" in node:
-                node["additionalProperties"] = False
+                if not isinstance(node.get("additionalProperties"), dict):
+                    node["additionalProperties"] = False
                 node["required"] = list(node.get("properties", {}))
             for value in node.values():
                 walk(value)

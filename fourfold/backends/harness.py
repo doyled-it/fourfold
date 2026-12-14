@@ -33,7 +33,27 @@ INSTALL_HINTS = {
     "codex": "Install the Codex CLI (npm install -g @openai/codex) and log in.",
 }
 
-BASE_ENV = ("PATH", "HOME", "TERM", "LANG", "LC_ALL", "TMPDIR")
+# Proxy and CA settings are not secrets and a harness behind a proxy needs them.
+_NETWORK_ENV = (
+    "HTTPS_PROXY",
+    "HTTP_PROXY",
+    "NO_PROXY",
+    "ALL_PROXY",
+    "SSL_CERT_FILE",
+    "SSL_CERT_DIR",
+    "REQUESTS_CA_BUNDLE",
+    "NODE_EXTRA_CA_CERTS",
+)
+BASE_ENV = (
+    "PATH",
+    "HOME",
+    "TERM",
+    "LANG",
+    "LC_ALL",
+    "TMPDIR",
+    *_NETWORK_ENV,
+    *(n.lower() for n in _NETWORK_ENV if n.endswith("PROXY")),
+)
 AUTH_ENV = {
     "claude": (
         "ANTHROPIC_API_KEY",

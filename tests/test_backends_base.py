@@ -3,7 +3,7 @@ from typing import Literal
 import pytest
 from pydantic import BaseModel
 
-from fourfold.backends.base import BackendBase, BackendError, redact
+from fourfold.backends.base import BackendBase, BackendError, redact, strict_schema
 
 
 class Verdict(BaseModel):
@@ -85,3 +85,13 @@ def test_complete_text_uses_one_field_model():
 
 def test_backend_error_is_an_exception():
     assert issubclass(BackendError, Exception)
+
+
+def test_strict_schema_keeps_mapping_value_schema():
+    class WithMap(BaseModel):
+        counts: dict[str, int]
+
+    schema = strict_schema(WithMap)
+    assert schema["properties"]["counts"]["additionalProperties"] == {"type": "integer"}
+    assert schema["additionalProperties"] is False
+    assert schema["required"] == ["counts"]

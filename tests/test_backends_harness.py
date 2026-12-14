@@ -233,3 +233,22 @@ def test_repr_and_name():
 def test_unknown_kind_is_rejected():
     with pytest.raises(BackendError):
         HarnessBackend("gemini")  # type: ignore[arg-type]
+
+
+PROXY_VARS = [
+    "HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY", "ALL_PROXY", "SSL_CERT_FILE",
+    "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE", "NODE_EXTRA_CA_CERTS",
+    "https_proxy", "http_proxy", "no_proxy", "all_proxy",
+]  # fmt: skip
+
+
+def test_proxy_and_ca_variables_are_forwarded(bin_dir, tmp_path, monkeypatch):
+    rec = tmp_path / "rec"
+    for name in PROXY_VARS:
+        monkeypatch.setenv(name, f"value-of-{name}")
+    fake(bin_dir, "claude", CLAUDE_OK.format(rec=rec))
+    HarnessBackend("claude").ask(PROMPT, Verdict)
+    env = Path(f"{rec}.env").read_text().splitlines()
+    for name in PROXY_VARS:
+        assert f"{name}=value-of-{name}" in env
+    assert not any(line.startswith("AWS_SECRET_ACCESS_KEY") for line in env)

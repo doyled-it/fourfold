@@ -68,18 +68,26 @@ class OpenAICompatBackend(BackendBase):
 
     @staticmethod
     def _resolve_key(api_key: str | None, base_url: str | None) -> str:
+        host = _host(base_url) if base_url else ""
+        local = bool(base_url) and is_local_host(host)
+        # OPENAI_API_KEY is only read for OpenAI itself, so it never goes to
+        # a third-party or local server by accident.
+        openai_host = not base_url or host == "api.openai.com"
+        env_vars = KEY_ENV_VARS if openai_host else KEY_ENV_VARS[:1]
         key = api_key or next(
-            (os.environ[v] for v in KEY_ENV_VARS if os.environ.get(v)), None
+            (os.environ[v] for v in env_vars if os.environ.get(v)), None
         )
-        local = bool(base_url) and is_local_host(_host(base_url))
         if key is None:
             if local:
                 return PLACEHOLDER_KEY
-            raise BackendError(
-                "No API key found. Set FOURFOLD_API_KEY or OPENAI_API_KEY "
-                "(or pass --api-key-env to name another variable). A key is "
-                "optional only for a local endpoint such as Ollama."
+            hint = (
+                "Set FOURFOLD_API_KEY or OPENAI_API_KEY."
+                if openai_host
+                else "Set FOURFOLD_API_KEY, or pass --api-key-env NAME to read "
+                "the key from another variable. OPENAI_API_KEY is not sent to "
+                "other endpoints."
             )
+            raise BackendError(f"No API key found. {hint}")
         if base_url and urlsplit(base_url).scheme != "https" and not local:
             raise BackendError(
                 "Refusing to send an API key over cleartext http to a remote "
@@ -102,6 +110,8 @@ class OpenAICompatBackend(BackendBase):
             messages=[{"role": "user", "content": content}],
             response_format=response_format,  # type: ignore[arg-type]
         )
+        if not response.choices:
+            raise BackendError("the API returned no choices.")
         return response.choices[0].message.content or ""
 
     def _raw_json(self, prompt: str, response_model: type[BaseModel]) -> str:

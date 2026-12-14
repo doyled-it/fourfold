@@ -73,7 +73,7 @@ def test_placeholder_key_for_localhost():
 
 
 def test_missing_key_for_remote_endpoint_names_env_vars():
-    with pytest.raises(BackendError, match="OPENAI_API_KEY"):
+    with pytest.raises(BackendError, match="--api-key-env"):
         OpenAICompatBackend("m", base_url="https://api.example.test/v1")
 
 
@@ -103,3 +103,39 @@ def test_repr_shows_only_name_model_and_base_url():
     assert "pw" not in text and "user" not in text
     assert "gpt-x" in text and "api.example.test" in text
     assert "openai-compat" in text
+
+
+def test_openai_key_is_not_sent_to_a_third_party_endpoint(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-oa-secret-123456")
+    with pytest.raises(BackendError, match="--api-key-env"):
+        OpenAICompatBackend("m", base_url="https://api.example.test/v1")
+
+
+def test_openai_key_is_not_sent_to_a_local_server(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-oa-secret-123456")
+    backend = OpenAICompatBackend("m", base_url=LOCAL)
+    assert backend._secrets() == ["not-needed"]
+
+
+def test_fourfold_key_is_used_for_a_third_party_endpoint(monkeypatch):
+    monkeypatch.setenv("FOURFOLD_API_KEY", "sk-ff")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-oa")
+    backend = OpenAICompatBackend("m", base_url="https://api.example.test/v1")
+    assert backend._secrets() == ["sk-ff"]
+
+
+def test_openai_key_is_used_for_api_openai_com(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-oa")
+    for url in (None, "https://api.openai.com/v1"):
+        assert OpenAICompatBackend("m", base_url=url)._secrets() == ["sk-oa"]
+
+
+def test_empty_choices_is_a_backend_error():
+    backend = OpenAICompatBackend("m", base_url=LOCAL)
+
+    class Empty:
+        choices: list = []
+
+    backend._client.chat.completions.create = lambda **kw: Empty()
+    with pytest.raises(BackendError, match="no choices"):
+        backend.ask("q", Verdict)
