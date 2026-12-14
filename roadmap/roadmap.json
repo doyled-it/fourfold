@@ -59,6 +59,12 @@
       "parallel_epics": 2,
       "answered_by": "the owner",
       "answered_on": "2026-12-14"
+    },
+    "merge": {
+      "authority": "standing",
+      "granted_by": "the owner",
+      "granted_on": "2026-12-14",
+      "scope": "Merge PRs on this repo once their roadmap gates pass, including the owner's U approval where an issue requires it."
     }
   },
   "releases": [
@@ -79,17 +85,23 @@
     {
       "id": "identity",
       "name": "Identity",
-      "note": "The project is called fourfold everywhere and looks like itself: no AI artwork, a four-square logo in the plot's colors."
+      "note": "The project is called fourfold everywhere and looks like itself: no AI artwork, a four-square logo in the plot's colors.",
+      "ref": "doyled-it/pfc-llm#3",
+      "url": "https://github.com/doyled-it/pfc-llm/issues/3"
     },
     {
       "id": "core",
       "name": "Modern CLI",
-      "note": "Anyone can score a document with the model or harness they already have, and gets a result they can trust."
+      "note": "Anyone can score a document with the model or harness they already have, and gets a result they can trust.",
+      "ref": "doyled-it/pfc-llm#4",
+      "url": "https://github.com/doyled-it/pfc-llm/issues/4"
     },
     {
       "id": "web",
       "name": "Website",
-      "note": "Anyone can score a document at fourfold.doyled-it.com without installing anything, with their own key or the free mode."
+      "note": "Anyone can score a document at fourfold.doyled-it.com without installing anything, with their own key or the free mode.",
+      "ref": "doyled-it/pfc-llm#5",
+      "url": "https://github.com/doyled-it/pfc-llm/issues/5"
     }
   ],
   "issues": [
@@ -98,7 +110,7 @@
       "title": "Rename to fourfold",
       "detail": "Rename the GitHub repo (pfc-llm to fourfold) and the package and CLI; update README; remove the AI-generated artwork.",
       "epic": "identity",
-      "status": "to_do",
+      "status": "in_review",
       "depends_on": [],
       "release": "v1.0",
       "gates": [
@@ -110,20 +122,24 @@
           "gate": "U",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/pfc-llm#6",
+      "url": "https://github.com/doyled-it/pfc-llm/issues/6"
     },
     {
       "id": "logo",
       "title": "Four-square logo, favicon and palette",
-      "detail": "One palette for plot, logo and web; 2x2 flat-square logo and favicon (SVG plus PNG sizes).",
+      "detail": "One palette for plot, logo and web; 2x2 flat-square logo and favicon (SVG plus PNG sizes). Owner chose the current plot tints (red, blue, green, yellow at 30% over white: #ffb3b3, #b3b3ff, #b3d9b3, #ffffb3) and a 2x2 mark with a small gap and soft corners.",
       "epic": "identity",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [],
       "release": "v1.0",
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-14"
         },
         {
           "gate": "S",
@@ -133,7 +149,9 @@
           "gate": "U",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/pfc-llm#7",
+      "url": "https://github.com/doyled-it/pfc-llm/issues/7"
     },
     {
       "id": "scaffold",
@@ -150,7 +168,9 @@
           "gate": "R",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/pfc-llm#8",
+      "url": "https://github.com/doyled-it/pfc-llm/issues/8"
     },
     {
       "id": "extract",
@@ -167,7 +187,9 @@
           "gate": "R",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/pfc-llm#9",
+      "url": "https://github.com/doyled-it/pfc-llm/issues/9"
     },
     {
       "id": "backends",
@@ -188,7 +210,9 @@
           "gate": "G",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/pfc-llm#10",
+      "url": "https://github.com/doyled-it/pfc-llm/issues/10"
     },
     {
       "id": "scoring",
@@ -215,7 +239,9 @@
           "gate": "G",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/pfc-llm#11",
+      "url": "https://github.com/doyled-it/pfc-llm/issues/11"
     },
     {
       "id": "plot-cli",
@@ -238,7 +264,9 @@
           "gate": "G",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/pfc-llm#12",
+      "url": "https://github.com/doyled-it/pfc-llm/issues/12"
     },
     {
       "id": "cli-release",
@@ -263,14 +291,16 @@
           "gate": "U",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/pfc-llm#13",
+      "url": "https://github.com/doyled-it/pfc-llm/issues/13"
     },
     {
       "id": "cors-spike",
       "title": "Browser provider check",
       "detail": "Test direct browser calls to OpenAI, Anthropic, OpenRouter and Gemini from a real origin; key-prefix detection table.",
       "epic": "web",
-      "status": "to_do",
+      "status": "in_review",
       "depends_on": [],
       "release": "web-1",
       "gates": [
@@ -280,7 +310,9 @@
           "approved_by": "the owner",
           "approved_on": "2026-12-14"
         }
-      ]
+      ],
+      "ref": "doyled-it/pfc-llm#14",
+      "url": "https://github.com/doyled-it/pfc-llm/issues/14"
     },
     {
       "id": "web-single",
@@ -315,7 +347,9 @@
           "gate": "U",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/pfc-llm#15",
+      "url": "https://github.com/doyled-it/pfc-llm/issues/15"
     },
     {
       "id": "free-mode",
@@ -344,7 +378,9 @@
           "gate": "U",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/pfc-llm#16",
+      "url": "https://github.com/doyled-it/pfc-llm/issues/16"
     },
     {
       "id": "web-compare",
@@ -377,7 +413,9 @@
           "gate": "U",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/pfc-llm#17",
+      "url": "https://github.com/doyled-it/pfc-llm/issues/17"
     }
   ],
   "timeline": [
@@ -392,6 +430,20 @@
       "author": "overview level 1 (claude-opus-5-5)",
       "title": "Roadmap version 1 agreed",
       "text": "The owner approved the fourfold design and agreed this roadmap, and chose a dedicated level 1 orchestrator to run it. rename, logo and cors-spike can start; rename needs the owner's OK before the GitHub rename itself."
+    },
+    {
+      "date": "2026-12-14",
+      "author": "fourfold level 1 (claude-opus-5-5)",
+      "title": "Logo design agreed, GitHub authority granted",
+      "text": "The owner picked the current plot tints for one shared palette and a four-square mark with gaps and soft corners, so logo's D gate passed. The owner granted standing merge authority, merging the docs PR, and publishing roadmap issues; the GitHub repo rename waits for the rename PR to merge.",
+      "children": [
+        {
+          "date": "2026-12-14",
+          "author": "fourfold level 1 (claude-opus-5-5)",
+          "title": "rename and cors-spike built",
+          "text": "rename is on feat/rename-fourfold awaiting review (R) and the owner's approval (U). cors-spike found Anthropic (with its browser header), OpenRouter and Gemini callable directly; OpenAI's preflight passes but its error responses lack CORS headers, so relay stays the fallback until a real-key test."
+        }
+      ]
     }
   ],
   "agreed_by": "the owner"
