@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="fourfold">
+  <g stroke="#8f8f8f" stroke-width="3">
+    <rect x="1.5" y="1.5" width="27" height="27" rx="2.5" fill="#ffb3b3"/>
+    <rect x="35.5" y="1.5" width="27" height="27" rx="2.5" fill="#b3b3ff"/>
+    <rect x="1.5" y="35.5" width="27" height="27" rx="2.5" fill="#b3d9b3"/>
+    <rect x="35.5" y="35.5" width="27" height="27" rx="2.5" fill="#ffffb3"/>
+  </g>
+</svg>
