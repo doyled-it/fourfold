@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>fourfold brand preview</title>
+<style>body{margin:0;font:12px system-ui;display:flex}section{flex:1;padding:16px}
+.l{background:#fff;color:#111}.d{background:#161615;color:#eee}
+.r{display:flex;gap:16px;align-items:flex-end;margin:8px 0 16px;flex-wrap:wrap}figure{margin:0}figcaption{margin-top:4px;opacity:.7}</style>
+<body>
+<section class="l"><h3>Light</h3><div id="a"></div></section>
+<section class="d"><h3>Dark</h3><div id="b"></div></section>
+<script>
+const items=[["fourfold-mark.svg",64],["fourfold-mark.svg",32],["favicon.svg",16],["fourfold-16.png",16],["fourfold-32.png",32],["fourfold-48.png",48],["favicon.ico",16],["fourfold-180.png",180],["fourfold-192.png",192],["fourfold-512.png",128,"512 shown at 128"]];
+for(const id of ["a","b"]){let h='<div class="r">';
+for(const [f,s,c] of items)h+=`<figure><img src="${f}" width="${s}" height="${s}" alt=""><figcaption>${c||f+" @"+s}</figcaption></figure>`;
+h+='</div><div class="r"><img src="fourfold-lockup.svg" height="64" alt="fourfold lockup"></div>';
+document.getElementById(id).innerHTML=h}
+</script></body></html>

@@ -1,0 +1,17 @@
+{
+  "alpha": 0.3,
+  "background": "#ffffff",
+  "source": {
+    "red": "#ff0000",
+    "blue": "#0000ff",
+    "green": "#008000",
+    "yellow": "#ffff00"
+  },
+  "quadrants": {
+    "auth_left": "#ffb3b3",
+    "auth_right": "#b3b3ff",
+    "lib_left": "#b3d9b3",
+    "lib_right": "#ffffb3"
+  },
+  "note": "quadrants are source hues at alpha over background"
+}

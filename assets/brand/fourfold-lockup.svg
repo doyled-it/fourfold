@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 64" width="232" height="64" role="img" aria-label="fourfold">
+  <rect x="0" y="0" width="30" height="30" rx="4" fill="#ffb3b3"/>
+  <rect x="34" y="0" width="30" height="30" rx="4" fill="#b3b3ff"/>
+  <rect x="0" y="34" width="30" height="30" rx="4" fill="#b3d9b3"/>
+  <rect x="34" y="34" width="30" height="30" rx="4" fill="#ffffb3"/>
+  <text x="80" y="45" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="650" letter-spacing="-0.4" fill="currentColor">fourfold</text>
+</svg>
