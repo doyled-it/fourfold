@@ -188,7 +188,7 @@
       "title": "uv and Typer scaffold with recorded-response tests",
       "detail": "Replace Poetry, LangChain, Chroma and nltk; keep propositions and formulas with tests that pin the existing scores.",
       "epic": "core",
-      "status": "to_do",
+      "status": "done",
       "depends_on": [
         "rename"
       ],
@@ -196,7 +196,10 @@
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "approved_by": "fourfold level 1 (claude-opus-5-5)",
+          "approved_on": "2026-12-14",
+          "evidence": "https://github.com/doyled-it/fourfold/pull/22"
         }
       ],
       "ref": "doyled-it/fourfold#8",
@@ -207,7 +210,7 @@
       "title": "Document extraction",
       "detail": "MarkItDown and PyMuPDF4LLM for files and URLs, Docling as an optional extra; summarize-then-score fallback for over-long documents.",
       "epic": "core",
-      "status": "to_do",
+      "status": "done",
       "depends_on": [
         "scaffold"
       ],
@@ -215,7 +218,10 @@
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "approved_by": "fourfold level 1 (claude-opus-5-5)",
+          "approved_on": "2026-12-14",
+          "evidence": "https://github.com/doyled-it/fourfold/pull/24"
         }
       ],
       "ref": "doyled-it/fourfold#9",
@@ -226,7 +232,7 @@
       "title": "Model backends",
       "detail": "OpenAI-compatible backend via the openai SDK with base_url; claude -p and codex exec adapters with schema-checked JSON.",
       "epic": "core",
-      "status": "to_do",
+      "status": "done",
       "depends_on": [
         "scaffold"
       ],
@@ -234,11 +240,17 @@
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "approved_by": "fourfold level 1 (claude-opus-5-5)",
+          "approved_on": "2026-12-14",
+          "evidence": "https://github.com/doyled-it/fourfold/pull/23"
         },
         {
           "gate": "G",
-          "passed": false
+          "passed": true,
+          "approved_by": "fourfold level 1 (claude-opus-5-5)",
+          "approved_on": "2026-12-14",
+          "evidence": "https://github.com/doyled-it/fourfold/pull/23"
         }
       ],
       "ref": "doyled-it/fourfold#10",
@@ -249,7 +261,7 @@
       "title": "Shuffled repeated scoring with spread",
       "detail": "Batched structured calls, shuffled order, not-stated answers, refusal counts, 3 to 5 runs, mean plus spread and a low-confidence flag.",
       "epic": "core",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "backends"
       ],
@@ -498,7 +510,36 @@
           "text": "The favicon sizes carry a thin grey outline so the light tints read on white; the owner approved it as built."
         }
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "author": "fourfold level 1 (claude-opus-5-5)",
+      "title": "scaffold merged; CI green on main",
+      "text": "The uv and Typer scaffold replaced Poetry and LangChain, with offline recorded-response tests, so CI passes again and merges no longer need an override. The old ~/.pfc-llm data directory is dropped without migration (it only held the Chroma database). extract and backends start next."
+    },
+    {
+      "date": "2026-12-14",
+      "author": "fourfold level 1 (claude-opus-5-5)",
+      "title": "extract merged; backends in review",
+      "text": "Document extraction merged. backends passed its security review (R); its quality gate (G) is open pending one live Claude harness call the owner allowed. Codex is recorded as a known limit, tested only against a fake executable."
+    },
+    {
+      "date": "2026-12-14",
+      "author": "fourfold level 1 (claude-opus-5-5)",
+      "title": "backends merged; shared scoring data schema agreed",
+      "text": "Model backends merged after a high-effort security review and a live check on local Ollama and one Claude harness call; Codex is a known limit. Level 1 approved the shared scoring data (fourfold-data.json version 1 plus golden.json) that the web scorer will import unchanged. scoring starts.",
+      "children": [
+        {
+          "date": "2026-12-14",
+          "author": "fourfold level 1 (claude-opus-5-5)",
+          "title": "Review found a key redirect",
+          "text": "The security review caught that OPENAI_BASE_URL could send the API key to another host; it was fixed and re-reviewed before merge."
+        }
+      ]
     }
   ],
-  "agreed_by": "the owner"
+  "agreed_by": "the owner",
+  "orca": {
+    "run": "run_9294df163a36"
+  }
 }
