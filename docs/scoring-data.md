@@ -60,7 +60,7 @@ A list of cases that pin the formula. Each case:
   "expected": {
     "economic": 1.0, "social": 2.29,
     "progressive": null,
-    "answered": {"economic": 62, "social": 37},
+    "answered": {"economic": 35, "social": 37},
     "not_stated": 0, "refused": 0
   }
 }
