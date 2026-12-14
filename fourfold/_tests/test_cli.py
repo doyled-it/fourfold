@@ -7,8 +7,8 @@ from langchain_community.document_loaders import UnstructuredMarkdownLoader
 from typer.testing import CliRunner
 from unstructured.cleaners.core import clean_extra_whitespace
 
-from pfc import cli
-from pfc.chain.classifier import Algorithm
+from fourfold import cli
+from fourfold.chain.classifier import Algorithm
 
 
 class TestCLI(unittest.TestCase):
@@ -19,9 +19,9 @@ class TestCLI(unittest.TestCase):
     def test_version_callback(self):
         result = self.runner.invoke(cli.cli, ["--version"])
         self.assertEqual(result.exit_code, 0)
-        self.assertIn("PFC-LLM CLI", result.stdout)
+        self.assertIn("fourfold CLI", result.stdout)
 
-    @mock.patch("pfc.cli.Chroma.add_documents")
+    @mock.patch("fourfold.cli.Chroma.add_documents")
     def test_upload_file(self, mock_add_documents):
         result = self.runner.invoke(
             cli.cli, ["upload", "test_collection", "--file", "README.md"]
@@ -33,8 +33,8 @@ class TestCLI(unittest.TestCase):
         self.runner.invoke(cli.cli, ["rm", "test_collection"])
         mock_add_documents.assert_called_once_with(docs)
 
-    @mock.patch("pfc.cli.Chroma.add_documents")
-    @mock.patch("pfc.cli.UnstructuredURLLoader")
+    @mock.patch("fourfold.cli.Chroma.add_documents")
+    @mock.patch("fourfold.cli.UnstructuredURLLoader")
     def test_upload_url(self, mock_add_documents, mock_url_loader):
         result = self.runner.invoke(
             cli.cli, ["upload", "test_collection", "--url", "https://example.com"]
@@ -44,7 +44,7 @@ class TestCLI(unittest.TestCase):
         mock_add_documents.assert_called()
         mock_url_loader.assert_called()
 
-    @mock.patch("pfc.cli.Path.exists", return_value=False)
+    @mock.patch("fourfold.cli.Path.exists", return_value=False)
     def test_upload_file_not_found(self, mock_exists):
         result = self.runner.invoke(
             cli.cli, ["upload", "test_collection", "--file", "test.txt"]
@@ -73,8 +73,8 @@ class TestCLI(unittest.TestCase):
         self.assertNotEqual(result.exit_code, 0)
         self.assertIsInstance(result.exception, ValueError)
 
-    @mock.patch("pfc.cli.Path.exists", return_value=True)
-    @mock.patch("pfc.cli.log.error")
+    @mock.patch("fourfold.cli.Path.exists", return_value=True)
+    @mock.patch("fourfold.cli.log.error")
     def test_upload_unsupported_file_type(self, mock_log_error, mock_exists):
         result = self.runner.invoke(
             cli.cli, ["upload", "test_collection", "--file", "unsupported.xyz"]
@@ -84,8 +84,8 @@ class TestCLI(unittest.TestCase):
         mock_log_error.assert_called_once()
 
     # Mock the nltk download
-    @mock.patch("pfc.cli.nltk.download")
-    @mock.patch("pfc.cli.Chroma.add_documents")
+    @mock.patch("fourfold.cli.nltk.download")
+    @mock.patch("fourfold.cli.Chroma.add_documents")
     def test_upload_html_file(self, mock_nltk_download, mock_add_documents):
         path = Path(__file__).parent / "test_files/test.html"
         result = self.runner.invoke(
@@ -124,7 +124,7 @@ class TestCLI(unittest.TestCase):
         result = self.runner.invoke(cli.cli, ["rm", "test_collection"])
         self.assertEqual(result.exit_code, 0)
 
-    @mock.patch("pfc.cli.Client")
+    @mock.patch("fourfold.cli.Client")
     def test_ls_collections(self, mock_client):
         mock_client.return_value.list_collections.return_value = [
             mock.Mock(name="test_collection")
@@ -133,13 +133,13 @@ class TestCLI(unittest.TestCase):
         self.assertEqual(result.exit_code, 0)
         self.assertIn("test_collection", result.stdout)
 
-    @mock.patch("pfc.cli.Chroma")
+    @mock.patch("fourfold.cli.Chroma")
     def test_rm_collection(self, mock_chroma):
         result = self.runner.invoke(cli.cli, ["rm", "test_collection"])
         self.assertEqual(result.exit_code, 0)
         mock_chroma.return_value.delete_collection.assert_called_once()
 
-    @mock.patch("pfc.cli.Classifier.classify")
+    @mock.patch("fourfold.cli.Classifier.classify")
     def test_classify_mocked(self, mock_classify):
         # Configure the mock to return a specific value
         mock_classify.return_value = {"economic": 0.5, "social": 0.5, "progressive": 0.5}

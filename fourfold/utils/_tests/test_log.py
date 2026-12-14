@@ -2,7 +2,7 @@ import logging
 import os
 import unittest
 
-from pfc.utils.log import LogFilter, create_logger
+from fourfold.utils.log import LogFilter, create_logger
 
 
 class TestLogger(unittest.TestCase):

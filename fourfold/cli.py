@@ -20,9 +20,9 @@ from langchain_unstructured import UnstructuredLoader
 from rich import print
 from unstructured.cleaners.core import clean_extra_whitespace
 
-from pfc.chain.classifier import Algorithm, Classifier
-from pfc.plot import plot_results
-from pfc.utils.log import create_logger
+from fourfold.chain.classifier import Algorithm, Classifier
+from fourfold.plot import plot_results
+from fourfold.utils.log import create_logger
 
 load_dotenv()
 
@@ -46,13 +46,13 @@ def _version_callback(value: bool) -> None:
     if value:
         from . import __version__ as version
 
-        print(f"PFC-LLM CLI [blue]v{version}[/blue]")
+        print(f"fourfold CLI [blue]v{version}[/blue]")
         raise typer.Exit()
 
 
 cli = typer.Typer(
     help=(
-        "[bold][dark_orange]PFC LLM (pfc)[/dark_orange] is a CLI for using an LLM to "
+        "[bold][dark_orange]fourfold[/dark_orange] is a CLI for using an LLM to "
         "classify documents (HTML, PDF, Markdown, or text) with a political score "
         "according to the Left/Right, Libertarian/Authoritarian political square.[/bold]"
     ),

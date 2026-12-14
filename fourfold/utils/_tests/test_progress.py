@@ -1,6 +1,6 @@
 import unittest
 
-from pfc.utils.progress import track
+from fourfold.utils.progress import track
 
 
 class TestTrack(unittest.TestCase):

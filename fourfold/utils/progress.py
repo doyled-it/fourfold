@@ -10,7 +10,7 @@ from rich.progress import (
     TimeRemainingColumn,
 )
 
-from pfc.utils.log import create_logger
+from fourfold.utils.log import create_logger
 
 log = create_logger(__name__)
 
