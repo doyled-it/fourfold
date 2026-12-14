@@ -1,0 +1,398 @@
+{
+  "title": "Fourfold roadmap",
+  "version": "1",
+  "date": "2026-12-14",
+  "agreed": true,
+  "goal": "Revive pfc-llm as fourfold: a modern CLI that scores a document's political position with any OpenAI-compatible model or a coding harness, reporting a point plus spread, then a website at fourfold.doyled-it.com with BYOK and a guarded free mode.",
+  "rule": "We work only from this roadmap. Any change needs the owner's approval. Renaming the repo, publishing a package, making the repo public, Cloudflare changes and site deploys are outward-facing and each needs the owner's explicit approval.",
+  "forge": {
+    "kind": "github",
+    "host": "github.com",
+    "project": "doyled-it/pfc-llm"
+  },
+  "gates": {
+    "D": "Design agreed with the owner before building",
+    "R": "Independent review, every finding fixed and re-checked, checks green on the exact head",
+    "G": "Quality gate: run on real documents with a recorded inspection of the results and plots",
+    "S": "Screen gate: desktop and phone-width screenshots of the site checked",
+    "M": "Merged and released",
+    "U": "The owner's explicit approval"
+  },
+  "orchestration": {
+    "levels": {
+      "program": {
+        "model": "claude-opus-5-5",
+        "effort": "high"
+      },
+      "epic": {
+        "model": "claude-sonnet-5-5",
+        "effort": "high"
+      },
+      "worker": {
+        "implementer": {
+          "model": "claude-sonnet-5-5",
+          "effort": "medium"
+        },
+        "mechanical": {
+          "model": "claude-haiku-5-5",
+          "note": "exact or same-shape edits"
+        },
+        "reviewer": {
+          "model": "claude-opus-4-8",
+          "effort": "medium",
+          "note": "prepared diff package; claude -p or an Orca worker, never the Agent opus alias"
+        },
+        "security_reviewer": {
+          "model": "claude-opus-4-8",
+          "effort": "high",
+          "note": "key handling, the free mode and the URL proxy"
+        },
+        "final_reviewer": {
+          "model": "claude-opus-4-8",
+          "effort": "high"
+        },
+        "rereviewer": {
+          "model": "claude-sonnet-5-5",
+          "note": "scoped fix-round re-review; Haiku for a one-file fix"
+        }
+      },
+      "parallel_epics": 2,
+      "answered_by": "the owner",
+      "answered_on": "2026-12-14"
+    }
+  },
+  "releases": [
+    {
+      "id": "v1.0",
+      "note": "fourfold CLI"
+    },
+    {
+      "id": "web-1",
+      "note": "Website, single document, BYOK and free mode"
+    },
+    {
+      "id": "web-2",
+      "note": "Website comparison"
+    }
+  ],
+  "epics": [
+    {
+      "id": "identity",
+      "name": "Identity",
+      "note": "The project is called fourfold everywhere and looks like itself: no AI artwork, a four-square logo in the plot's colors."
+    },
+    {
+      "id": "core",
+      "name": "Modern CLI",
+      "note": "Anyone can score a document with the model or harness they already have, and gets a result they can trust."
+    },
+    {
+      "id": "web",
+      "name": "Website",
+      "note": "Anyone can score a document at fourfold.doyled-it.com without installing anything, with their own key or the free mode."
+    }
+  ],
+  "issues": [
+    {
+      "id": "rename",
+      "title": "Rename to fourfold",
+      "detail": "Rename the GitHub repo (pfc-llm to fourfold) and the package and CLI; update README; remove the AI-generated artwork.",
+      "epic": "identity",
+      "status": "to_do",
+      "depends_on": [],
+      "release": "v1.0",
+      "gates": [
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "logo",
+      "title": "Four-square logo, favicon and palette",
+      "detail": "One palette for plot, logo and web; 2x2 flat-square logo and favicon (SVG plus PNG sizes).",
+      "epic": "identity",
+      "status": "to_do",
+      "depends_on": [],
+      "release": "v1.0",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "S",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "scaffold",
+      "title": "uv and Typer scaffold with recorded-response tests",
+      "detail": "Replace Poetry, LangChain, Chroma and nltk; keep propositions and formulas with tests that pin the existing scores.",
+      "epic": "core",
+      "status": "to_do",
+      "depends_on": [
+        "rename"
+      ],
+      "release": "v1.0",
+      "gates": [
+        {
+          "gate": "R",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "extract",
+      "title": "Document extraction",
+      "detail": "MarkItDown and PyMuPDF4LLM for files and URLs, Docling as an optional extra; summarize-then-score fallback for over-long documents.",
+      "epic": "core",
+      "status": "to_do",
+      "depends_on": [
+        "scaffold"
+      ],
+      "release": "v1.0",
+      "gates": [
+        {
+          "gate": "R",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "backends",
+      "title": "Model backends",
+      "detail": "OpenAI-compatible backend via the openai SDK with base_url; claude -p and codex exec adapters with schema-checked JSON.",
+      "epic": "core",
+      "status": "to_do",
+      "depends_on": [
+        "scaffold"
+      ],
+      "release": "v1.0",
+      "gates": [
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "G",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "scoring",
+      "title": "Shuffled repeated scoring with spread",
+      "detail": "Batched structured calls, shuffled order, not-stated answers, refusal counts, 3 to 5 runs, mean plus spread and a low-confidence flag.",
+      "epic": "core",
+      "status": "to_do",
+      "depends_on": [
+        "backends"
+      ],
+      "release": "v1.0",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-14"
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "G",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "plot-cli",
+      "title": "Plot with spread and the fourfold CLI",
+      "detail": "fourfold score and fourfold plot; plots show spread in the palette; JSON results.",
+      "epic": "core",
+      "status": "to_do",
+      "depends_on": [
+        "scoring",
+        "extract",
+        "logo"
+      ],
+      "release": "v1.0",
+      "gates": [
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "G",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "cli-release",
+      "title": "fourfold v1.0 release",
+      "detail": "Final review, tag and GitHub release; PyPI only if the owner approves.",
+      "epic": "core",
+      "status": "to_do",
+      "depends_on": [
+        "plot-cli"
+      ],
+      "release": "v1.0",
+      "gates": [
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "M",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "cors-spike",
+      "title": "Browser provider check",
+      "detail": "Test direct browser calls to OpenAI, Anthropic, OpenRouter and Gemini from a real origin; key-prefix detection table.",
+      "epic": "web",
+      "status": "to_do",
+      "depends_on": [],
+      "release": "web-1",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "web-single",
+      "title": "Single-document site with BYOK",
+      "detail": "Static front end and Worker at fourfold.doyled-it.com; browser extraction; URL proxy with caps; BYOK in localStorage with forget button; relay fallback labeled.",
+      "epic": "web",
+      "status": "to_do",
+      "depends_on": [
+        "cors-spike",
+        "scoring",
+        "logo"
+      ],
+      "release": "web-1",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "S",
+          "passed": false
+        },
+        {
+          "gate": "M",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "free-mode",
+      "title": "Guarded free mode on Workers AI",
+      "detail": "Fixed-answer prompts only, Turnstile and per-visitor limit, hard global daily cap below the free allowance, refuse rather than spend, kill switch.",
+      "epic": "web",
+      "status": "to_do",
+      "depends_on": [
+        "web-single"
+      ],
+      "release": "web-1",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "M",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "web-compare",
+      "title": "Compare several documents on the site",
+      "detail": "Named sets in the browser plotted together, like the CLI's multi-file plot.",
+      "epic": "web",
+      "status": "to_do",
+      "depends_on": [
+        "web-single"
+      ],
+      "release": "web-2",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "S",
+          "passed": false
+        },
+        {
+          "gate": "M",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-12-14",
+      "author": "overview level 1 (claude-opus-5-5)",
+      "title": "Fourfold design drafted",
+      "text": "Walk-through with the owner: revive pfc-llm as fourfold, point plus spread, fourfold.doyled-it.com, BYOK and a guarded free mode. Roadmap version 1 drafted for agreement."
+    },
+    {
+      "date": "2026-12-14",
+      "author": "overview level 1 (claude-opus-5-5)",
+      "title": "Roadmap version 1 agreed",
+      "text": "The owner approved the fourfold design and agreed this roadmap, and chose a dedicated level 1 orchestrator to run it. rename, logo and cors-spike can start; rename needs the owner's OK before the GitHub rename itself."
+    }
+  ],
+  "agreed_by": "the owner"
+}
