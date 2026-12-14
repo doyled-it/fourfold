@@ -23,7 +23,7 @@ goes through a one-field `{"text": str}` model.
   `additionalProperties: false`, all fields required). On HTTP 400 or 422 it falls back
   once to `json_object` with the schema in the prompt, and remembers the fallback for
   later calls. Auth, permission, timeout and connection errors become `BackendError`
-  with fixed messages (an empty `choices` list is also a `BackendError`) and `from None`, so no SDK exception text or request object
+  with fixed messages (an empty `choices` list is also a `BackendError`). With no endpoint the client gets `https://api.openai.com/v1` explicitly, so `OPENAI_BASE_URL` is ignored (use `--endpoint` for another host). Host matching lowercases and strips a trailing dot and `from None`, so no SDK exception text or request object
   reaches a traceback.
 - Key lookup: explicit `api_key`, then `FOURFOLD_API_KEY`, then `OPENAI_API_KEY`, but
   `OPENAI_API_KEY` is read only with no `base_url` or host `api.openai.com`. For any
