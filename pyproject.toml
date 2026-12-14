@@ -10,6 +10,8 @@ authors = [{ name = "Michael Doyle", email = "michaeldoyle1994@gmail.com" }]
 dependencies = [
     "markitdown[docx,pptx]>=0.1.10",
     "matplotlib>=3.9",
+    "openai>=3.69.0",
+    "pydantic>=2.14.4",
     "pymupdf4llm>=2.2",
     "rich>=13.7",
     "typer>=0.12.3",
