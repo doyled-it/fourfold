@@ -83,3 +83,10 @@ missing executable, temp dir cleanup), `test_backends_factory.py`,
 - Re-review 1 (Sonnet 5.5) found one important gap: `openai.OpenAI(base_url=None)` reads `OPENAI_BASE_URL`, which could send the key to another host. Fixed: the client always gets an explicit base URL.
 - Re-review 2 (Sonnet 5.5): no findings. One nit applied (`removesuffix(".")` instead of `rstrip`).
 - Still open: G gate (live run of the claude harness under the sandbox protocol; codex flags unverified because codex is not installed).
+
+## G gate evidence so far (lead)
+
+- Live, OpenAI-compatible backend against the owner's local Ollama (`qwen4:35b-a3b`, `http://localhost:11434/v1`, no key), run from `env -i` with a scratch HOME. Two schema-checked questions through `ask` with the strict json_schema path: "water is wet" gave `{"answer":"agree"}`, "the sky is made of cheese" gave `{"answer":"disagree"}`. The backend repr showed only name, model and base URL.
+- Not run: the claude harness live. It needs the owner's logged-in `claude` with their real HOME (CLAUDE.md, hooks and settings load; a scratch HOME cannot authenticate without an API key). The lead did not make that call without the owner's approval. Flags were checked against `claude -p --help` (v2.1.347) by the author and by the security reviewer.
+- Not run: codex (not installed). Its adapter is tested only against a fake executable; its flags come from documentation.
+- Decision for the owner: approve one tiny `claude -p` call (haiku, one question) under the real HOME, or accept the fake-executable evidence and record claude and codex live runs as a known limit.
