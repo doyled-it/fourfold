@@ -18,11 +18,12 @@ def test_version():
     assert f"fourfold CLI v{__version__}" in result.stdout
 
 
-def test_only_version_and_plot_are_registered():
+def test_only_plot_is_registered():
     names = {
         command.name or command.callback.__name__ for command in cli.registered_commands
     }
     assert names == {"plot"}
+    assert not cli.registered_groups
     result = runner.invoke(cli, ["--help"])
     assert result.exit_code == 0
     assert "plot" in result.stdout
