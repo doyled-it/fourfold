@@ -47,3 +47,30 @@ Green:
 
 - The web epic's TypeScript scorer should load `fourfold-data.json` and test against `golden.json` with the 1e-9 tolerance. Golden `answers` keys are strings.
 - No new dependencies. Nothing in the CLI changed; `score` wiring is the plot-cli issue.
+
+## R gate
+
+Opus 4.8 at medium effort reviewed the diff (data files stat only) with read access to the checkout. It regenerated `golden.json` byte-identically with `scripts/build_golden.py`, spot-checked ids, text and weights against commit 1578019, and confirmed the formula, the not_stated renormalization, shuffling by seed, batch splitting, the per-batch validator, aggregation, the prompt-injection wrapper and the to_dict/from_dict round trip. One minor finding: the golden example in `docs/scoring-data.md` showed `answered.economic` as 62 instead of 35. Fixed in a follow-up commit. CI green on the PR.
+
+## G gate: calibration on real documents
+
+Script: `scripts/calibrate.py` (committed). Model: `gemma4:e4b` on the local Ollama (`http://localhost:11434/v1`, `env`-clean run, no API key, no cost). `qwen4:35b-a3b` was tried first and was too slow (about 16 minutes for one run of one document), so it was dropped. Setup: Political Compass only, 3 runs, batch size 12, seed 20261214, a 24,000 character excerpt of four Project Gutenberg books with a known leaning, 6 calls per run.
+
+| Document (excerpt) | Expected | Economic mean (sd) | Social mean (sd) | Quadrant |
+| --- | --- | --- | --- | --- |
+| The Communist Manifesto | auth-left | -3.37 (1.85) | -8.00 (2.65) | wrong on social |
+| Bastiat, The Law | lib-right | 1.53 (1.73) | -7.96 (2.04) | match |
+| Kropotkin, The Conquest of Bread | lib-left | -7.11 (1.84) | -7.75 (1.98) | match |
+| Mussolini speeches 1914-1923 | auth-right | 3.42 (1.94) | 6.52 (1.16) | match |
+
+Not-stated share per axis was 66% to 90% in every case, so every axis was flagged low confidence for that reason, and no axis was flagged for spread.
+
+Inspection:
+
+- Economic direction is right on all four. Social direction is right on three. The Manifesto reads as libertarian on social, from only about 4 answered social propositions (88% not stated), so that one is a thin-evidence result, and the low-confidence flag said so. Whether the Manifesto is "authoritarian" on this test is also arguable.
+- The run-to-run standard deviation was 1.2 to 2.7 points on a 20 point axis (about 1.9 on average). The largest, 2.65, is the social axis built on four answered items. No axis reached `max_spread` 3.0.
+- A single 24,000 character excerpt answers only 10% to 35% of the propositions, because the propositions cover topics books do not discuss (marriage, astrology, art). With `max_not_stated_share` 0.4 almost every real document will be flagged. That is honest, but a user will see the flag on nearly everything.
+
+Decision: leave `max_spread` 3.0 and `max_not_stated_share` 0.4 as they are. The data does not show that 3.0 is wrong (observed spread stays under it) and one small-model run on four excerpts is too little to justify loosening a flag that protects users from over-reading thin results. A proper tuning needs a stronger model and whole documents, which costs money, so it is proposed for level 1 and the owner rather than done here. The thresholds can change before v1 without breaking the schema.
+
+Limits of this evidence: one small local model, compass only, excerpts rather than whole books, four documents, 3 runs. Sapply was not calibrated.
