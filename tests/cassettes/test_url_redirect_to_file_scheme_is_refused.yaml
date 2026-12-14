@@ -1,0 +1,20 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+    method: GET
+    uri: https://example.com/redir
+  response:
+    body:
+      string: ''
+    headers:
+      Content-Type:
+      - text/html
+      Location:
+      - file:///etc/passwd
+    status:
+      code: 302
+      message: Found
+version: 1
