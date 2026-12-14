@@ -8,11 +8,11 @@ from langchain_core.prompts import PromptTemplate
 from langchain_core.runnables import RunnablePassthrough, RunnableSequence
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
-from pfc.chain.models import PropositionOutput
-from pfc.chain.prompts import PROPOSITION_PROMPT
-from pfc.propositions import ANSWER_MAP, COMPASS_PROPOSITIONS, SAPPLY_PROPOSITIONS
-from pfc.utils.log import create_logger
-from pfc.utils.progress import track
+from fourfold.chain.models import PropositionOutput
+from fourfold.chain.prompts import PROPOSITION_PROMPT
+from fourfold.propositions import ANSWER_MAP, COMPASS_PROPOSITIONS, SAPPLY_PROPOSITIONS
+from fourfold.utils.log import create_logger
+from fourfold.utils.progress import track
 
 log = create_logger(__name__)
 

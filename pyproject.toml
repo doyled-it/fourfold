@@ -1,18 +1,19 @@
 [tool.poetry]
-name = "pfc-llm"
+name = "fourfold"
 version = "0.1.0"
-description = "Political Filing Clerk using Large Language Models (PFC-LLM)."
+description = "Classify documents on a political compass using Large Language Models (formerly pfc-llm)."
 authors = ["Michael Doyle <michaeldoyle1994@gmail.com>"]
-license = "GPL-3.0"
+license = "LicenseRef-AGPL-3.0-with-Commons-Clause"
 readme = "README.md"
-homepage = "https://github.com/doyled-it/pfc-llm"
+homepage = "https://github.com/doyled-it/fourfold"
+repository = "https://github.com/doyled-it/fourfold"
 
 packages = [
-    { include = "pfc" },
+    { include = "fourfold" },
 ]
 
 [tool.poetry.scripts]
-pfc = "pfc.cli:cli"
+fourfold = "fourfold.cli:cli"
 
 [tool.poetry.dependencies]
 python = ">=3.12, <3.13"

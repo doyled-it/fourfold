@@ -6,7 +6,7 @@ from langchain_core.documents import Document
 from langchain_core.prompts import PromptTemplate
 from langchain_core.runnables import RunnableSequence
 
-from pfc.chain.classifier import Classifier
+from fourfold.chain.classifier import Classifier
 
 
 class TestClassifier(unittest.TestCase):

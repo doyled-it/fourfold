@@ -1,4 +1,4 @@
-from pfc.cli import cli
+from fourfold.cli import cli
 
 if __name__ == "__main__":
     cli()

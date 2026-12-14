@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from pfc.plot.plot import plot_results
+from fourfold.plot.plot import plot_results
 
 
 class TestPlotResults(unittest.TestCase):
