@@ -74,3 +74,17 @@ def test_rejects_result_with_no_tests(tmp_path, result_dict):
     result_dict["tests"] = {}
     with pytest.raises(PlotError, match="no test"):
         load_result(write(tmp_path, result_dict))
+
+
+@pytest.mark.parametrize("test, drop", [("compass", "social"), ("sapply", "progressive")])
+def test_rejects_test_missing_required_axes(tmp_path, test, drop):
+    data = score_document("t", FakeBackend(), runs=2, seed=1).to_dict()
+    del data["tests"][test]["axes"][drop]
+    with pytest.raises(PlotError, match=drop):
+        load_result(write(tmp_path, data))
+
+
+def test_rejects_test_with_empty_axes(tmp_path, result_dict):
+    result_dict["tests"]["compass"]["axes"] = {}
+    with pytest.raises(PlotError, match="economic"):
+        load_result(write(tmp_path, result_dict))

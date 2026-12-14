@@ -206,3 +206,10 @@ def test_plot_files_writes_png_and_svg(tmp_path):
     assert png.stat().st_size > 5000
     assert b"<svg" in svg.read_bytes()
     assert b"\xe2\x80\x94" not in svg.read_bytes()
+
+
+def test_twelve_files_get_twelve_distinct_style_pairs():
+    results = [make(source=f"s{i}.txt", seed=i, tests=("compass",)) for i in range(12)]
+    fig = build_figure(results)
+    points = found(fig, "mean-point")
+    assert len({(p.get_color(), p.get_marker()) for p in points}) == 12

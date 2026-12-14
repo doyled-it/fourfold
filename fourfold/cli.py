@@ -246,7 +246,8 @@ def _run_score(
         say(f"Wrote {target}")
     if plot_path is not None:
         label = result.source or "stdin"
-        plot_results([result], [label], plot_path)
+        main_test = "compass" if "compass" in result.tests else next(iter(result.tests))
+        plot_results([result], [label], plot_path, main_test)
         say(f"Wrote {plot_path}")
 
 

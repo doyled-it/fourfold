@@ -395,3 +395,24 @@ def test_plot_test_missing_from_result(tmp_path):
     )
     assert result.exit_code == 1
     assert "sapply" in result.stderr
+
+
+def test_score_sapply_only_with_inline_plot(backend, doc, tmp_path):
+    png = tmp_path / "s.png"
+    result = runner.invoke(
+        cli,
+        [
+            "score",
+            str(doc),
+            "--model",
+            "m",
+            "--tests",
+            "sapply",
+            "--runs",
+            "2",
+            "--plot",
+            str(png),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert png.read_bytes().startswith(b"\x89PNG")

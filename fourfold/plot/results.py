@@ -38,4 +38,12 @@ def load_result(path: str | Path) -> DocumentResult:
         raise PlotError(f"{path} is a malformed result file ({exc!r}).") from exc
     if not result.tests:
         raise PlotError(f"{path} has no test results to plot.")
+    for key, test in result.tests.items():
+        needed = ["economic", "social"] + (["progressive"] if key == "sapply" else [])
+        missing = [a for a in needed if a not in test.axes]
+        if missing:
+            raise PlotError(
+                f"{path} is a malformed result file ({key} has no "
+                f"{', '.join(missing)} axis)."
+            )
     return result

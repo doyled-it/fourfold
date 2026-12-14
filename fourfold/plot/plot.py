@@ -127,9 +127,9 @@ def _draw_quadrants(ax) -> None:
 
 
 def _style(index: int) -> tuple[str, str]:
-    return POINT_COLOURS[index % len(POINT_COLOURS)], POINT_MARKERS[
-        index % len(POINT_MARKERS)
-    ]
+    # Shift the marker each time the colours wrap, so pairs stay distinct.
+    marker = (index + index // len(POINT_COLOURS)) % len(POINT_MARKERS)
+    return POINT_COLOURS[index % len(POINT_COLOURS)], POINT_MARKERS[marker]
 
 
 def _point(ax, x, y, colour, marker, flagged, size, gid, zorder, label=None):
