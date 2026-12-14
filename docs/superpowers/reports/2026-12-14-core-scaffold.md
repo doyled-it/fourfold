@@ -1,6 +1,6 @@
 # core: scaffold (doyled-it/fourfold#8)
 
-Branch `feat/scaffold`. Lead: core epic (level 2). Status: implemented, R pending.
+Branch `feat/scaffold`. Lead: core epic (level 2). Status: R passed, ready for level 1 to merge.
 
 ## What changed
 
@@ -26,3 +26,9 @@ Dropped, no migration. The directory only held the Chroma database, which the ne
 - `uv run pytest --cov fourfold`: 39 passed, 89% coverage, Python 3.14 and 3.12.
 - `uv run ruff check .` and `ruff format --check .`: clean.
 - `uv build`: sdist and wheel build; `fourfold --version` prints `fourfold CLI v0.1.0`.
+
+## R gate
+
+- Review 1: Opus 4.8, medium effort, `claude -p` on a prepared diff package. No blockers or majors. Minor 1 (help-text assertion could pass vacuously): fixed by asserting `cli.registered_commands`. Minor 2 (empty-input behaviour not verified against the old code): checked by the lead, the old code had the same `else 0.0` guard on a zero count, so behaviour is identical.
+- Re-review of the fix: Sonnet 5.5, two nits (test name, `registered_groups`), both applied.
+- CI (`Test Coverage`) green on the PR.
