@@ -12,23 +12,24 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.12"
+          enable-cache: true
 
-      - name: Install Poetry
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Lint
         run: |
-          python --version
-          curl -sSkL https://install.python-poetry.org | python -
-          export PATH=$PATH:$HOME/.local/bin
-          poetry --version
-          poetry install
+          uv run ruff check .
+          uv run ruff format --check .
 
       - name: Run tests
-        run: poetry run pytest --cov-report xml:coverage.xml --cov fourfold fourfold
+        run: uv run pytest --cov fourfold --cov-report xml:coverage.xml
 
       - name: Upload results to Codecov
         uses: codecov/codecov-action@v4
