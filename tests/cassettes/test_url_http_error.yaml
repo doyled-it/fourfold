@@ -1,0 +1,18 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+    method: GET
+    uri: https://example.com/missing
+  response:
+    body:
+      string: 'nope'
+    headers:
+      Content-Type:
+      - text/html
+    status:
+      code: 404
+      message: Not Found
+version: 1
