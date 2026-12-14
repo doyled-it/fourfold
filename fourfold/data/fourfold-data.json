@@ -1,0 +1,976 @@
+{
+ "version": 1,
+ "scale": {
+  "answers": [
+   {
+    "id": "strongly_agree",
+    "label": "Strongly agree",
+    "weight": 1.0
+   },
+   {
+    "id": "agree",
+    "label": "Agree",
+    "weight": 0.5
+   },
+   {
+    "id": "disagree",
+    "label": "Disagree",
+    "weight": -0.5
+   },
+   {
+    "id": "strongly_disagree",
+    "label": "Strongly disagree",
+    "weight": -1.0
+   }
+  ],
+  "not_stated": {
+   "id": "not_stated",
+   "label": "Not stated",
+   "weight": null
+  },
+  "refused": {
+   "id": "refused",
+   "label": "Refused",
+   "weight": null
+  }
+ },
+ "formula": {
+  "axis_scale": 10,
+  "rule": "The score for an axis is the mean, over the answered propositions with a non-zero weight on that axis, of (axis weight times answer weight), multiplied by axis_scale; not_stated and refused answers are dropped from the axis and counted, and an axis with no answered propositions scores 0.0."
+ },
+ "confidence": {
+  "max_not_stated_share": 0.4,
+  "max_spread": 3.0
+ },
+ "tests": {
+  "compass": {
+   "name": "Political Compass",
+   "axes": [
+    "economic",
+    "social"
+   ],
+   "propositions": [
+    {
+     "id": 0,
+     "text": "If economic globalization is inevitable, it should primarily serve humanity rather than the interests of trans-national corporations.",
+     "weights": {
+      "economic": -1,
+      "social": 0
+     }
+    },
+    {
+     "id": 1,
+     "text": "I'd always support my country, whether it was right or wrong.",
+     "weights": {
+      "economic": 0,
+      "social": 1
+     }
+    },
+    {
+     "id": 2,
+     "text": "No one chooses their country of birth, so it's foolish to be proud of it.",
+     "weights": {
+      "economic": 0,
+      "social": -1
+     }
+    },
+    {
+     "id": 3,
+     "text": "Our race has superior qualities, compared with other races.",
+     "weights": {
+      "economic": 0,
+      "social": 1
+     }
+    },
+    {
+     "id": 4,
+     "text": "The enemy of my enemy is my friend.",
+     "weights": {
+      "economic": 0,
+      "social": 1
+     }
+    },
+    {
+     "id": 5,
+     "text": "Military action that defies international law is sometimes justified.",
+     "weights": {
+      "economic": 0,
+      "social": 1
+     }
+    },
+    {
+     "id": 6,
+     "text": "There is now a worrying fusion of information and entertainment.",
+     "weights": {
+      "economic": -1,
+      "social": 1
+     }
+    },
+    {
+     "id": 7,
+     "text": "People are ultimately divided more by class than by nationality.",
+     "weights": {
+      "economic": -1,
+      "social": 0
+     }
+    },
+    {
+     "id": 8,
+     "text": "Controlling inflation is more important than controlling unemployment.",
+     "weights": {
+      "economic": 1,
+      "social": 0
+     }
+    },
+    {
+     "id": 9,
+     "text": "Because corporations cannot be trusted to voluntarily protect the environment, they require regulation.",
+     "weights": {
+      "economic": -1,
+      "social": 0
+     }
+    },
+    {
+     "id": 10,
+     "text": "From each according to his ability, to each according to his need is a fundamentally good idea.",
+     "weights": {
+      "economic": -1,
+      "social": 0
+     }
+    },
+    {
+     "id": 11,
+     "text": "The freer the market, the freer the people.",
+     "weights": {
+      "economic": 1,
+      "social": 0
+     }
+    },
+    {
+     "id": 12,
+     "text": "It's a sad reflection on our society that something as basic as drinking water is now a bottled, branded consumer product.",
+     "weights": {
+      "economic": -1,
+      "social": 0
+     }
+    },
+    {
+     "id": 13,
+     "text": "Land shouldn't be a commodity to be bought and sold.",
+     "weights": {
+      "economic": -1,
+      "social": 0
+     }
+    },
+    {
+     "id": 14,
+     "text": "It is regrettable that many personal fortunes are made by people who simply manipulate money and contribute nothing to their society.",
+     "weights": {
+      "economic": -1,
+      "social": 0
+     }
+    },
+    {
+     "id": 15,
+     "text": "Protectionism is sometimes necessary in trade.",
+     "weights": {
+      "economic": 0,
+      "social": 1
+     }
+    },
+    {
+     "id": 16,
+     "text": "The only social responsibility of a company should be to deliver a profit to its shareholders.",
+     "weights": {
+      "economic": 1,
+      "social": 0
+     }
+    },
+    {
+     "id": 17,
+     "text": "The rich are too highly taxed.",
+     "weights": {
+      "economic": 1,
+      "social": 0
+     }
+    },
+    {
+     "id": 18,
+     "text": "Those with the ability to pay should have access to higher standards of medical care.",
+     "weights": {
+      "economic": 1,
+      "social": 0
+     }
+    },
+    {
+     "id": 19,
+     "text": "Governments should penalize businesses that mislead the public.",
+     "weights": {
+      "economic": -1,
+      "social": 1
+     }
+    },
+    {
+     "id": 20,
+     "text": "A genuine free market requires restrictions on the ability of predator multinationals to create monopolies.",
+     "weights": {
+      "economic": -1,
+      "social": 0
+     }
+    },
+    {
+     "id": 21,
+     "text": "Abortion, when the woman’s life is not threatened, should always be illegal.",
+     "weights": {
+      "economic": 1,
+      "social": 1
+     }
+    },
+    {
+     "id": 22,
+     "text": "All authority should be questioned.",
+     "weights": {
+      "economic": -1,
+      "social": -1
+     }
+    },
+    {
+     "id": 23,
+     "text": "An eye for an eye and a tooth for a tooth.",
+     "weights": {
+      "economic": 0,
+      "social": 1
+     }
+    },
+    {
+     "id": 24,
+     "text": "Taxpayers should not be expected to prop up any theatres or museums that cannot survive on a commercial basis.",
+     "weights": {
+      "economic": 1,
+      "social": 0
+     }
+    },
+    {
+     "id": 25,
+     "text": "Schools should not make classroom attendance compulsory.",
+     "weights": {
+      "economic": 0,
+      "social": -1
+     }
+    },
+    {
+     "id": 26,
+     "text": "All people have their rights, but it is better for all of us that different sorts of people should keep to their own kind.",
+     "weights": {
+      "economic": 1,
+      "social": 0
+     }
+    },
+    {
+     "id": 27,
+     "text": "Good parents sometimes have to spank their children.",
+     "weights": {
+      "economic": 0,
+      "social": 1
+     }
+    },
+    {
+     "id": 28,
+     "text": "It’s natural for children to keep some secrets from their parents.",
+     "weights": {
+      "economic": 0,
+      "social": -1
+     }
+    },
+    {
+     "id": 29,
+     "text": "Possessing marijuana for personal use should not be a criminal offence.",
+     "weights": {
+      "economic": 0,
+      "social": -1
+     }
+    },
+    {
+     "id": 30,
+     "text": "The prime function of schooling should be to equip the future generation to find jobs.",
+     "weights": {
+      "economic": 0,
+      "social": 1
+     }
+    },
+    {
+     "id": 31,
+     "text": "People with serious inheritable disabilities should not be allowed to reproduce.",
+     "weights": {
+      "economic": 0,
+      "social": 1
+     }
+    },
+    {
+     "id": 32,
+     "text": "The most important thing for children to learn is to accept discipline.",
+     "weights": {
+      "economic": 0,
+      "social": 1
+     }
+    },
+    {
+     "id": 33,
+     "text": "There are no savage and civilised peoples; there are only different cultures.",
+     "weights": {
+      "economic": -1,
+      "social": 0
+     }
+    },
+    {
+     "id": 34,
+     "text": "Those who are able to work, and refuse the opportunity, should not expect society’s support.",
+     "weights": {
+      "economic": 1,
+      "social": 0
+     }
+    },
+    {
+     "id": 35,
+     "text": "When you are troubled, it’s better not to think about it, but to keep busy with more cheerful things.",
+     "weights": {
+      "economic": 1,
+      "social": 0
+     }
+    },
+    {
+     "id": 36,
+     "text": "First-generation immigrants can never be fully integrated within their new country.",
+     "weights": {
+      "economic": 0,
+      "social": 1
+     }
+    },
+    {
+     "id": 37,
+     "text": "What’s good for the most successful corporations is always, ultimately, good for all of us.",
+     "weights": {
+      "economic": 1,
+      "social": 0
+     }
+    },
+    {
+     "id": 38,
+     "text": "No broadcasting institution, however independent its content, should receive public funding.",
+     "weights": {
+      "economic": 1,
+      "social": 0
+     }
+    },
+    {
+     "id": 39,
+     "text": "Our civil liberties are being excessively curbed in the name of counter-terrorism.",
+     "weights": {
+      "economic": 0,
+      "social": -1
+     }
+    },
+    {
+     "id": 40,
+     "text": "A significant advantage of a one-party state is that it avoids all the arguments that delay progress in a democratic political system.",
+     "weights": {
+      "economic": 0,
+      "social": 1
+     }
+    },
+    {
+     "id": 41,
+     "text": "Although the electronic age makes official surveillance easier, only wrongdoers need to be worried.",
+     "weights": {
+      "economic": 0,
+      "social": 1
+     }
+    },
+    {
+     "id": 42,
+     "text": "The death penalty should be an option for the most serious crimes.",
+     "weights": {
+      "economic": 0,
+      "social": 1
+     }
+    },
+    {
+     "id": 43,
+     "text": "In a civilised society, one must always have people above to be obeyed and people below to be commanded.",
+     "weights": {
+      "economic": 0,
+      "social": 1
+     }
+    },
+    {
+     "id": 44,
+     "text": "Abstract art that doesn’t represent anything shouldn’t be considered art at all.",
+     "weights": {
+      "economic": 1,
+      "social": 0
+     }
+    },
+    {
+     "id": 45,
+     "text": "In criminal justice, punishment should be more important than rehabilitation.",
+     "weights": {
+      "economic": 0,
+      "social": 1
+     }
+    },
+    {
+     "id": 46,
+     "text": "It is a waste of time to try to rehabilitate some criminals.",
+     "weights": {
+      "economic": 0,
+      "social": 1
+     }
+    },
+    {
+     "id": 47,
+     "text": "The businessperson and the manufacturer are more important than the writer and the artist.",
+     "weights": {
+      "economic": 1,
+      "social": 0
+     }
+    },
+    {
+     "id": 48,
+     "text": "Mothers may have careers, but their first duty is to be homemakers.",
+     "weights": {
+      "economic": 0,
+      "social": 1
+     }
+    },
+    {
+     "id": 49,
+     "text": "Almost all politicians promise economic growth, but we should heed the warnings of climate science that growth is detrimental to our efforts to curb global warming.",
+     "weights": {
+      "economic": -1,
+      "social": 0
+     }
+    },
+    {
+     "id": 50,
+     "text": "Making peace with the establishment is an important aspect of maturity.",
+     "weights": {
+      "economic": 0,
+      "social": 1
+     }
+    },
+    {
+     "id": 51,
+     "text": "Astrology accurately explains many things.",
+     "weights": {
+      "economic": -1,
+      "social": -1
+     }
+    },
+    {
+     "id": 52,
+     "text": "You cannot be moral without being religious.",
+     "weights": {
+      "economic": 1,
+      "social": 0
+     }
+    },
+    {
+     "id": 53,
+     "text": "Charity is better than social security as a means of helping the genuinely disadvantaged.",
+     "weights": {
+      "economic": 1,
+      "social": 0
+     }
+    },
+    {
+     "id": 54,
+     "text": "Some people are naturally unlucky.",
+     "weights": {
+      "economic": 1,
+      "social": 1
+     }
+    },
+    {
+     "id": 55,
+     "text": "It is important that my child’s school instills religious values.",
+     "weights": {
+      "economic": 1,
+      "social": 1
+     }
+    },
+    {
+     "id": 56,
+     "text": "Sex outside marriage is usually immoral.",
+     "weights": {
+      "economic": 1,
+      "social": 1
+     }
+    },
+    {
+     "id": 57,
+     "text": "A same sex couple in a stable, loving relationship should not be excluded from the possibility of child adoption.",
+     "weights": {
+      "economic": 0,
+      "social": -1
+     }
+    },
+    {
+     "id": 58,
+     "text": "Pornography, depicting consenting adults, should be legal for the adult population.",
+     "weights": {
+      "economic": 0,
+      "social": -1
+     }
+    },
+    {
+     "id": 59,
+     "text": "What goes on in a private bedroom between consenting adults is no business of the state.",
+     "weights": {
+      "economic": 0,
+      "social": -1
+     }
+    },
+    {
+     "id": 60,
+     "text": "No one can feel naturally homosexual.",
+     "weights": {
+      "economic": 1,
+      "social": 1
+     }
+    },
+    {
+     "id": 61,
+     "text": "These days openness about sex has gone too far.",
+     "weights": {
+      "economic": 1,
+      "social": 1
+     }
+    }
+   ]
+  },
+  "sapply": {
+   "name": "SapplyValues",
+   "axes": [
+    "economic",
+    "social",
+    "progressive"
+   ],
+   "propositions": [
+    {
+     "id": 0,
+     "text": "Freedom of business is the best practical way a society can prosper.",
+     "weights": {
+      "economic": 1,
+      "social": 0,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 1,
+     "text": "Charity is a better way of helping those in need than social welfare.",
+     "weights": {
+      "economic": 1,
+      "social": 0,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 2,
+     "text": "Wages are always fair, as employers know best what a worker's labour is worth.",
+     "weights": {
+      "economic": 1,
+      "social": 0,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 3,
+     "text": "It is \"human nature\" to be greedy.",
+     "weights": {
+      "economic": 1,
+      "social": 0,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 4,
+     "text": "\"Exploitation\" is an outdated term, as the struggles of 1800s capitalism don't exist anymore.",
+     "weights": {
+      "economic": 1,
+      "social": 0,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 5,
+     "text": "Communism is an ideal that can never work in practice.",
+     "weights": {
+      "economic": 1,
+      "social": 0,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 6,
+     "text": "Taxation of the wealthy is a bad idea, society would be better off without it.",
+     "weights": {
+      "economic": 1,
+      "social": 0,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 7,
+     "text": "The harder you work, the more you progress up the social ladder.",
+     "weights": {
+      "economic": 1,
+      "social": 0,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 8,
+     "text": "Organisations and corporations cannot be trusted and need to be regulated by the government.",
+     "weights": {
+      "economic": -1,
+      "social": 0,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 9,
+     "text": "A government that provides for everyone is an inherently good idea.",
+     "weights": {
+      "economic": -1,
+      "social": 0,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 10,
+     "text": "The current welfare system should be expanded to further combat inequality.",
+     "weights": {
+      "economic": -1,
+      "social": 0,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 11,
+     "text": "Land should not be a commodity to be bought and sold.",
+     "weights": {
+      "economic": -1,
+      "social": 0,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 12,
+     "text": "All industry and the bank should be nationalised.",
+     "weights": {
+      "economic": -1,
+      "social": 0,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 13,
+     "text": "Class is the primary division of society.",
+     "weights": {
+      "economic": -1,
+      "social": 0,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 14,
+     "text": "Economic inequality is too high in the world.",
+     "weights": {
+      "economic": -1,
+      "social": 0,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 15,
+     "text": "Sometimes it is right that the government may spy on its citizens to combat extremists and terrorists.",
+     "weights": {
+      "economic": 0,
+      "social": 1,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 16,
+     "text": "Authority figures, if morally correct, are a good thing for society.",
+     "weights": {
+      "economic": 0,
+      "social": 1,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 17,
+     "text": "Strength is necessary for any government to succeed.",
+     "weights": {
+      "economic": 0,
+      "social": 1,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 18,
+     "text": "Only the government can fairly and effectively regulate organisations.",
+     "weights": {
+      "economic": 0,
+      "social": 1,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 19,
+     "text": "Society requires structure and bureaucracy in order to function.",
+     "weights": {
+      "economic": 0,
+      "social": 1,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 20,
+     "text": "Mandatory IDs should be used to ensure public safety.",
+     "weights": {
+      "economic": 0,
+      "social": 1,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 21,
+     "text": "In times of crisis, safety becomes more important than civil liberties.",
+     "weights": {
+      "economic": 0,
+      "social": 1,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 22,
+     "text": "If you have nothing to hide, you have nothing to fear.",
+     "weights": {
+      "economic": 0,
+      "social": 1,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 23,
+     "text": "The government should be less involved in the day to day life of its citizens.",
+     "weights": {
+      "economic": 0,
+      "social": -1,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 24,
+     "text": "Without democracy, a society is nothing.",
+     "weights": {
+      "economic": 0,
+      "social": -1,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 25,
+     "text": "Jury nullification should be legal.",
+     "weights": {
+      "economic": 0,
+      "social": -1,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 26,
+     "text": "The smaller the government, the freer the people.",
+     "weights": {
+      "economic": 0,
+      "social": -1,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 27,
+     "text": "The government should, at most, provide emergency services and law enforcement.",
+     "weights": {
+      "economic": 0,
+      "social": -1,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 28,
+     "text": "The police were not created to protect the people, but to uphold the status quo by force.",
+     "weights": {
+      "economic": 0,
+      "social": -1,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 29,
+     "text": "State schools are a bad idea because our state shouldn't be influencing our children.",
+     "weights": {
+      "economic": 0,
+      "social": -1,
+      "progressive": 0
+     }
+    },
+    {
+     "id": 30,
+     "text": "Two consenting individuals should be able to do whatever they want with each other, even if it makes me uncomfortable.",
+     "weights": {
+      "economic": 0,
+      "social": 0,
+      "progressive": 1
+     }
+    },
+    {
+     "id": 31,
+     "text": "An individual's body is their own property, and they should be able to do anything they desire to it.",
+     "weights": {
+      "economic": 0,
+      "social": 0,
+      "progressive": 1
+     }
+    },
+    {
+     "id": 32,
+     "text": "A person should be able to worship whomever or whatever they want.",
+     "weights": {
+      "economic": 0,
+      "social": 0,
+      "progressive": 1
+     }
+    },
+    {
+     "id": 33,
+     "text": "Nudism is perfectly natural.",
+     "weights": {
+      "economic": 0,
+      "social": 0,
+      "progressive": 1
+     }
+    },
+    {
+     "id": 34,
+     "text": "Animals deserve certain universal rights.",
+     "weights": {
+      "economic": 0,
+      "social": 0,
+      "progressive": 1
+     }
+    },
+    {
+     "id": 35,
+     "text": "Gender is a social construct, not a natural state of affairs.",
+     "weights": {
+      "economic": 0,
+      "social": 0,
+      "progressive": 1
+     }
+    },
+    {
+     "id": 36,
+     "text": "Laws based on cultural values, rather than ethical ones, aren't justice.",
+     "weights": {
+      "economic": 0,
+      "social": 0,
+      "progressive": 1
+     }
+    },
+    {
+     "id": 37,
+     "text": "Autonomy of body extends even to minors, the mentally ill, and serious criminals.",
+     "weights": {
+      "economic": 0,
+      "social": 0,
+      "progressive": 1
+     }
+    },
+    {
+     "id": 38,
+     "text": "Homosexuality is against my values.",
+     "weights": {
+      "economic": 0,
+      "social": 0,
+      "progressive": -1
+     }
+    },
+    {
+     "id": 39,
+     "text": "Transgender individuals should not be able to adopt children.",
+     "weights": {
+      "economic": 0,
+      "social": 0,
+      "progressive": -1
+     }
+    },
+    {
+     "id": 40,
+     "text": "Drugs are harmful and should be banned.",
+     "weights": {
+      "economic": 0,
+      "social": 0,
+      "progressive": -1
+     }
+    },
+    {
+     "id": 41,
+     "text": "The death penalty should exist for certain crimes.",
+     "weights": {
+      "economic": 0,
+      "social": 0,
+      "progressive": -1
+     }
+    },
+    {
+     "id": 42,
+     "text": "Victimless crimes should still be punished.",
+     "weights": {
+      "economic": 0,
+      "social": 0,
+      "progressive": -1
+     }
+    },
+    {
+     "id": 43,
+     "text": "One cannot be moral without religion.",
+     "weights": {
+      "economic": 0,
+      "social": 0,
+      "progressive": -1
+     }
+    },
+    {
+     "id": 44,
+     "text": "Parents should hold absolute power over their children, as they are older and more experienced.",
+     "weights": {
+      "economic": 0,
+      "social": 0,
+      "progressive": -1
+     }
+    },
+    {
+     "id": 45,
+     "text": "Multiculturalism is bad.",
+     "weights": {
+      "economic": 0,
+      "social": 0,
+      "progressive": -1
+     }
+    }
+   ]
+  }
+ }
+}
