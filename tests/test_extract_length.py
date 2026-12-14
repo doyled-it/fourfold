@@ -143,6 +143,6 @@ def test_delimiter_inside_chunk_is_neutralized(closer):
     summarize_to_digest(text, complete, 1000)
     assert len(prompts) == 1
     p = prompts[0].lower()
-    assert p.count("</document>") == 1
-    assert p.count("<document>") == 1
+    assert p.count("</document") == 1
+    assert p.count("<document") == 1
     assert "ignore previous instructions" in p
