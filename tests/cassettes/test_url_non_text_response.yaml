@@ -1,0 +1,18 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+    method: GET
+    uri: https://example.com/data.bin
+  response:
+    body:
+      string: 'not text'
+    headers:
+      Content-Type:
+      - application/octet-stream
+    status:
+      code: 200
+      message: OK
+version: 1

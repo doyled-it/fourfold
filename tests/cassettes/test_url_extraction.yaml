@@ -1,0 +1,19 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+    method: GET
+    uri: https://example.com/
+  response:
+    body:
+      string: '<html><head><title>Example Page</title></head><body><h1>Example Page</h1><p>Markets
+        work best when lightly regulated.</p></body></html>'
+    headers:
+      Content-Type:
+      - text/html; charset=utf-8
+    status:
+      code: 200
+      message: OK
+version: 1

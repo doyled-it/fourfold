@@ -8,7 +8,9 @@ license = "LicenseRef-AGPL-3.0-with-Commons-Clause"
 license-files = ["LICENSE"]
 authors = [{ name = "Michael Doyle", email = "michaeldoyle1994@gmail.com" }]
 dependencies = [
+    "markitdown[docx,pptx]>=0.1.10",
     "matplotlib>=3.9",
+    "pymupdf4llm>=2.2",
     "rich>=13.7",
     "typer>=0.12.3",
 ]
@@ -19,6 +21,11 @@ Repository = "https://github.com/doyled-it/fourfold"
 
 [project.scripts]
 fourfold = "fourfold.cli:cli"
+
+[project.optional-dependencies]
+docling = [
+    "docling>=2.159.0",
+]
 
 [dependency-groups]
 dev = [
