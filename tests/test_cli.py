@@ -18,12 +18,14 @@ def test_version():
     assert f"fourfold CLI v{__version__}" in result.stdout
 
 
-def test_help_lists_plot_and_no_collection_commands():
+def test_only_version_and_plot_are_registered():
+    names = {
+        command.name or command.callback.__name__ for command in cli.registered_commands
+    }
+    assert names == {"plot"}
     result = runner.invoke(cli, ["--help"])
     assert result.exit_code == 0
     assert "plot" in result.stdout
-    for removed in ("upload", "classify", "ls", "rm"):
-        assert f"\n│ {removed} " not in result.stdout
 
 
 def test_plot_writes_a_png(tmp_path):
