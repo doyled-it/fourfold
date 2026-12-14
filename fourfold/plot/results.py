@@ -1,0 +1,41 @@
+"""Read result files written by ``fourfold score``."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from fourfold.scoring import DocumentResult
+
+
+class PlotError(Exception):
+    """A result file cannot be plotted. The message says why."""
+
+
+def load_result(path: str | Path) -> DocumentResult:
+    path = Path(path)
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        raise PlotError(f"Cannot read {path}: {exc.__class__.__name__}.") from exc
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise PlotError(f"{path} is not valid JSON ({exc.msg}).") from exc
+    if not isinstance(data, dict) or "schema" not in data:
+        raise PlotError(
+            f'{path} is not a fourfold result file (no "schema" field). '
+            "Make one with `fourfold score`."
+        )
+    if data["schema"] != 1:
+        raise PlotError(
+            f"{path} uses result schema {data['schema']!r}, which this version "
+            "of fourfold cannot read."
+        )
+    try:
+        result = DocumentResult.from_dict(data)
+    except (KeyError, TypeError, ValueError, AttributeError) as exc:
+        raise PlotError(f"{path} is a malformed result file ({exc!r}).") from exc
+    if not result.tests:
+        raise PlotError(f"{path} has no test results to plot.")
+    return result

@@ -7,7 +7,7 @@
 fourfold (formerly pfc-llm) scores a document's political position on the Political Compass and SapplyValues by asking a language model to answer each proposition as the document's author would.
 
 > [!NOTE]
-> fourfold is being rebuilt. This release is the new base: a uv and Typer project with the original proposition lists and score formulas, tested against recorded pfc-llm results. The scoring command (any OpenAI-compatible endpoint, `claude -p` or `codex exec`) and the plot with spread arrive in the next releases. The old `upload`, `classify`, `ls` and `rm` commands, and the Chroma database behind them, are gone.
+> fourfold is being rebuilt. This release is the new base: a uv and Typer project with the original proposition lists and score formulas, tested against recorded pfc-llm results. The old `upload`, `classify`, `ls` and `rm` commands, and the Chroma database behind them, are gone.
 
 <a href="https://codecov.io/gh/doyled-it/fourfold" target="_blank">
     <img src="https://codecov.io/gh/doyled-it/fourfold/branch/main/graph/badge.svg" alt="Code Cov Percentage">
@@ -26,10 +26,29 @@ uv run fourfold --help
 
 ```shell
 fourfold --version
-fourfold plot RESULTS... [--save-path ./plot.png]
+fourfold score FILE|URL|- [--endpoint URL] [--model NAME] [--harness claude|codex]
+               [--api-key-env VAR] [--runs 1-7] [--tests compass,sapply]
+               [--batch-size N] [--seed N] [--max-chars N] [--extractor auto|docling]
+               [-o RESULT.json] [--plot PLOT.png] [--quiet]
+fourfold plot RESULT.json [RESULT.json ...] [-o fourfold.png] [--test compass|sapply]
 ```
 
-`plot` draws one or more JSON result files (see `data/sapply-outputs/` for examples) on the compass.
+`score` reads a document (a file, an http(s) URL, or `-` for stdin), asks the model every proposition `--runs` times in shuffled order, and writes one JSON result. The backend is any OpenAI-compatible endpoint (`--endpoint` and `--model`, with the key read from the variable named by `--api-key-env`) or a local agent CLI (`--harness claude` or `--harness codex`). `FOURFOLD_ENDPOINT` and `FOURFOLD_MODEL` set the defaults for `--endpoint` and `--model`. Text longer than the model can take (`--max-chars` overrides the guess) is condensed first.
+
+The JSON goes to stdout when stdout is not a terminal, so `fourfold score essay.pdf > essay.json` works. In a terminal it is written to `essay.fourfold.json` in the current directory. `-o` picks the path. Progress goes to stderr; `--quiet` turns it off. Errors are one line and exit 1. The result format is in [docs/scoring-data.md](docs/scoring-data.md).
+
+```shell
+fourfold score essay.pdf --endpoint http://localhost:11434/v1 --model gemma3 -o essay.json --plot essay.png
+fourfold plot essay.json other.json -o both.png
+```
+
+`plot` draws each result file as one point, labelled by its source. It writes a PNG, or an SVG when the name ends in `.svg`. `--test sapply` plots the SapplyValues economic and social scores on the main square instead. When any result has a SapplyValues score, the SapplyValues progressive axis is drawn as a side bar.
+
+<p align="center">
+  <img src="docs/img/sample-plot.png" alt="Sample plot: one result in the Libertarian Right quadrant with a one standard deviation ellipse, and a progressive axis side bar" width="600px">
+</p>
+
+Reading the plot: a point is the mean over the runs. The cross and ellipse are one standard deviation either side on each axis, and the faint dots are the individual runs. A hollow marker with dashed spread, and "low confidence" in the legend, means the result is flagged (too much spread, too many propositions the text does not address, or fewer than three runs). Read it as a hint, not a measurement. One run has no spread. The sample above comes from a scripted fake model, not a real one (`scripts/build_samples.py`).
 
 ## Upgrading from pfc-llm
 
@@ -38,9 +57,8 @@ fourfold keeps no database and no data directory. Earlier versions stored collec
 ## Project Structure
 
 - `fourfold/cli.py`: the Typer command line.
-- `fourfold/scoring.py`: the compass and Sapply score formulas.
-- `fourfold/propositions.py`: the proposition lists for both tests.
-- `fourfold/plot/plot.py`: the compass plot.
+- `fourfold/scoring/`: the shared data file loader, the score formulas and the repeated shuffled runs.
+- `fourfold/plot/`: result file reading (`results.py`), the brand palette (`palette.py`) and the figure (`plot.py`).
 - `tests/`: pytest suite. Tests run with the network blocked; provider calls are replayed from cassettes in `tests/cassettes`.
 
 ## Reading the scores
