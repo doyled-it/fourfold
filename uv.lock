@@ -855,6 +855,8 @@ dev = [
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "pytest-recording" },
+    { name = "python-docx" },
+    { name = "python-pptx" },
     { name = "ruff" },
 ]
 
@@ -874,6 +876,8 @@ dev = [
     { name = "pytest", specifier = ">=8.2" },
     { name = "pytest-cov", specifier = ">=5.0" },
     { name = "pytest-recording", specifier = ">=0.13" },
+    { name = "python-docx", specifier = ">=1.2.0" },
+    { name = "python-pptx", specifier = ">=1.0.2" },
     { name = "ruff", specifier = ">=0.6" },
 ]
 
