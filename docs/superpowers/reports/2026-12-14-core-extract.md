@@ -40,3 +40,9 @@ Covered: each file kind (txt, md, html, htm, pdf built with PyMuPDF, docx built 
 - The tests build PDFs with `import pymupdf as fitz`; pymupdf4llm itself still emits a few SWIG DeprecationWarnings on import. They are harmless.
 - Scanned PDFs return empty text and raise the empty-text error. OCR is out of scope.
 - The README needed no change; no command was touched.
+
+## Review fixes (Opus 4.8 review)
+
+- `length.py`: any `<document`, `</document>` (any case, optional spaces) inside a chunk is replaced with `[removed]` before the prompt is built, so the chunk cannot close the data block. Test: the prompt holds exactly one opening and one closing tag per chunk. It failed first on the `</document>` and `</DOCUMENT>` cases.
+- Regression test: a 302 to `file:///etc/passwd` (hand-written cassette) ends in `ExtractionError` and no local file read happens. It passed on first run because `requests` already refuses the scheme; the test pins that.
+- Full suite: 83 passed, 93% coverage, ruff clean. `uv.lock` untouched.

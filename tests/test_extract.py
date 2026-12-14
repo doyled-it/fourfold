@@ -250,3 +250,14 @@ def test_unknown_extractor(tmp_path):
     p.write_text("hi")
     with pytest.raises(ExtractionError, match="extractor"):
         extract(str(p), extractor="magic")
+
+
+@pytest.mark.vcr
+def test_url_redirect_to_file_scheme_is_refused(monkeypatch):
+    def no_local_reads(*a, **k):
+        raise AssertionError("a local file was read")
+
+    monkeypatch.setattr(extract_mod.Path, "read_text", no_local_reads)
+    monkeypatch.setattr(extract_mod.Path, "is_file", no_local_reads)
+    with pytest.raises(ExtractionError, match="Could not fetch"):
+        extract("https://example.com/redir")
