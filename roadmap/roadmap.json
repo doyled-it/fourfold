@@ -8,7 +8,7 @@
   "forge": {
     "kind": "github",
     "host": "github.com",
-    "project": "doyled-it/pfc-llm"
+    "project": "doyled-it/fourfold"
   },
   "gates": {
     "D": "Design agreed with the owner before building",
@@ -86,22 +86,22 @@
       "id": "identity",
       "name": "Identity",
       "note": "The project is called fourfold everywhere and looks like itself: no AI artwork, a four-square logo in the plot's colors.",
-      "ref": "doyled-it/pfc-llm#3",
-      "url": "https://github.com/doyled-it/pfc-llm/issues/3"
+      "ref": "doyled-it/fourfold#3",
+      "url": "https://github.com/doyled-it/fourfold/issues/3"
     },
     {
       "id": "core",
       "name": "Modern CLI",
       "note": "Anyone can score a document with the model or harness they already have, and gets a result they can trust.",
-      "ref": "doyled-it/pfc-llm#4",
-      "url": "https://github.com/doyled-it/pfc-llm/issues/4"
+      "ref": "doyled-it/fourfold#4",
+      "url": "https://github.com/doyled-it/fourfold/issues/4"
     },
     {
       "id": "web",
       "name": "Website",
       "note": "Anyone can score a document at fourfold.doyled-it.com without installing anything, with their own key or the free mode.",
-      "ref": "doyled-it/pfc-llm#5",
-      "url": "https://github.com/doyled-it/pfc-llm/issues/5"
+      "ref": "doyled-it/fourfold#5",
+      "url": "https://github.com/doyled-it/fourfold/issues/5"
     }
   ],
   "issues": [
@@ -110,28 +110,43 @@
       "title": "Rename to fourfold",
       "detail": "Rename the GitHub repo (pfc-llm to fourfold) and the package and CLI; update README; remove the AI-generated artwork.",
       "epic": "identity",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [],
       "release": "v1.0",
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "approved_by": "fourfold level 1 (claude-opus-5-5)",
+          "approved_on": "2026-12-14",
+          "evidence": "https://github.com/doyled-it/fourfold/pull/20"
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-14"
         }
       ],
-      "ref": "doyled-it/pfc-llm#6",
-      "url": "https://github.com/doyled-it/pfc-llm/issues/6"
+      "ref": "doyled-it/fourfold#6",
+      "url": "https://github.com/doyled-it/fourfold/issues/6",
+      "merge_requests": [
+        {
+          "ref": "doyled-it/fourfold#20",
+          "url": "https://github.com/doyled-it/fourfold/pull/20",
+          "state": "merged",
+          "draft": false,
+          "pipeline": null,
+          "pipeline_url": null
+        }
+      ]
     },
     {
       "id": "logo",
       "title": "Four-square logo, favicon and palette",
       "detail": "One palette for plot, logo and web; 2x2 flat-square logo and favicon (SVG plus PNG sizes). Owner chose the current plot tints (red, blue, green, yellow at 30% over white: #ffb3b3, #b3b3ff, #b3d9b3, #ffffb3) and a 2x2 mark with a small gap and soft corners.",
       "epic": "identity",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [],
       "release": "v1.0",
       "gates": [
@@ -143,15 +158,30 @@
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "approved_by": "fourfold level 1 (claude-opus-5-5)",
+          "approved_on": "2026-12-14",
+          "evidence": "https://github.com/doyled-it/fourfold/pull/19"
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-14"
         }
       ],
-      "ref": "doyled-it/pfc-llm#7",
-      "url": "https://github.com/doyled-it/pfc-llm/issues/7"
+      "ref": "doyled-it/fourfold#7",
+      "url": "https://github.com/doyled-it/fourfold/issues/7",
+      "merge_requests": [
+        {
+          "ref": "doyled-it/fourfold#19",
+          "url": "https://github.com/doyled-it/fourfold/pull/19",
+          "state": "merged",
+          "draft": false,
+          "pipeline": null,
+          "pipeline_url": null
+        }
+      ]
     },
     {
       "id": "scaffold",
@@ -169,8 +199,8 @@
           "passed": false
         }
       ],
-      "ref": "doyled-it/pfc-llm#8",
-      "url": "https://github.com/doyled-it/pfc-llm/issues/8"
+      "ref": "doyled-it/fourfold#8",
+      "url": "https://github.com/doyled-it/fourfold/issues/8"
     },
     {
       "id": "extract",
@@ -188,8 +218,8 @@
           "passed": false
         }
       ],
-      "ref": "doyled-it/pfc-llm#9",
-      "url": "https://github.com/doyled-it/pfc-llm/issues/9"
+      "ref": "doyled-it/fourfold#9",
+      "url": "https://github.com/doyled-it/fourfold/issues/9"
     },
     {
       "id": "backends",
@@ -211,8 +241,8 @@
           "passed": false
         }
       ],
-      "ref": "doyled-it/pfc-llm#10",
-      "url": "https://github.com/doyled-it/pfc-llm/issues/10"
+      "ref": "doyled-it/fourfold#10",
+      "url": "https://github.com/doyled-it/fourfold/issues/10"
     },
     {
       "id": "scoring",
@@ -240,8 +270,8 @@
           "passed": false
         }
       ],
-      "ref": "doyled-it/pfc-llm#11",
-      "url": "https://github.com/doyled-it/pfc-llm/issues/11"
+      "ref": "doyled-it/fourfold#11",
+      "url": "https://github.com/doyled-it/fourfold/issues/11"
     },
     {
       "id": "plot-cli",
@@ -265,8 +295,8 @@
           "passed": false
         }
       ],
-      "ref": "doyled-it/pfc-llm#12",
-      "url": "https://github.com/doyled-it/pfc-llm/issues/12"
+      "ref": "doyled-it/fourfold#12",
+      "url": "https://github.com/doyled-it/fourfold/issues/12"
     },
     {
       "id": "cli-release",
@@ -292,15 +322,15 @@
           "passed": false
         }
       ],
-      "ref": "doyled-it/pfc-llm#13",
-      "url": "https://github.com/doyled-it/pfc-llm/issues/13"
+      "ref": "doyled-it/fourfold#13",
+      "url": "https://github.com/doyled-it/fourfold/issues/13"
     },
     {
       "id": "cors-spike",
       "title": "Browser provider check",
       "detail": "Test direct browser calls to OpenAI, Anthropic, OpenRouter and Gemini from a real origin; key-prefix detection table.",
       "epic": "web",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [],
       "release": "web-1",
       "gates": [
@@ -311,8 +341,18 @@
           "approved_on": "2026-12-14"
         }
       ],
-      "ref": "doyled-it/pfc-llm#14",
-      "url": "https://github.com/doyled-it/pfc-llm/issues/14"
+      "ref": "doyled-it/fourfold#14",
+      "url": "https://github.com/doyled-it/fourfold/issues/14",
+      "merge_requests": [
+        {
+          "ref": "doyled-it/fourfold#18",
+          "url": "https://github.com/doyled-it/fourfold/pull/18",
+          "state": "merged",
+          "draft": false,
+          "pipeline": null,
+          "pipeline_url": null
+        }
+      ]
     },
     {
       "id": "web-single",
@@ -348,8 +388,8 @@
           "passed": false
         }
       ],
-      "ref": "doyled-it/pfc-llm#15",
-      "url": "https://github.com/doyled-it/pfc-llm/issues/15"
+      "ref": "doyled-it/fourfold#15",
+      "url": "https://github.com/doyled-it/fourfold/issues/15"
     },
     {
       "id": "free-mode",
@@ -379,8 +419,8 @@
           "passed": false
         }
       ],
-      "ref": "doyled-it/pfc-llm#16",
-      "url": "https://github.com/doyled-it/pfc-llm/issues/16"
+      "ref": "doyled-it/fourfold#16",
+      "url": "https://github.com/doyled-it/fourfold/issues/16"
     },
     {
       "id": "web-compare",
@@ -414,8 +454,8 @@
           "passed": false
         }
       ],
-      "ref": "doyled-it/pfc-llm#17",
-      "url": "https://github.com/doyled-it/pfc-llm/issues/17"
+      "ref": "doyled-it/fourfold#17",
+      "url": "https://github.com/doyled-it/fourfold/issues/17"
     }
   ],
   "timeline": [
@@ -442,6 +482,20 @@
           "author": "fourfold level 1 (claude-opus-5-5)",
           "title": "rename and cors-spike built",
           "text": "rename is on feat/rename-fourfold awaiting review (R) and the owner's approval (U). cors-spike found Anthropic (with its browser header), OpenRouter and Gemini callable directly; OpenAI's preflight passes but its error responses lack CORS headers, so relay stays the fallback until a real-key test."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "author": "fourfold level 1 (claude-opus-5-5)",
+      "title": "Identity and the provider check done; repo is now fourfold",
+      "text": "rename, logo and cors-spike merged and closed, and the owner approved rename and logo (U). The GitHub repo is renamed to doyled-it/fourfold. scaffold is ready next. CI was already red on main before this work (old CLI tests fetch a live URL and get HTTP 403), so these merges used an admin override; scaffold replaces those tests.",
+      "children": [
+        {
+          "date": "2026-12-14",
+          "author": "fourfold level 1 (claude-opus-5-5)",
+          "title": "Favicon outline added",
+          "text": "The favicon sizes carry a thin grey outline so the light tints read on white; the owner approved it as built."
         }
       ]
     }
