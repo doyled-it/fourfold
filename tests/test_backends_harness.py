@@ -103,6 +103,7 @@ def test_claude_success_and_isolation(bin_dir, tmp_path):
     assert cwd != Path.cwd().resolve() and not cwd.exists()
     # minimal environment
     env = Path(f"{rec}.env").read_text()
+    assert os.environ["AWS_SECRET_ACCESS_KEY"] == OTHER_SECRET  # the test set it
     assert "AWS_SECRET_ACCESS_KEY" not in env and OTHER_SECRET not in env
     assert f"ANTHROPIC_API_KEY={FAKE_KEY}" in env
 
@@ -251,4 +252,5 @@ def test_proxy_and_ca_variables_are_forwarded(bin_dir, tmp_path, monkeypatch):
     env = Path(f"{rec}.env").read_text().splitlines()
     for name in PROXY_VARS:
         assert f"{name}=value-of-{name}" in env
+    assert os.environ["AWS_SECRET_ACCESS_KEY"] == OTHER_SECRET  # the test set it
     assert not any(line.startswith("AWS_SECRET_ACCESS_KEY") for line in env)

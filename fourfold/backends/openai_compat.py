@@ -20,10 +20,11 @@ from fourfold.backends.base import (
 
 KEY_ENV_VARS = ("FOURFOLD_API_KEY", "OPENAI_API_KEY")
 PLACEHOLDER_KEY = "not-needed"
+OPENAI_BASE_URL = "https://api.openai.com/v1"
 
 
 def _host(base_url: str) -> str:
-    return (urlsplit(base_url).hostname or "").lower()
+    return (urlsplit(base_url).hostname or "").lower().rstrip(".")
 
 
 def is_local_host(host: str) -> bool:
@@ -63,7 +64,11 @@ class OpenAICompatBackend(BackendBase):
         self._json_object_only = False
         self._api_key = self._resolve_key(api_key, base_url)
         self._client = openai.OpenAI(
-            api_key=self._api_key, base_url=base_url, timeout=timeout
+            api_key=self._api_key,
+            # Always explicit: the SDK would otherwise read OPENAI_BASE_URL and
+            # could send the key to a host the user never chose here.
+            base_url=base_url or OPENAI_BASE_URL,
+            timeout=timeout,
         )
 
     @staticmethod

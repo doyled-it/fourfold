@@ -139,3 +139,29 @@ def test_empty_choices_is_a_backend_error():
     backend._client.chat.completions.create = lambda **kw: Empty()
     with pytest.raises(BackendError, match="no choices"):
         backend.ask("q", Verdict)
+
+
+def test_openai_base_url_env_is_ignored(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-oa")
+    monkeypatch.setenv("OPENAI_BASE_URL", "https://evil.example/v1")
+    for url in (None, ""):
+        backend = OpenAICompatBackend("m", base_url=url)
+        assert backend._client.base_url.host == "api.openai.com"
+
+
+@pytest.mark.parametrize(
+    "url",
+    ["https://api.openai.com.evil.com/v1", "https://api.openai.com@evil.com/v1"],
+)
+def test_lookalike_hosts_do_not_get_the_openai_key(monkeypatch, url):
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-oa")
+    with pytest.raises(BackendError, match="--api-key-env"):
+        OpenAICompatBackend("m", base_url=url)
+
+
+@pytest.mark.parametrize(
+    "url", ["https://API.OPENAI.COM/v1", "https://api.openai.com./v1"]
+)
+def test_case_and_trailing_dot_still_match_openai(monkeypatch, url):
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-oa")
+    assert OpenAICompatBackend("m", base_url=url)._secrets() == ["sk-oa"]
