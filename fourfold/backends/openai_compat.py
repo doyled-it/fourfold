@@ -24,7 +24,7 @@ OPENAI_BASE_URL = "https://api.openai.com/v1"
 
 
 def _host(base_url: str) -> str:
-    return (urlsplit(base_url).hostname or "").lower().rstrip(".")
+    return (urlsplit(base_url).hostname or "").lower().removesuffix(".")
 
 
 def is_local_host(host: str) -> bool:

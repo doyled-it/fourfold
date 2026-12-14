@@ -76,3 +76,10 @@ then valid retry, json_schema rejection then json_object, 401; plus key and repr
 empty cwd, env allowlist excludes `AWS_SECRET_ACCESS_KEY`, redacted stderr, timeout,
 missing executable, temp dir cleanup), `test_backends_factory.py`,
 `test_cassettes_secrets.py` (no auth header or fake key in any cassette).
+
+## R gate (lead)
+
+- Review 1: Opus 4.8, high effort (key handling), prepared diff package. No blockers or majors, four minors: empty `choices`, `strict_schema` overwriting mapping fields, proxy and CA variables missing from the harness env, and `OPENAI_API_KEY` forwarding to any endpoint. All fixed. The last was decided by the lead: `OPENAI_API_KEY` is read only with no base URL or for api.openai.com; other hosts need an explicit key, `--api-key-env` or `FOURFOLD_API_KEY`.
+- Re-review 1 (Sonnet 5.5) found one important gap: `openai.OpenAI(base_url=None)` reads `OPENAI_BASE_URL`, which could send the key to another host. Fixed: the client always gets an explicit base URL.
+- Re-review 2 (Sonnet 5.5): no findings. One nit applied (`removesuffix(".")` instead of `rstrip`).
+- Still open: G gate (live run of the claude harness under the sandbox protocol; codex flags unverified because codex is not installed).
