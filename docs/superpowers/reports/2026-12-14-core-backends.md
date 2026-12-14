@@ -1,0 +1,75 @@
+# Core epic: backends (issue #10)
+
+Branch `feat/backends`. Adds `fourfold/backends/`, tests, hand-written cassettes and
+`scripts/live_backend_check.py`. New dependencies: `openai`, `pydantic` (no others).
+
+## Public interfaces
+
+- `fourfold.backends.base`: `Backend` (Protocol: `name`, `ask`, `complete_text`),
+  `BackendError`, `redact(text, secrets)`, `BackendBase` (shared `ask` and
+  `complete_text`), `strict_schema(model)`.
+- `OpenAICompatBackend(model, base_url=None, api_key=None, timeout=120.0)`.
+- `HarnessBackend(kind: "claude" | "codex", model=None, timeout=600.0)`.
+- `make_backend(endpoint, model, harness, api_key_env=None)`. No CLI flags added.
+
+`ask` parses the reply as JSON (a code fence is tolerated), validates it with Pydantic,
+retries once with a prompt that states the validation error (field and message only,
+never the model's input or any secret), then raises `BackendError`. `complete_text`
+goes through a one-field `{"text": str}` model.
+
+## Decisions
+
+- OpenAI-compatible: strict `json_schema` first (schema closed with
+  `additionalProperties: false`, all fields required). On HTTP 400 or 422 it falls back
+  once to `json_object` with the schema in the prompt, and remembers the fallback for
+  later calls. Auth, permission, timeout and connection errors become `BackendError`
+  with fixed messages and `from None`, so no SDK exception text or request object
+  reaches a traceback.
+- Key lookup: explicit `api_key`, then `FOURFOLD_API_KEY`, then `OPENAI_API_KEY`. The
+  placeholder `not-needed` is used only when `base_url` is localhost, loopback, private
+  or link-local. Added beyond the brief: a real key is refused over plain `http` to a
+  non-local host.
+- Note for the lead: `OPENAI_API_KEY` is also forwarded to any custom `--endpoint`
+  (as briefed). A user pointing at a third-party endpoint should use `--api-key-env`.
+- Harness: prompt on stdin, `shell=False`, fresh empty temp dir as cwd (the codex schema
+  and output files sit in a sibling dir of the same temp tree, so cwd stays empty), env
+  built from an allowlist (`PATH HOME TERM LANG LC_ALL TMPDIR` plus the harness's own
+  auth variables). Uses `Popen` with `start_new_session` and kills the process group on
+  timeout, because `subprocess.run` leaves grandchildren holding the pipes (a fake
+  `sleep` script hung the test that way). Non-zero exit gives status plus stderr, redacted and truncated to 500 chars.
+- claude flags (checked against `claude -p --help`, v2.1.347): `-p --output-format json
+  --json-schema <schema> --tools "" --no-session-persistence --strict-mcp-config
+  --disable-slash-commands [--model M]`. The result is read from `structured_output`,
+  with the `result` text as a fallback, and `is_error` becomes `BackendError`.
+- codex flags (from documented usage): `exec --output-schema F -o OUT --sandbox read-only
+  --skip-git-repo-check --ephemeral [-m M] -`. **Codex is not installed on this machine**,
+  so these flags are unverified against the real binary and tested only through the fake
+  executable. The read-only sandbox blocks network. I did not add `-c` overrides I could
+  not check.
+- Key handling: `__repr__` shows name, model and credential-stripped base_url only. Keys
+  never appear in argv, errors or logs. `redact` also masks `sk-...` shaped tokens.
+
+## For the lead (G gate)
+
+- `claude -p` run with the user's real HOME loads the user's CLAUDE.md, hooks and
+  settings. That can change scoring prompts and run hooks. `--bare` avoids it but needs
+  an API key (no OAuth). Decide at the G gate whether to use a scratch HOME with
+  credentials copied in, or `--bare` with `ANTHROPIC_API_KEY`.
+- `scripts/live_backend_check.py` was **not run**. It was only imported
+  (`runpy.run_path`) to confirm it loads.
+
+## Test evidence
+
+Red (before any implementation): `ModuleNotFoundError: No module named
+'fourfold.backends.base'`, 3 collection errors (base, factory, openai tests).
+
+Green: `uv run pytest --cov fourfold` gives 83 passed; backends coverage 85 to 100 percent.
+`uv run ruff check .` clean, `uv run ruff format --check .` clean.
+
+Tests: `test_backends_base.py` (redact, retry, fences, complete_text),
+`test_backends_openai.py` (four hand-written cassettes: json_schema success, invalid JSON
+then valid retry, json_schema rejection then json_object, 401; plus key and repr rules),
+`test_backends_harness.py` (fake `claude` and `codex` executables: argv, stdin-only prompt,
+empty cwd, env allowlist excludes `AWS_SECRET_ACCESS_KEY`, redacted stderr, timeout,
+missing executable, temp dir cleanup), `test_backends_factory.py`,
+`test_cassettes_secrets.py` (no auth header or fake key in any cassette).

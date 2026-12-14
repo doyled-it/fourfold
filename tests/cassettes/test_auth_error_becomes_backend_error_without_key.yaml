@@ -1,0 +1,16 @@
+interactions:
+- request:
+    body: null
+    headers: {}
+    method: POST
+    uri: https://api.example.test/v1/chat/completions
+  response:
+    body:
+      string: "{\"error\": {\"message\": \"Incorrect API key provided\", \"type\": \"authentication_error\", \"param\": null, \"code\": null}}"
+    headers:
+      content-type:
+      - application/json
+    status:
+      code: 401
+      message: Unauthorized
+version: 1
