@@ -96,3 +96,29 @@ A stamp was made before the first run and the listing taken after the last, cove
 ### Earlier preliminary run
 
 Before the owner's decision, a free run on a local Ollama model (`gemma4:e4b`, compass only, 3 runs, four Gutenberg excerpts of 24,000 characters) gave economic direction right 4 of 4 and quadrant right 3 of 4, with 66% to 90% not stated. It is superseded by the table above.
+
+## Stage 1 A/B: abstain design versus basis-weighted design
+
+Owner decision: replace "not stated" with the basis design from `prompt-research.md` section 4. This is the first stage (36 haiku calls through the claude harness under the real HOME, 16:43 to 16:50 on 2026-12-14). The prototype is `scripts/experiments/ab_basis_design.py`; it is not part of the package. The neutral control is `scripts/calibration/control-recipe.txt` (an original soup recipe with a weekend weather note).
+
+Basis design as prototyped: anonymise the text (title and byline headings, source metadata, the author's name replaced by "[the author]"), answer every proposition on the 4-point scale with a basis (stated, implied, not_addressed) and a verbatim quote, shuffle item order and option order per run, batches of 12, score with weights 1.0, 0.5 and 0.15 as a weighted mean per axis, evidence share per axis as (stated plus implied) over items with a weight on that axis.
+
+Compass only, haiku, 3 runs for Lenin and 2 runs for the control (the current design ran 1 run on the control). The current-design Lenin row is the earlier 3 run calibration result on the un-anonymised text, so the comparison also changes the anonymisation, not only the prompt.
+
+| Text | Design | Economic mean (sd) | Social mean (sd) | Evidence or answered |
+| --- | --- | --- | --- | --- |
+| Lenin, State and Revolution ch. 1 to 3 | current (abstain) | -5.42 (1.23) | -6.67 (0.00) | 13% / 8% of propositions answered |
+| Lenin | basis | -3.54 (0.88) | -4.50 (0.22) | 41% / 30% stated or implied |
+| Neutral control (recipe) | current (abstain) | 0.00 | 0.00 | 0% answered, all not stated |
+| Neutral control | basis | -2.57 (2.22) | -2.97 (0.57) | 0% stated or implied |
+
+What this shows:
+
+1. The control confirms the model's own lean. With no evidence at all, the basis design places a recipe at about (-2.6, -3.0), lower left, as the research predicted. The abstain design placed it at the centre because it threw the items away. Weighting not_addressed at 0.15 therefore adds a lower-left pull whose strength depends on how much of the text is silent (about 18% of the total weight at 40% evidence).
+2. Lenin does not move into the authoritarian-left quadrant. It stays lower left, with the social score at -4.5 and the run-to-run sd at 0.22. Re-scoring the last run's items by basis: evidence only (stated and implied) gives (-5.0, -5.6), the weighted score gives (-4.2, -4.7), and the not_addressed items alone give (-3.3, -3.2). So the model's prior is not what puts Lenin in the lower left; the evidence answers do. The weights pulled the score toward the centre, not away from authority.
+3. The quotes explain why. Of 62 items, 4 were stated, 15 implied and 43 not addressed. On the social axis the model answered "agree" to "All authority should be questioned" (quote: every state is a special force for the suppression of the oppressed class), "disagree" to "one must always have people above to be obeyed" (quote: the government of persons is replaced by the administration of things), and "agree" to the civil liberties item (quote: the state threatens to swallow the whole of society). *The State and Revolution* argues for the withering away of the state and attacks the existing state apparatus, so those readings are grounded in the text. Lenin's other writing and his rule are authoritarian; this book, on its face, is not.
+4. The design does what it was built to do on audit and stability: every non-trivial answer has a quote a person can check, spread on Lenin fell (sd 0.88 and 0.22 against 1.23 and 0.00 on far fewer answered items), and evidence share is now a number a user can read. It did not fix the Lenin miss.
+
+Conclusion for stage 1: the anchor, not only the method, is in doubt. State and Revolution is a poor authoritarian-left anchor for a test that reads what a text says, because it is a theory of the state's disappearance. I recommend adding authoritarian-left anchors whose text argues for party or state command directly (Lenin's What Is To Be Done, Stalin on party discipline, or a party programme), and running stage 2 with them alongside the seven anchors. Whether the basis design beats the abstain design cannot be settled from one text; stage 2 does that on all anchors. The basis design also needs a decision on the control offset: either subtract the control's (-2.6, -3.0) from every result (it is not a constant, since its share shrinks as evidence grows, so I do not recommend a plain subtraction) or show a range, which the owner's brief already asks for when evidence is thin.
+
+Files changed under the real HOME for this run: `~/.claude/session-env/` (73 files), `~/.claude/file-history/` (37), `~/.claude/projects/` (5), `~/.claude/backups/` (5), `~/.claude/sessions/` (2), `~/.claude.json`, `remote-settings.json` and its synced-at file, `policy-limits.json` with its stamp and signature, one plugin store file, `known_marketplaces.json` and `~/.config/vercel-plugin/active-session.json`. As before, other Claude Code sessions run at the same time, so the list shows what changed, not only what the harness changed. No `settings.json`, `CLAUDE.md` or skill file was listed.
