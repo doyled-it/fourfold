@@ -22,8 +22,16 @@ def prompt_test(prompt: str) -> str:
     raise AssertionError("no questionnaire line in prompt")
 
 
+DOC = "The author believes in free markets and strong families."
+QUOTE = "free markets and strong"
+
+
 class FakeBackend(BackendBase):
-    """Answers from ``respond(test, proposition id, call number) -> answer id``.
+    """Replies from ``respond(test, proposition id, call number)``.
+
+    ``respond`` returns an answer id (a stated item quoting DOC), "not_stated"
+    (an item the text does not address), or a tuple ``(basis, quote, answer)``.
+    Score ``DOC`` with it so the quotes verify.
 
     It sits on BackendBase, so the real validate-and-retry path runs.
     """
@@ -41,10 +49,17 @@ class FakeBackend(BackendBase):
         self.prompts.append(prompt)
         call = len(self.prompts)
         test = prompt_test(prompt)
-        answers = [
-            {"id": i, "answer": self.respond(test, i, call)} for i in prompt_ids(prompt)
-        ]
+        answers = [self._item(test, i, call) for i in prompt_ids(prompt)]
         return json.dumps({"answers": answers})
+
+    def _item(self, test, pid, call):
+        reply = self.respond(test, pid, call)
+        if reply == "not_stated":
+            reply = ("not_addressed", "", "agree")
+        elif isinstance(reply, str):
+            reply = ("stated", QUOTE, reply)
+        basis, quote, answer = reply
+        return {"id": pid, "basis": basis, "quote": quote, "answer": answer}
 
     def complete_text(self, prompt: str) -> str:
         self.texts.append(prompt)

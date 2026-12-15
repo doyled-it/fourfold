@@ -55,3 +55,21 @@ In `docs/img/review/`: `confident.png` (3 runs, solid, small ellipse), `low-conf
 - `fourfold/__main__.py` is untouched. `assets/example-plot.png` (old style) still heads the README; swap it for `docs/img/sample-plot.png` when you want.
 - `data/sapply-outputs/` (old collection files) is no longer read by the CLI or the plot (only the golden build and its test use it).
 - Thin-evidence reality from the scoring report: most real documents will draw hollow, dashed points. That is the intended honesty, but it will be the common look.
+
+## Schema 2 update
+
+Merged `origin/feat/scoring` (no conflicts) and moved score and plot to result schema 2. Nothing under `fourfold/scoring` or `fourfold/data` was touched.
+
+- **Loading.** `load_result` takes only schema 2. Schema 1 and anything newer is a `PlotError`; an older schema says to re-run `fourfold score`. A result with every axis null is valid and loads. The axis check (economic and social, plus progressive for sapply) stays.
+- **Point rule.** `fourfold.plot.has_point(result, test)` is true only when both plotted axes have a mean. A file without one gets a legend line "(not enough evidence)" with no marker. `plot_results` and `plot_files` now return the labels of such files, and `fourfold plot` prints one stderr line for each. If no file has a point, `build_figure` raises `PlotError` and the CLI exits 1 without writing an image. In `fourfold score --plot` the same case writes the JSON, prints "Not plotted: ..." and exits 0, since the scoring itself succeeded.
+- **Thin axes.** An axis is thin when `thin` is true or `evidence_share` is below the data file's `confidence.min_evidence_share` (read through `load_data()`). It draws the result's `range` as a dashed bar with end caps (horizontal for economic, vertical for social) in the file's colour, with the hollow marker. The other axis keeps its sd arm. The ellipse is drawn only when neither axis is thin. A legend entry reads "Dashed bar: range shows the plausible span when evidence is thin", and the caption repeats it. An axis with a range of null is simply not drawn.
+- **Per-run points** skip runs where either axis is null.
+- **Side bar.** A null progressive axis shows a muted rotated "not enough evidence" label at the file's slot and no marker. A thin one shows its range as a lighter band (alpha 0.25) behind a hollow marker, with no sd bar.
+- **CLI.** `score` prints a table on stderr (test, axis, score or "not enough evidence", range, evidence share with "thin"), unless `--quiet`. The existing options are unchanged; `--hide` from the scoring branch is not exposed (not in this brief).
+- **Colours** still come from `palette.py`, which `test_palette_matches_brand_json` pins to `assets/brand/palette.json`.
+- **Fixtures.** `tests/fakes.py` now emits schema 2 items (basis, quote, answer) and exports `DOC` and `QUOTE`; score `DOC` with it so quotes verify. A `respond` of `"not_stated"` gives a not_addressed item. `scripts/build_samples.py` builds five sample results in `tests/data/` (confident, auth-left, low-confidence, thin, no-evidence) from the fake backend, with no network.
+- **README.** Header image swapped to `docs/img/sample-plot.png`; usage describes thin, null and low-confidence drawing.
+
+Images, all from the fake backend (positions mean nothing): `docs/img/sample-plot.png`, and in `docs/img/review/`: `confident.png`, `low-confidence.png` (thin on every axis, both ranges drawn), `three-with-sapply.png`, `thin-range.png` (a thin economic axis with its range bar, a thin progressive band, and a file with null social and progressive axes), `sapply-main.png`.
+
+Known rough edge: on the side bar a "not enough evidence" label sits close to a neighbouring file's band when three or more files share the bar. The legend names which file it is.

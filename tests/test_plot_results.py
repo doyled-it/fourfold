@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
-from fakes import FakeBackend
+from fakes import DOC, FakeBackend
 
 from fourfold.plot.palette import ALPHA, BACKGROUND, QUADRANTS, SOURCE
 from fourfold.plot.results import PlotError, load_result
@@ -23,7 +23,7 @@ def write(tmp_path, obj, name="r.json"):
 @pytest.fixture
 def result_dict():
     return score_document(
-        "text", FakeBackend(), tests=("compass",), runs=2, seed=3, source="a.txt"
+        DOC, FakeBackend(), tests=("compass",), runs=2, seed=3, source="a.txt"
     ).to_dict()
 
 
@@ -42,8 +42,8 @@ def test_loads_a_result(tmp_path, result_dict):
 
 
 def test_rejects_unknown_schema(tmp_path, result_dict):
-    result_dict["schema"] = 2
-    with pytest.raises(PlotError, match="schema 2"):
+    result_dict["schema"] = 9
+    with pytest.raises(PlotError, match="schema 9"):
         load_result(write(tmp_path, result_dict))
 
 
@@ -78,7 +78,7 @@ def test_rejects_result_with_no_tests(tmp_path, result_dict):
 
 @pytest.mark.parametrize("test, drop", [("compass", "social"), ("sapply", "progressive")])
 def test_rejects_test_missing_required_axes(tmp_path, test, drop):
-    data = score_document("t", FakeBackend(), runs=2, seed=1).to_dict()
+    data = score_document(DOC, FakeBackend(), runs=2, seed=1).to_dict()
     del data["tests"][test]["axes"][drop]
     with pytest.raises(PlotError, match=drop):
         load_result(write(tmp_path, data))
@@ -88,3 +88,19 @@ def test_rejects_test_with_empty_axes(tmp_path, result_dict):
     result_dict["tests"]["compass"]["axes"] = {}
     with pytest.raises(PlotError, match="economic"):
         load_result(write(tmp_path, result_dict))
+
+
+def test_rejects_schema_1_and_says_to_rescore(tmp_path, result_dict):
+    result_dict["schema"] = 1
+    with pytest.raises(PlotError, match="schema 1.*fourfold score"):
+        load_result(write(tmp_path, result_dict))
+
+
+def test_loads_a_result_where_every_axis_is_null(tmp_path):
+    result = score_document(
+        DOC, FakeBackend(lambda t, p, c: "not_stated"), runs=2, seed=1
+    )
+    loaded = load_result(write(tmp_path, result.to_dict()))
+    axis = loaded.tests["compass"].axes["economic"]
+    assert axis.mean is None and axis.range is None
+    assert axis.per_run == [None, None]

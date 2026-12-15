@@ -8,7 +8,7 @@ import pytest
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt  # noqa: E402
-from fakes import FakeBackend  # noqa: E402
+from fakes import DOC, FakeBackend  # noqa: E402
 from matplotlib.patches import Ellipse  # noqa: E402
 
 from fourfold.plot.palette import QUADRANTS  # noqa: E402
@@ -23,7 +23,7 @@ def varied(test, pid, call):
 
 def make(runs=3, tests=("compass", "sapply"), source="a.txt", respond=None, seed=1):
     return score_document(
-        "doc",
+        DOC,
         FakeBackend(respond or varied),
         tests=tests,
         runs=runs,
@@ -213,3 +213,130 @@ def test_twelve_files_get_twelve_distinct_style_pairs():
     fig = build_figure(results)
     points = found(fig, "mean-point")
     assert len({(p.get_color(), p.get_marker()) for p in points}) == 12
+
+
+# schema 2: null axes, thin axes, ranges
+
+
+def edit(result, test="compass", **axes):
+    """Replace fields of axes: edit(r, economic={"mean": None, ...})."""
+    data = copy.deepcopy(result.to_dict())
+    for axis, fields in axes.items():
+        data["tests"][test]["axes"][axis].update(fields)
+    return DocumentResult.from_dict(data)
+
+
+NULL_AXIS = {
+    "mean": None, "spread": None, "min": None, "max": None, "per_run": [None] * 3,
+    "range": None, "thin": True, "low_confidence": True, "not_enough_evidence": True,
+    "evidence_share": 0.0,
+}  # fmt: skip
+
+
+def thin(low, high, mean=None):
+    return {
+        "thin": True,
+        "low_confidence": True,
+        "evidence_share": 0.2,
+        "range": [low, high],
+        **({"mean": mean} if mean is not None else {}),
+    }
+
+
+def legend_text(fig):
+    return [t.get_text() for t in fig.axes[0].get_legend().get_texts()]
+
+
+def test_null_axis_is_listed_in_the_legend_without_a_marker():
+    good = make(source="good.txt", seed=1)
+    empty = edit(make(source="empty.txt", seed=2), social=NULL_AXIS)
+    fig = build_figure([good, empty], labels=["good.txt", "empty.txt"])
+    assert len(found(fig, "mean-point")) == 1
+    text = legend_text(fig)
+    assert any("empty.txt" in t and "not enough evidence" in t for t in text)
+    assert found(fig, "spread-ellipse")  # only the plottable file has one
+    assert len(found(fig, "spread-ellipse")) == 1
+
+
+def test_no_plottable_point_is_an_error():
+    empty = edit(make(), economic=NULL_AXIS)
+    with pytest.raises(PlotError, match="enough evidence"):
+        build_figure([empty])
+
+
+def test_per_run_nulls_are_skipped_not_fatal():
+    result = edit(make(), economic={"per_run": [None, 1.0, 2.0]})
+    fig = build_figure([result])
+    (runs,) = found(fig, "run-points")
+    assert len(runs.get_xdata()) == 2
+
+
+def test_thin_axis_draws_its_range_not_the_sd():
+    result = edit(make(), economic=thin(1.0, 6.0, mean=3.0))
+    fig = build_figure([result])
+    (rng,) = found(fig, "range-bar")
+    assert list(rng.get_xdata()) == [1.0, 6.0]
+    assert list(rng.get_ydata())[0] == pytest.approx(
+        result.tests["compass"].axes["social"].mean
+    )
+    assert rng.get_linestyle() == "--"
+    sd_bars = found(fig, "spread-bar")
+    assert [b.get_label() for b in sd_bars] == ["social"]
+    assert found(fig, "spread-ellipse") == []
+    (point,) = found(fig, "mean-point")
+    assert point.get_markerfacecolor() == "none"
+    assert any(
+        "range shows the plausible span when evidence is thin" in " ".join(t.split())
+        for t in legend_text(fig)
+    )
+
+
+def test_vertical_range_for_a_thin_social_axis():
+    result = edit(make(), social=thin(-6.0, -1.0, mean=-3.0))
+    fig = build_figure([result])
+    (rng,) = found(fig, "range-bar")
+    assert list(rng.get_ydata()) == [-6.0, -1.0]
+
+
+def test_axis_below_the_data_files_share_is_thin_even_if_not_flagged():
+    result = edit(make(), economic={"evidence_share": 0.1, "range": [0.0, 4.0]})
+    fig = build_figure([result])
+    assert len(found(fig, "range-bar")) == 1
+
+
+def test_no_range_note_when_nothing_is_thin():
+    fig = build_figure([make(respond=lambda t, p, c: "agree")])
+    assert found(fig, "range-bar") == []
+    assert not any("plausible span" in " ".join(t.split()) for t in legend_text(fig))
+
+
+def test_side_bar_says_not_enough_evidence_for_a_null_progressive_axis():
+    result = edit(make(), test="sapply", progressive=NULL_AXIS)
+    fig = build_figure([result])
+    bar = fig.axes[1]
+    assert any(t.get_text() == "not enough evidence" for t in bar.texts)
+    assert found(fig, "progressive-point") == []
+
+
+def test_side_bar_shows_a_thin_range_as_a_band():
+    result = edit(make(), test="sapply", progressive=thin(-2.0, 6.0, mean=2.0))
+    fig = build_figure([result])
+    (band,) = found(fig, "progressive-range")
+    assert band.get_alpha() < 0.5
+    (point,) = found(fig, "progressive-point")
+    assert point.get_markerfacecolor() == "none"
+    assert found(fig, "progressive-bar") == []
+
+
+def test_plot_files_reports_files_it_could_not_plot(tmp_path):
+    import json
+
+    good = make(source="good.txt")
+    empty = edit(make(source="empty.txt"), economic=NULL_AXIS)
+    paths = []
+    for name, r in (("g.json", good), ("e.json", empty)):
+        path = tmp_path / name
+        path.write_text(json.dumps(r.to_dict()))
+        paths.append(path)
+    skipped = plot_files(paths, tmp_path / "p.png")
+    assert skipped == ["empty.txt"]

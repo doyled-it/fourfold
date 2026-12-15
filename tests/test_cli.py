@@ -3,7 +3,7 @@
 import json
 
 import pytest
-from fakes import FakeBackend
+from fakes import DOC, FakeBackend
 from typer.testing import CliRunner
 
 import fourfold.cli as cli_module
@@ -32,7 +32,7 @@ def backend(monkeypatch):
 @pytest.fixture
 def doc(tmp_path):
     path = tmp_path / "essay.txt"
-    path.write_text("I believe in free markets and strong families.\n")
+    path.write_text(DOC + "\n")
     return path
 
 
@@ -59,7 +59,7 @@ def test_score_file_writes_json_to_stdout_when_not_a_tty(backend, doc):
     )
     assert result.exit_code == 0, result.output
     data = json.loads(result.stdout)
-    assert data["schema"] == 1
+    assert data["schema"] == 2
     assert data["source"] == str(doc)
     assert data["runs"] == 3
     assert list(data["tests"]) == ["compass", "sapply"]
@@ -73,9 +73,7 @@ def test_progress_goes_to_stderr_not_stdout(backend, doc):
 
 
 def test_score_from_stdin(backend):
-    result = runner.invoke(
-        cli, ["score", "-", "--model", "m"], input="Taxes are theft.\n"
-    )
+    result = runner.invoke(cli, ["score", "-", "--model", "m"], input=DOC + "\n")
     assert result.exit_code == 0, result.output
     assert json.loads(result.stdout)["source"] is None
 
@@ -148,7 +146,7 @@ def test_output_option_writes_the_file(backend, doc, tmp_path):
     )
     assert result.exit_code == 0, result.output
     assert result.stdout == ""
-    assert json.loads(out.read_text())["schema"] == 1
+    assert json.loads(out.read_text())["schema"] == 2
 
 
 def test_default_file_when_stdout_is_a_tty(backend, doc, tmp_path, monkeypatch):
@@ -313,7 +311,7 @@ def result_file(tmp_path):
     from fourfold.scoring import score_document
 
     result = score_document(
-        "t",
+        DOC,
         FakeBackend(lambda t, p, c: ("agree", "disagree")[(p + c) % 2]),
         runs=3,
         seed=5,
@@ -387,7 +385,7 @@ def test_plot_missing_file_fails_cleanly(tmp_path):
 def test_plot_test_missing_from_result(tmp_path):
     from fourfold.scoring import score_document
 
-    r = score_document("t", FakeBackend(), tests=("compass",), runs=2, seed=1)
+    r = score_document(DOC, FakeBackend(), tests=("compass",), runs=2, seed=1)
     path = tmp_path / "c.json"
     path.write_text(json.dumps(r.to_dict()))
     result = runner.invoke(
@@ -416,3 +414,93 @@ def test_score_sapply_only_with_inline_plot(backend, doc, tmp_path):
     )
     assert result.exit_code == 0, result.output
     assert png.read_bytes().startswith(b"\x89PNG")
+
+
+# schema 2: summary table, null axes
+
+
+def test_score_prints_a_summary_table_on_stderr(backend, doc):
+    result = runner.invoke(
+        cli, ["score", str(doc), "--model", "m", "--runs", "2", "--tests", "compass"]
+    )
+    assert result.exit_code == 0, result.output
+    json.loads(result.stdout)
+    assert "economic" in result.stderr
+    assert "social" in result.stderr
+    assert "evidence" in result.stderr.lower()
+    assert "range" in result.stderr.lower()
+
+
+def test_summary_says_not_enough_evidence_for_a_null_axis(doc, monkeypatch):
+    silent = FakeBackend(lambda t, p, c: "not_stated")
+    monkeypatch.setattr(cli_module, "make_backend", lambda *a, **k: silent)
+    result = runner.invoke(
+        cli, ["score", str(doc), "--model", "m", "--runs", "2", "--tests", "compass"]
+    )
+    assert result.exit_code == 0, result.output
+    assert "not enough evidence" in result.stderr
+    data = json.loads(result.stdout)
+    assert data["tests"]["compass"]["axes"]["economic"]["mean"] is None
+
+
+def test_score_plot_is_skipped_with_a_note_when_nothing_can_be_drawn(
+    doc, tmp_path, monkeypatch
+):
+    silent = FakeBackend(lambda t, p, c: "not_stated")
+    monkeypatch.setattr(cli_module, "make_backend", lambda *a, **k: silent)
+    png = tmp_path / "p.png"
+    result = runner.invoke(
+        cli,
+        ["score", str(doc), "--model", "m", "--runs", "1", "--plot", str(png)],
+    )
+    assert result.exit_code == 0, result.output
+    assert "not plotted" in result.stderr.lower()
+    assert not png.exists()
+    json.loads(result.stdout)
+
+
+@pytest.fixture
+def null_result_file(tmp_path):
+    from fourfold.scoring import score_document
+
+    r = score_document(
+        DOC,
+        FakeBackend(lambda t, p, c: "not_stated"),
+        runs=2,
+        seed=1,
+        source="silent.txt",
+    )
+    path = tmp_path / "silent.json"
+    path.write_text(json.dumps(r.to_dict()))
+    return path
+
+
+def test_plot_says_on_stderr_which_file_has_no_point(
+    result_file, null_result_file, tmp_path
+):
+    out = tmp_path / "p.png"
+    result = runner.invoke(
+        cli, ["plot", str(result_file), str(null_result_file), "-o", str(out)]
+    )
+    assert result.exit_code == 0, result.output
+    assert "silent.txt" in result.stderr
+    assert "not enough evidence" in result.stderr
+    assert out.read_bytes().startswith(b"\x89PNG")
+
+
+def test_plot_with_no_plottable_point_fails_without_a_chart(null_result_file, tmp_path):
+    out = tmp_path / "p.png"
+    result = runner.invoke(cli, ["plot", str(null_result_file), "-o", str(out)])
+    assert result.exit_code == 1
+    assert "enough evidence" in result.stderr
+    assert "Traceback" not in result.output
+    assert not out.exists()
+
+
+def test_plot_rejects_old_schema_with_a_clear_message(result_file, tmp_path):
+    data = json.loads(result_file.read_text())
+    data["schema"] = 1
+    result_file.write_text(json.dumps(data))
+    result = runner.invoke(cli, ["plot", str(result_file), "-o", str(tmp_path / "p.png")])
+    assert result.exit_code == 1
+    assert "schema 1" in result.stderr

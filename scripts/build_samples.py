@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tests"))
 
-from fakes import FakeBackend  # noqa: E402
+from fakes import DOC, FakeBackend  # noqa: E402
 
 from fourfold.plot import plot_files  # noqa: E402
 from fourfold.scoring import load_data, score_document  # noqa: E402
@@ -27,15 +27,23 @@ WEIGHTS = {
 }
 
 
-def responder(lean: dict[str, float], not_stated_every: int = 0, flip: float = 0.1):
+def responder(
+    lean: dict[str, float],
+    flip: float = 0.1,
+    thin: frozenset[str] = frozenset(),
+    mute: frozenset[str] = frozenset(),
+):
     """Agree with propositions that push toward ``lean``, disagree with the rest.
 
     A share ``flip`` of answers go the other way, differently in each call, so
-    runs differ. Unless ``not_stated_every`` is 0, most propositions are not stated.
+    runs differ. Propositions that weigh on a ``mute`` axis are never addressed
+    (that axis has no score). Three in four of those on a ``thin`` axis are not
+    addressed, which leaves little evidence.
     """
 
     def respond(test: str, pid: int, call: int) -> str:
-        if not_stated_every and (pid * 3 + 1) % not_stated_every:
+        axes = {a for a, w in WEIGHTS[(test, pid)].items() if w}
+        if axes & mute or (axes & thin and pid % 4):
             return "not_stated"
         push = sum(lean.get(axis, 0) * w for axis, w in WEIGHTS[(test, pid)].items())
         rng = random.Random(f"{test}:{pid}:{call}")
@@ -48,36 +56,54 @@ def responder(lean: dict[str, float], not_stated_every: int = 0, flip: float = 0
     return respond
 
 
+ALL = frozenset({"economic", "social", "progressive"})
+# name: (source, lean, seed, responder options)
 SAMPLES = {
-    "sample-confident": ("essays-on-markets.txt", {"economic": 1, "social": -1, "progressive": 1}, 0, 0.12, 1),
-    "sample-auth-left": ("state-plan.txt", {"economic": -1, "social": 1, "progressive": -1}, 0, 0.15, 2),
-    "sample-low-confidence": ("short-opinion-piece.txt", {"economic": 1, "social": 1, "progressive": 1}, 4, 0.3, 3),
+    "sample-confident": ("essays-on-markets.txt", {"economic": 1, "social": -1, "progressive": 1}, 1, {"flip": 0.12}),
+    "sample-auth-left": ("state-plan.txt", {"economic": -1, "social": 1, "progressive": -1}, 2, {"flip": 0.15}),
+    "sample-low-confidence": ("short-opinion-piece.txt", {"economic": 1, "social": 1, "progressive": 1}, 3, {"flip": 0.3, "thin": ALL}),
+    "sample-thin": ("a-few-paragraphs.txt", {"economic": -1, "social": -1, "progressive": 1}, 4, {"flip": 0.15, "thin": frozenset({"economic", "progressive"})}),
+    "sample-no-evidence": ("recipe-blog.txt", {"economic": 1, "social": 1, "progressive": -1}, 5, {"flip": 0.1, "mute": frozenset({"social", "progressive"})}),
 }  # fmt: skip
+
+
+def summary(name, result):
+    for key, t in result.tests.items():
+        axes = {
+            a: (
+                None if x.mean is None else round(x.mean, 2),
+                f"{x.evidence_share:.0%}",
+                "thin" if x.thin else "",
+            )
+            for a, x in t.axes.items()
+        }
+        print(name, key, "low" if t.low_confidence else "ok", axes)
 
 
 def main() -> None:
     out = ROOT / "tests" / "data"
     out.mkdir(exist_ok=True)
-    for name, (source, lean, sparse, flip, seed) in SAMPLES.items():
-        backend = FakeBackend(responder(lean, sparse, flip), model="sample-model")
-        result = score_document("sample", backend, runs=3, seed=seed, source=source)
+    for name, (source, lean, seed, options) in SAMPLES.items():
+        backend = FakeBackend(responder(lean, **options), model="sample-model")
+        result = score_document(DOC, backend, runs=3, seed=seed, source=source)
         (out / f"{name}.json").write_text(json.dumps(result.to_dict(), indent=1) + "\n")
-        for key, t in result.tests.items():
-            print(name, key, "low_confidence" if t.low_confidence else "ok",
-                  {a: (round(x.mean, 2), x.spread and round(x.spread, 2)) for a, x in t.axes.items()})  # fmt: skip
+        summary(name, result)
     img = ROOT / "docs" / "img"
     (img / "review").mkdir(parents=True, exist_ok=True)
-    plot_files([out / "sample-confident.json"], img / "sample-plot.png")
-    plot_files([out / "sample-confident.json"], img / "review" / "confident.png")
+    pick = lambda *names: [out / f"{n}.json" for n in names]  # noqa: E731
+    plot_files(pick("sample-confident"), img / "sample-plot.png")
+    review = img / "review"
+    plot_files(pick("sample-confident"), review / "confident.png")
+    plot_files(pick("sample-low-confidence"), review / "low-confidence.png")
     plot_files(
-        [out / "sample-low-confidence.json"], img / "review" / "low-confidence.png"
+        pick("sample-confident", "sample-auth-left", "sample-low-confidence"),
+        review / "three-with-sapply.png",
     )
     plot_files(
-        [out / f"{n}.json" for n in SAMPLES], img / "review" / "three-with-sapply.png"
+        pick("sample-confident", "sample-thin", "sample-no-evidence"),
+        review / "thin-range.png",
     )
-    plot_files(
-        [out / "sample-auth-left.json"], img / "review" / "sapply-main.png", test="sapply"
-    )
+    plot_files(pick("sample-auth-left"), review / "sapply-main.png", test="sapply")
 
 
 if __name__ == "__main__":

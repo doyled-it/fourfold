@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from fourfold.scoring import DocumentResult
+from fourfold.scoring.run import SCHEMA_VERSION
 
 
 class PlotError(Exception):
@@ -27,10 +28,15 @@ def load_result(path: str | Path) -> DocumentResult:
             f'{path} is not a fourfold result file (no "schema" field). '
             "Make one with `fourfold score`."
         )
-    if data["schema"] != 1:
+    if data["schema"] != SCHEMA_VERSION:
+        hint = (
+            " Re-run `fourfold score` to make a current one."
+            if isinstance(data["schema"], int) and data["schema"] < SCHEMA_VERSION
+            else ""
+        )
         raise PlotError(
-            f"{path} uses result schema {data['schema']!r}, which this version "
-            "of fourfold cannot read."
+            f"{path} uses result schema {data['schema']!r}, but this version of "
+            f"fourfold reads schema {SCHEMA_VERSION}.{hint}"
         )
     try:
         result = DocumentResult.from_dict(data)

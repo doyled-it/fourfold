@@ -6,13 +6,14 @@ from typing import Annotated
 from urllib.parse import urlparse
 
 import typer
-from rich import print
+from rich import box, print
 from rich.console import Console
+from rich.table import Table
 
 from fourfold.backends import BackendError, make_backend, redact
 from fourfold.extract import ExtractionError, extract
 from fourfold.extract.length import max_chars_for, needs_summary, summarize_to_digest
-from fourfold.plot import PlotError, plot_files, plot_results
+from fourfold.plot import PlotError, has_point, plot_files, plot_results
 from fourfold.scoring import load_data, score_document
 from fourfold.scoring.run import MAX_BATCH, MAX_RUNS
 
@@ -28,6 +29,20 @@ def _fail(message: str, secrets: tuple[str | None, ...] = ()) -> typer.Exit:
     line = " ".join(redact(str(message), secrets).split())
     _err.print(f"error: {line}", markup=False, soft_wrap=True)
     return typer.Exit(1)
+
+
+def _summary(result) -> Table:
+    """Scores per axis: the mean, the plausible range and how much evidence backed it."""
+    table = Table(box=box.SIMPLE, pad_edge=False)
+    for column in ("Test", "Axis", "Score", "Range", "Evidence"):
+        table.add_column(column, no_wrap=True)
+    for key, test in result.tests.items():
+        for axis, a in test.axes.items():
+            score = "not enough evidence" if a.mean is None else f"{a.mean:+.1f}"
+            span = "-" if a.range is None else f"{a.range[0]:+.1f} to {a.range[1]:+.1f}"
+            evidence = f"{a.evidence_share:.0%}" + (" thin" if a.thin else "")
+            table.add_row(key, axis, score, span, evidence)
+    return table
 
 
 def _default_name(source: str) -> str:
@@ -244,11 +259,19 @@ def _run_score(
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(body, encoding="utf-8")
         say(f"Wrote {target}")
+    if not quiet:
+        _err.print(_summary(result))
     if plot_path is not None:
         label = result.source or "stdin"
         main_test = "compass" if "compass" in result.tests else next(iter(result.tests))
-        plot_results([result], [label], plot_path, main_test)
-        say(f"Wrote {plot_path}")
+        if has_point(result, main_test):
+            plot_results([result], [label], plot_path, main_test)
+            say(f"Wrote {plot_path}")
+        else:
+            say(
+                f"Not plotted: {main_test} has an axis with not enough evidence, "
+                "so there is no point to draw."
+            )
 
 
 @cli.command(
@@ -275,9 +298,16 @@ def plot(
     ] = "compass",
 ) -> None:
     try:
-        plot_files(results, output, test)
+        skipped = plot_files(results, output, test)
     except (PlotError, OSError) as exc:
         raise _fail(str(exc)) from None
+    for name in skipped:
+        _err.print(
+            f"{name}: not enough evidence on an axis, so it has no marker "
+            "(it is named in the legend).",
+            markup=False,
+            soft_wrap=True,
+        )
     _err.print(f"Wrote {output}", markup=False)
 
 
