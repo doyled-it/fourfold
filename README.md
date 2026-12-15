@@ -49,6 +49,22 @@ Each proposition is answered on a four point scale, and every answer records its
 
 The two tests ask about the state, not about parties. Party-centred authoritarian texts can therefore read as libertarian here, because the social items of both tests ask about the existing government, police and surveillance, while such a text argues for authority held by a party. Lenin's *What Is To Be Done?*, his *Left-Wing Communism* and Stalin's *Foundations of Leninism* all read libertarian left on the Political Compass, and the first also on SapplyValues, for this reason. Texts that argue for state power directly, such as Mao's *On the People's Democratic Dictatorship*, read authoritarian left. How the thresholds and anchors were chosen is in `docs/superpowers/reports/2026-12-14-core-scoring.md`.
 
+## Website
+
+The `web/` folder holds a single page version of fourfold. You paste a text, upload a file or give a web address, add your own API key, and the page scores the text in your browser with the same questionnaires and formula as the command line. It shows the point on the Political Compass or SapplyValues plot, how far the runs and the evidence let you trust it, and the answer to each proposition. A result can be downloaded as the same `schema: 2` JSON file the command line writes.
+
+To run it locally:
+
+```shell
+cd web && npm install && npm run serve
+```
+
+Then open http://localhost:8787. `npm run build` writes the static site to `web/dist`, and `npm test` runs the tests.
+
+Your key stays in the browser. It is sent only to the provider you choose, and it is saved on the device only if you tick "Remember this key on this device". For OpenAI, which may refuse calls made directly from a web page, there is a relay through the site's own server. It is off until you click "Use relay for this session", and it resets when you forget the key. The page needs no third party scripts.
+
+The provider clients are tested against each provider's documented request and response formats and against a local OpenAI-compatible server, not against live keys.
+
 ## Development
 
 ```shell
