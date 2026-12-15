@@ -298,12 +298,6 @@ def test_vertical_range_for_a_thin_social_axis():
     assert list(rng.get_ydata()) == [-6.0, -1.0]
 
 
-def test_axis_below_the_data_files_share_is_thin_even_if_not_flagged():
-    result = edit(make(), economic={"evidence_share": 0.1, "range": [0.0, 4.0]})
-    fig = build_figure([result])
-    assert len(found(fig, "range-bar")) == 1
-
-
 def test_no_range_note_when_nothing_is_thin():
     fig = build_figure([make(respond=lambda t, p, c: "agree")])
     assert found(fig, "range-bar") == []
@@ -340,3 +334,42 @@ def test_plot_files_reports_files_it_could_not_plot(tmp_path):
         paths.append(path)
     skipped = plot_files(paths, tmp_path / "p.png")
     assert skipped == ["empty.txt"]
+
+
+def test_range_bar_end_caps_match_the_bar_direction():
+    horizontal = build_figure([edit(make(), economic=thin(1.0, 6.0, mean=3.0))])
+    (bar,) = found(horizontal, "range-bar")
+    assert bar.get_marker() == "|"
+    vertical = build_figure([edit(make(), social=thin(-6.0, -1.0, mean=-3.0))])
+    (bar,) = found(vertical, "range-bar")
+    assert bar.get_marker() == "_"
+
+
+def test_zero_width_range_still_draws_a_visible_bar():
+    result = edit(make(), economic=thin(2.0, 2.0, mean=2.0))
+    (bar,) = found(build_figure([result]), "range-bar")
+    assert list(bar.get_xdata()) == pytest.approx([1.7, 2.3])
+
+
+def test_zero_width_range_on_the_side_bar_draws_a_band():
+    result = edit(make(), test="sapply", progressive=thin(2.0, 2.0, mean=2.0))
+    fig = build_figure([result])
+    (band,) = found(fig, "progressive-range")
+    ys = band.get_paths()[0].vertices[:, 1]
+    assert ys.min() == pytest.approx(1.7)
+    assert ys.max() == pytest.approx(2.3)
+
+
+def test_ranges_are_clipped_to_the_axes():
+    result = edit(make(), economic=thin(-14.0, 12.0, mean=0.0))
+    (bar,) = found(build_figure([result]), "range-bar")
+    assert list(bar.get_xdata()) == [-10, 10]
+    result = edit(make(), test="sapply", progressive=thin(-15.0, 11.0, mean=0.0))
+    (band,) = found(build_figure([result]), "progressive-range")
+    ys = band.get_paths()[0].vertices[:, 1]
+    assert ys.min() == -10 and ys.max() == 10
+
+
+def test_thinness_follows_the_result_flag_alone():
+    low_share = edit(make(), economic={"evidence_share": 0.01, "range": [0.0, 4.0]})
+    assert found(build_figure([low_share]), "range-bar") == []

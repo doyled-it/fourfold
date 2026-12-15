@@ -268,9 +268,11 @@ def _run_score(
             plot_results([result], [label], plot_path, main_test)
             say(f"Wrote {plot_path}")
         else:
-            say(
+            _err.print(
                 f"Not plotted: {main_test} has an axis with not enough evidence, "
-                "so there is no point to draw."
+                "so there is no point to draw.",
+                markup=False,
+                soft_wrap=True,
             )
 
 

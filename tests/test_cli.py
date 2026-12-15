@@ -429,6 +429,11 @@ def test_score_prints_a_summary_table_on_stderr(backend, doc):
     assert "social" in result.stderr
     assert "evidence" in result.stderr.lower()
     assert "range" in result.stderr.lower()
+    data = json.loads(result.stdout)["tests"]["compass"]["axes"]["economic"]
+    low, high = data["range"]
+    assert f"{data['mean']:+.1f}" in result.stderr
+    assert f"{low:+.1f} to {high:+.1f}" in result.stderr
+    assert f"{data['evidence_share']:.0%}" in result.stderr
 
 
 def test_summary_says_not_enough_evidence_for_a_null_axis(doc, monkeypatch):
@@ -504,3 +509,17 @@ def test_plot_rejects_old_schema_with_a_clear_message(result_file, tmp_path):
     result = runner.invoke(cli, ["plot", str(result_file), "-o", str(tmp_path / "p.png")])
     assert result.exit_code == 1
     assert "schema 1" in result.stderr
+
+
+def test_nothing_plotted_note_is_printed_even_when_quiet(doc, tmp_path, monkeypatch):
+    silent = FakeBackend(lambda t, p, c: "not_stated")
+    monkeypatch.setattr(cli_module, "make_backend", lambda *a, **k: silent)
+    png = tmp_path / "p.png"
+    result = runner.invoke(
+        cli,
+        ["score", str(doc), "--model", "m", "--runs", "1", "--quiet", "--plot", str(png)],
+    )
+    assert result.exit_code == 0, result.output
+    assert "not plotted" in result.stderr.lower()
+    assert "Reading" not in result.stderr
+    assert not png.exists()

@@ -31,7 +31,6 @@ from fourfold.plot.palette import (  # noqa: E402
     QUADRANTS,
 )
 from fourfold.plot.results import PlotError, load_result  # noqa: E402
-from fourfold.scoring import load_data  # noqa: E402
 from fourfold.scoring.run import AxisResult, DocumentResult, TestResult  # noqa: E402
 
 FIG_W, FIG_H, DPI = 8.0, 6.0, 150
@@ -54,8 +53,20 @@ def _flagged(test: TestResult, axes: Sequence[AxisResult]) -> bool:
 
 
 def _is_thin(axis: AxisResult) -> bool:
-    """Thin evidence: flagged by scoring, or below the data file's minimum share."""
-    return axis.thin or axis.evidence_share < load_data().confidence.min_evidence_share
+    """Thin evidence, as scoring flagged it (the stderr table reads the same flag)."""
+    return axis.thin
+
+
+MIN_HALF_RANGE = 0.3
+
+
+def _visible_range(axis: AxisResult) -> tuple[float, float]:
+    """The axis range, at least 0.3 either side of the mean's span, inside the plot."""
+    low, high = axis.range  # type: ignore[misc]
+    if high - low < 2 * MIN_HALF_RANGE:
+        mid = (low + high) / 2
+        low, high = mid - MIN_HALF_RANGE, mid + MIN_HALF_RANGE
+    return max(low, -LIMIT), min(high, LIMIT)
 
 
 def has_point(result: DocumentResult, test: str) -> bool:
@@ -189,7 +200,7 @@ def _draw_uncertainty(ax, test: TestResult, colour: str) -> bool:
         if thin[name]:
             if axis.range is None:
                 continue
-            low, high = axis.range
+            low, high = _visible_range(axis)
             drew_range = True
             gid, dashed, width = "range-bar", True, 2.4
         else:
@@ -210,7 +221,7 @@ def _draw_uncertainty(ax, test: TestResult, colour: str) -> bool:
             color=colour,
             linestyle="--" if dashed else "-",
             linewidth=width,
-            marker="|" if gid == "range-bar" else None,
+            marker=("|" if horizontal else "_") if gid == "range-bar" else None,
             markersize=7,
             zorder=3,
         )
@@ -273,10 +284,11 @@ def _draw_progressive(fig, results, styles) -> None:
         flagged = _flagged(test, [axis])
         if _is_thin(axis):
             if axis.range is not None:
+                low, high = _visible_range(axis)
                 band = ax.fill_between(
                     [x - 0.09, x + 0.09],
-                    axis.range[0],
-                    axis.range[1],
+                    low,
+                    high,
                     color=colour,
                     alpha=0.25,
                     linewidth=0,

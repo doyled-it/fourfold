@@ -51,7 +51,7 @@ Reading the plot (the image at the top is a sample): a point is the mean over th
 - **Not enough evidence.** An axis with no score (`mean` is null in the result file) cannot be placed. The file is named in the legend with "not enough evidence", has no marker, and `fourfold plot` says so on stderr. If no file can be placed at all, `plot` exits with an error and writes no image. On the SapplyValues side bar, a missing score reads "not enough evidence" and a thin one shows its range as a lighter band behind the marker.
 - **One run** has no spread, and is marked "single run".
 
-`score` also prints a short table on stderr (score, range and evidence share for each axis). The result files use `"schema": 2`; `plot` rejects other schemas and says to re-run `score`. The sample images come from a scripted fake model, not a real one (`scripts/build_samples.py`).
+`score` also prints a short table on stderr (score, range and evidence share for each axis); `--quiet` skips it. The note that nothing could be plotted is printed even under `--quiet`. The result files use `"schema": 2`; `plot` rejects other schemas and says to re-run `score`. The sample images come from a scripted fake model, not a real one (`scripts/build_samples.py`).
 
 ## Upgrading from pfc-llm
 
