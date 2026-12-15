@@ -464,22 +464,38 @@ export function createApp(root: HTMLElement, deps: Deps): App {
     );
   }
 
+  /** Validate, then render. A render failure becomes a message, never a half drawn page. */
+  function openResult(text: string, failure: string): void {
+    const outcome = parseResultFile(text);
+    if (!outcome.ok) {
+      state.loadError = outcome.message;
+      refresh();
+      return;
+    }
+    try {
+      showResult(outcome.result);
+    } catch {
+      state.result = null;
+      renderResultsBlock();
+      state.loadError = failure;
+      refresh();
+    }
+  }
+
   async function doExample(): Promise<void> {
     try {
-      const outcome = parseResultFile(await deps.loadExample());
-      if (outcome.ok) showResult(outcome.result);
-      else state.loadError = outcome.message;
+      openResult(await deps.loadExample(), "The example could not be shown.");
     } catch {
       state.loadError = "The example could not be loaded. Check your connection and try again.";
+      refresh();
     }
-    refresh();
   }
 
   async function doLoadResult(file: File): Promise<void> {
-    const outcome = parseResultFile(await file.text());
-    if (outcome.ok) showResult(outcome.result);
-    else {
-      state.loadError = outcome.message;
+    try {
+      openResult(await file.text(), "This result file could not be shown. It may be damaged.");
+    } catch {
+      state.loadError = "This result file could not be read.";
       refresh();
     }
   }

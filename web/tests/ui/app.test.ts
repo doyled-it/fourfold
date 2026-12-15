@@ -170,6 +170,39 @@ describe("results placement", () => {
   });
 });
 
+describe("loading a file that parses but cannot render", () => {
+  it("shows the load error instead of a half rendered page when the example fails to render", async () => {
+    const bad = { ...sample, tests: { compass: { ...compass({ economic: axis() }), propositions: [{}] } } };
+    setup({ loadExample: async () => JSON.stringify(bad) });
+    button("See an example").click();
+    await flush();
+    expect(q(".col-results .error").textContent).toMatch(/not a fourfold result|malformed/i);
+    expect(document.querySelectorAll(".results").length).toBe(0);
+  });
+  it("catches a render failure after validation passes and says so", async () => {
+    const { app } = setup({ loadExample: async () => JSON.stringify(sample) });
+    // Break rendering for this one call by making the heading lookup throw.
+    const real = document.getElementById.bind(document);
+    (document as unknown as { getElementById: unknown }).getElementById = (id: string) => {
+      if (id === "results-heading") throw new Error("boom");
+      return real(id);
+    };
+    button("See an example").click();
+    await flush();
+    (document as unknown as { getElementById: unknown }).getElementById = real;
+    expect(q(".col-results .error").textContent).toMatch(/could not be shown/i);
+    expect(app).toBeTruthy();
+  });
+  it("catches a failure while reading a result file", async () => {
+    setup();
+    const input = q<HTMLInputElement>("#result-file");
+    Object.defineProperty(input, "files", { value: [{ text: async () => { throw new Error("read failed"); } }] });
+    input.dispatchEvent(ev("change"));
+    await flush();
+    expect(q(".col-results .error").textContent).toMatch(/could not be (read|shown)/i);
+  });
+});
+
 describe("a run", () => {
   it("scores with the provider, model label, hide list and no key in the options", async () => {
     const { app } = setup();

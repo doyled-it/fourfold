@@ -1,6 +1,8 @@
 import { data } from "../scoring/data";
 
 export const CHARS_PER_TOKEN = 3.5;
+// Deliberately half of the command line tool's 400_000: the browser has no
+// summarize fallback for a text that is too long, so the page asks for a trim.
 export const DEFAULT_CHAR_LIMIT = 200_000;
 
 // Same table as MODEL_LIMITS in fourfold/extract/length.py: the stated context
