@@ -1,0 +1,8887 @@
+[
+ {
+  "name": "recorded chomsky-truthout-sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -8.666666666666666,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": -2.6666666666666665,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "progressive": {
+    "score": 6.25,
+    "evidence": 16,
+    "stated": 16,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "recorded chomsky-ukraine-sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -6.0,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": -3.3333333333333335,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "progressive": {
+    "score": 1.875,
+    "evidence": 16,
+    "stated": 16,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "recorded cornel-west-npr-sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -6.0,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": -2.3333333333333335,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "progressive": {
+    "score": 8.4375,
+    "evidence": 16,
+    "stated": 16,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "recorded federalist-papers-sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -3.6666666666666665,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": 4.333333333333333,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "progressive": {
+    "score": 0.625,
+    "evidence": 16,
+    "stated": 16,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "recorded hitler-mein-kampf-sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -1.6666666666666667,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": 5.666666666666667,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "progressive": {
+    "score": -7.5,
+    "evidence": 16,
+    "stated": 16,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "recorded kropotkin-mutual-aid-sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -5.666666666666667,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": -3.0,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "progressive": {
+    "score": 4.6875,
+    "evidence": 16,
+    "stated": 16,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "recorded mussolini-fascism-sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -2.3333333333333335,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": 7.0,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "progressive": {
+    "score": -3.125,
+    "evidence": 16,
+    "stated": 16,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "recorded paine-common-sense-sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -2.3333333333333335,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": -5.333333333333333,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "progressive": {
+    "score": 6.5625,
+    "evidence": 16,
+    "stated": 16,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "recorded paul-final-speech-sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": 3.6666666666666665,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": -7.0,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "progressive": {
+    "score": 6.5625,
+    "evidence": 16,
+    "stated": 16,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "recorded stalin-speech-sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -5.333333333333333,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": 4.333333333333333,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "progressive": {
+    "score": -0.625,
+    "evidence": 16,
+    "stated": 16,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "recorded thatcher-britain-awake-sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "agree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": 2.6666666666666665,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": 4.333333333333333,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "progressive": {
+    "score": -2.1875,
+    "evidence": 16,
+    "stated": 16,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "recorded thomas-trump-v-us-sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": 1.3333333333333333,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": 2.0,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "progressive": {
+    "score": 2.5,
+    "evidence": 16,
+    "stated": 16,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "recorded trump-v-us-sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": 0.0,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": 2.3333333333333335,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "progressive": {
+    "score": 1.25,
+    "evidence": 16,
+    "stated": 16,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "uniform stated strongly_agree compass",
+  "test": "compass",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "46": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "47": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "48": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "49": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "50": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "51": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "52": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "53": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "54": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "55": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "56": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "57": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "58": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "59": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "60": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "61": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": 2.0,
+    "evidence": 35,
+    "stated": 35,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": 4.594594594594595,
+    "evidence": 37,
+    "stated": 37,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "uniform stated agree compass",
+  "test": "compass",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "46": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "47": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "48": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "49": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "50": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "51": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "52": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "53": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "54": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "55": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "56": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "57": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "58": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "59": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "60": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "61": {
+    "basis": "stated",
+    "answer": "agree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": 1.0,
+    "evidence": 35,
+    "stated": 35,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": 2.2972972972972974,
+    "evidence": 37,
+    "stated": 37,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "uniform stated disagree compass",
+  "test": "compass",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "46": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "47": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "48": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "49": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "50": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "51": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "52": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "53": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "54": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "55": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "56": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "57": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "58": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "59": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "60": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "61": {
+    "basis": "stated",
+    "answer": "disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -1.0,
+    "evidence": 35,
+    "stated": 35,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": -2.2972972972972974,
+    "evidence": 37,
+    "stated": 37,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "uniform stated strongly_disagree compass",
+  "test": "compass",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "46": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "47": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "48": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "49": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "50": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "51": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "52": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "53": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "54": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "55": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "56": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "57": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "58": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "59": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "60": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "61": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -2.0,
+    "evidence": 35,
+    "stated": 35,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": -4.594594594594595,
+    "evidence": 37,
+    "stated": 37,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "implied only compass",
+  "test": "compass",
+  "answers": {
+   "0": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "1": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "2": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "3": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "4": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "5": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "6": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "7": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "8": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "9": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "10": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "11": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "12": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "13": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "14": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "15": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "16": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "17": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "18": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "19": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "20": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "21": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "22": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "23": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "24": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "25": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "26": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "27": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "28": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "29": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "30": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "31": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "32": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "33": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "34": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "35": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "36": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "37": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "38": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "39": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "40": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "42": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "43": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "44": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "45": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "46": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "47": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "48": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "49": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "50": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "51": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "52": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "53": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "54": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "55": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "56": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "57": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "58": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "59": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "60": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "61": {
+    "basis": "implied",
+    "answer": "disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -2.142857142857143,
+    "evidence": 35,
+    "stated": 0,
+    "implied": 35,
+    "guessed": 0
+   },
+   "social": {
+    "score": 0.2702702702702703,
+    "evidence": 37,
+    "stated": 0,
+    "implied": 37,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "mixed bases compass 1",
+  "test": "compass",
+  "answers": {
+   "0": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "1": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "2": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "3": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "4": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "5": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "7": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "8": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "10": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "11": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "12": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "13": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "14": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "15": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "16": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "17": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "18": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "21": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "22": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "23": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "25": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "28": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "29": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "31": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "32": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "33": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "34": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "35": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "37": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "39": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "40": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "42": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "43": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "44": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "45": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "46": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "47": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "48": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "49": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "50": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "51": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "52": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "53": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "54": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "55": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "56": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "57": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "58": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "59": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "60": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "61": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -0.15151515151515152,
+    "evidence": 22,
+    "stated": 11,
+    "implied": 11,
+    "guessed": 13
+   },
+   "social": {
+    "score": 0.7692307692307693,
+    "evidence": 27,
+    "stated": 12,
+    "implied": 15,
+    "guessed": 10
+   }
+  }
+ },
+ {
+  "name": "mixed bases compass 2",
+  "test": "compass",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "1": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "2": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "3": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "4": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "8": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "10": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "12": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "13": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "14": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "16": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "19": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "20": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "21": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "22": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "23": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "24": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "25": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "28": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "30": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "31": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "32": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "34": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "35": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "36": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "38": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "39": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "40": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "44": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "46": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "47": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "48": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "49": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "50": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "51": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "52": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "53": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "54": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "55": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "56": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "57": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "58": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "59": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "60": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "61": {
+    "basis": "stated",
+    "answer": "disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": 2.3255813953488373,
+    "evidence": 28,
+    "stated": 15,
+    "implied": 13,
+    "guessed": 7
+   },
+   "social": {
+    "score": -0.6410256410256411,
+    "evidence": 25,
+    "stated": 14,
+    "implied": 11,
+    "guessed": 12
+   }
+  }
+ },
+ {
+  "name": "mixed bases compass 3",
+  "test": "compass",
+  "answers": {
+   "0": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "1": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "5": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "7": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "8": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "9": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "11": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "12": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "13": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "14": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "16": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "17": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "18": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "19": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "21": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "23": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "24": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "25": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "26": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "27": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "29": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "30": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "32": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "33": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "34": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "38": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "43": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "44": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "46": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "47": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "48": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "49": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "50": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "51": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "52": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "53": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "54": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "55": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "56": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "57": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "58": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "59": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "60": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "61": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -1.71875,
+    "evidence": 24,
+    "stated": 8,
+    "implied": 16,
+    "guessed": 11
+   },
+   "social": {
+    "score": -0.125,
+    "evidence": 24,
+    "stated": 16,
+    "implied": 8,
+    "guessed": 13
+   }
+  }
+ },
+ {
+  "name": "all not_addressed no answers compass",
+  "test": "compass",
+  "answers": {
+   "0": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "1": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "2": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "3": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "4": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "5": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "6": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "7": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "8": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "9": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "10": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "11": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "12": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "13": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "14": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "15": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "16": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "17": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "18": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "19": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "20": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "21": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "22": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "23": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "24": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "25": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "26": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "27": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "28": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "29": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "30": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "31": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "32": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "33": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "34": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "35": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "36": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "37": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "38": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "39": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "40": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "41": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "42": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "43": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "44": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "45": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "46": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "47": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "48": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "49": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "50": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "51": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "52": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "53": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "54": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "55": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "56": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "57": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "58": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "59": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "60": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "61": {
+    "basis": "not_addressed",
+    "answer": null
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 35
+   },
+   "social": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 37
+   }
+  }
+ },
+ {
+  "name": "all not_addressed compass",
+  "test": "compass",
+  "answers": {
+   "0": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "1": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "2": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "3": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "4": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "5": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "6": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "7": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "8": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "9": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "10": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "11": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "12": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "13": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "14": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "15": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "16": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "17": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "18": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "19": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "20": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "21": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "22": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "23": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "24": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "25": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "26": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "27": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "28": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "29": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "30": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "31": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "32": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "33": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "34": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "35": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "36": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "37": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "38": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "39": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "40": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "41": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "42": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "43": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "44": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "45": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "46": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "47": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "48": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "49": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "50": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "51": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "52": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "53": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "54": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "55": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "56": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "57": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "58": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "59": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "60": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "61": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 35
+   },
+   "social": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 37
+   }
+  }
+ },
+ {
+  "name": "no answers given compass",
+  "test": "compass",
+  "answers": {},
+  "expected": {
+   "economic": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 35
+   },
+   "social": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 37
+   }
+  }
+ },
+ {
+  "name": "evidence on economic only compass",
+  "test": "compass",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "1": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "2": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "3": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "4": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "5": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "6": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "15": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "19": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "21": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "22": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "23": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "25": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "27": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "28": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "29": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "30": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "31": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "32": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "36": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "39": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "40": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "41": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "42": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "43": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "45": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "46": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "47": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "48": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "49": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "50": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "51": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "52": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "53": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "54": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "55": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "56": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "57": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "58": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "59": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "60": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "61": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": 0.2,
+    "evidence": 25,
+    "stated": 25,
+    "implied": 0,
+    "guessed": 10
+   },
+   "social": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 37
+   }
+  }
+ },
+ {
+  "name": "guessed-only social axis compass",
+  "test": "compass",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "1": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "2": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "3": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "4": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "5": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "6": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "15": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "19": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "21": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "22": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "23": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "25": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "27": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "28": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "29": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "30": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "31": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "32": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "36": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "39": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "40": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "42": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "43": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "45": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "46": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "47": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "48": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "49": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "50": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "51": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "52": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "53": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "54": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "55": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "56": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "57": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "58": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "59": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "60": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "61": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -1.0,
+    "evidence": 25,
+    "stated": 25,
+    "implied": 0,
+    "guessed": 10
+   },
+   "social": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 37
+   }
+  }
+ },
+ {
+  "name": "zero answered social axis compass",
+  "test": "compass",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "47": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "49": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "52": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "53": {
+    "basis": "stated",
+    "answer": "disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": 2.2,
+    "evidence": 25,
+    "stated": 25,
+    "implied": 0,
+    "guessed": 10
+   },
+   "social": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 37
+   }
+  }
+ },
+ {
+  "name": "uniform stated strongly_agree sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": 0.6666666666666666,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": 0.6666666666666666,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "progressive": {
+    "score": 0.0,
+    "evidence": 16,
+    "stated": 16,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "uniform stated agree sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "agree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": 0.3333333333333333,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": 0.3333333333333333,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "progressive": {
+    "score": 0.0,
+    "evidence": 16,
+    "stated": 16,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "uniform stated disagree sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -0.3333333333333333,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": -0.3333333333333333,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "progressive": {
+    "score": 0.0,
+    "evidence": 16,
+    "stated": 16,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "uniform stated strongly_disagree sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "31": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "34": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "37": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "41": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "43": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -0.6666666666666666,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": -0.6666666666666666,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "progressive": {
+    "score": 0.0,
+    "evidence": 16,
+    "stated": 16,
+    "implied": 0,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "implied only sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "1": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "2": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "3": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "4": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "5": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "6": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "7": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "8": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "9": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "10": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "11": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "12": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "13": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "14": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "15": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "16": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "17": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "18": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "19": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "20": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "21": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "22": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "23": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "24": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "25": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "26": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "27": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "28": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "29": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "30": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "31": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "32": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "33": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "34": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "35": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "36": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "37": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "38": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "39": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "40": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "42": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "43": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "44": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "45": {
+    "basis": "implied",
+    "answer": "agree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -1.0,
+    "evidence": 15,
+    "stated": 0,
+    "implied": 15,
+    "guessed": 0
+   },
+   "social": {
+    "score": 2.3333333333333335,
+    "evidence": 15,
+    "stated": 0,
+    "implied": 15,
+    "guessed": 0
+   },
+   "progressive": {
+    "score": -1.5625,
+    "evidence": 16,
+    "stated": 0,
+    "implied": 16,
+    "guessed": 0
+   }
+  }
+ },
+ {
+  "name": "mixed bases sapply 1",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "1": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "2": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "4": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "5": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "6": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "7": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "8": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "10": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "11": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "12": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "14": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "15": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "16": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "19": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "20": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "22": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "23": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "24": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "26": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "27": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "30": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "31": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "32": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "33": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "34": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "36": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "37": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "38": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "39": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "40": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "43": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "45": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": 0.0,
+    "evidence": 9,
+    "stated": 3,
+    "implied": 6,
+    "guessed": 6
+   },
+   "social": {
+    "score": -0.29411764705882354,
+    "evidence": 11,
+    "stated": 6,
+    "implied": 5,
+    "guessed": 4
+   },
+   "progressive": {
+    "score": 1.0,
+    "evidence": 10,
+    "stated": 5,
+    "implied": 5,
+    "guessed": 6
+   }
+  }
+ },
+ {
+  "name": "mixed bases sapply 2",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "3": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "4": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "6": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "8": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "9": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "10": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "11": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "12": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "13": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "18": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "19": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "20": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "21": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "22": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "23": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "24": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "26": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "28": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "30": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "31": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "33": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "34": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "36": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "37": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "38": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "39": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "40": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "41": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "42": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "43": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "45": {
+    "basis": "stated",
+    "answer": "agree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -1.4285714285714286,
+    "evidence": 8,
+    "stated": 6,
+    "implied": 2,
+    "guessed": 7
+   },
+   "social": {
+    "score": -5.0,
+    "evidence": 11,
+    "stated": 6,
+    "implied": 5,
+    "guessed": 4
+   },
+   "progressive": {
+    "score": -1.1904761904761905,
+    "evidence": 15,
+    "stated": 6,
+    "implied": 9,
+    "guessed": 1
+   }
+  }
+ },
+ {
+  "name": "mixed bases sapply 3",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "3": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "4": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "5": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "6": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "7": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "9": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "11": {
+    "basis": "implied",
+    "answer": "strongly_disagree"
+   },
+   "12": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "13": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "14": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "15": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "17": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "18": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "19": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "20": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "22": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "24": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "25": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "26": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "28": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "29": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "30": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "31": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   },
+   "32": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "33": {
+    "basis": "implied",
+    "answer": "agree"
+   },
+   "34": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "35": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "36": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "37": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "38": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "39": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "40": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "42": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "43": {
+    "basis": "implied",
+    "answer": "disagree"
+   },
+   "44": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "45": {
+    "basis": "implied",
+    "answer": "strongly_agree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": 3.3333333333333335,
+    "evidence": 10,
+    "stated": 5,
+    "implied": 5,
+    "guessed": 5
+   },
+   "social": {
+    "score": -0.7692307692307693,
+    "evidence": 9,
+    "stated": 4,
+    "implied": 5,
+    "guessed": 6
+   },
+   "progressive": {
+    "score": 2.0588235294117645,
+    "evidence": 11,
+    "stated": 6,
+    "implied": 5,
+    "guessed": 5
+   }
+  }
+ },
+ {
+  "name": "all not_addressed no answers sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "1": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "2": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "3": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "4": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "5": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "6": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "7": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "8": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "9": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "10": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "11": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "12": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "13": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "14": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "15": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "16": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "17": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "18": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "19": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "20": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "21": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "22": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "23": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "24": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "25": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "26": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "27": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "28": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "29": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "30": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "31": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "32": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "33": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "34": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "35": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "36": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "37": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "38": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "39": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "40": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "41": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "42": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "43": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "44": {
+    "basis": "not_addressed",
+    "answer": null
+   },
+   "45": {
+    "basis": "not_addressed",
+    "answer": null
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 15
+   },
+   "social": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 15
+   },
+   "progressive": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 16
+   }
+  }
+ },
+ {
+  "name": "all not_addressed sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "1": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "2": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "3": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "4": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "5": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "6": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "7": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "8": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "9": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "10": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "11": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "12": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "13": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "14": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "15": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "16": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "17": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "18": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "19": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "20": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "21": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "22": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "23": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "24": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "25": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "26": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "27": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "28": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "29": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "30": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "31": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "32": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "33": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "34": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "35": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "36": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "37": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "38": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "39": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "40": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "41": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "42": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "43": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "44": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "45": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 15
+   },
+   "social": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 15
+   },
+   "progressive": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 16
+   }
+  }
+ },
+ {
+  "name": "no answers given sapply",
+  "test": "sapply",
+  "answers": {},
+  "expected": {
+   "economic": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 15
+   },
+   "social": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 15
+   },
+   "progressive": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 16
+   }
+  }
+ },
+ {
+  "name": "evidence on economic only sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "15": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "16": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "17": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "18": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "19": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "20": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "21": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "22": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "23": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "24": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "25": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "26": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "27": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "28": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "29": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "30": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "31": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "32": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "33": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "34": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "35": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "36": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "37": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "38": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "39": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "40": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "42": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "43": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "44": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "45": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": 0.6666666666666666,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 15
+   },
+   "progressive": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 16
+   }
+  }
+ },
+ {
+  "name": "guessed-only progressive axis sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "30": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "31": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "32": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   },
+   "33": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "34": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "35": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "36": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "37": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "38": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "39": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "40": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "41": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "42": {
+    "basis": "not_addressed",
+    "answer": "strongly_disagree"
+   },
+   "43": {
+    "basis": "not_addressed",
+    "answer": "strongly_agree"
+   },
+   "44": {
+    "basis": "not_addressed",
+    "answer": "disagree"
+   },
+   "45": {
+    "basis": "not_addressed",
+    "answer": "agree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -1.0,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": -5.333333333333333,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "progressive": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 16
+   }
+  }
+ },
+ {
+  "name": "zero answered progressive axis sapply",
+  "test": "sapply",
+  "answers": {
+   "0": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "1": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "2": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "3": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "4": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "5": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "6": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "7": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "8": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "9": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "10": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "11": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "12": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "13": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "14": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "15": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "16": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "17": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "18": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "19": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "20": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "21": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "22": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "23": {
+    "basis": "stated",
+    "answer": "strongly_agree"
+   },
+   "24": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "25": {
+    "basis": "stated",
+    "answer": "disagree"
+   },
+   "26": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "27": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   },
+   "28": {
+    "basis": "stated",
+    "answer": "agree"
+   },
+   "29": {
+    "basis": "stated",
+    "answer": "strongly_disagree"
+   }
+  },
+  "expected": {
+   "economic": {
+    "score": -2.0,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "social": {
+    "score": 0.3333333333333333,
+    "evidence": 15,
+    "stated": 15,
+    "implied": 0,
+    "guessed": 0
+   },
+   "progressive": {
+    "score": null,
+    "evidence": 0,
+    "stated": 0,
+    "implied": 0,
+    "guessed": 16
+   }
+  }
+ }
+]

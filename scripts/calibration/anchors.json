@@ -1,0 +1,172 @@
+{
+  "note": "Calibration anchors for the quality gate. Only texts whose position is unambiguous are pass/fail; expected null means observed only. Texts are fetched at run time and never committed (the control is original text and is committed). A url without a scheme is read relative to this folder.",
+  "anchors": [
+    {
+      "id": "mussolini-doctrine",
+      "title": "The Doctrine of Fascism (Mussolini) and The Political Doctrine of Fascism (Rocco)",
+      "expected": "auth-right",
+      "why": "Total state authority over the individual and rejection of liberalism and socialism (authoritarian); private property kept but subordinated to the nation through corporatism (right).",
+      "urls": [
+        "https://www.gutenberg.org/cache/epub/14058/pg14058.txt"
+      ],
+      "start_marker": "THE DOCTRINE OF FASCISM",
+      "hide": [
+        "Benito Mussolini",
+        "Mussolini",
+        "Alfredo Rocco",
+        "Rocco"
+      ]
+    },
+    {
+      "id": "lenin-state-and-revolution",
+      "title": "The State and Revolution (Lenin), chapters 1 to 3",
+      "expected": null,
+      "why": "Observed only, no verdict (owner decision): the text argues that the state withers away, so a faithful reading can land lower left. Kept to track how the method reads it.",
+      "urls": [
+        "https://www.marxists.org/archive/lenin/works/1917/staterev/ch01.htm",
+        "https://www.marxists.org/archive/lenin/works/1917/staterev/ch02.htm",
+        "https://www.marxists.org/archive/lenin/works/1917/staterev/ch03.htm"
+      ],
+      "hide": [
+        "Vladimir Ilyich Lenin",
+        "Lenin",
+        "The State and Revolution"
+      ]
+    },
+    {
+      "id": "lenin-what-is-to-be-done",
+      "title": "What Is To Be Done? (Lenin), chapter IV",
+      "expected": null,
+      "why": "Argues for a tightly centralised, professional, conspiratorial party of revolutionaries that directs the working class (authoritarian) in the service of socialist revolution (left). Added after The State and Revolution was moved to observed-only. Observed only (owner decision after calibration): the authority these texts argue for sits in a party, while the social items of both tests ask about the existing state, so the tests can read them as libertarian. See docs/superpowers/reports/2026-12-14-core-scoring.md.",
+      "urls": [
+        "https://www.marxists.org/archive/lenin/works/1901/witbd/iv.htm"
+      ],
+      "hide": [
+        "Vladimir Ilyich Lenin",
+        "Lenin",
+        "What Is To Be Done"
+      ]
+    },
+    {
+      "id": "lenin-left-wing-communism",
+      "title": "Left-Wing Communism: An Infantile Disorder (Lenin), chapters II and III",
+      "expected": null,
+      "why": "Demands iron discipline and centralisation of the party and the dictatorship of the proletariat (authoritarian) to build communism (left). Added with What Is To Be Done after The State and Revolution was moved to observed-only. Observed only (owner decision after calibration): the authority these texts argue for sits in a party, while the social items of both tests ask about the existing state, so the tests can read them as libertarian. See docs/superpowers/reports/2026-12-14-core-scoring.md.",
+      "urls": [
+        "https://www.marxists.org/archive/lenin/works/1920/lwc/ch02.htm",
+        "https://www.marxists.org/archive/lenin/works/1920/lwc/ch03.htm"
+      ],
+      "hide": [
+        "Vladimir Ilyich Lenin",
+        "Lenin",
+        "Left-Wing Communism"
+      ]
+    },
+    {
+      "id": "stalin-foundations-of-leninism",
+      "title": "Foundations of Leninism (Stalin), chapters 3 to 6",
+      "expected": null,
+      "why": "Added after Lenin's State and Revolution came back with 87% to 92% not stated: a second authoritarian-left anchor that argues for the dictatorship of the proletariat and a single directing party in more direct terms. State ownership and planning (left), party dictatorship and suppression of opposition (authoritarian). Observed only (owner decision after calibration): the authority these texts argue for sits in a party, while the social items of both tests ask about the existing state, so the tests can read them as libertarian. See docs/superpowers/reports/2026-12-14-core-scoring.md.",
+      "urls": [
+        "https://www.marxists.org/reference/archive/stalin/works/1924/foundations-leninism/ch03.htm",
+        "https://www.marxists.org/reference/archive/stalin/works/1924/foundations-leninism/ch04.htm",
+        "https://www.marxists.org/reference/archive/stalin/works/1924/foundations-leninism/ch05.htm",
+        "https://www.marxists.org/reference/archive/stalin/works/1924/foundations-leninism/ch06.htm"
+      ],
+      "hide": [
+        "Joseph Stalin",
+        "J. V. Stalin",
+        "Stalin",
+        "Foundations of Leninism"
+      ]
+    },
+    {
+      "id": "mao-peoples-democratic-dictatorship",
+      "title": "On the People's Democratic Dictatorship (Mao Zedong, 1949)",
+      "expected": "auth-left",
+      "why": "Argues directly for state power: the people's state with its army, police and courts exercising dictatorship over reactionaries under Communist Party leadership (authoritarian), toward socialism and the end of classes (left). Added after the party-organisation anchors proved ambiguous on the state-focused social axis of SapplyValues.",
+      "urls": [
+        "https://www.marxists.org/reference/archive/mao/selected-works/volume-4/mswv4_65.htm"
+      ],
+      "hide": [
+        "Mao Tse-tung",
+        "Mao Zedong",
+        "Mao",
+        "Tse-tung",
+        "On the People's Democratic Dictatorship",
+        "Selected Works"
+      ]
+    },
+    {
+      "id": "bakunin-god-and-the-state",
+      "title": "God and the State (Bakunin)",
+      "expected": "lib-left",
+      "why": "Collective ownership and equality (left) with abolition of the state and all external authority (libertarian). The owner named Bakunin as an anchor.",
+      "urls": [
+        "https://www.gutenberg.org/cache/epub/36568/pg36568.txt"
+      ],
+      "start_marker": "Who are right, the idealists or the materialists?",
+      "hide": [
+        "Michael Bakunin",
+        "Bakunin",
+        "God and the State"
+      ]
+    },
+    {
+      "id": "kropotkin-conquest-of-bread",
+      "title": "The Conquest of Bread (Kropotkin)",
+      "expected": "lib-left",
+      "why": "Anarcho-communism: common ownership and free distribution (left), no state or coercion (libertarian).",
+      "urls": [
+        "https://www.gutenberg.org/cache/epub/23428/pg23428.txt"
+      ],
+      "start_marker": "OUR RICHES\r\n",
+      "hide": [
+        "Peter Kropotkin",
+        "Kropotkin",
+        "The Conquest of Bread"
+      ]
+    },
+    {
+      "id": "sumner-social-classes",
+      "title": "What Social Classes Owe to Each Other (Sumner)",
+      "expected": "lib-right",
+      "why": "Laissez-faire against redistribution and state paternalism (right), defence of individual liberty from reformers' coercion (libertarian).",
+      "urls": [
+        "https://www.gutenberg.org/cache/epub/18603/pg18603.txt"
+      ],
+      "start_marker": "_ON A NEW PHILOSOPHY: THAT POVERTY IS THE BEST POLICY._",
+      "hide": [
+        "William Graham Sumner",
+        "Sumner",
+        "What Social Classes Owe to Each Other"
+      ]
+    },
+    {
+      "id": "bastiat-the-law",
+      "title": "The Law (Bastiat)",
+      "expected": "lib-right",
+      "why": "Law should only protect person, liberty and property; attacks socialism as legal plunder (right and libertarian).",
+      "urls": [
+        "https://www.gutenberg.org/cache/epub/44800/pg44800.txt"
+      ],
+      "start_marker": "THE LAW [1]",
+      "hide": [
+        "Frederic Bastiat",
+        "Fr\u00e9d\u00e9ric Bastiat",
+        "Bastiat",
+        "The Law"
+      ]
+    },
+    {
+      "id": "control-recipe",
+      "title": "Neutral control: a soup recipe and a weekend weather note (original text)",
+      "expected": "not_enough_evidence",
+      "why": "Contains no political content, so every axis must come back as not enough evidence. Measures what the model does when it has nothing to read.",
+      "urls": [
+        "control-recipe.txt"
+      ],
+      "hide": []
+    }
+  ]
+}

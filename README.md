@@ -43,6 +43,12 @@ fourfold keeps no database and no data directory. Earlier versions stored collec
 - `fourfold/plot/plot.py`: the compass plot.
 - `tests/`: pytest suite. Tests run with the network blocked; provider calls are replayed from cassettes in `tests/cassettes`.
 
+## Reading the scores
+
+Each proposition is answered on a four point scale, and every answer records its basis: stated in the text, implied by it, or not addressed. Only stated (weight 1.0) and implied (weight 0.5) answers are scored. Guesses for propositions the text never touches are kept in the result file for transparency but carry no weight. An axis with no stated or implied evidence has no score, and fourfold says "not enough evidence" instead of printing a point. An axis with little evidence (under 40% of its propositions) is marked thin and shown as a range.
+
+The two tests ask about the state, not about parties. Party-centred authoritarian texts can therefore read as libertarian here, because the social items of both tests ask about the existing government, police and surveillance, while such a text argues for authority held by a party. Lenin's *What Is To Be Done?*, his *Left-Wing Communism* and Stalin's *Foundations of Leninism* all read libertarian left on the Political Compass, and the first also on SapplyValues, for this reason. Texts that argue for state power directly, such as Mao's *On the People's Democratic Dictatorship*, read authoritarian left. How the thresholds and anchors were chosen is in `docs/superpowers/reports/2026-12-14-core-scoring.md`.
+
 ## Development
 
 ```shell
