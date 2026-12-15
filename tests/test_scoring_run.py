@@ -189,7 +189,7 @@ def test_refusals_are_counted_and_do_not_move_the_score():
 def test_low_confidence_from_not_stated_share():
     result = score_document(
         DOC,
-        FakeBackend(lambda t, p, c: "not_stated" if p % 2 == 0 else "agree"),
+        FakeBackend(lambda t, p, c: "not_stated" if p % 4 else "agree"),
         tests=("compass",),
         runs=3,
         seed=5,

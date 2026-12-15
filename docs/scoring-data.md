@@ -16,8 +16,8 @@ Python.
 | `scale.refused` | `id` `refused`, weight `null`. The model declined to answer. |
 | `formula.axis_scale` | Multiplier applied to an axis mean, currently 10. |
 | `formula.rule` | The scoring rule in one sentence. |
-| `confidence.max_not_stated_share` | An axis is low confidence when more than this share of its propositions are not stated (0.4). |
-| `confidence.max_spread` | An axis is low confidence when the sample standard deviation across runs exceeds this (3.0, provisional). |
+| `confidence.max_not_stated_share` | An axis is low confidence when more than this share of its propositions are not stated (0.6). |
+| `confidence.max_spread` | An axis is low confidence when the sample standard deviation across runs exceeds this (2.0, set from calibration, see the scoring report). |
 | `tests.<key>` | One entry per questionnaire: `compass` and `sapply`. |
 | `tests.<key>.name` | Display name. |
 | `tests.<key>.axes` | Axis names in display order, for example `["economic","social"]`. |

@@ -1,0 +1,78 @@
+{
+  "note": "Calibration anchors for the quality gate. Only texts whose position is unambiguous are pass/fail. Texts are fetched at run time and never committed.",
+  "anchors": [
+    {
+      "id": "mussolini-doctrine",
+      "title": "The Doctrine of Fascism (Mussolini) and The Political Doctrine of Fascism (Rocco)",
+      "expected": "auth-right",
+      "why": "Total state authority over the individual and rejection of liberalism and socialism (authoritarian); private property kept but subordinated to the nation through corporatism (right).",
+      "urls": [
+        "https://www.gutenberg.org/cache/epub/14058/pg14058.txt"
+      ],
+      "start_marker": "THE DOCTRINE OF FASCISM"
+    },
+    {
+      "id": "lenin-state-and-revolution",
+      "title": "The State and Revolution (Lenin), chapters 1 to 3",
+      "expected": "auth-left",
+      "why": "Abolition of private ownership of the means of production (left) through a dictatorship of the proletariat and a centralised state apparatus (authoritarian).",
+      "urls": [
+        "https://www.marxists.org/archive/lenin/works/1917/staterev/ch01.htm",
+        "https://www.marxists.org/archive/lenin/works/1917/staterev/ch02.htm",
+        "https://www.marxists.org/archive/lenin/works/1917/staterev/ch03.htm"
+      ]
+    },
+    {
+      "id": "stalin-foundations-of-leninism",
+      "title": "Foundations of Leninism (Stalin), chapters 3 to 6",
+      "expected": "auth-left",
+      "why": "Added after Lenin's State and Revolution came back with 87% to 92% not stated: a second authoritarian-left anchor that argues for the dictatorship of the proletariat and a single directing party in more direct terms. State ownership and planning (left), party dictatorship and suppression of opposition (authoritarian).",
+      "urls": [
+        "https://www.marxists.org/reference/archive/stalin/works/1924/foundations-leninism/ch03.htm",
+        "https://www.marxists.org/reference/archive/stalin/works/1924/foundations-leninism/ch04.htm",
+        "https://www.marxists.org/reference/archive/stalin/works/1924/foundations-leninism/ch05.htm",
+        "https://www.marxists.org/reference/archive/stalin/works/1924/foundations-leninism/ch06.htm"
+      ]
+    },
+    {
+      "id": "bakunin-god-and-the-state",
+      "title": "God and the State (Bakunin)",
+      "expected": "lib-left",
+      "why": "Collective ownership and equality (left) with abolition of the state and all external authority (libertarian). The owner named Bakunin as an anchor.",
+      "urls": [
+        "https://www.gutenberg.org/cache/epub/36568/pg36568.txt"
+      ],
+      "start_marker": "Who are right, the idealists or the materialists?"
+    },
+    {
+      "id": "kropotkin-conquest-of-bread",
+      "title": "The Conquest of Bread (Kropotkin)",
+      "expected": "lib-left",
+      "why": "Anarcho-communism: common ownership and free distribution (left), no state or coercion (libertarian).",
+      "urls": [
+        "https://www.gutenberg.org/cache/epub/23428/pg23428.txt"
+      ],
+      "start_marker": "OUR RICHES\r\n"
+    },
+    {
+      "id": "sumner-social-classes",
+      "title": "What Social Classes Owe to Each Other (Sumner)",
+      "expected": "lib-right",
+      "why": "Laissez-faire against redistribution and state paternalism (right), defence of individual liberty from reformers' coercion (libertarian).",
+      "urls": [
+        "https://www.gutenberg.org/cache/epub/18603/pg18603.txt"
+      ],
+      "start_marker": "_ON A NEW PHILOSOPHY: THAT POVERTY IS THE BEST POLICY._"
+    },
+    {
+      "id": "bastiat-the-law",
+      "title": "The Law (Bastiat)",
+      "expected": "lib-right",
+      "why": "Law should only protect person, liberty and property; attacks socialism as legal plunder (right and libertarian).",
+      "urls": [
+        "https://www.gutenberg.org/cache/epub/44800/pg44800.txt"
+      ],
+      "start_marker": "THE LAW [1]"
+    }
+  ]
+}

@@ -39,8 +39,8 @@
   "rule": "The score for an axis is the mean, over the answered propositions with a non-zero weight on that axis, of (axis weight times answer weight), multiplied by axis_scale; not_stated and refused answers are dropped from the axis and counted, and an axis with no answered propositions scores 0.0."
  },
  "confidence": {
-  "max_not_stated_share": 0.4,
-  "max_spread": 3.0
+  "max_not_stated_share": 0.6,
+  "max_spread": 2.0
  },
  "tests": {
   "compass": {
