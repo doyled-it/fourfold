@@ -43,3 +43,7 @@ Run flow: 3 runs by default (3 to 5), both tests, batch size 12, up to 3 calls i
 ## Gate evidence
 
 (filled in as gates pass)
+
+## Decisions taken by the lead (level 1 did not answer)
+
+Level 1 stopped without answering the three questions, so the lead took its own recommendations: approved the dependency list above, the in-app key check with owner verification at U, and relay only after an explicit click. Gate D is therefore the lead's approval, to be confirmed by level 1 when it reads the report.
