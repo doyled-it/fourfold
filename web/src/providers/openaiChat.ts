@@ -1,4 +1,5 @@
 import { ReplyError, type Ask } from "../scoring/run";
+import { assertAllowedUrl } from "./endpoints";
 import { errorFromResponse, ProviderError, saysKeyInvalid } from "./errors";
 import { postJson, type PostResult } from "./http";
 import { safeDetail } from "./redact";
@@ -95,7 +96,11 @@ function contentOf(parsed: unknown, secrets: readonly string[]): string {
  * it switches to json_object for every later call from this client.
  */
 export function createOpenAIChatAsk(opts: OpenAIChatOptions): Ask {
-  const url = opts.endpoint ?? `${opts.baseUrl.replace(/\/+$/, "")}/chat/completions`;
+  const base = assertAllowedUrl(opts.baseUrl, "the base address");
+  const url =
+    opts.endpoint !== undefined
+      ? assertAllowedUrl(opts.endpoint, "the endpoint")
+      : `${base.replace(/\/+$/, "")}/chat/completions`;
   const secrets = [...headerSecrets(opts.headers), ...(opts.secrets ?? [])];
   let jsonObjectOnly = false;
 

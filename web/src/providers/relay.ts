@@ -1,4 +1,5 @@
 import type { Ask } from "../scoring/run";
+import { assertSameOriginPath } from "./endpoints";
 import { createOpenAIChatAsk } from "./openaiChat";
 
 export const DEFAULT_RELAY_URL = "/api/relay/openai";
@@ -17,9 +18,10 @@ export interface RelayOptions {
  * forwards it and does not store it.
  */
 export function createRelayAsk(opts: RelayOptions): Ask {
+  const endpoint = assertSameOriginPath(opts.relayUrl ?? DEFAULT_RELAY_URL, "the relay address");
   return createOpenAIChatAsk({
     baseUrl: "https://api.openai.com/v1",
-    endpoint: opts.relayUrl ?? DEFAULT_RELAY_URL,
+    endpoint,
     headers: { Authorization: `Bearer ${opts.key}` },
     model: opts.model,
     fetchImpl: opts.fetchImpl,

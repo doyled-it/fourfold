@@ -25,7 +25,7 @@ function load(name: string): Step[] {
 const wire = (steps: Step[]) => {
   const f = fakeFetch(steps);
   const ask = createOpenAIChatAsk({
-    baseUrl: "http://localhost:11434/v1",
+    baseUrl: "https://api.openai.com/v1",
     headers: { Authorization: "Bearer ollama" },
     model: "test-model",
     fetchImpl: f.fetchImpl,

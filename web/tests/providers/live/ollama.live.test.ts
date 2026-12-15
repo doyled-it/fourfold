@@ -9,7 +9,6 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { data, answerIds } from "../../../src/scoring/data";
 import { buildPrompt, scaleLines } from "../../../src/scoring/prompt";
 import { validateReply } from "../../../src/scoring/run";
-import { createOpenAIChatAsk } from "../../../src/providers/openaiChat";
 import { createAsk } from "../../../src/providers/ask";
 
 const ROOT = (process.env["OLLAMA_URL"] ?? "http://localhost:11434").replace(/\/+$/, "");
@@ -23,6 +22,9 @@ those who fall on hard times, so a basic safety net is worth paying for. Familie
 communities matter more than any government programme, and tradition is a guide worth respecting.
 I am wary of foreign entanglements and think our country should look after its own first,
 though I welcome people who come to work hard and contribute.`;
+
+const toOllama = ((input: RequestInfo | URL, init?: RequestInit) =>
+  fetch(String(input).replace("https://api.openai.com", ROOT), init)) as typeof fetch;
 
 let available = false;
 
@@ -47,12 +49,8 @@ describe.skipIf(!LIVE)("ollama live", () => {
     const ids = batch.map(([id]) => id);
     const prompt = buildPrompt(DOCUMENT, compass.name, scaleLines(answerIds), batch);
 
-    // The raw chat client, then the same call through the retry wrapper's contract.
-    const ask = createOpenAIChatAsk({
-      baseUrl: `${ROOT}/v1`,
-      headers: { Authorization: "Bearer ollama" },
-      model: MODEL,
-    });
+    // Provider hosts are fixed (a key must only reach a known host), so route the OpenAI client at Ollama.
+    const ask = createAsk({ provider: "openai", key: "ollama", model: MODEL, fetchImpl: toOllama });
     const started = Date.now();
     const reply = await ask(prompt, ids);
     const seconds = (Date.now() - started) / 1000;
@@ -67,15 +65,11 @@ describe.skipIf(!LIVE)("ollama live", () => {
 
   it("createAsk-compatible: the reply passes the same validation the scorer applies", async (ctx) => {
     if (!available) return ctx.skip();
-    // createAsk has fixed provider bases, so route its OpenAI client at Ollama through fetch.
-    const realFetch = globalThis.fetch;
-    const redirect = ((input: RequestInfo | URL, init?: RequestInit) =>
-      realFetch(String(input).replace("https://api.openai.com", ROOT), init)) as typeof fetch;
     const compass = data.tests["compass"];
     if (!compass) throw new Error("compass test missing");
     const batch = compass.propositions.slice(0, 3).map((p): [number, string] => [p.id, p.text]);
     const ids = batch.map(([id]) => id);
-    const ask = createAsk({ provider: "openai", key: "ollama", model: MODEL, fetchImpl: redirect });
+    const ask = createAsk({ provider: "openai", key: "ollama", model: MODEL, fetchImpl: toOllama });
     const reply = await ask(buildPrompt(DOCUMENT, compass.name, scaleLines(answerIds), batch), ids);
     expect(validateReply(reply, ids)).toHaveLength(3);
   });

@@ -19,6 +19,37 @@ const STATUS_MESSAGES: Record<number, string> = {
   504: "The page took too long to answer (over 10 seconds). Try again, or paste the text instead.",
 };
 
+/** Largest reply read from the fetch route, and the cap for an error body. */
+const MAX_REPLY_BYTES = 6 * 1024 * 1024;
+const MAX_ERROR_BYTES = 64 * 1024;
+
+class BodyTooLarge extends Error {}
+
+/** Read a body as text within a byte budget. Uses text() only when there is no stream. */
+async function readLimited(res: Response, limit: number): Promise<string> {
+  const declared = Number(res.headers?.get("content-length"));
+  if (Number.isFinite(declared) && declared > limit) {
+    await res.body?.cancel().catch(() => undefined);
+    throw new BodyTooLarge();
+  }
+  if (res.body === null || res.body === undefined) return res.text();
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let total = 0;
+  let text = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > limit) {
+      await reader.cancel().catch(() => undefined);
+      throw new BodyTooLarge();
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+  return text + decoder.decode();
+}
+
 const HTML_TYPES = new Set(["text/html", "application/xhtml+xml"]);
 const TEXT_TYPES = new Set(["text/plain", "text/markdown"]);
 
@@ -44,7 +75,7 @@ async function failure(res: Response): Promise<ExtractError> {
   const known = STATUS_MESSAGES[res.status];
   if (known) return new ExtractError(known);
   try {
-    const body = (await res.json()) as { message?: unknown };
+    const body = JSON.parse(await readLimited(res, MAX_ERROR_BYTES)) as { message?: unknown };
     if (typeof body.message === "string" && body.message) return new ExtractError(body.message);
   } catch {
     // Fall through to the generic sentence.
@@ -63,6 +94,8 @@ export async function extractUrl(url: string, deps: UrlDeps = {}): Promise<Extra
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ url: clean }),
       signal: deps.signal,
+      // Never follow a redirect from the fetch route.
+      redirect: "error",
     });
   } catch (err) {
     if (err instanceof Error && err.name === "AbortError") throw err;
@@ -75,8 +108,11 @@ export async function extractUrl(url: string, deps: UrlDeps = {}): Promise<Extra
 
   let reply: { url?: unknown; contentType?: unknown; text?: unknown };
   try {
-    reply = await res.json();
-  } catch {
+    reply = JSON.parse(await readLimited(res, MAX_REPLY_BYTES));
+  } catch (err) {
+    if (err instanceof BodyTooLarge) {
+      throw new ExtractError("The page is too large to read here. Save the text and upload it instead.");
+    }
     reply = {};
   }
   if (typeof reply.text !== "string" || typeof reply.contentType !== "string") {

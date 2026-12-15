@@ -6,9 +6,10 @@ export interface Call {
   bodyText: string;
   body: any;
   signal: AbortSignal | undefined;
+  redirect: RequestRedirect | undefined;
 }
 
-type Plain = { status: number; body: unknown } | { throws: unknown };
+type Plain = { status: number; body: unknown } | { throws: unknown } | { response: Response };
 export type Step = Plain | ((call: Call) => Plain | Promise<Plain>);
 
 export function jsonRes(status: number, body: unknown): { status: number; body: unknown } {
@@ -37,6 +38,7 @@ export function fakeFetch(steps: Step[]): { fetchImpl: typeof fetch; calls: Call
       bodyText,
       body,
       signal: init?.signal ?? undefined,
+      redirect: init?.redirect,
     };
     calls.push(call);
     const picked: Step | undefined = steps[Math.min(i, steps.length - 1)];
@@ -44,6 +46,7 @@ export function fakeFetch(steps: Step[]): { fetchImpl: typeof fetch; calls: Call
     const step: Plain | undefined = typeof picked === "function" ? await picked(call) : picked;
     if (step === undefined) throw new Error("fakeFetch: no step");
     if ("throws" in step) throw step.throws;
+    if ("response" in step) return step.response;
     const text = typeof step.body === "string" ? step.body : JSON.stringify(step.body);
     return new Response(text, { status: step.status, headers: { "content-type": "application/json" } });
   }) as typeof fetch;
