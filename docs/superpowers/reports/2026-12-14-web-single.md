@@ -42,7 +42,22 @@ Run flow: 3 runs by default (3 to 5), both tests, batch size 12, up to 3 calls i
 
 ## Gate evidence
 
-(filled in as gates pass)
+### Build state (2026-12-14)
+
+All code is under `web/`. `cd web && npm test` 518 passed, 2 skipped (live Ollama file); `npm run typecheck` (browser and Worker projects) and `npm run build` pass. Initial JS is 28.6 KB gzipped; pdf.js, mammoth and Readability load lazily.
+
+### Scoring parity (the hard requirement)
+
+`web/tests/golden.test.ts` scores all 41 cases of `fourfold/data/golden.json` (loaded unchanged by relative import) within 1e-9, null only matching null, counts equal. `web/tests/aggregate.test.ts` replays judgements recorded from the Python aggregate (`tests/fixtures/make_aggregate_fixture.py`) and compares range, spread, evidence share, flags and reasons. The prompt is compared byte for byte with Python's `build_prompt`. Not portable: the shuffle (Python `random` cannot be reproduced; the web uses its own seeded PRNG and records the seed).
+
+### Provider verification (no live keys, per the owner)
+
+Tested against request and response shapes copied from each provider's documentation (fixtures with doc URL and date), against the CLI's recorded cassettes replayed through the TS path, and live against a local OpenAI-compatible server (Ollama, `npm run test:live`; a 3-proposition batch returned valid replies in 62 to 81 s). Not tested: live OpenAI, Anthropic, OpenRouter or Gemini calls, including CORS on success responses. The in-app "Check key" button shows a visitor a clear error if a provider changed. Relay is opt-in by click and one constant (`RELAY_ENABLED`) switches it off.
+
+### S gate: screen checks (Playwright, local `wrangler dev --local`, screenshots inspected)
+
+Screens in `docs/superpowers/reports/screens/web-single/`: desktop light and dark (empty, result, SapplyValues), phone (390 px) light and dark, a phone result after a full scoring run against a stubbed Anthropic endpoint (30 calls, opt-in header present, key absent from the DOM and from localStorage, model label `anthropic / claude-sonnet-5-5`). First pass found six defects (axis table clipped on desktop and hidden on phones, cramped provider row, "0 tokens" estimate, wrong theme toggle label, 9 px plot labels on phones, results far below inputs on phones); all fixed and rechecked. No horizontal scroll at 390 px. Thin axis (dashed range, hollow point) and null axis (no point, labelled strip, "not enough evidence") both inspected.
+
 
 ## Decisions taken by the lead (level 1 did not answer)
 
