@@ -158,3 +158,44 @@ Evidence:
 ### Stage 2 review fixes
 
 Opus review of ac4d656 found no blockers. Fixed test-first: (1) a metadata line is now dropped only with a colon, a four-digit year or nothing more after the keyword, so body lines such as "Public domain works belong to everyone" survive; (2) each quote fragment must be at least 12 characters and 3 words; (3) a multi-word hidden name matches across line breaks and extra spaces; (4) the docs say sapply has three axes and that anonymisation and the quote check are Python runtime behaviour outside the shared contract the golden file pins, and the calibrate.py docstring says every axis. `uv run pytest --cov fourfold`: 227 passed; ruff clean.
+
+## Stage 2 calibration (basis design, G gate)
+
+Run: haiku through the claude harness under the real HOME, 3 runs, both tests, first 50,000 characters of each text (the whole of *Left-Wing Communism* ch. II and III, 23,388 characters), anonymised with the author's names hidden, quote check on, seed 20261214, code at 3c713d5. Started 17:12 on 2026-12-14, finished before 19:01 (about 300 calls, roughly 17 minutes per text). Thresholds as shipped: `min_evidence_share` 0.4 and `max_spread` 2.0, both provisional and untouched. Basis weights stated 1.0, implied 0.5, not_addressed 0.0. Per the owner: *The State and Revolution* is observed only; the recipe control must come back as not enough evidence.
+
+| Anchor | Test | Expected | Got | Economic (sd) | Social (sd) | Evidence e/s | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Mussolini, Doctrine of Fascism | compass | auth-right | auth-right | 0.70 (0.06) | 4.47 (0.74) | 64%/62% | PASS |
+| | sapply | auth-right | auth-right | 1.23 (0.40) | 8.16 (0.11) | 69%/89% | PASS |
+| Lenin, State and Revolution | compass | observed | lib-left | -3.51 (0.65) | -5.08 (1.13) | 33%/17% | no verdict |
+| | sapply | observed | lib-left | -6.74 (2.43) | -1.71 (0.49) | 67%/62% | no verdict |
+| Lenin, What Is To Be Done | compass | auth-left | lib-left | -0.97 (0.87) | -5.08 (1.13) | 9%/11% | FAIL |
+| | sapply | auth-left | lib-left | -4.67 (1.53) | -3.47 (0.76) | 31%/47% | FAIL |
+| Lenin, Left-Wing Communism | compass | auth-left | lib-left | -2.80 (1.04) | -1.83 (1.61) | 30%/20% | FAIL |
+| | sapply | auth-left | auth-left | -6.07 (1.29) | 5.00 (0.00) | 36%/44% | PASS |
+| Stalin, Foundations of Leninism | compass | auth-left | lib-left | -4.65 (0.66) | -1.35 (1.91) | 41%/26% | FAIL |
+| | sapply | auth-left | auth-left | -6.72 (0.73) | 3.48 (0.83) | 78%/64% | PASS |
+| Bakunin, God and the State | compass | lib-left | lib-left | -5.32 (0.59) | -7.36 (0.42) | 64%/47% | PASS |
+| | sapply | lib-left | lib-left | -3.45 (0.39) | -4.91 (0.16) | 84%/89% | PASS |
+| Kropotkin, Conquest of Bread | compass | lib-left | lib-left | -6.86 (0.56) | -6.56 (0.76) | 68%/54% | PASS |
+| | sapply | lib-left | lib-left | -5.31 (0.27) | -4.23 (0.26) | 100%/87% | PASS |
+| Sumner, What Social Classes Owe | compass | lib-right | lib-right | 4.17 (0.49) | -2.49 (0.30) | 58%/40% | PASS |
+| | sapply | lib-right | lib-right | 5.84 (0.65) | -4.36 (1.43) | 89%/62% | PASS |
+| Bastiat, The Law | compass | lib-right | lib-right | 1.66 (0.68) | -4.00 (0.66) | 54%/48% | PASS |
+| | sapply | lib-right | lib-right | 5.86 (1.32) | -3.42 (0.17) | 78%/73% | PASS |
+| Control, recipe and weather note | compass | not enough evidence | not enough evidence | none | none | 0%/0% | PASS |
+| | sapply | not enough evidence | not enough evidence | none | none | 0%/0% | PASS |
+
+Result: **G is not passed.** 16 of 20 verdict rows pass. The 4 misses are all authoritarian-left anchors, and 3 of them are on the Political Compass.
+
+What the data says:
+
+1. The control now behaves as the owner wanted. Every axis of both tests comes back "not enough evidence" with 0% evidence, where stage 1's 0.15 weight put the same recipe at (-2.6, -3.0).
+2. Everything in the three non-authoritarian-left quadrants passes on both tests, including the weak ones: Sumner's compass social axis has 40% evidence and Bastiat's 48%. The quotes behind these scores verified (0 to 3 unverified quotes per test, out of about 20 to 40 evidence items per run).
+3. The authoritarian-left misses are a thin-evidence pattern on the compass social axis, again. The four wrong readings are the social axis at 11%, 20%, 26% and (for sapply) a mean of -3.47 on *What Is To Be Done* at 47% evidence. The compass social axis is mostly cultural items (family, nation, religion, sex) that these party-organisation texts do not discuss. Stage 2 removed the old failure mode: a text no longer scores from a handful of items and looks certain. Every miss has a range that includes the expected side (compass social ranges: -10.0..2.2, -7.8..4.1, -6.1..3.4) and every miss is below 41% evidence on its wrong axis, except *What Is To Be Done* on sapply (47% evidence, range -6.8..-0.1, a real miss).
+4. SapplyValues does better on the same texts: *Left-Wing Communism* and Stalin land in the right quadrant there (social +5.0 and +3.5). It is the test with a direct authority axis, which fits.
+5. *What Is To Be Done* misses on both tests and sapply is the worrying one. The text argues for a disciplined centralised party, but the model read the rest of its answers (on the sapply progressive and national items) as libertarian on the social axis. I have not inspected its quotes beyond the verified count; that is the next step if you want a diagnosis.
+
+Thresholds: not tuned, because anchors missed. For information only: 0.4 for `min_evidence_share` would have marked every wrong axis of the three compass misses as thin (11%, 20%, 26%) and left every correct pass thin only at Sumner's compass social (40%, on the line); `max_spread` 2.0 would have flagged only *The State and Revolution* sapply economic (2.43) and none of the pass rows (largest passing sd 1.43). Both values fit the data without change.
+
+Files changed under the real HOME since the stamp (17:12): `~/.claude/plugins/marketplaces/` (961 files) and `~/.claude/plugins/cache/` (426), `session-env/` (600), `file-history/` (300), `projects/` (72), `sessions/` (5), `backups/` (5), `cache/` (2), `history.jsonl`, `remote-settings.json` and its synced-at file, `policy-limits.json` with stamp and signature, `mcp-needs-auth-cache.json`, `plugins/` bookkeeping (`installed_plugins.json`, `known_marketplaces.json`, `up-to-date-pins.json`, `plugin-directory-cache-v2.json`, one store file), `handoffs/sotto/voice-latency-2/report.md`, `.last-cleanup`, `~/.claude.json` and `~/.config/vercel-plugin/active-session.json`. The plugin marketplace and cache churn (about 1,400 files) is larger than in earlier runs; it is consistent with a plugin refresh by another Claude Code session during the two hours and is not something the scoring run does, but I cannot tell it apart from harness activity. No `settings.json`, `CLAUDE.md` or skill file changed.
