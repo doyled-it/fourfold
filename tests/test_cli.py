@@ -1,15 +1,39 @@
-import json
-import shutil
-from pathlib import Path
+"""The fourfold command line, driven with a fake backend. No network."""
 
+import json
+
+import pytest
+from fakes import DOC, FakeBackend
 from typer.testing import CliRunner
 
+import fourfold.cli as cli_module
 from fourfold import __version__
+from fourfold.backends.base import BackendError
 from fourfold.cli import cli
 
-RECORDED = Path(__file__).parent.parent / "data" / "sapply-outputs"
-
 runner = CliRunner()
+SECRET = "sk-test-0123456789abcdef"
+
+
+@pytest.fixture
+def backend(monkeypatch):
+    fake = FakeBackend(lambda test, pid, call: ("agree", "disagree")[pid % 2])
+    calls = []
+
+    def fake_make(endpoint, model, harness, api_key_env=None):
+        calls.append((endpoint, model, harness, api_key_env))
+        return fake
+
+    monkeypatch.setattr(cli_module, "make_backend", fake_make)
+    fake.make_calls = calls
+    return fake
+
+
+@pytest.fixture
+def doc(tmp_path):
+    path = tmp_path / "essay.txt"
+    path.write_text(DOC + "\n")
+    return path
 
 
 def test_version():
@@ -18,31 +42,484 @@ def test_version():
     assert f"fourfold CLI v{__version__}" in result.stdout
 
 
-def test_only_plot_is_registered():
-    names = {
-        command.name or command.callback.__name__ for command in cli.registered_commands
-    }
-    assert names == {"plot"}
-    assert not cli.registered_groups
-    result = runner.invoke(cli, ["--help"])
-    assert result.exit_code == 0
-    assert "plot" in result.stdout
+def test_score_and_plot_are_registered():
+    names = {c.name or c.callback.__name__ for c in cli.registered_commands}
+    assert names == {"score", "plot"}
 
 
-def test_plot_writes_a_png(tmp_path):
-    source = tmp_path / "result.json"
-    shutil.copy(RECORDED / "chomsky-truthout-sapply.json", source)
-    out = tmp_path / "plot.png"
-    result = runner.invoke(cli, ["plot", str(source), "-s", str(out)])
+def test_help_documents_the_environment_defaults():
+    out = runner.invoke(cli, ["score", "--help"]).stdout
+    assert "FOURFOLD_ENDPOINT" in out
+    assert "FOURFOLD_MODEL" in out
+
+
+def test_score_file_writes_json_to_stdout_when_not_a_tty(backend, doc):
+    result = runner.invoke(
+        cli, ["score", str(doc), "--endpoint", "http://x/v1", "--model", "m"]
+    )
     assert result.exit_code == 0, result.output
+    data = json.loads(result.stdout)
+    assert data["schema"] == 2
+    assert data["source"] == str(doc)
+    assert data["runs"] == 3
+    assert list(data["tests"]) == ["compass", "sapply"]
+    assert data["model"] == "fake / fake-model"
+
+
+def test_progress_goes_to_stderr_not_stdout(backend, doc):
+    result = runner.invoke(cli, ["score", str(doc), "--model", "m"])
+    json.loads(result.stdout)  # stdout is only the JSON
+    assert result.stderr is not None
+
+
+def test_score_from_stdin(backend):
+    result = runner.invoke(cli, ["score", "-", "--model", "m"], input=DOC + "\n")
+    assert result.exit_code == 0, result.output
+    assert json.loads(result.stdout)["source"] is None
+
+
+def test_options_are_passed_through(backend, doc):
+    result = runner.invoke(
+        cli,
+        [
+            "score", str(doc),
+            "--endpoint", "http://host/v1",
+            "--model", "gpt-x",
+            "--api-key-env", "MY_KEY",
+            "--runs", "2",
+            "--tests", "compass",
+            "--batch-size", "30",
+            "--seed", "77",
+        ],
+    )  # fmt: skip
+    assert result.exit_code == 0, result.output
+    assert backend.make_calls == [("http://host/v1", "gpt-x", None, "MY_KEY")]
+    data = json.loads(result.stdout)
+    assert data["runs"] == 2
+    assert data["seed"] == 77
+    assert list(data["tests"]) == ["compass"]
+    assert len(backend.prompts) == 2 * 3  # 62 propositions in batches of 30, 2 runs
+
+
+def test_harness_option(backend, doc):
+    result = runner.invoke(
+        cli,
+        ["score", str(doc), "--harness", "claude", "--tests", "compass", "--runs", "1"],
+    )
+    assert result.exit_code == 0, result.output
+    assert backend.make_calls == [(None, None, "claude", None)]
+
+
+def test_environment_defaults(backend, doc, monkeypatch):
+    monkeypatch.setenv("FOURFOLD_ENDPOINT", "http://env/v1")
+    monkeypatch.setenv("FOURFOLD_MODEL", "env-model")
+    result = runner.invoke(cli, ["score", str(doc), "--runs", "1", "--tests", "compass"])
+    assert result.exit_code == 0, result.output
+    assert backend.make_calls == [("http://env/v1", "env-model", None, None)]
+
+
+def test_flags_beat_the_environment(backend, doc, monkeypatch):
+    monkeypatch.setenv("FOURFOLD_MODEL", "env-model")
+    runner.invoke(
+        cli,
+        ["score", str(doc), "--model", "flag-model", "--runs", "1", "--tests", "compass"],
+    )
+    assert backend.make_calls[0][1] == "flag-model"
+
+
+def test_output_option_writes_the_file(backend, doc, tmp_path):
+    out = tmp_path / "res.json"
+    result = runner.invoke(
+        cli,
+        [
+            "score",
+            str(doc),
+            "--model",
+            "m",
+            "-o",
+            str(out),
+            "--runs",
+            "1",
+            "--tests",
+            "compass",
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert result.stdout == ""
+    assert json.loads(out.read_text())["schema"] == 2
+
+
+def test_default_file_when_stdout_is_a_tty(backend, doc, tmp_path, monkeypatch):
+    monkeypatch.setattr(cli_module, "_stdout_is_tty", lambda: True)
+    monkeypatch.chdir(tmp_path)
+    result = runner.invoke(
+        cli, ["score", str(doc), "--model", "m", "--runs", "1", "--tests", "compass"]
+    )
+    assert result.exit_code == 0, result.output
+    written = tmp_path / "essay.fourfold.json"
+    assert json.loads(written.read_text())["source"] == str(doc)
+    assert "essay.fourfold.json" in result.output
+
+
+def test_plot_option_also_writes_a_plot(backend, doc, tmp_path):
+    png = tmp_path / "p.png"
+    result = runner.invoke(
+        cli,
+        [
+            "score",
+            str(doc),
+            "--model",
+            "m",
+            "--plot",
+            str(png),
+            "--runs",
+            "2",
+            "--tests",
+            "compass",
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert png.read_bytes().startswith(b"\x89PNG")
+    json.loads(result.stdout)
+
+
+def test_quiet_keeps_stderr_empty(backend, doc):
+    result = runner.invoke(
+        cli,
+        [
+            "score",
+            str(doc),
+            "--model",
+            "m",
+            "--quiet",
+            "--runs",
+            "1",
+            "--tests",
+            "compass",
+        ],
+    )
+    assert result.exit_code == 0
+    assert result.stderr == ""
+
+
+def test_long_document_is_summarised_first(backend, tmp_path):
+    big = tmp_path / "big.txt"
+    big.write_text(("A paragraph about taxes and trade. " * 20 + "\n\n") * 10)
+    result = runner.invoke(
+        cli,
+        [
+            "score",
+            str(big),
+            "--model",
+            "m",
+            "--max-chars",
+            "800",
+            "--runs",
+            "1",
+            "--tests",
+            "compass",
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert backend.texts, "complete_text was never called"
+    assert "digest" in backend.prompts[0]
+
+
+def test_short_document_is_not_summarised(backend, doc):
+    runner.invoke(
+        cli, ["score", str(doc), "--model", "m", "--runs", "1", "--tests", "compass"]
+    )
+    assert backend.texts == []
+
+
+@pytest.mark.parametrize(
+    "args, message",
+    [
+        (["score", "nope.txt", "--model", "m"], "nope.txt"),
+        (["score", "x.txt", "--model", "m", "--runs", "9"], "runs"),
+        (["score", "x.txt", "--model", "m", "--tests", "bogus"], "bogus"),
+        (["score", "x.txt", "--model", "m", "--extractor", "weird"], "weird"),
+    ],
+)
+def test_errors_are_one_line_with_exit_one(
+    backend, doc, tmp_path, monkeypatch, args, message
+):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "x.txt").write_text("some text")
+    result = runner.invoke(cli, [*args, "--quiet"])
+    assert result.exit_code == 1, result.output
+    assert "Traceback" not in result.output
+    assert message in result.stderr
+    assert result.stderr.strip().count("\n") == 0
+    assert result.stdout == ""
+
+
+def test_backend_error_is_one_line_and_hides_the_key(doc, monkeypatch):
+    monkeypatch.setenv("MY_KEY", SECRET)
+
+    def boom(*a, **k):
+        raise BackendError(f"401 Unauthorized for key {SECRET}")
+
+    monkeypatch.setattr(cli_module, "make_backend", boom)
+    result = runner.invoke(
+        cli, ["score", str(doc), "--model", "m", "--api-key-env", "MY_KEY"]
+    )
+    assert result.exit_code == 1
+    assert SECRET not in result.output
+    assert "Traceback" not in result.output
+    assert "[REDACTED]" in result.stderr
+
+
+def test_backend_error_during_scoring(doc, monkeypatch):
+    class Failing(FakeBackend):
+        def _raw_json(self, prompt, response_model):
+            raise BackendError("the model server is down")
+
+    monkeypatch.setattr(cli_module, "make_backend", lambda *a, **k: Failing())
+    result = runner.invoke(cli, ["score", str(doc), "--model", "m"])
+    assert result.exit_code == 1
+    assert "the model server is down" in result.stderr
+    assert "Traceback" not in result.output
+
+
+def test_key_value_is_never_echoed_on_success(backend, doc, monkeypatch):
+    monkeypatch.setenv("MY_KEY", SECRET)
+    result = runner.invoke(
+        cli,
+        [
+            "score",
+            str(doc),
+            "--model",
+            "m",
+            "--api-key-env",
+            "MY_KEY",
+            "--runs",
+            "1",
+            "--tests",
+            "compass",
+        ],
+    )
+    assert SECRET not in result.output
+    assert SECRET not in result.stdout
+
+
+# plot
+
+
+@pytest.fixture
+def result_file(tmp_path):
+    from fourfold.scoring import score_document
+
+    result = score_document(
+        DOC,
+        FakeBackend(lambda t, p, c: ("agree", "disagree")[(p + c) % 2]),
+        runs=3,
+        seed=5,
+        source="essay.txt",
+    )
+    path = tmp_path / "essay.json"
+    path.write_text(json.dumps(result.to_dict()))
+    return path
+
+
+def test_plot_default_output_is_fourfold_png(result_file, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    result = runner.invoke(cli, ["plot", str(result_file)])
+    assert result.exit_code == 0, result.output
+    assert (tmp_path / "fourfold.png").read_bytes().startswith(b"\x89PNG")
+
+
+def test_plot_svg_by_extension_and_test_option(result_file, tmp_path):
+    out = tmp_path / "p.svg"
+    result = runner.invoke(
+        cli, ["plot", str(result_file), "-o", str(out), "--test", "sapply"]
+    )
+    assert result.exit_code == 0, result.output
+    assert b"<svg" in out.read_bytes()
+
+
+def test_plot_several_files(result_file, tmp_path):
+    out = tmp_path / "p.png"
+    result = runner.invoke(
+        cli, ["plot", str(result_file), str(result_file), "-o", str(out)]
+    )
+    assert result.exit_code == 0, result.output
+    assert out.stat().st_size > 5000
+
+
+def test_plot_rejects_old_collection_format(tmp_path):
+    old = tmp_path / "old.json"
+    old.write_text(
+        json.dumps(
+            {
+                "collection": "c",
+                "economic": 1,
+                "social": 1,
+                "progressive": 1,
+                "answers": {},
+            }
+        )
+    )
+    result = runner.invoke(cli, ["plot", str(old), "-o", str(tmp_path / "p.png")])
+    assert result.exit_code == 1
+    assert "not a fourfold result" in result.stderr
+    assert "Traceback" not in result.output
+    assert not (tmp_path / "p.png").exists()
+
+
+def test_plot_rejects_unknown_schema(result_file, tmp_path):
+    data = json.loads(result_file.read_text())
+    data["schema"] = 9
+    result_file.write_text(json.dumps(data))
+    result = runner.invoke(cli, ["plot", str(result_file), "-o", str(tmp_path / "p.png")])
+    assert result.exit_code == 1
+    assert "schema" in result.stderr
+
+
+def test_plot_missing_file_fails_cleanly(tmp_path):
+    result = runner.invoke(cli, ["plot", str(tmp_path / "nope.json")])
+    assert result.exit_code == 1
+    assert "Traceback" not in result.output
+
+
+def test_plot_test_missing_from_result(tmp_path):
+    from fourfold.scoring import score_document
+
+    r = score_document(DOC, FakeBackend(), tests=("compass",), runs=2, seed=1)
+    path = tmp_path / "c.json"
+    path.write_text(json.dumps(r.to_dict()))
+    result = runner.invoke(
+        cli, ["plot", str(path), "--test", "sapply", "-o", str(tmp_path / "p.png")]
+    )
+    assert result.exit_code == 1
+    assert "sapply" in result.stderr
+
+
+def test_score_sapply_only_with_inline_plot(backend, doc, tmp_path):
+    png = tmp_path / "s.png"
+    result = runner.invoke(
+        cli,
+        [
+            "score",
+            str(doc),
+            "--model",
+            "m",
+            "--tests",
+            "sapply",
+            "--runs",
+            "2",
+            "--plot",
+            str(png),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert png.read_bytes().startswith(b"\x89PNG")
+
+
+# schema 2: summary table, null axes
+
+
+def test_score_prints_a_summary_table_on_stderr(backend, doc):
+    result = runner.invoke(
+        cli, ["score", str(doc), "--model", "m", "--runs", "2", "--tests", "compass"]
+    )
+    assert result.exit_code == 0, result.output
+    json.loads(result.stdout)
+    assert "economic" in result.stderr
+    assert "social" in result.stderr
+    assert "evidence" in result.stderr.lower()
+    assert "range" in result.stderr.lower()
+    data = json.loads(result.stdout)["tests"]["compass"]["axes"]["economic"]
+    low, high = data["range"]
+    assert f"{data['mean']:+.1f}" in result.stderr
+    assert f"{low:+.1f} to {high:+.1f}" in result.stderr
+    assert f"{data['evidence_share']:.0%}" in result.stderr
+
+
+def test_summary_says_not_enough_evidence_for_a_null_axis(doc, monkeypatch):
+    silent = FakeBackend(lambda t, p, c: "not_stated")
+    monkeypatch.setattr(cli_module, "make_backend", lambda *a, **k: silent)
+    result = runner.invoke(
+        cli, ["score", str(doc), "--model", "m", "--runs", "2", "--tests", "compass"]
+    )
+    assert result.exit_code == 0, result.output
+    assert "not enough evidence" in result.stderr
+    data = json.loads(result.stdout)
+    assert data["tests"]["compass"]["axes"]["economic"]["mean"] is None
+
+
+def test_score_plot_is_skipped_with_a_note_when_nothing_can_be_drawn(
+    doc, tmp_path, monkeypatch
+):
+    silent = FakeBackend(lambda t, p, c: "not_stated")
+    monkeypatch.setattr(cli_module, "make_backend", lambda *a, **k: silent)
+    png = tmp_path / "p.png"
+    result = runner.invoke(
+        cli,
+        ["score", str(doc), "--model", "m", "--runs", "1", "--plot", str(png)],
+    )
+    assert result.exit_code == 0, result.output
+    assert "not plotted" in result.stderr.lower()
+    assert not png.exists()
+    json.loads(result.stdout)
+
+
+@pytest.fixture
+def null_result_file(tmp_path):
+    from fourfold.scoring import score_document
+
+    r = score_document(
+        DOC,
+        FakeBackend(lambda t, p, c: "not_stated"),
+        runs=2,
+        seed=1,
+        source="silent.txt",
+    )
+    path = tmp_path / "silent.json"
+    path.write_text(json.dumps(r.to_dict()))
+    return path
+
+
+def test_plot_says_on_stderr_which_file_has_no_point(
+    result_file, null_result_file, tmp_path
+):
+    out = tmp_path / "p.png"
+    result = runner.invoke(
+        cli, ["plot", str(result_file), str(null_result_file), "-o", str(out)]
+    )
+    assert result.exit_code == 0, result.output
+    assert "silent.txt" in result.stderr
+    assert "not enough evidence" in result.stderr
     assert out.read_bytes().startswith(b"\x89PNG")
 
 
-def test_plot_missing_file_fails(tmp_path):
-    result = runner.invoke(cli, ["plot", str(tmp_path / "nope.json")])
-    assert result.exit_code != 0
+def test_plot_with_no_plottable_point_fails_without_a_chart(null_result_file, tmp_path):
+    out = tmp_path / "p.png"
+    result = runner.invoke(cli, ["plot", str(null_result_file), "-o", str(out)])
+    assert result.exit_code == 1
+    assert "enough evidence" in result.stderr
+    assert "Traceback" not in result.output
+    assert not out.exists()
 
 
-def test_recorded_output_shape():
-    data = json.loads((RECORDED / "chomsky-truthout-sapply.json").read_text())
-    assert {"collection", "economic", "social", "progressive", "answers"} <= data.keys()
+def test_plot_rejects_old_schema_with_a_clear_message(result_file, tmp_path):
+    data = json.loads(result_file.read_text())
+    data["schema"] = 1
+    result_file.write_text(json.dumps(data))
+    result = runner.invoke(cli, ["plot", str(result_file), "-o", str(tmp_path / "p.png")])
+    assert result.exit_code == 1
+    assert "schema 1" in result.stderr
+
+
+def test_nothing_plotted_note_is_printed_even_when_quiet(doc, tmp_path, monkeypatch):
+    silent = FakeBackend(lambda t, p, c: "not_stated")
+    monkeypatch.setattr(cli_module, "make_backend", lambda *a, **k: silent)
+    png = tmp_path / "p.png"
+    result = runner.invoke(
+        cli,
+        ["score", str(doc), "--model", "m", "--runs", "1", "--quiet", "--plot", str(png)],
+    )
+    assert result.exit_code == 0, result.output
+    assert "not plotted" in result.stderr.lower()
+    assert "Reading" not in result.stderr
+    assert not png.exists()

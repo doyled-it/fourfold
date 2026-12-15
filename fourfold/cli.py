@@ -1,10 +1,58 @@
 import json
+import os
+import sys
+from pathlib import Path
 from typing import Annotated
+from urllib.parse import urlparse
 
 import typer
-from rich import print
+from rich import box, print
+from rich.console import Console
+from rich.table import Table
 
-from fourfold.plot import plot_results
+from fourfold.backends import BackendError, make_backend, redact
+from fourfold.extract import ExtractionError, extract
+from fourfold.extract.length import max_chars_for, needs_summary, summarize_to_digest
+from fourfold.plot import PlotError, has_point, plot_files, plot_results
+from fourfold.scoring import load_data, score_document
+from fourfold.scoring.run import MAX_BATCH, MAX_RUNS
+
+_err = Console(stderr=True, highlight=False)
+
+
+def _stdout_is_tty() -> bool:
+    return sys.stdout.isatty()
+
+
+def _fail(message: str, secrets: tuple[str | None, ...] = ()) -> typer.Exit:
+    """Print a one-line error on stderr and return the exit to raise."""
+    line = " ".join(redact(str(message), secrets).split())
+    _err.print(f"error: {line}", markup=False, soft_wrap=True)
+    return typer.Exit(1)
+
+
+def _summary(result) -> Table:
+    """Scores per axis: the mean, the plausible range and how much evidence backed it."""
+    table = Table(box=box.SIMPLE, pad_edge=False)
+    for column in ("Test", "Axis", "Score", "Range", "Evidence"):
+        table.add_column(column, no_wrap=True)
+    for key, test in result.tests.items():
+        for axis, a in test.axes.items():
+            score = "not enough evidence" if a.mean is None else f"{a.mean:+.1f}"
+            span = "-" if a.range is None else f"{a.range[0]:+.1f} to {a.range[1]:+.1f}"
+            evidence = f"{a.evidence_share:.0%}" + (" thin" if a.thin else "")
+            table.add_row(key, axis, score, span, evidence)
+    return table
+
+
+def _default_name(source: str) -> str:
+    if source == "-":
+        return "stdin"
+    if "://" in source:
+        parsed = urlparse(source)
+        stem = Path(parsed.path).stem or parsed.netloc
+        return stem or "result"
+    return Path(source).stem or "result"
 
 
 def _version_callback(value: bool) -> None:
@@ -50,51 +98,219 @@ def common(
     pass
 
 
+SCORE_HELP = (
+    "Score a document (a file path, an http(s) URL, or - for stdin) with the "
+    "Political Compass and SapplyValues questionnaires and write a JSON result. "
+    "Choose a backend with --endpoint and --model (any OpenAI-compatible server) "
+    "or --harness claude|codex. The environment variables FOURFOLD_ENDPOINT and "
+    "FOURFOLD_MODEL supply the defaults for --endpoint and --model."
+)
+
+
+@cli.command(
+    "score", help=SCORE_HELP, context_settings={"help_option_names": ["-h", "--help"]}
+)
+def score(
+    source: Annotated[
+        str,
+        typer.Argument(help="File path, URL, or - to read stdin.", metavar="FILE|URL|-"),
+    ],
+    endpoint: Annotated[
+        str | None,
+        typer.Option(
+            "--endpoint",
+            envvar="FOURFOLD_ENDPOINT",
+            help="Base URL of an OpenAI-compatible API. Default: $FOURFOLD_ENDPOINT.",
+        ),
+    ] = None,
+    model: Annotated[
+        str | None,
+        typer.Option(
+            "--model",
+            envvar="FOURFOLD_MODEL",
+            help="Model name. Default: $FOURFOLD_MODEL.",
+        ),
+    ] = None,
+    harness: Annotated[
+        str | None,
+        typer.Option("--harness", help="Use a local agent CLI instead: claude or codex."),
+    ] = None,
+    api_key_env: Annotated[
+        str | None,
+        typer.Option(
+            "--api-key-env",
+            help="Name of the environment variable that holds the API key.",
+        ),
+    ] = None,
+    runs: Annotated[
+        int, typer.Option("--runs", help=f"Shuffled runs per test, 1 to {MAX_RUNS}.")
+    ] = 3,
+    tests: Annotated[
+        str, typer.Option("--tests", help="Comma-separated: compass, sapply.")
+    ] = "compass,sapply",
+    batch_size: Annotated[
+        int,
+        typer.Option("--batch-size", help=f"Propositions per request, 1 to {MAX_BATCH}."),
+    ] = 12,
+    seed: Annotated[
+        int | None,
+        typer.Option(
+            "--seed", help="Seed for the shuffles. Random (and recorded) if unset."
+        ),
+    ] = None,
+    max_chars: Annotated[
+        int | None,
+        typer.Option(
+            "--max-chars",
+            help="Longest document sent whole. Longer text is summarised first.",
+        ),
+    ] = None,
+    extractor: Annotated[
+        str, typer.Option("--extractor", help="Document reader: auto or docling.")
+    ] = "auto",
+    output: Annotated[
+        Path | None,
+        typer.Option(
+            "--output",
+            "-o",
+            help="Write the JSON here. Default: stdout when piped, "
+            "otherwise NAME.fourfold.json in the current directory.",
+        ),
+    ] = None,
+    plot_path: Annotated[
+        Path | None, typer.Option("--plot", help="Also write a plot (.png or .svg).")
+    ] = None,
+    quiet: Annotated[
+        bool, typer.Option("--quiet", help="No progress messages on stderr.")
+    ] = False,
+) -> None:
+    """Score one document and write the result."""
+    secret = os.environ.get(api_key_env) if api_key_env else None
+    try:
+        _run_score(
+            source, endpoint, model, harness, api_key_env, runs, tests, batch_size,
+            seed, max_chars, extractor, output, plot_path, quiet,
+        )  # fmt: skip
+    except (ExtractionError, BackendError, PlotError, ValueError, OSError) as exc:
+        raise _fail(str(exc), (secret,)) from None
+
+
+def _run_score(
+    source, endpoint, model, harness, api_key_env, runs, tests, batch_size,
+    seed, max_chars, extractor, output, plot_path, quiet,
+) -> None:  # fmt: skip
+    if not 1 <= runs <= MAX_RUNS:
+        raise ValueError(f"--runs must be between 1 and {MAX_RUNS}, got {runs}.")
+    if not 1 <= batch_size <= MAX_BATCH:
+        raise ValueError(
+            f"--batch-size must be between 1 and {MAX_BATCH}, got {batch_size}."
+        )
+    chosen = tuple(t.strip() for t in tests.split(",") if t.strip())
+    known = list(load_data().tests)
+    unknown = [t for t in chosen if t not in known]
+    if not chosen or unknown:
+        raise ValueError(
+            f"--tests must name {' and/or '.join(known)}, got {unknown[0] if unknown else tests!r}."
+        )
+
+    def say(message: str) -> None:
+        if not quiet:
+            _err.print(message, markup=False, soft_wrap=True)
+
+    say(f"Reading {source}")
+    document = extract(source, extractor=extractor)
+    backend = make_backend(endpoint, model, harness, api_key_env)
+    text = document.text
+    limit = max_chars_for(model, max_chars)
+    if needs_summary(text, limit):
+        say(f"The document has {len(text):,} characters; summarising to fit {limit:,}.")
+        text = summarize_to_digest(text, backend.complete_text, limit)
+    status = (
+        _err.status("Scoring", spinner="dots") if not quiet and _err.is_terminal else None
+    )
+
+    def progress(message: str) -> None:
+        if status is not None:
+            status.update(f"Scoring: {message}")
+        else:
+            say(message)
+
+    if status is not None:
+        status.start()
+    try:
+        result = score_document(
+            text,
+            backend,
+            tests=chosen,
+            runs=runs,
+            batch_size=batch_size,
+            seed=seed,
+            source=None if source == "-" else source,
+            progress=None if quiet else progress,
+        )
+    finally:
+        if status is not None:
+            status.stop()
+    body = json.dumps(result.to_dict(), indent=2) + "\n"
+    if output is None and not _stdout_is_tty():
+        sys.stdout.write(body)
+    else:
+        target = output or Path(f"{_default_name(source)}.fourfold.json")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(body, encoding="utf-8")
+        say(f"Wrote {target}")
+    if not quiet:
+        _err.print(_summary(result))
+    if plot_path is not None:
+        label = result.source or "stdin"
+        main_test = "compass" if "compass" in result.tests else next(iter(result.tests))
+        if has_point(result, main_test):
+            plot_results([result], [label], plot_path, main_test)
+            say(f"Wrote {plot_path}")
+        else:
+            _err.print(
+                f"Not plotted: {main_test} has an axis with not enough evidence, "
+                "so there is no point to draw.",
+                markup=False,
+                soft_wrap=True,
+            )
+
+
 @cli.command(
     "plot",
-    help="Plot one or more JSON result files.",
+    help=(
+        "Plot one or more result files written by `fourfold score`. Each file is "
+        "one point, labelled by its source (or file name)."
+    ),
     context_settings={"help_option_names": ["-h", "--help"]},
 )
 def plot(
-    collections: Annotated[
-        list[str],
+    results: Annotated[
+        list[Path],
         typer.Argument(
-            help="The file paths to the JSON results to plot the results for."
+            help="Result JSON files from `fourfold score`.", metavar="RESULT.json..."
         ),
     ],
-    save_path: Annotated[
-        str,
-        typer.Option(
-            "--save-path",
-            "-s",
-            help="The path to save the plot to.",
-        ),
-    ] = "./plot.png",
+    output: Annotated[
+        Path,
+        typer.Option("--output", "-o", help="Image to write. .svg gives an SVG."),
+    ] = Path("fourfold.png"),
+    test: Annotated[
+        str, typer.Option("--test", help="Main plot: compass or sapply.")
+    ] = "compass",
 ) -> None:
-    """Plot the classification results for multiple collections.
-
-    Arguments:
-        collections: The file paths to the JSON results to plot the results for.
-        save_path: The path to save the plot to.
-    """
-    econ_scores = []
-    soc_scores = []
-    prog_scores = []
-    collection_names = []
-    for collection in collections:
-        with open(collection) as f:
-            results = json.load(f)
-            econ_scores.append(results["economic"])
-            soc_scores.append(results["social"])
-            prog_scores.append(results["progressive"])
-            collection_names.append(results["collection"])
-    plot_results(
-        econ_scores,
-        soc_scores,
-        collection_names,
-        progressive_values=prog_scores,
-        save_path=save_path,
-    )
+    try:
+        skipped = plot_files(results, output, test)
+    except (PlotError, OSError) as exc:
+        raise _fail(str(exc)) from None
+    for name in skipped:
+        _err.print(
+            f"{name}: not enough evidence on an axis, so it has no marker "
+            "(it is named in the legend).",
+            markup=False,
+            soft_wrap=True,
+        )
+    _err.print(f"Wrote {output}", markup=False)
 
 
 if __name__ == "__main__":
