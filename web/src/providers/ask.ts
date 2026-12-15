@@ -42,6 +42,7 @@ function wireFor(opts: CreateAskOptions): Ask {
     model: opts.model,
     fetchImpl: opts.fetchImpl,
     maxTokens: opts.maxTokens,
+    maxTokensField: opts.provider === "openai" ? "max_completion_tokens" : "max_tokens",
     secrets: [key],
   });
 }

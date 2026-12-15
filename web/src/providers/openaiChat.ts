@@ -1,6 +1,7 @@
 import { ReplyError, type Ask } from "../scoring/run";
-import { errorFromResponse, saysKeyInvalid } from "./errors";
+import { errorFromResponse, ProviderError, saysKeyInvalid } from "./errors";
 import { postJson, type PostResult } from "./http";
+import { safeDetail } from "./redact";
 import { batchSchema } from "./schema";
 
 export interface OpenAIChatOptions {
@@ -8,8 +9,10 @@ export interface OpenAIChatOptions {
   headers: Record<string, string>;
   model: string;
   fetchImpl?: typeof fetch | undefined;
-  /** Sent as max_tokens when set. Left out otherwise. */
+  /** Output cap, sent when set and left out otherwise. */
   maxTokens?: number | undefined;
+  /** The field that carries it. OpenAI deprecated max_tokens for max_completion_tokens. Default max_tokens. */
+  maxTokensField?: "max_tokens" | "max_completion_tokens" | undefined;
   /** Full URL to POST to, instead of `${baseUrl}/chat/completions`. */
   endpoint?: string | undefined;
   /** Extra secrets to mask in errors. Header credentials are always masked. */
@@ -38,9 +41,47 @@ export function parseJsonContent(content: string): unknown {
   }
 }
 
-function contentOf(parsed: unknown): string {
-  const message = (parsed as { choices?: { message?: { content?: unknown } }[] } | null)?.choices?.[0]?.message;
-  const content = message?.content;
+interface Choice {
+  message?: { content?: unknown; refusal?: unknown };
+  finish_reason?: unknown;
+  error?: unknown;
+}
+
+/** An `error` object found inside a 200 response (OpenRouter documents both places). */
+function embeddedError(value: unknown, secrets: readonly string[]): ProviderError | null {
+  if (value === null || value === undefined) return null;
+  const e = (typeof value === "object" ? value : { message: String(value) }) as { code?: unknown; message?: unknown };
+  const code = typeof e.code === "number" ? e.code : Number(e.code);
+  const status = Number.isInteger(code) && code >= 400 && code <= 599 ? code : 502;
+  const body = JSON.stringify({ error: { code: status, message: typeof e.message === "string" ? e.message : "provider error" } });
+  return errorFromResponse(status, body, secrets);
+}
+
+const truncated = (finish: string): ProviderError =>
+  new ProviderError(
+    "reply_invalid",
+    `the model reply was cut off at its output limit (finish_reason ${finish}); try a smaller batch size or a model with a higher output limit`,
+  );
+
+/** The reply text of a chat completion, or the error that explains why there is none. */
+function contentOf(parsed: unknown, secrets: readonly string[]): string {
+  const body = (parsed ?? {}) as { choices?: unknown; error?: unknown };
+  const choice = Array.isArray(body.choices) ? (body.choices[0] as Choice | undefined) : undefined;
+  const topError = embeddedError(body.error, secrets);
+  if (topError !== null && choice === undefined) throw topError;
+  if (choice === undefined) throw new ReplyError("the reply had no choices");
+  const choiceError = embeddedError(choice.error, secrets);
+  if (choiceError !== null) throw choiceError;
+  const finish = typeof choice.finish_reason === "string" ? choice.finish_reason : "";
+  if (finish === "length") throw truncated(finish);
+  const refusal = choice.message?.refusal;
+  if (typeof refusal === "string" && refusal !== "") {
+    throw new ProviderError("reply_invalid", `the model refused to answer: ${safeDetail(refusal, secrets, 200)}`);
+  }
+  if (finish === "content_filter") {
+    throw new ProviderError("reply_invalid", "the model reply was removed by the provider's content filter");
+  }
+  const content = choice.message?.content;
   if (typeof content === "string") return content;
   if (Array.isArray(content)) {
     return content.map((p) => (typeof (p as { text?: unknown })?.text === "string" ? (p as { text: string }).text : "")).join("");
@@ -66,7 +107,7 @@ export function createOpenAIChatAsk(opts: OpenAIChatOptions): Ask {
         model: opts.model,
         messages: [{ role: "user", content }],
         response_format: responseFormat,
-        ...(opts.maxTokens !== undefined ? { max_tokens: opts.maxTokens } : {}),
+        ...(opts.maxTokens !== undefined ? { [opts.maxTokensField ?? "max_tokens"]: opts.maxTokens } : {}),
       },
       signal,
       fetchImpl: opts.fetchImpl,
@@ -105,6 +146,6 @@ export function createOpenAIChatAsk(opts: OpenAIChatOptions): Ask {
     } catch {
       throw new ReplyError("the provider reply was not JSON");
     }
-    return parseJsonContent(contentOf(parsed));
+    return parseJsonContent(contentOf(parsed, secrets));
   };
 }

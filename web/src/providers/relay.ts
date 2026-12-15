@@ -24,6 +24,7 @@ export function createRelayAsk(opts: RelayOptions): Ask {
     model: opts.model,
     fetchImpl: opts.fetchImpl,
     maxTokens: opts.maxTokens,
+    maxTokensField: "max_completion_tokens",
     secrets: [opts.key],
   });
 }

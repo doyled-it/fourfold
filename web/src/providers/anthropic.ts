@@ -1,5 +1,5 @@
 import { ReplyError, type Ask } from "../scoring/run";
-import { errorFromResponse } from "./errors";
+import { errorFromResponse, ProviderError } from "./errors";
 import { postJson } from "./http";
 import { batchSchema } from "./schema";
 
@@ -51,6 +51,14 @@ export function createAnthropicAsk(opts: AnthropicOptions): Ask {
     } catch {
       throw new ReplyError("the provider reply was not JSON");
     }
+    const stop = (parsed as { stop_reason?: unknown } | null)?.stop_reason;
+    if (stop === "max_tokens" || stop === "model_context_window_exceeded") {
+      throw new ProviderError(
+        "reply_invalid",
+        `the model reply was cut off at its output limit (stop_reason ${String(stop)}); try a smaller batch size or a model with a higher output limit`,
+      );
+    }
+    if (stop === "refusal") throw new ProviderError("reply_invalid", "the model refused to answer (stop_reason refusal)");
     const content = (parsed as { content?: unknown } | null)?.content;
     const block = Array.isArray(content)
       ? (content as { type?: string; input?: unknown }[]).find((b) => b?.type === "tool_use")
