@@ -1,0 +1,45 @@
+# web-single: design, plan and gate evidence
+
+Issue: doyled-it/fourfold#15. Lead: web epic lead (level 2). Status: design proposed, gate D open.
+
+## Design
+
+Layout (all new files under `web/`; the Python package is untouched):
+
+- `web/src/scoring/`: TypeScript port of `fourfold/scoring` (core formula, aggregate with range and flags, prompt, quote check, anonymise, seeded shuffle). It imports `fourfold/data/fourfold-data.json` and `golden.json` directly by relative path, so the data file is used unchanged.
+- `web/src/providers/`: key prefix detection (spike order: `sk-ant-`, `sk-or-`, `sk-proj-`/`sk-svcacct-`/`sk-admin-`, `AIza`, bare `sk-`), and two wire clients. `anthropic-messages` (header `anthropic-dangerous-direct-browser-access: true`, forced tool call for the JSON schema, `cache_control` on the document block) and `openai-chat` (OpenRouter, Gemini's OpenAI-compatible endpoint, OpenAI), `json_schema` response format with a `json_object` fallback as in the CLI backend. Both validate replies with the same checks as `batch_model` and retry once.
+- `web/src/extract/`: browser extraction, lazily imported. Text and Markdown as is, HTML via Readability, PDF via pdf.js, DOCX via mammoth. URLs go through the Worker.
+- `web/src/ui/`: no framework. Small `h()` helper, a state object, render functions. Icons from `lucide`. Tokens on `:root` from `assets/brand/palette.json`, light and dark.
+- `web/worker/`: Cloudflare Worker that also serves the built static files (Workers Static Assets), so the page and API share one origin.
+  - `POST /api/fetch`: http(s) only, no IP literals or private/internal hostnames, manual redirects (max 3, each re-validated), `text/html`, `text/plain`, `text/markdown` and `application/xhtml+xml` only, 2 MB streaming byte cap, 10 s timeout, same-origin only, rate limit per client IP.
+  - `POST /api/relay/openai`: forwards one chat completion to `api.openai.com` with the caller's `Authorization` header. Fixed upstream path, body size cap, same-origin only, rate limited, never logs or stores headers or bodies, strips the key from any error text.
+- Result file: the browser builds the CLI's `schema: 2` result object, so a download works with `fourfold plot`, and web-compare can load files.
+- Plot: SVG compass in the palette quadrant colors, point plus range bars, faint per-run dots. A thin axis draws a dashed range and a hollow point. A `null` axis draws no point: if only one axis is null, a labelled band shows the other value; if both are null, the plot says "not enough evidence". SapplyValues is a second tab with the progressive strip. The Political Compass leads.
+
+Provider rules:
+
+- Direct from the browser: Anthropic, OpenRouter, Gemini. OpenAI is tried direct first with a one-call key check. If that fails with a network error (not a status), the page explains why and offers relay mode behind an explicit button. The key is never routed through the Worker without that click. Relay mode is labelled "passes your key through our server without storing it".
+- Key kept in `localStorage` only after the visitor ticks "remember on this device"; otherwise memory only. "Forget my key" clears both. Keys are never put in URLs, logs or error text (the same masking as `redact` in the CLI).
+- Network errors ("possibly CORS") and rejected keys are different messages.
+
+Run flow: 3 runs by default (3 to 5), both tests, batch size 12, up to 3 calls in flight, progress, cancel, and a pre-run estimate of calls and input size. Over-long documents (per-model character limit table, default 200,000) are refused with a message to trim; summarize-then-score is not in web-1.
+
+## Decisions for level 1
+
+1. New dependencies. Browser: `pdfjs-dist`, `@mozilla/readability`, `mammoth`, `lucide` (all named in the design spec except lucide). Dev: `typescript`, `esbuild`, `vitest`, `wrangler`, `@cloudflare/workers-types`. Versions pinned, lockfile committed.
+2. No real-key CORS call can be made by this epic. Recommendation: ship the in-app key check, and have the owner try each provider with their own key during the U review.
+3. Relay needs an explicit click, not a silent fallback (privacy anti-goal).
+
+## Challenges to the design (self-review by the proposer)
+
+- A same-origin check is weak against curl, but the proxy is rate limited and holds no secrets; the only abuse is bandwidth, which the caps bound.
+- A key in `localStorage` is readable by any script on the origin. The page ships no third-party scripts and a strict CSP (`script-src 'self'`) is part of the Worker headers.
+- The web aggregate duplicates the Python one. The golden file pins scores and counts but not the range or flags, so the web tests also compare a recorded CLI result file (`web/tests/fixtures`) for range, spread and reasons.
+
+## Plan (workers)
+
+1. Scoring port with golden test (Sonnet, TDD). 2. Providers and key handling (Sonnet). 3. Worker proxy and relay (Sonnet). 4. Extraction, UI and plot (Sonnet, after 1 and 2). 5. Tooling, build and README section (Haiku). Reviews: Opus 4.8 high on 2 and 3, medium on the rest.
+
+## Gate evidence
+
+(filled in as gates pass)
