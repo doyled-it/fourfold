@@ -1,6 +1,6 @@
 {
   "title": "Fourfold roadmap",
-  "version": "1",
+  "version": "2",
   "date": "2026-12-14",
   "agreed": true,
   "goal": "Revive pfc-llm as fourfold: a modern CLI that scores a document's political position with any OpenAI-compatible model or a coding harness, reporting a point plus spread, then a website at fourfold.doyled-it.com with BYOK and a guarded free mode.",
@@ -79,6 +79,10 @@
     {
       "id": "web-2",
       "note": "Website comparison"
+    },
+    {
+      "id": "methods-1",
+      "note": "Other placement methods in CLI and site"
     }
   ],
   "epics": [
@@ -102,6 +106,13 @@
       "note": "Anyone can score a document at fourfold.doyled-it.com without installing anything, with their own key or the free mode.",
       "ref": "doyled-it/fourfold#5",
       "url": "https://github.com/doyled-it/fourfold/issues/5"
+    },
+    {
+      "id": "methods",
+      "name": "Other methods",
+      "note": "More ways to place a text, shown beside the test-answer method in the CLI and on the site.",
+      "ref": "doyled-it/fourfold#28",
+      "url": "https://github.com/doyled-it/fourfold/issues/28"
     }
   ],
   "issues": [
@@ -261,7 +272,7 @@
       "title": "Shuffled repeated scoring with spread",
       "detail": "Batched structured calls, shuffled order, not-stated answers, refusal counts, 3 to 5 runs, mean plus spread and a low-confidence flag.",
       "epic": "core",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [
         "backends"
       ],
@@ -275,7 +286,10 @@
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "approved_by": "fourfold level 1 (claude-opus-5-5)",
+          "approved_on": "2026-12-14",
+          "evidence": "https://github.com/doyled-it/fourfold/pull/26"
         },
         {
           "gate": "G",
@@ -290,7 +304,7 @@
       "title": "Plot with spread and the fourfold CLI",
       "detail": "fourfold score and fourfold plot; plots show spread in the palette; JSON results.",
       "epic": "core",
-      "status": "to_do",
+      "status": "in_review",
       "depends_on": [
         "scoring",
         "extract",
@@ -468,6 +482,38 @@
       ],
       "ref": "doyled-it/fourfold#17",
       "url": "https://github.com/doyled-it/fourfold/issues/17"
+    },
+    {
+      "id": "alt-methods",
+      "title": "Other placement methods",
+      "detail": "Add the published methods beside fourfold's test-answer method: direct sentence-level placement averaged over the text (Le Mens and Gallego 2025), pairwise comparison with a Bradley-Terry fit for comparing documents (Wu et al. 2023), and semantic scaling with item response theory (Burnham 2024, a candidate to replace hand-set basis weights). Show them side by side in the CLI and on the site, with their agreement and spread. Research: the 2026-12-14 prompt research report.",
+      "epic": "methods",
+      "status": "to_do",
+      "depends_on": [
+        "cli-release",
+        "web-single"
+      ],
+      "release": "methods-1",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "G",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ],
+      "ref": "doyled-it/fourfold#29",
+      "url": "https://github.com/doyled-it/fourfold/issues/29"
     }
   ],
   "timeline": [
@@ -536,6 +582,24 @@
           "text": "The security review caught that OPENAI_BASE_URL could send the API key to another host; it was fixed and re-reviewed before merge."
         }
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "author": "fourfold level 1 (claude-opus-5-5)",
+      "title": "Scoring held for calibration",
+      "text": "scoring passed review, but its first calibration (a small local model on book excerpts) was too thin for G. The owner chose to calibrate before plot-cli starts, using Claude haiku through the harness. Pass/fail rests only on unambiguous anchors (for example Mussolini upper right, Bakunin lower left); mainstream party documents are observed, not graded."
+    },
+    {
+      "date": "2026-12-14",
+      "author": "fourfold level 1 (claude-opus-5-5)",
+      "title": "Scoring prompt redesigned before G",
+      "text": "Haiku calibration placed 5 of 7 anchors correctly; the authoritarian left texts missed because most social items came back not stated. The owner replaced not stated with a sole-author framing: anonymized text, every item answered with a stated, implied or not addressed basis and a quote, basis-weighted scoring, and a neutral control to measure the model's lean. Stage 1 A/B on Lenin runs first; G stays open."
+    },
+    {
+      "date": "2026-12-14",
+      "author": "fourfold level 1 (claude-opus-5-5)",
+      "title": "Roadmap version 2: other methods added",
+      "text": "The owner asked to bring the published placement methods (direct placement, pairwise comparison, semantic scaling) into the tool and site later. New epic and issue alt-methods, after the CLI release and the single-document site; its design needs agreement first."
     }
   ],
   "agreed_by": "the owner",
