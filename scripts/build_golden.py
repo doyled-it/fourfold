@@ -1,9 +1,10 @@
 """Build fourfold/data/golden.json with a reference scorer kept apart from the package.
 
-The scorer below is a literal transcription of the pfc-llm classifier at commit
-1578019 (the sums, the count of non-zero weights, the times-ten scaling), plus
-the not_stated and refused rule. It does not import fourfold.scoring, so a bug in
-one implementation cannot hide in the other. Run it from the repo root:
+The scorer below is written from the rule in the data file and does not import
+fourfold, so a bug in one implementation cannot hide in the other. With every
+basis "stated" it reduces to the pfc-llm classifier at commit 1578019 (mean of
+axis weight times answer weight, times ten), and the recorded outputs check that.
+Run it from the repo root:
 
     uv run python scripts/build_golden.py
 """
@@ -23,6 +24,7 @@ ANSWER_MAP = {
     "disagree": -0.5,
     "strongly_disagree": -1.0,
 }
+BASIS_MAP = {"stated": 1.0, "implied": 0.5, "not_addressed": 0.0}
 OLD_LABELS = {
     "strongly agree": "strongly_agree",
     "agree": "agree",
@@ -31,52 +33,45 @@ OLD_LABELS = {
 }
 
 
-def reference_score(propositions, axes, answers):
-    """Old formula. Answers not in ANSWER_MAP are dropped and counted."""
-    sums = {a: [] for a in axes}
-    totals = {a: 0 for a in axes}
-    not_stated = 0
-    refused = 0
-    for proposition in propositions:
-        answer = answers.get(str(proposition["id"]), "not_stated")
-        if answer == "refused":
-            refused += 1
-            continue
-        if answer == "not_stated":
-            not_stated += 1
-            continue
-        answer_score = ANSWER_MAP[answer]
-        for axis in axes:
-            numerical = proposition["weights"][axis]
-            if numerical != 0:
-                sums[axis].append(numerical * answer_score)
-                totals[axis] += 1
-    scores = {}
+def reference_score(propositions, axes, answers, scale=10):
+    """score = scale * sum(b * w * a) / sum(b), or None when sum(b) is 0."""
+    expected = {}
     for axis in axes:
-        scores[axis] = (
-            (sum(sums[axis]) / totals[axis]) * 10.0 if totals[axis] != 0 else 0.0
-        )
-    return scores, totals, not_stated, refused
+        num = 0.0
+        den = 0.0
+        counts = {"stated": 0, "implied": 0, "not_addressed": 0}
+        for proposition in propositions:
+            w = proposition["weights"][axis]
+            if w == 0:
+                continue
+            item = answers.get(
+                str(proposition["id"]), {"basis": "not_addressed", "answer": None}
+            )
+            b = BASIS_MAP[item["basis"]]
+            counts[item["basis"]] += 1
+            if b > 0:
+                num += b * w * ANSWER_MAP[item["answer"]]
+                den += b
+        expected[axis] = {
+            "score": scale * num / den if den > 0 else None,
+            "evidence": counts["stated"] + counts["implied"],
+            "stated": counts["stated"],
+            "implied": counts["implied"],
+            "guessed": counts["not_addressed"],
+        }
+    return expected
 
 
 def case(data, name, test, answers):
     spec = data["tests"][test]
-    scores, totals, not_stated, refused = reference_score(
-        spec["propositions"], spec["axes"], answers
+    expected = reference_score(
+        spec["propositions"], spec["axes"], answers, data["formula"]["axis_scale"]
     )
-    return {
-        "name": name,
-        "test": test,
-        "answers": answers,
-        "expected": {
-            "economic": scores["economic"],
-            "social": scores["social"],
-            "progressive": scores.get("progressive"),
-            "answered": totals,
-            "not_stated": not_stated,
-            "refused": refused,
-        },
-    }
+    return {"name": name, "test": test, "answers": answers, "expected": expected}
+
+
+def item(basis, answer):
+    return {"basis": basis, "answer": answer}
 
 
 def main() -> None:
@@ -86,50 +81,86 @@ def main() -> None:
     for path in sorted(OUTPUTS.glob("*.json")):
         recorded = json.loads(path.read_text())
         answers = {
-            str(i): OLD_LABELS[a["answer"].lower()]
+            str(i): item("stated", OLD_LABELS[a["answer"].lower()])
             for i, a in enumerate(recorded["answers"])
         }
         built = case(data, f"recorded {path.stem}", "sapply", answers)
         # The recorded output holds the scores pfc-llm stored. They must agree.
         for axis in ("economic", "social", "progressive"):
-            assert abs(built["expected"][axis] - recorded[axis]) < 1e-9, (path.stem, axis)
+            got = built["expected"][axis]["score"]
+            assert abs(got - recorded[axis]) < 1e-9, (path.stem, axis)
         cases.append(built)
 
-    for test, spec in data["tests"].items():
-        ids = [str(p["id"]) for p in spec["propositions"]]
-        for answer in ANSWER_MAP:
-            cases.append(
-                case(data, f"uniform {answer} {test}", test, dict.fromkeys(ids, answer))
-            )
-
     rng = random.Random(20261214)
-    pool = [*ANSWER_MAP, "not_stated", "refused"]
+    scored = list(ANSWER_MAP)
     for test, spec in data["tests"].items():
         ids = [str(p["id"]) for p in spec["propositions"]]
+        for answer in scored:
+            cases.append(
+                case(
+                    data,
+                    f"uniform stated {answer} {test}",
+                    test,
+                    {i: item("stated", answer) for i in ids},
+                )
+            )
+        cases.append(
+            case(
+                data,
+                f"implied only {test}",
+                test,
+                {i: item("implied", rng.choice(scored)) for i in ids},
+            )
+        )
         for n in range(3):
-            answers = {i: rng.choice(pool) for i in ids}
-            cases.append(case(data, f"mixed {test} {n + 1}", test, answers))
-        # Half of the propositions missing: they count as not_stated.
-        partial = {i: rng.choice(list(ANSWER_MAP)) for i in ids[: len(ids) // 2]}
-        cases.append(case(data, f"partial {test}", test, partial))
-        # Everything not stated, and everything refused.
-        cases.append(
-            case(data, f"all not_stated {test}", test, dict.fromkeys(ids, "not_stated"))
-        )
-        cases.append(
-            case(data, f"all refused {test}", test, dict.fromkeys(ids, "refused"))
-        )
-        # One axis left with no answered propositions: answer only the
-        # propositions that carry no weight on the last axis.
-        axis = spec["axes"][-1]
+            answers = {}
+            for i in ids:
+                basis = rng.choice(["stated", "implied", "not_addressed"])
+                answers[i] = item(basis, rng.choice(scored))
+            cases.append(case(data, f"mixed bases {test} {n + 1}", test, answers))
+        # A guessed item may carry no answer at all.
+        answers = {i: item("not_addressed", None) for i in ids}
+        cases.append(case(data, f"all not_addressed no answers {test}", test, answers))
+        answers = {i: item("not_addressed", rng.choice(scored)) for i in ids}
+        built = case(data, f"all not_addressed {test}", test, answers)
+        assert all(v["score"] is None for v in built["expected"].values())
+        cases.append(built)
+        cases.append(case(data, f"no answers given {test}", test, {}))
+
+        first, last = spec["axes"][0], spec["axes"][-1]
+        # Evidence only on items that weigh on the first axis and not on the last.
+        answers = {}
+        for p in spec["propositions"]:
+            basis = (
+                "stated"
+                if (p["weights"][first] != 0 and p["weights"][last] == 0)
+                else "not_addressed"
+            )
+            answers[str(p["id"])] = item(basis, rng.choice(scored))
+        built = case(data, f"evidence on {first} only {test}", test, answers)
+        assert built["expected"][first]["score"] is not None
+        assert built["expected"][last]["score"] is None
+        assert built["expected"][last]["evidence"] == 0
+        cases.append(built)
+
+        # Guessed-only last axis: every item that weighs on it is a guess, the rest stated.
+        answers = {}
+        for p in spec["propositions"]:
+            basis = "not_addressed" if p["weights"][last] != 0 else "stated"
+            answers[str(p["id"])] = item(basis, rng.choice(scored))
+        built = case(data, f"guessed-only {last} axis {test}", test, answers)
+        assert built["expected"][last]["score"] is None
+        assert built["expected"][last]["guessed"] > 0
+        cases.append(built)
+
+        # Last axis has zero answered propositions: they are missing from the answers.
         answers = {
-            str(p["id"]): rng.choice(list(ANSWER_MAP))
+            str(p["id"]): item("stated", rng.choice(scored))
             for p in spec["propositions"]
-            if p["weights"][axis] == 0
+            if p["weights"][last] == 0
         }
-        built = case(data, f"empty {axis} axis {test}", test, answers)
-        assert built["expected"]["answered"][axis] == 0
-        assert built["expected"][axis] == 0.0
+        built = case(data, f"zero answered {last} axis {test}", test, answers)
+        assert built["expected"][last]["score"] is None
         cases.append(built)
 
     GOLDEN.write_text(json.dumps(cases, indent=1) + "\n")

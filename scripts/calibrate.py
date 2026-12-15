@@ -2,8 +2,11 @@
 
 The anchors are listed in scripts/calibration/anchors.json. Texts are fetched at
 run time with fourfold's own extractor and are never committed. Only anchors
-whose position is unambiguous are pass/fail; add a text with "expected": null to
-have it observed and reported without a verdict.
+whose position is unambiguous are pass/fail. "expected" is a quadrant, null
+(observed and reported without a verdict) or "not_enough_evidence" (a neutral
+control: both axes of every test must have no mean). A url without a scheme is
+read relative to the manifest folder. Each anchor's "hide" names are removed
+from the text before scoring.
 
     uv run python scripts/calibrate.py --harness claude --model haiku \
         --runs 3 --chars 50000 --out calibration-out
@@ -27,14 +30,26 @@ from fourfold.scoring import score_document
 MANIFEST = Path(__file__).parent / "calibration" / "anchors.json"
 
 
-def quadrant(economic: float, social: float) -> str:
+def quadrant(economic: float | None, social: float | None) -> str:
+    if economic is None or social is None:
+        return NOT_ENOUGH
     return ("auth" if social > 0 else "lib") + "-" + ("right" if economic > 0 else "left")
+
+
+NOT_ENOUGH = "not enough evidence"
+
+
+def resolve(url: str) -> str:
+    """A url without a scheme is a file in the manifest folder."""
+    if "://" in url:
+        return url
+    return str(MANIFEST.parent / url)
 
 
 def load_text(anchor: dict, chars: int) -> str:
     parts = []
     for url in anchor["urls"]:
-        text = extract(url).text
+        text = extract(resolve(url)).text
         start = text.find("*** START")
         if start >= 0:
             text = text[text.find("\n", start) + 1 :]
@@ -49,6 +64,28 @@ def load_text(anchor: dict, chars: int) -> str:
         text = text[at:] if at >= 0 else text
     text = text[anchor.get("offset", 0) :]
     return text[:chars]
+
+
+def verdict(want: str | None, got: str, axes: dict) -> str:
+    """PASS, FAIL or n/a for one test of one anchor."""
+    if want is None:
+        return "n/a"
+    if want == "not_enough_evidence":
+        return "PASS" if all(a["mean"] is None for a in axes.values()) else "FAIL"
+    return "PASS" if got == want else "FAIL"
+
+
+def fmt(axis: dict) -> str:
+    if axis["mean"] is None:
+        return "none"
+    sd = "n/a" if axis["spread"] is None else f"{axis['spread']:.2f}"
+    return f"{axis['mean']:.2f} ({sd})"
+
+
+def fmt_range(axis: dict) -> str:
+    if axis["range"] is None:
+        return "none"
+    return f"{axis['range'][0]:.1f}..{axis['range'][1]:.1f}"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -85,33 +122,32 @@ def main(argv: list[str] | None = None) -> int:
             batch_size=args.batch_size,
             seed=args.seed,
             source=anchor["id"],
+            hide=anchor.get("hide", []),
             progress=lambda message: print("  " + message, flush=True),
         )
         data = result.to_dict()
         (args.out / f"{anchor['id']}.json").write_text(json.dumps(data, indent=2))
         for key in tests:
-            axes = data["tests"][key]["axes"]
+            test = data["tests"][key]
+            axes = test["axes"]
             e, s = axes["economic"], axes["social"]
             got = quadrant(e["mean"], s["mean"])
             want = anchor.get("expected")
-            verdict = "n/a" if want is None else ("PASS" if got == want else "FAIL")
-            rows.append((anchor["id"], key, want, got, e, s, verdict, data["tests"][key]))
+            rows.append(
+                (anchor["id"], key, want, got, e, s, verdict(want, got, axes), test)
+            )
     print(
-        "\nanchor | test | expected | got | econ mean (sd) | soc mean (sd) | not stated e/s | low conf | verdict"
+        "\nanchor | test | expected | got | economic mean (sd) | social mean (sd) | "
+        "evidence share e/s | range e/s | quotes unverified | verdict"
     )
-    for aid, key, want, got, e, s, verdict, t in rows:
-
-        def fmt(a: dict) -> str:
-            sd = "n/a" if a["spread"] is None else f"{a['spread']:.2f}"
-            return f"{a['mean']:.2f} ({sd})"
-
+    for aid, key, want, got, e, s, result, t in rows:
         print(
             f"{aid} | {key} | {want} | {got} | {fmt(e)} | {fmt(s)} | "
-            f"{e['not_stated_share']:.0%}/{s['not_stated_share']:.0%} | "
-            f"{t['low_confidence']} | {verdict}"
+            f"{e['evidence_share']:.0%}/{s['evidence_share']:.0%} | "
+            f"{fmt_range(e)}/{fmt_range(s)} | {t['quotes_unverified']} | {result}"
         )
     failed = [r for r in rows if r[6] == "FAIL"]
-    print(f"\n{len(failed)} anchor(s) missed their expected quadrant.")
+    print(f"\n{len(failed)} anchor row(s) missed their expected result.")
     return 1 if failed else 0
 
 

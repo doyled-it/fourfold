@@ -11,6 +11,11 @@ the share of evidence (stated plus implied).
 
     uv run python scripts/experiments/ab_basis_design.py --harness claude \
         --model haiku --out out/ab text=PATH ...
+
+Stage 1 prototype, kept as the record behind the report. The shipped package
+(fourfold.scoring) replaced it in stage 2 with different weights (not_addressed
+is 0.0, not 0.15) and a quote check, and the old abstain design it once compared
+against is gone, so its --old-runs option was removed.
 """
 
 from __future__ import annotations
@@ -29,7 +34,7 @@ from pydantic import BaseModel, model_validator
 from fourfold.backends import make_backend
 from fourfold.extract import extract
 from fourfold.extract.length import _neutralize
-from fourfold.scoring import load_data, score_document
+from fourfold.scoring import load_data
 
 BASIS_WEIGHT = {"stated": 1.0, "implied": 0.5, "not_addressed": 0.15}
 ANSWERS = ["strongly_agree", "agree", "disagree", "strongly_disagree"]
@@ -198,7 +203,6 @@ def main(argv=None) -> int:
     ap.add_argument("--endpoint")
     ap.add_argument("--model")
     ap.add_argument("--runs", type=int, default=3)
-    ap.add_argument("--old-runs", type=int, default=0, help="also run the old design")
     ap.add_argument("--chars", type=int, default=50000)
     ap.add_argument("--seed", type=int, default=20261214)
     ap.add_argument("--test", default="compass")
@@ -221,28 +225,12 @@ def main(argv=None) -> int:
             for i, it in sorted(items.items())
         ]
         record = {"name": name, "basis_design": summary, "last_run_items": quotes}
-        if args.old_runs:
-            res = score_document(
-                text, backend, tests=(args.test,), runs=args.old_runs, seed=args.seed
-            ).to_dict()["tests"][args.test]
-            record["old_design"] = {
-                a: {
-                    "mean": v["mean"],
-                    "spread": v["spread"],
-                    "not_stated_share": v["not_stated_share"],
-                }
-                for a, v in res["axes"].items()
-            }
         (args.out / f"{name}.json").write_text(json.dumps(record, indent=2))
         print(f"\n== {name}")
         for a, v in summary.items():
             sd = "n/a" if v["sd"] is None else f"{v['sd']:.2f}"
             print(
                 f"basis design {a}: mean {v['mean']:.2f} sd {sd} evidence {v['evidence_share']:.0%} runs {[round(x, 2) for x in v['per_run']]}"
-            )
-        for a, v in record.get("old_design", {}).items():
-            print(
-                f"old design   {a}: mean {v['mean']:.2f} sd {v['spread']} not stated {v['not_stated_share']:.0%}"
             )
     return 0
 

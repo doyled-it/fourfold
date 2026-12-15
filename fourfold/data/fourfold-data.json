@@ -23,24 +23,32 @@
     "weight": -1.0
    }
   ],
-  "not_stated": {
-   "id": "not_stated",
-   "label": "Not stated",
-   "weight": null
-  },
-  "refused": {
-   "id": "refused",
-   "label": "Refused",
-   "weight": null
-  }
+  "basis": [
+   {
+    "id": "stated",
+    "label": "Stated",
+    "weight": 1.0
+   },
+   {
+    "id": "implied",
+    "label": "Implied",
+    "weight": 0.5
+   },
+   {
+    "id": "not_addressed",
+    "label": "Not addressed",
+    "weight": 0.0
+   }
+  ]
  },
  "formula": {
   "axis_scale": 10,
-  "rule": "The score for an axis is the mean, over the answered propositions with a non-zero weight on that axis, of (axis weight times answer weight), multiplied by axis_scale; not_stated and refused answers are dropped from the axis and counted, and an axis with no answered propositions scores 0.0."
+  "rule": "For each axis, over the propositions with a non-zero weight on it, score = axis_scale * sum(basis_weight * axis_weight * answer_weight) / sum(basis_weight); an axis whose sum(basis_weight) is 0 has no score (not enough evidence)."
  },
  "confidence": {
-  "max_not_stated_share": 0.6,
-  "max_spread": 2.0
+  "min_evidence_share": 0.4,
+  "max_spread": 2.0,
+  "range_z": 1.96
  },
  "tests": {
   "compass": {

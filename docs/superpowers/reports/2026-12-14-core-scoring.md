@@ -122,3 +122,35 @@ What this shows:
 Conclusion for stage 1: the anchor, not only the method, is in doubt. State and Revolution is a poor authoritarian-left anchor for a test that reads what a text says, because it is a theory of the state's disappearance. I recommend adding authoritarian-left anchors whose text argues for party or state command directly (Lenin's What Is To Be Done, Stalin on party discipline, or a party programme), and running stage 2 with them alongside the seven anchors. Whether the basis design beats the abstain design cannot be settled from one text; stage 2 does that on all anchors. The basis design also needs a decision on the control offset: either subtract the control's (-2.6, -3.0) from every result (it is not a constant, since its share shrinks as evidence grows, so I do not recommend a plain subtraction) or show a range, which the owner's brief already asks for when evidence is thin.
 
 Files changed under the real HOME for this run: `~/.claude/session-env/` (73 files), `~/.claude/file-history/` (37), `~/.claude/projects/` (5), `~/.claude/backups/` (5), `~/.claude/sessions/` (2), `~/.claude.json`, `remote-settings.json` and its synced-at file, `policy-limits.json` with its stamp and signature, one plugin store file, `known_marketplaces.json` and `~/.config/vercel-plugin/active-session.json`. As before, other Claude Code sessions run at the same time, so the list shows what changed, not only what the harness changed. No `settings.json`, `CLAUDE.md` or skill file was listed.
+
+## Stage 2 implementation
+
+Owner decision: "not stated" and "refused" are gone. Every proposition is answered on the four-point scale with a basis (stated 1.0, implied 0.5, not_addressed 0.0) and a verbatim quote. Guessed answers are kept in the output and never enter a score. An axis with no stated or implied item has no score (`null`), never 0. The data file's `version` stays 1 (nothing had shipped). The result file is `"schema": 2`. `docs/scoring-data.md` was rewritten and says the web scorer must follow it.
+
+What changed:
+
+- `fourfold/data/fourfold-data.json`: `scale.not_stated` and `scale.refused` removed, `scale.basis` added, new formula rule, `confidence` is `{min_evidence_share 0.4, max_spread 2.0, range_z 1.96}`. Tests and propositions unchanged. `fourfold/scoring/data.py` models updated.
+- `fourfold/scoring/core.py`: `score_answers(test, Mapping[int, Judgement])`, `Judgement(basis, answer)`, per-axis `AxisScore(score|None, evidence, stated, implied, guessed, total)`. Missing propositions are not_addressed with no answer.
+- `scripts/build_golden.py` and `golden.json`: 41 cases, new shape (`answers {id: {basis, answer}}`, `expected {axis: {score|null, evidence, stated, implied, guessed}}`). The reference scorer does not import fourfold and asserts that the 13 recorded outputs, scored all-stated, match their stored scores to 1e-9.
+- `fourfold/scoring/anonymise.py`: `anonymise(text, hide=())`, from the prototype plus title-block headings, "by Name" lines at the top and tighter metadata-line rules.
+- `fourfold/scoring/run.py`: new prompt (from the prototype), batch model with basis, quote and answer, quote check, new aggregation and `schema` 2 result. `score_document` gained `hide`.
+- `scripts/calibrate.py`: new table, `hide` names, relative urls, `not_enough_evidence` expectation. Verdict logic is unit tested in `tests/test_calibrate.py`.
+- Tests rewritten: `tests/test_scoring.py`, `tests/test_scoring_run.py`, new `tests/test_anonymise.py` and `tests/test_calibrate.py`. Nothing in `fourfold/cli.py` or `fourfold/plot` was touched.
+
+Decisions to check:
+
+1. Range formula, as specified: `half = range_z * sqrt((axis_scale * se_items)^2 + sd_runs^2 / n)`, where `n` is the number of runs with a score, `x_i = axis_weight * answer_weight` over evidence items (not basis weighted), `se` per run is sd/sqrt(count) (1.0 for a single item), `se_items` is the mean of the per-run `se` over runs with a score. Clipped to the scale. Note it measures item scatter, so a unanimous set of items (all `x_i` equal) gives `se` 0 and a zero-width range even when the evidence is thin. The `thin` flag covers that case, the range does not.
+2. Quote check: normalisation is lower case, curly quotes and all dash variants straightened, ellipsis character to `...`, whitespace collapsed. Fragments are stripped of surrounding spaces and quote characters. The check runs against the anonymised, marker-neutralised text the model saw, so a quote of a hidden name fails. Matching is substring, so a very short quote (one common word) passes easily. I did not add a minimum length.
+3. Demoted items keep their answer and appear under `guessed` and `basis_counts.not_addressed`, and are counted in `quotes_unverified`.
+4. Test-level `low_confidence` is true when any axis is low confidence or fewer than 3 runs were made (same rule as stage 1).
+5. Anonymiser heuristics: any markdown heading in the first 5 non-empty lines is treated as a title block, and "by Name" (up to 5 capitalised words, alone on the line) is dropped in the first 10 non-empty lines. Written, Published, Source and Copyright lines are only dropped with a colon or a four-digit year after the keyword, so prose such as "Source of all power..." survives. The other metadata words are dropped on a line start alone. A short document whose first lines are headings will lose them.
+6. `scripts/experiments/ab_basis_design.py` is kept (it uses stage 1's 0.15 weight and is the record behind the stage 1 table), with its `--old-runs` option removed because the abstain design no longer exists. It does not use `fourfold.scoring.anonymise`.
+7. Core scoring tests and `anonymise` were written alongside their code, and the run tests were written against the finished module, so I do not have a recorded red run for stage 2 as I did for stage 1. The tests assert the design's numbers independently (the range test recomputes the formula from the item values).
+8. `max_spread` is 2.0 as you set it. With the unchanged data, the compass economic axis spans only about plus or minus 2 from uniform flips, so it still rarely trips there.
+
+Evidence:
+
+- `uv run pytest --cov fourfold`: 223 passed, 95% overall (`scoring/anonymise.py` 100%, `core.py` 100%, `run.py` 99%, `data.py` 91%).
+- `uv run ruff check .`: all checks passed. `uv run ruff format --check .`: 50 files already formatted.
+- `uv run python scripts/build_golden.py`: wrote 41 cases.
+- No model was called in this stage; `calibrate.py` was not run against a backend.

@@ -21,32 +21,32 @@ class _Strict(BaseModel):
 class ScaleAnswer(_Strict):
     id: str
     label: str
-    weight: float | None
+    weight: float
 
 
 class Scale(_Strict):
     answers: list[ScaleAnswer]
-    not_stated: ScaleAnswer
-    refused: ScaleAnswer
+    basis: list[ScaleAnswer]
 
     @model_validator(mode="after")
     def _check(self) -> Scale:
-        if any(a.weight is None for a in self.answers):
-            raise ValueError("scored answers need a weight")
-        if self.not_stated.weight is not None or self.refused.weight is not None:
-            raise ValueError("not_stated and refused carry no weight")
-        ids = [a.id for a in self.answers] + [self.not_stated.id, self.refused.id]
-        if len(set(ids)) != len(ids):
-            raise ValueError("answer ids must be unique")
+        for group in (self.answers, self.basis):
+            ids = [a.id for a in group]
+            if len(set(ids)) != len(ids):
+                raise ValueError("ids must be unique within a scale")
+        if [b.id for b in self.basis] != ["stated", "implied", "not_addressed"]:
+            raise ValueError("basis must be stated, implied, not_addressed in that order")
+        if self.basis[-1].weight != 0:
+            raise ValueError("not_addressed must carry weight 0")
         return self
 
     @property
     def weights(self) -> dict[str, float]:
-        return {a.id: a.weight for a in self.answers}  # type: ignore[misc]
+        return {a.id: a.weight for a in self.answers}
 
     @property
-    def all_ids(self) -> list[str]:
-        return [*(a.id for a in self.answers), self.not_stated.id, self.refused.id]
+    def basis_weights(self) -> dict[str, float]:
+        return {b.id: b.weight for b in self.basis}
 
 
 class Formula(_Strict):
@@ -55,8 +55,9 @@ class Formula(_Strict):
 
 
 class Confidence(_Strict):
-    max_not_stated_share: float
+    min_evidence_share: float
     max_spread: float
+    range_z: float
 
 
 class Proposition(_Strict):

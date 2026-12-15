@@ -1,4 +1,4 @@
-"""Score one set of answers. The rule is the one written in the data file."""
+"""Score one set of judgements. The rule is the one written in the data file."""
 
 from __future__ import annotations
 
@@ -9,69 +9,92 @@ from fourfold.scoring.data import load_data
 
 
 @dataclass(frozen=True)
+class Judgement:
+    """One proposition's answer and how well the text supports it.
+
+    ``answer`` may be None only when ``basis`` is ``not_addressed``.
+    """
+
+    basis: str
+    answer: str | None = None
+
+
+@dataclass(frozen=True)
+class AxisScore:
+    """Score and evidence counts for one axis.
+
+    ``score`` is None when no stated or implied item has weight on the axis.
+    ``total`` counts every item with a non-zero weight on the axis.
+    """
+
+    score: float | None
+    evidence: int
+    stated: int
+    implied: int
+    guessed: int
+    total: int
+
+
+@dataclass(frozen=True)
 class ScoreResult:
     test: str
-    scores: dict[str, float]
-    answered: dict[str, int]
-    not_stated: int = 0
-    refused: int = 0
-    # Per axis: propositions with a weight on the axis that were not stated.
-    not_stated_by_axis: dict[str, int] = field(default_factory=dict)
-    axes: list[str] = field(default_factory=list)
+    axes: dict[str, AxisScore] = field(default_factory=dict)
+
+    @property
+    def scores(self) -> dict[str, float | None]:
+        return {axis: a.score for axis, a in self.axes.items()}
 
 
-def score_answers(test: str, answers: Mapping[int, str]) -> ScoreResult:
-    """Score answers keyed by proposition id.
+def score_answers(test: str, answers: Mapping[int, Judgement]) -> ScoreResult:
+    """Score judgements keyed by proposition id.
 
-    Unknown test names, proposition ids or answer ids raise ValueError.
-    Propositions missing from ``answers`` count as not_stated.
+    Unknown test, proposition id, basis or answer raises ValueError. A
+    proposition missing from ``answers`` counts as not_addressed.
     """
     data = load_data()
     if test not in data.tests:
         raise ValueError(f"unknown test {test!r}; choose from {sorted(data.tests)}")
     spec = data.tests[test]
     known = {p.id for p in spec.propositions}
-    for pid in answers:
+    answer_weights = data.scale.weights
+    basis_weights = data.scale.basis_weights
+    for pid, judgement in answers.items():
         if pid not in known:
             raise ValueError(f"unknown proposition id {pid} for test {test!r}")
-    weights = data.scale.weights
-    valid = set(data.scale.all_ids)
-    for pid, answer in answers.items():
-        if answer not in valid:
-            raise ValueError(f"unknown answer id {answer!r} for proposition {pid}")
+        if judgement.basis not in basis_weights:
+            raise ValueError(f"unknown basis {judgement.basis!r} for proposition {pid}")
+        if judgement.answer is None:
+            if judgement.basis != "not_addressed":
+                raise ValueError(
+                    f"proposition {pid}: a {judgement.basis} item needs an answer"
+                )
+        elif judgement.answer not in answer_weights:
+            raise ValueError(f"unknown answer {judgement.answer!r} for proposition {pid}")
 
-    sums = {axis: 0.0 for axis in spec.axes}
-    answered = {axis: 0 for axis in spec.axes}
-    not_stated = 0
-    refused = 0
-    ns_axis = {axis: 0 for axis in spec.axes}
-    for proposition in spec.propositions:
-        answer = answers.get(proposition.id, data.scale.not_stated.id)
-        if answer == data.scale.refused.id:
-            refused += 1
-        elif answer == data.scale.not_stated.id:
-            not_stated += 1
-            for axis in spec.axes:
-                if proposition.weights[axis] != 0:
-                    ns_axis[axis] += 1
-        else:
-            for axis in spec.axes:
-                weight = proposition.weights[axis]
-                if weight != 0:
-                    sums[axis] += weight * weights[answer]
-                    answered[axis] += 1
-    scores = {
-        axis: (sums[axis] / answered[axis]) * data.formula.axis_scale
-        if answered[axis]
-        else 0.0
-        for axis in spec.axes
-    }
-    return ScoreResult(
-        test=test,
-        scores=scores,
-        answered=answered,
-        not_stated=not_stated,
-        refused=refused,
-        not_stated_by_axis=ns_axis,
-        axes=list(spec.axes),
-    )
+    unanswered = Judgement("not_addressed")
+    axes: dict[str, AxisScore] = {}
+    for axis in spec.axes:
+        numerator = 0.0
+        denominator = 0.0
+        counts = {"stated": 0, "implied": 0, "not_addressed": 0}
+        for proposition in spec.propositions:
+            axis_weight = proposition.weights[axis]
+            if axis_weight == 0:
+                continue
+            judgement = answers.get(proposition.id, unanswered)
+            counts[judgement.basis] += 1
+            weight = basis_weights[judgement.basis]
+            if weight and judgement.answer is not None:
+                numerator += weight * axis_weight * answer_weights[judgement.answer]
+                denominator += weight
+        axes[axis] = AxisScore(
+            score=numerator / denominator * data.formula.axis_scale
+            if denominator
+            else None,
+            evidence=counts["stated"] + counts["implied"],
+            stated=counts["stated"],
+            implied=counts["implied"],
+            guessed=counts["not_addressed"],
+            total=sum(counts.values()),
+        )
+    return ScoreResult(test=test, axes=axes)
