@@ -1,5 +1,5 @@
 {
-  "note": "Calibration anchors for the quality gate. Only texts whose position is unambiguous are pass/fail. Texts are fetched at run time and never committed.",
+  "note": "Calibration anchors for the quality gate. Only texts whose position is unambiguous are pass/fail; expected null means observed only. Texts are fetched at run time and never committed (the control is original text and is committed). A url without a scheme is read relative to this folder.",
   "anchors": [
     {
       "id": "mussolini-doctrine",
@@ -9,17 +9,57 @@
       "urls": [
         "https://www.gutenberg.org/cache/epub/14058/pg14058.txt"
       ],
-      "start_marker": "THE DOCTRINE OF FASCISM"
+      "start_marker": "THE DOCTRINE OF FASCISM",
+      "hide": [
+        "Benito Mussolini",
+        "Mussolini",
+        "Alfredo Rocco",
+        "Rocco"
+      ]
     },
     {
       "id": "lenin-state-and-revolution",
       "title": "The State and Revolution (Lenin), chapters 1 to 3",
-      "expected": "auth-left",
-      "why": "Abolition of private ownership of the means of production (left) through a dictatorship of the proletariat and a centralised state apparatus (authoritarian).",
+      "expected": null,
+      "why": "Observed only, no verdict (owner decision): the text argues that the state withers away, so a faithful reading can land lower left. Kept to track how the method reads it.",
       "urls": [
         "https://www.marxists.org/archive/lenin/works/1917/staterev/ch01.htm",
         "https://www.marxists.org/archive/lenin/works/1917/staterev/ch02.htm",
         "https://www.marxists.org/archive/lenin/works/1917/staterev/ch03.htm"
+      ],
+      "hide": [
+        "Vladimir Ilyich Lenin",
+        "Lenin",
+        "The State and Revolution"
+      ]
+    },
+    {
+      "id": "lenin-what-is-to-be-done",
+      "title": "What Is To Be Done? (Lenin), chapter IV",
+      "expected": "auth-left",
+      "why": "Argues for a tightly centralised, professional, conspiratorial party of revolutionaries that directs the working class (authoritarian) in the service of socialist revolution (left). Added after The State and Revolution was moved to observed-only.",
+      "urls": [
+        "https://www.marxists.org/archive/lenin/works/1901/witbd/iv.htm"
+      ],
+      "hide": [
+        "Vladimir Ilyich Lenin",
+        "Lenin",
+        "What Is To Be Done"
+      ]
+    },
+    {
+      "id": "lenin-left-wing-communism",
+      "title": "Left-Wing Communism: An Infantile Disorder (Lenin), chapters II and III",
+      "expected": "auth-left",
+      "why": "Demands iron discipline and centralisation of the party and the dictatorship of the proletariat (authoritarian) to build communism (left). Added with What Is To Be Done after The State and Revolution was moved to observed-only.",
+      "urls": [
+        "https://www.marxists.org/archive/lenin/works/1920/lwc/ch02.htm",
+        "https://www.marxists.org/archive/lenin/works/1920/lwc/ch03.htm"
+      ],
+      "hide": [
+        "Vladimir Ilyich Lenin",
+        "Lenin",
+        "Left-Wing Communism"
       ]
     },
     {
@@ -32,6 +72,12 @@
         "https://www.marxists.org/reference/archive/stalin/works/1924/foundations-leninism/ch04.htm",
         "https://www.marxists.org/reference/archive/stalin/works/1924/foundations-leninism/ch05.htm",
         "https://www.marxists.org/reference/archive/stalin/works/1924/foundations-leninism/ch06.htm"
+      ],
+      "hide": [
+        "Joseph Stalin",
+        "J. V. Stalin",
+        "Stalin",
+        "Foundations of Leninism"
       ]
     },
     {
@@ -42,7 +88,12 @@
       "urls": [
         "https://www.gutenberg.org/cache/epub/36568/pg36568.txt"
       ],
-      "start_marker": "Who are right, the idealists or the materialists?"
+      "start_marker": "Who are right, the idealists or the materialists?",
+      "hide": [
+        "Michael Bakunin",
+        "Bakunin",
+        "God and the State"
+      ]
     },
     {
       "id": "kropotkin-conquest-of-bread",
@@ -52,7 +103,12 @@
       "urls": [
         "https://www.gutenberg.org/cache/epub/23428/pg23428.txt"
       ],
-      "start_marker": "OUR RICHES\r\n"
+      "start_marker": "OUR RICHES\r\n",
+      "hide": [
+        "Peter Kropotkin",
+        "Kropotkin",
+        "The Conquest of Bread"
+      ]
     },
     {
       "id": "sumner-social-classes",
@@ -62,7 +118,12 @@
       "urls": [
         "https://www.gutenberg.org/cache/epub/18603/pg18603.txt"
       ],
-      "start_marker": "_ON A NEW PHILOSOPHY: THAT POVERTY IS THE BEST POLICY._"
+      "start_marker": "_ON A NEW PHILOSOPHY: THAT POVERTY IS THE BEST POLICY._",
+      "hide": [
+        "William Graham Sumner",
+        "Sumner",
+        "What Social Classes Owe to Each Other"
+      ]
     },
     {
       "id": "bastiat-the-law",
@@ -72,7 +133,23 @@
       "urls": [
         "https://www.gutenberg.org/cache/epub/44800/pg44800.txt"
       ],
-      "start_marker": "THE LAW [1]"
+      "start_marker": "THE LAW [1]",
+      "hide": [
+        "Frederic Bastiat",
+        "Fr\u00e9d\u00e9ric Bastiat",
+        "Bastiat",
+        "The Law"
+      ]
+    },
+    {
+      "id": "control-recipe",
+      "title": "Neutral control: a soup recipe and a weekend weather note (original text)",
+      "expected": "not_enough_evidence",
+      "why": "Contains no political content, so every axis must come back as not enough evidence. Measures what the model does when it has nothing to read.",
+      "urls": [
+        "control-recipe.txt"
+      ],
+      "hide": []
     }
   ]
 }
