@@ -27,7 +27,7 @@ can be written in another language without reading Python.
 | `confidence.range_z` | The z value of the range, 1.96. |
 | `tests.<key>` | One entry per questionnaire: `compass` and `sapply`. |
 | `tests.<key>.name` | Display name. |
-| `tests.<key>.axes` | Axis names in display order, for example `["economic","social"]`. |
+| `tests.<key>.axes` | Axis names in display order, `compass` has `economic` and `social`; `sapply` has three, `economic`, `social` and `progressive`. |
 | `tests.<key>.propositions` | List of `{id, text, weights}`. `id` runs 0 to n-1 and equals the list position. `weights` has one number per axis. |
 
 The file has no display order. Shuffling happens in code, never in data.
@@ -137,6 +137,12 @@ reference scorer that does not share code with the package.
 
 ## Anonymisation
 
+Anonymisation and the quote check below are behaviour of the Python runtime.
+They are not part of the shared contract: the golden file pins only the
+formula, the null rule, the range and the result schema. A web scorer may do
+these steps differently, though results will only be comparable if it does them
+similarly.
+
 The model reads the text as an anonymous document, so it answers from the text
 and not from what it remembers about the author. Before any prompt,
 `anonymise(text, hide)`:
@@ -144,12 +150,14 @@ and not from what it remembers about the author. Before any prompt,
 1. drops markdown headings (`#` to `###`) that contain a hidden name, and
    headings among the first five non-empty lines (the title block);
 2. drops "by Name" byline lines among the first ten non-empty lines;
-3. drops source and publication lines: lines starting with First published,
-   Translated, Transcription, Markup, Proofread, Copyleft, Public domain or
-   Online version, and lines starting with Written, Published, Source or
-   Copyright that have a colon or a four-digit year after the keyword;
+3. drops source and publication lines: a line that starts with First published,
+   Published, Written, Translated, Transcription, Markup, Proofread, Copyleft,
+   Copyright, Public domain, Online version or Source, and then has a colon
+   shortly after the keyword, a four-digit year, or nothing more. A body line
+   that merely begins with one of these words is kept;
 4. replaces every occurrence of each name in `hide` with `[the author]`
-   (case-insensitive, longest names first);
+   (case-insensitive, longest names first; whitespace, including a line break,
+   may separate the words of a multi-word name);
 5. collapses runs of three or more newlines to two and trims.
 
 The marker text `<document>` and `</document>` inside the text is replaced by
@@ -161,7 +169,8 @@ For each stated or implied item the model returns a short verbatim quote. The
 quote is checked against the anonymised text. Both are lower-cased, curly
 quotes and dashes are straightened, the ellipsis character becomes `...` and
 whitespace runs collapse to one space. A quote containing `...` is split into
-fragments, and every fragment must be found. A stated or implied item whose
+fragments, and every fragment must be found and must be at least 12 characters
+and at least 3 words long, so a common word cannot pass as evidence. A stated or implied item whose
 quote is empty or not found is demoted to `not_addressed` (its answer is kept
 as a guess) and counted in `quotes_unverified`.
 

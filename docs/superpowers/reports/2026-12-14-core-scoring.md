@@ -154,3 +154,7 @@ Evidence:
 - `uv run ruff check .`: all checks passed. `uv run ruff format --check .`: 50 files already formatted.
 - `uv run python scripts/build_golden.py`: wrote 41 cases.
 - No model was called in this stage; `calibrate.py` was not run against a backend.
+
+### Stage 2 review fixes
+
+Opus review of ac4d656 found no blockers. Fixed test-first: (1) a metadata line is now dropped only with a colon, a four-digit year or nothing more after the keyword, so body lines such as "Public domain works belong to everyone" survive; (2) each quote fragment must be at least 12 characters and 3 words; (3) a multi-word hidden name matches across line breaks and extra spaces; (4) the docs say sapply has three axes and that anonymisation and the quote check are Python runtime behaviour outside the shared contract the golden file pins, and the calibrate.py docstring says every axis. `uv run pytest --cov fourfold`: 227 passed; ruff clean.

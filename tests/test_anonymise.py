@@ -47,7 +47,7 @@ def test_source_and_publication_metadata_lines_are_dropped():
             "Proofread: B. Person",
             "Copyright: none",
             "Copyleft: Marxists Internet Archive",
-            "Public domain text.",
+            "Public domain",
             "",
             "The real argument starts here.",
             "Source of all power is the people.",
@@ -79,3 +79,27 @@ def test_a_name_with_regex_characters_is_matched_literally():
     assert anonymise("J. V. Stalin spoke (Stalin).", hide=["J. V. Stalin", "Stalin"]) == (
         "[the author] spoke ([the author])."
     )
+
+
+def test_body_lines_that_merely_begin_with_a_metadata_word_are_kept():
+    text = "\n".join(
+        [
+            "Public domain works belong to everyone, the author argues.",
+            "Translated ideas rarely survive the crossing intact.",
+            "First published critiques of the plan were harsh.",
+            "Proofread copy is rarely perfect.",
+            "Markup of prices is how merchants live.",
+        ]
+    )
+    assert anonymise(text) == text
+
+
+def test_metadata_word_alone_or_with_a_colon_or_year_is_still_dropped():
+    text = "Public domain\nCopyleft.\nTranscription/Markup: A. Person\nFirst published 1902\nReal text."
+    assert anonymise(text) == "Real text."
+
+
+def test_multi_word_names_match_across_line_breaks_and_extra_spaces():
+    text = "Karl\nMarx wrote. Then karl   marx spoke.\nKarl \n Marx again."
+    out = anonymise(text, hide=["Karl Marx"])
+    assert out == "[the author] wrote. Then [the author] spoke.\n[the author] again."

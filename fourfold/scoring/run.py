@@ -148,15 +148,26 @@ def _normalise(text: str) -> str:
     return _SPACE.sub(" ", text).strip().lower()
 
 
+MIN_FRAGMENT_CHARS = 12
+MIN_FRAGMENT_WORDS = 3
+
+
 def quote_in_text(quote: str, normalised_text: str) -> bool:
     """True when every fragment of ``quote`` (split on an ellipsis) is in the text.
 
+    Each fragment must also be at least MIN_FRAGMENT_CHARS characters and
+    MIN_FRAGMENT_WORDS words, so a common word cannot pass as evidence.
     ``normalised_text`` must already have gone through ``_normalise``.
     """
     fragments = [
         f.strip(" \"'") for f in _ELLIPSIS.split(_normalise(quote)) if f.strip(" \"'")
     ]
-    return bool(fragments) and all(f in normalised_text for f in fragments)
+    return bool(fragments) and all(
+        len(f) >= MIN_FRAGMENT_CHARS
+        and len(f.split()) >= MIN_FRAGMENT_WORDS
+        and f in normalised_text
+        for f in fragments
+    )
 
 
 @dataclass(frozen=True)

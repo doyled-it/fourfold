@@ -15,11 +15,11 @@ from fourfold.scoring import (
     score_answers,
     score_document,
 )
-from fourfold.scoring.run import batch_model, quote_in_text
+from fourfold.scoring.run import _normalise, batch_model, quote_in_text
 
 LINE = re.compile(r"^\[(\d+)\] ", re.MULTILINE)
 DOC = "The author believes in free markets and strong families."
-QUOTE = "free markets"
+QUOTE = "free markets and strong"
 
 
 def prompt_ids(prompt: str) -> list[int]:
@@ -296,18 +296,30 @@ def test_runs_that_disagree_are_flagged():
 
 
 def test_quote_in_text_normalisation():
-    text = "It's the “free  market” – and   more.\nNext line"
-    norm = " ".join(text.replace("“", '"').replace("”", '"').split()).lower()
-    from fourfold.scoring.run import _normalise
-
+    text = "It's the \u201cfree  market  system\u201d \u2013 and   more good things.\nNext line follows here"
     n = _normalise(text)
-    assert quote_in_text('it’s THE "free market" - and more', n)
-    assert quote_in_text("free market ... next line", n)
-    assert quote_in_text("free market … next line", n)
-    assert not quote_in_text("free market ... never said", n)
+    assert quote_in_text('it\u2019s THE "free market system" - and more good', n)
+    assert quote_in_text("free market system ... next line follows", n)
+    assert quote_in_text("free market system \u2026 next line follows", n)
+    assert not quote_in_text("free market system ... never said here", n)
     assert not quote_in_text("", n)
     assert not quote_in_text("...", n)
-    assert norm  # silence unused
+
+
+def test_short_quotes_are_demoted_even_when_present_in_the_text():
+    n = _normalise(DOC)
+    assert quote_in_text("believes in free markets", n)  # 24 characters, 4 words
+    assert not quote_in_text("free markets", n)  # 12 characters but only 2 words
+    assert not quote_in_text("author believes", n)  # 2 words
+    assert not quote_in_text("the a b c d e f", n)  # 3+ words but under 12 characters
+    assert not quote_in_text(
+        "free markets ... and strong families", n
+    )  # fragment 1 short
+    assert quote_in_text("believes in free markets ... and strong families", n)
+    backend = FakeBackend(lambda t, p, c: ("stated", "free markets", "agree"))
+    result = score_document(DOC, backend, tests=("compass",), runs=1, seed=1)
+    assert result.tests["compass"].quotes_unverified == 62
+    assert result.tests["compass"].axes["economic"].mean is None
 
 
 def test_unverified_quote_is_demoted_and_counted():
@@ -351,15 +363,15 @@ def test_quote_is_checked_against_the_anonymised_text():
 def test_modal_ties_go_to_the_earlier_answer_and_quote_is_the_first_seen():
     def respond(test, pid, call):
         if (call - 1) // 3 == 0:
-            return ("stated", "free markets", "agree")
-        return ("stated", "strong families", "strongly_agree")
+            return ("stated", "believes in free markets", "agree")
+        return ("stated", "and strong families", "strongly_agree")
 
     result = score_document(
         DOC, FakeBackend(respond), tests=("compass",), runs=2, batch_size=30, seed=1
     )
     p = result.tests["compass"].propositions[0]
     assert p.modal == "strongly_agree"  # earlier in scale order wins the tie
-    assert p.quote == "strong families"
+    assert p.quote == "and strong families"
 
 
 # --- the range ---

@@ -4,7 +4,7 @@ The anchors are listed in scripts/calibration/anchors.json. Texts are fetched at
 run time with fourfold's own extractor and are never committed. Only anchors
 whose position is unambiguous are pass/fail. "expected" is a quadrant, null
 (observed and reported without a verdict) or "not_enough_evidence" (a neutral
-control: both axes of every test must have no mean). A url without a scheme is
+control: every axis of every test must have no mean). A url without a scheme is
 read relative to the manifest folder. Each anchor's "hide" names are removed
 from the text before scoring.
 

@@ -16,27 +16,34 @@ BYLINE_LINES = 10  # "by Name" lines are only dropped this near the top
 
 _HEADING = re.compile(r"^\s*#{1,3}\s+\S")
 _BYLINE = re.compile(r"^\s*by\s+[A-Z][\w.'’-]*(?:\s+[A-Z][\w.'’-]*){0,4}\s*$", re.I)
-# Words that start a metadata line when followed by a colon, a year or, for the
-# distinctive ones, nothing more than text.
-_META_ALWAYS = re.compile(
-    r"^[^\w\n]*(first published|translated|transcription|markup|html markup|proofread|"
-    r"copyleft|public domain|online version)\b",
+# A line is source or publication metadata only when it starts with one of these
+# words and then has a colon, a four-digit year, or nothing more. A body line that
+# merely begins with the same words ("Public domain works belong to...") is kept.
+_META = re.compile(
+    r"^[^\w\n]*(first published|published|written|translated|transcription|html markup|"
+    r"markup|proofread|copyleft|copyright|public domain|online version|source)\b"
+    r"(?P<rest>.*)$",
     re.I,
 )
-_META_AMBIGUOUS = re.compile(
-    r"^[^\w\n]*(written|published|source|copyright)\b(?P<rest>.*)$", re.I
-)
 _YEAR = re.compile(r"\b(1[0-9]{3}|20[0-9]{2})\b")
+_COLON_SOON = re.compile(r"^[\s/&\w]{0,24}:")
 
 
 def _is_meta(line: str) -> bool:
-    if _META_ALWAYS.match(line):
-        return True
-    match = _META_AMBIGUOUS.match(line)
+    match = _META.match(line)
     if not match:
         return False
     rest = match.group("rest")
-    return rest.lstrip().startswith(":") or bool(_YEAR.search(rest))
+    return (
+        not rest.strip(" \t.:;-")
+        or bool(_COLON_SOON.match(rest))
+        or bool(_YEAR.search(rest))
+    )
+
+
+def _name_pattern(name: str) -> str:
+    """Match a name literally, letting any whitespace (even a line break) join its words."""
+    return r"\s+".join(re.escape(token) for token in name.split())
 
 
 def anonymise(text: str, hide: Sequence[str] = ()) -> str:
@@ -59,5 +66,5 @@ def anonymise(text: str, hide: Sequence[str] = ()) -> str:
         kept.append(line)
     out = "\n".join(kept)
     for name in names:
-        out = re.sub(re.escape(name), AUTHOR, out, flags=re.IGNORECASE)
+        out = re.sub(_name_pattern(name), AUTHOR, out, flags=re.IGNORECASE)
     return re.sub(r"\n{3,}", "\n\n", out).strip()
