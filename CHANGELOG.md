@@ -7,6 +7,7 @@ fourfold is the rebuilt pfc-llm. It scores a document's position on the Politica
 ### Added
 
 - `fourfold score FILE|URL|-`: reads PDF, Word, PowerPoint, HTML, text, a URL or stdin, asks a language model every proposition several times in shuffled order, and writes one JSON result.
+- URL fetching refuses redirects to loopback, private or link-local addresses and never follows the cloud metadata address.
 - Backends: any OpenAI-compatible endpoint (including local servers such as Ollama), or the `claude` or `codex` agent CLI. An API key reaches only the host it is meant for.
 - A basis for every answer. The model marks each answer stated, implied or not addressed and quotes the text. Only stated and implied answers are scored (weights 1.0 and 0.5). Quotes that are not in the text are demoted. The text is anonymised before scoring.
 - "Not enough evidence" instead of a score when an axis has no stated or implied answers, and a range instead of a point when evidence is thin.

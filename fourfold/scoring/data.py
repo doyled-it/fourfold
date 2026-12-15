@@ -82,6 +82,9 @@ class TestSpec(_Strict):
                 raise ValueError(
                     f"proposition {p.id} weights must cover exactly the axes"
                 )
+        for axis in self.axes:
+            if self.axis_total(axis) == 0:
+                raise ValueError(f"axis {axis} has no proposition with a non-zero weight")
         return self
 
     def axis_total(self, axis: str) -> int:
