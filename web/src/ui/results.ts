@@ -1,0 +1,197 @@
+// Draw a result: tabs per test, then for the open test a heading, a summary
+// line, the plot, a notice, the axis table and the per-proposition answers.
+import type { AxisResult, PropositionResult, ResultDict, TestResult } from "../scoring/aggregate";
+import { data } from "../scoring/data";
+import { h } from "./dom";
+import { icon } from "./icons";
+import { plotModel, renderPlot } from "./plot";
+import { axisStatus, capitalise, formatScore, percent, rangeText, summarize } from "./summary";
+
+export interface ResultsOptions {
+  /** The test key to show. */
+  tab: string;
+  onTab: (key: string) => void;
+  onDownload: () => void;
+}
+
+const ANSWER_LABELS = Object.fromEntries(data.scale.answers.map((a) => [a.id, a.label]));
+const BASIS_LABELS = Object.fromEntries(data.scale.basis.map((b) => [b.id, b.label]));
+
+function tally(counts: Record<string, number>, labels: Record<string, string>): string {
+  return Object.entries(counts)
+    .filter(([, n]) => n > 0)
+    .map(([id, n]) => `${labels[id] ?? id} ${n}`)
+    .join(", ");
+}
+
+function axisRow(name: string, a: AxisResult): HTMLElement {
+  const none = a.mean === null;
+  return h(
+    "tr",
+    {},
+    h("th", { scope: "row" }, capitalise(name)),
+    h("td", { class: "num" }, none ? "not enough evidence" : formatScore(a.mean as number)),
+    h("td", { class: "num" }, rangeText(a) || "none"),
+    h("td", { class: "num" }, a.spread === null ? "not measured" : formatScore(a.spread)),
+    h("td", { class: "num" }, percent(a.evidence_share)),
+    h("td", {}, axisStatus(a)),
+  );
+}
+
+function axisTable(test: TestResult): HTMLElement {
+  return h(
+    "div",
+    { class: "table-wrap" },
+    h(
+      "table",
+      { class: "axes" },
+      h("caption", {}, "Scores by axis, from -10 to 10"),
+      h(
+        "thead",
+        {},
+        h(
+          "tr",
+          {},
+          h("th", { scope: "col" }, "Axis"),
+          h("th", { scope: "col", class: "num" }, "Point"),
+          h("th", { scope: "col", class: "num" }, "Range"),
+          h("th", { scope: "col", class: "num" }, "Spread across runs"),
+          h("th", { scope: "col", class: "num" }, "Evidence share"),
+          h("th", { scope: "col" }, "Status"),
+        ),
+      ),
+      h("tbody", {}, Object.entries(test.axes).map(([name, a]) => axisRow(name, a))),
+    ),
+  );
+}
+
+function propositionRow(p: PropositionResult): HTMLElement {
+  return h(
+    "tr",
+    {},
+    h("th", { scope: "row", class: "prop" }, p.text),
+    h("td", {}, p.modal === null ? "No evidence" : (ANSWER_LABELS[p.modal] ?? p.modal)),
+    h("td", {}, tally(p.counts, ANSWER_LABELS) || "none"),
+    h("td", { class: "quote" }, p.quote ? p.quote : "none"),
+    h("td", {}, tally(p.basis_counts, BASIS_LABELS) || "none"),
+  );
+}
+
+function propositions(test: TestResult): HTMLElement {
+  const n = test.quotes_unverified;
+  const note =
+    n === 0
+      ? "Every quote was found in the text."
+      : `${n} answer${n === 1 ? " was" : "s were"} set to not addressed because ${n === 1 ? "its quote was" : "their quotes were"} not found in the text.`;
+  return h(
+    "details",
+    { class: "answers" },
+    h("summary", {}, "Answers by proposition"),
+    h("p", { class: "muted" }, note),
+    h(
+      "div",
+      { class: "table-wrap" },
+      h(
+        "table",
+        { class: "props" },
+        h(
+          "thead",
+          {},
+          h(
+            "tr",
+            {},
+            h("th", { scope: "col" }, "Proposition"),
+            h("th", { scope: "col" }, "Most common answer"),
+            h("th", { scope: "col" }, "Answer counts"),
+            h("th", { scope: "col" }, "Quote"),
+            h("th", { scope: "col" }, "Basis counts"),
+          ),
+        ),
+        h("tbody", {}, test.propositions.map(propositionRow)),
+      ),
+    ),
+  );
+}
+
+function notice(test: TestResult): HTMLElement | null {
+  if (!test.low_confidence) return null;
+  return h(
+    "div",
+    { class: "notice", role: "note" },
+    icon("warn"),
+    h(
+      "div",
+      {},
+      h("p", { class: "notice-title" }, "Read this result with care."),
+      test.reasons.length > 0 && h("ul", {}, test.reasons.map((r) => h("li", {}, r))),
+    ),
+  );
+}
+
+/** Everything for one test. */
+export function renderTestPanel(test: TestResult): HTMLElement {
+  const model = plotModel(test);
+  return h(
+    "div",
+    { class: "panel" },
+    h("h3", {}, test.name),
+    h("p", { class: "summary" }, summarize(test)),
+    h("figure", { class: "plot-figure" }, renderPlot(model), h("figcaption", { class: "legend" }, model.legend)),
+    notice(test),
+    axisTable(test),
+    propositions(test),
+  );
+}
+
+function meta(result: ResultDict): string {
+  const parts: string[] = [];
+  if (result.source) parts.push(`Source: ${result.source}`);
+  if (result.model) parts.push(`Model: ${result.model}`);
+  parts.push(`${result.runs} run${result.runs === 1 ? "" : "s"}`);
+  return parts.join(". ") + ".";
+}
+
+export function renderResults(result: ResultDict, opts: ResultsOptions): HTMLElement {
+  const keys = Object.keys(result.tests);
+  const tab = keys.includes(opts.tab) ? opts.tab : (keys[0] ?? "");
+  const demo = (result.source ?? "").startsWith("Demo");
+  const tabs = keys.map((key) => {
+    const selected = key === tab;
+    return h(
+      "button",
+      {
+        type: "button",
+        role: "tab",
+        id: `tab-${key}`,
+        class: "tab",
+        "aria-selected": selected ? "true" : "false",
+        "aria-controls": "tabpanel",
+        tabindex: selected ? "0" : "-1",
+        onClick: () => opts.onTab(key),
+        onKeydown: (e: Event) => {
+          const k = (e as KeyboardEvent).key;
+          if (k !== "ArrowRight" && k !== "ArrowLeft") return;
+          const i = keys.indexOf(key) + (k === "ArrowRight" ? 1 : -1);
+          const next = keys[(i + keys.length) % keys.length];
+          if (next !== undefined) opts.onTab(next);
+        },
+      },
+      result.tests[key]?.name ?? key,
+    );
+  });
+  const current = result.tests[tab];
+  return h(
+    "section",
+    { class: "results", "aria-labelledby": "results-heading" },
+    h(
+      "div",
+      { class: "results-head" },
+      h("h2", { id: "results-heading", tabindex: "-1" }, "Results"),
+      demo && h("span", { class: "badge" }, "Demo data"),
+      h("button", { type: "button", class: "btn", onClick: opts.onDownload }, icon("download"), "Download result"),
+    ),
+    h("p", { class: "muted" }, meta(result)),
+    h("div", { class: "tabs", role: "tablist", "aria-label": "Questionnaire" }, tabs),
+    h("div", { role: "tabpanel", id: "tabpanel", "aria-labelledby": `tab-${tab}`, tabindex: "-1" }, current && renderTestPanel(current)),
+  );
+}
