@@ -66,3 +66,18 @@ Level 1 stopped without answering the three questions, so the lead took its own 
 ## Level 1 answer
 
 Gate D approved by the owner on 2026-12-14. Dependencies approved as listed (pinned, lockfile committed). The real-key check and relay-on-click are not approved yet and the owner is being asked, so both are built as small, isolated modules (`providers/keycheck.ts`, `providers/relay.ts`) behind one config flag each, easy to change or remove. Push and PR are allowed once gates pass.
+
+### R gate: independent reviews (Opus 4.8 via `claude -p`, prepared diff packages)
+
+- Worker proxy and relay, high effort: 3 findings. Fixed in c1d390b: origin check now runs before the rate limiter (a rejected origin neither spends the limiter nor reveals config state); the relay reads the upstream body through a 4 MB capped stream. Accepted and documented: the same-origin check stops cross-site browsers only, since a scripted client can forge `Origin`; the per-IP rate limit, the 2 MB cap and `validateTarget` are the real abuse controls. SSRF forms (decimal, hex, octal, IPv4-mapped IPv6, trailing dot, redirects per hop) were checked clear. Residual: a public DNS name that resolves to a private address cannot be detected inside a Worker, whose egress is Cloudflare's network.
+- Providers, key handling and URL fetch, high effort: 4 findings, all fixed in 244506d: `redirect: 'error'` on every key-bearing fetch (custom headers such as `x-api-key` survive a cross-origin redirect); response bodies read with a byte budget; the `RELAY_ENABLED` comment now records the owner's approval of relay on click only; `relayUrl` and endpoint overrides restricted to a same-origin path or the four fixed provider hosts.
+- App (scoring port, UI, extraction), medium effort: 2 findings. Fixed in ab8d580: result files are validated field by field (and `__proto__`-style keys, oversized files and arrays are rejected) and a render failure shows a load error instead of a half-drawn page. The web default character limit of 200,000 is deliberately half the CLI's 400,000 (no summarize fallback in the browser) and is now commented. The review confirmed the scoring port matches the Python reference and that the result file round-trips through the Python `DocumentResult.from_dict`.
+- Scoped re-review of the three fix commits (Sonnet 5.5): no findings.
+
+### Final checks (fresh run, 2026-12-15)
+
+`cd web && npm test`: 621 passed, 2 skipped. `npm run typecheck` clean. `npm run build` clean (initial JS 29.9 KB gzip). `scripts/smoke-worker.sh` against local `wrangler dev --local`: 4 of 4 ok. A grep for key-shaped strings finds only obviously fake test keys. No Cloudflare account change, deploy or remote call was made.
+
+### Open for the U gate (owner)
+
+Needs no accounts: deployment itself (route `fourfold.doyled-it.com`, `wrangler deploy`) is not done and needs the owner's OK through level 1. Not verified: live success responses and CORS from OpenAI, Anthropic, OpenRouter and Gemini (the owner declined live-key tests; the in-app Check key button reports a changed provider).
