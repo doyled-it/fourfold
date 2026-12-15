@@ -81,6 +81,23 @@
       ]
     },
     {
+      "id": "mao-peoples-democratic-dictatorship",
+      "title": "On the People's Democratic Dictatorship (Mao Zedong, 1949)",
+      "expected": "auth-left",
+      "why": "Argues directly for state power: the people's state with its army, police and courts exercising dictatorship over reactionaries under Communist Party leadership (authoritarian), toward socialism and the end of classes (left). Added after the party-organisation anchors proved ambiguous on the state-focused social axis of SapplyValues.",
+      "urls": [
+        "https://www.marxists.org/reference/archive/mao/selected-works/volume-4/mswv4_65.htm"
+      ],
+      "hide": [
+        "Mao Tse-tung",
+        "Mao Zedong",
+        "Mao",
+        "Tse-tung",
+        "On the People's Democratic Dictatorship",
+        "Selected Works"
+      ]
+    },
+    {
       "id": "bakunin-god-and-the-state",
       "title": "God and the State (Bakunin)",
       "expected": "lib-left",
