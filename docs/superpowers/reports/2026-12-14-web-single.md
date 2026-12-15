@@ -47,3 +47,7 @@ Run flow: 3 runs by default (3 to 5), both tests, batch size 12, up to 3 calls i
 ## Decisions taken by the lead (level 1 did not answer)
 
 Level 1 stopped without answering the three questions, so the lead took its own recommendations: approved the dependency list above, the in-app key check with owner verification at U, and relay only after an explicit click. Gate D is therefore the lead's approval, to be confirmed by level 1 when it reads the report.
+
+## Level 1 answer
+
+Gate D approved by the owner on 2026-12-14. Dependencies approved as listed (pinned, lockfile committed). The real-key check and relay-on-click are not approved yet and the owner is being asked, so both are built as small, isolated modules (`providers/keycheck.ts`, `providers/relay.ts`) behind one config flag each, easy to change or remove. Push and PR are allowed once gates pass.
