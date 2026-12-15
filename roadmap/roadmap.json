@@ -272,7 +272,7 @@
       "title": "Shuffled repeated scoring with spread",
       "detail": "Batched structured calls, shuffled order, not-stated answers, refusal counts, 3 to 5 runs, mean plus spread and a low-confidence flag.",
       "epic": "core",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [
         "backends"
       ],
@@ -293,7 +293,10 @@
         },
         {
           "gate": "G",
-          "passed": false
+          "passed": true,
+          "approved_by": "fourfold level 1 (claude-opus-5-5)",
+          "approved_on": "2026-12-14",
+          "evidence": "https://github.com/doyled-it/fourfold/pull/26"
         }
       ],
       "ref": "doyled-it/fourfold#11",
@@ -304,7 +307,7 @@
       "title": "Plot with spread and the fourfold CLI",
       "detail": "fourfold score and fourfold plot; plots show spread in the palette; JSON results.",
       "epic": "core",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [
         "scoring",
         "extract",
@@ -314,11 +317,17 @@
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "approved_by": "fourfold level 1 (claude-opus-5-5)",
+          "approved_on": "2026-12-14",
+          "evidence": "https://github.com/doyled-it/fourfold/pull/27"
         },
         {
           "gate": "G",
-          "passed": false
+          "passed": true,
+          "approved_by": "fourfold level 1 (claude-opus-5-5)",
+          "approved_on": "2026-12-14",
+          "evidence": "https://github.com/doyled-it/fourfold/pull/27"
         }
       ],
       "ref": "doyled-it/fourfold#12",
@@ -329,7 +338,7 @@
       "title": "fourfold v1.0 release",
       "detail": "Final review, tag and GitHub release; PyPI only if the owner approves.",
       "epic": "core",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "plot-cli"
       ],
@@ -385,7 +394,7 @@
       "title": "Single-document site with BYOK",
       "detail": "Static front end and Worker at fourfold.doyled-it.com; browser extraction; URL proxy with caps; BYOK in localStorage with forget button; relay fallback labeled.",
       "epic": "web",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "cors-spike",
         "scoring",
@@ -486,7 +495,7 @@
     {
       "id": "alt-methods",
       "title": "Other placement methods",
-      "detail": "Add the published methods beside fourfold's test-answer method: direct sentence-level placement averaged over the text (Le Mens and Gallego 2025), pairwise comparison with a Bradley-Terry fit for comparing documents (Wu et al. 2023), and semantic scaling with item response theory (Burnham 2024, a candidate to replace hand-set basis weights). Show them side by side in the CLI and on the site, with their agreement and spread. Research: the 2026-12-14 prompt research report.",
+      "detail": "Add the published methods beside fourfold's test-answer method: direct sentence-level placement averaged over the text (Le Mens and Gallego 2025), pairwise comparison with a Bradley-Terry fit for comparing documents (Wu et al. 2023), and semantic scaling with item response theory (Burnham 2024, a candidate to replace hand-set basis weights). Show them side by side in the CLI and on the site, with their agreement and spread. Research: the 2026-12-14 prompt research report. Note after reading Burnham in full: it uses a DeBERTa entailment classifier, not a chat model, scales authors from many documents each with a binomial 2PL IRT model, one axis at a time, and does not cover placing a new single document. Reusing its IRT idea for fourfold needs a reference corpus of hundreds of scored texts and a two-axis model.",
       "epic": "methods",
       "status": "to_do",
       "depends_on": [
@@ -600,6 +609,26 @@
       "author": "fourfold level 1 (claude-opus-5-5)",
       "title": "Roadmap version 2: other methods added",
       "text": "The owner asked to bring the published placement methods (direct placement, pairwise comparison, semantic scaling) into the tool and site later. New epic and issue alt-methods, after the CLI release and the single-document site; its design needs agreement first."
+    },
+    {
+      "date": "2026-12-14",
+      "author": "fourfold level 1 (claude-opus-5-5)",
+      "title": "scoring merged; calibration passed",
+      "text": "Calibration with Claude haiku passed 18 of 18 verdict rows under the owner's rule: Mussolini, Mao, Bakunin, Kropotkin, Sumner and Bastiat landed in their quadrants on both tests, and the recipe control returned not enough evidence. Party-centred texts (State and Revolution, What Is To Be Done, Left-Wing Communism, Stalin's Foundations of Leninism) are observed only, because the tests' social items ask about the existing state. plot-cli is next to merge.",
+      "children": [
+        {
+          "date": "2026-12-14",
+          "author": "fourfold level 1 (claude-opus-5-5)",
+          "title": "Not stated replaced by basis-weighted answers",
+          "text": "Every proposition is answered with a stated, implied or not addressed basis; guesses carry zero weight, so the model's own lower-left lean no longer moves thin texts."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "author": "fourfold level 1 (claude-opus-5-5)",
+      "title": "plot-cli merged; web epic started",
+      "text": "The plot shows point plus spread in the shared palette, ranges for thin axes and not enough evidence where there is none. cli-release is in progress and stops before PyPI and the tag. web-single started under a web epic lead; Cloudflare changes and deploys wait for the owner."
     }
   ],
   "agreed_by": "the owner",
