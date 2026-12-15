@@ -278,7 +278,7 @@ describe("fetch proxy: content type", () => {
     async (type) => {
       const headers = new Headers();
       if (type) headers.set("content-type", type);
-      stubFetch(() => new Response("x", { headers }));
+      stubFetch(() => new Response(new Uint8Array([120]), { headers }));
       const { res, json } = await run("https://example.com/");
       expect(res.status).toBe(415);
       expect(json.error).toBe("unsupported_content_type");

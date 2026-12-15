@@ -13,5 +13,6 @@
     "verbatimModuleSyntax": true,
     "types": []
   },
-  "include": ["src", "tests"]
+  "include": ["src", "tests"],
+  "exclude": ["worker", "tests/worker"]
 }
