@@ -122,3 +122,16 @@ describe("renderResults", () => {
     expect(picked).toBe("sapply");
   });
 });
+
+describe("axis table as stacked blocks on phones", () => {
+  it("labels every data cell so CSS can stack it, and keeps real table roles", () => {
+    const panel = renderTestPanel(compass({ economic: axis(), social: axis() }));
+    const table = panel.querySelector("table.axes")!;
+    expect(table.getAttribute("role")).toBe("table");
+    const row = table.querySelector("tbody tr")!;
+    expect(row.getAttribute("role")).toBe("row");
+    const labels = [...row.querySelectorAll("td")].map((td) => td.getAttribute("data-label"));
+    expect(labels).toEqual(["Point", "Range", "Spread across runs", "Evidence share", "Status"]);
+    expect(row.querySelector("th")!.getAttribute("role")).toBe("rowheader");
+  });
+});

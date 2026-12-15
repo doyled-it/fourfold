@@ -1,5 +1,5 @@
 import { parseHTML } from "linkedom";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ProviderError } from "../../src/providers/errors";
 import { createKeyStore, KEY_STORAGE_KEY } from "../../src/providers/storage";
 import type { ResultDict } from "../../src/scoring/aggregate";
@@ -90,7 +90,22 @@ describe("key input", () => {
   });
   it("detects the provider and names it in the privacy line", () => {
     typeKey(KEY);
-    expect(q(".chip").textContent).toContain("Anthropic");
+    expect(q(".detected").textContent).toBe("Detected: Anthropic");
+    expect(q(".privacy").textContent).toContain("Your key stays in this browser and is sent only to Anthropic.");
+  });
+  it("has one provider row: a labelled select and a single detection line, no chip", () => {
+    expect(document.querySelectorAll(".chip").length).toBe(0);
+    expect(document.querySelectorAll("label[for=provider]").length).toBe(1);
+    const options = [...document.querySelectorAll("#provider option")].map((o) => o.textContent);
+    expect(options).toEqual(["Detect from the key", "Anthropic", "OpenRouter", "Google Gemini", "OpenAI"]);
+    expect(q(".detected").textContent).toBe("");
+  });
+  it("tells the visitor when a key is not recognised", () => {
+    typeKey("not-a-known-key-shape");
+    expect(q(".detected").textContent).toMatch(/not recognised/i);
+  });
+  it("keeps the old privacy assertion", () => {
+    typeKey(KEY);
     expect(q(".privacy").textContent).toContain("Your key stays in this browser and is sent only to Anthropic.");
   });
 });
@@ -114,9 +129,44 @@ describe("score button", () => {
     expect(q(".notice").textContent).toMatch(/over the limit/);
     expect(button("Score").hasAttribute("disabled")).toBe(true);
   });
-  it("shows the estimate with the credits note", () => {
+  it("shows no estimate until there is a document", () => {
+    expect(q(".estimate").textContent).toBe("");
+    expect(q(".estimate").hasAttribute("hidden")).toBe(true);
+    expect(document.body.textContent).not.toMatch(/roughly 0 input tokens/);
+  });
+  it("shows the estimate with the credits note once there is a document", () => {
+    const { app } = setup();
+    app.setText("A short text about nothing in particular.");
+    expect(q(".estimate").hasAttribute("hidden")).toBe(false);
     expect(q(".estimate").textContent).toMatch(/calls/);
     expect(q(".estimate").textContent).toContain("your own API credits");
+    expect(q(".estimate").textContent).not.toMatch(/roughly 0 input tokens/);
+  });
+});
+
+describe("results placement", () => {
+  const proto = () => (document.createElement("div") as unknown as { constructor: { prototype: Record<string, unknown> } }).constructor.prototype;
+  afterEach(() => {
+    delete (globalThis as { matchMedia?: unknown }).matchMedia;
+  });
+  it("puts the results first on narrow screens only once a result exists", async () => {
+    expect(q(".layout").className).not.toContain("has-result");
+    await button("See an example").click();
+    await flush();
+    expect(q(".layout").className).toContain("has-result");
+  });
+  it("scrolls the results heading into view, smoothly unless reduced motion is asked for", async () => {
+    const seen: unknown[] = [];
+    proto().scrollIntoView = (o: unknown) => seen.push(o);
+    (globalThis as { matchMedia?: unknown }).matchMedia = (q: string) => ({ matches: false, media: q });
+    button("See an example").click();
+    await flush();
+    expect(seen).toEqual([{ behavior: "smooth", block: "start" }]);
+    (globalThis as { matchMedia?: unknown }).matchMedia = (q: string) => ({ matches: q.includes("reduce"), media: q });
+    button("See an example").click();
+    await flush();
+    expect(seen[1]).toEqual({ behavior: "auto", block: "start" });
+    delete proto().scrollIntoView;
   });
 });
 

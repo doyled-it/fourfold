@@ -77,6 +77,14 @@ function approx(n: number): string {
   return fmtInt(Math.round(n / step) * step);
 }
 
+function prefersReducedMotion(): boolean {
+  try {
+    return globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
+  } catch {
+    return false;
+  }
+}
+
 export function createApp(root: HTMLElement, deps: Deps): App {
   const state = createState();
   let modelEdited = false;
@@ -203,8 +211,8 @@ export function createApp(root: HTMLElement, deps: Deps): App {
     "data-bwignore": "true",
     "data-form-type": "other",
   }) as HTMLInputElement;
-  const providerChip = h("span", { class: "chip" });
-  const providerSelect = h("select", { id: "provider", class: "input" }) as HTMLSelectElement;
+  const detected = h("p", { class: "detected hint", id: "detected" });
+  const providerSelect = h("select", { id: "provider", class: "input", "aria-describedby": "detected" }) as HTMLSelectElement;
   replace(
     providerSelect,
     h("option", { value: "" }, "Detect from the key"),
@@ -234,7 +242,9 @@ export function createApp(root: HTMLElement, deps: Deps): App {
     h("h2", { id: "step2" }, h("span", { class: "step-n" }, "2"), "Model"),
     h("label", { for: "api-key", class: "label" }, "API key"),
     keyInput,
-    h("div", { class: "row wrap" }, providerChip, h("label", { for: "provider", class: "inline-label" }, "Provider"), providerSelect),
+    h("label", { for: "provider", class: "label" }, "Provider"),
+    providerSelect,
+    detected,
     h("label", { for: "model", class: "label" }, "Model"),
     modelInput,
     modelList,
@@ -306,7 +316,8 @@ export function createApp(root: HTMLElement, deps: Deps): App {
   );
 
   const inputsCol = h("div", { class: "col-inputs" }, step1, step2, step3);
-  root.replaceChildren(h("div", { class: "layout" }, inputsCol, resultsCol));
+  const layout = h("div", { class: "layout" }, inputsCol, resultsCol);
+  root.replaceChildren(layout);
 
   // ------------------------------------------------------------------ logic
   const keyValue = (): string => keyInput.value.trim();
@@ -417,7 +428,11 @@ export function createApp(root: HTMLElement, deps: Deps): App {
     state.loadError = null;
     refresh();
     renderResultsBlock();
-    document.getElementById("results-heading")?.focus();
+    const heading = document.getElementById("results-heading");
+    if (heading) {
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView?.({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+    }
   }
 
   function renderResultsBlock(): void {
@@ -547,13 +562,13 @@ export function createApp(root: HTMLElement, deps: Deps): App {
 
     // step 2
     const conf = detectConfidence(key);
-    providerChip.className = `chip${prov ? " chip-on" : ""}`;
     replace(
-      providerChip,
+      detected,
       prov && info
         ? `${state.providerOverride ? "Provider" : "Detected"}: ${info.label}${!state.providerOverride && conf === "medium" ? " (a guess)" : ""}`
-        : key === "" ? "Provider: enter a key" : "Provider not recognised",
+        : key === "" ? "" : "Provider not recognised. Choose one above.",
     );
+    layout.classList.toggle("has-result", state.result !== null);
     setSelect(providerSelect, state.providerOverride ?? "");
     checkButton.disabled = state.keyCheck.status === "checking";
     replace(keyStatus, state.keyCheck.status === "checking" ? "Checking the key..." : state.keyCheck.message && [icon(state.keyCheck.status === "ok" ? "ok" : "alert"), h("span", {}, state.keyCheck.message)]);
@@ -582,8 +597,9 @@ export function createApp(root: HTMLElement, deps: Deps): App {
     const tokens = estimateInputTokens(len.chars, calls);
     replace(
       estimate,
-      `About ${calls} calls, roughly ${approx(tokens)} input tokens. This uses your own API credits.`,
+      len.chars > 0 && `About ${calls} calls, roughly ${approx(tokens)} input tokens. This uses your own API credits.`,
     );
+    show(estimate, len.chars > 0);
     const running = state.run.status === "running";
     const ready = scoreReadiness({ chars: len.chars, limit: len.limit, key, provider: prov, model: modelInput.value, running });
     scoreButton.disabled = !ready.ok;

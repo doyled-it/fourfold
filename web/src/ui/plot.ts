@@ -7,12 +7,12 @@ import { capitalise, summarize } from "./summary";
 
 const LIMIT = 10;
 const CENTER = 200;
-const PAD = 30;
-const SIZE = 340;
+const PAD = 28;
+const SIZE = 344;
 const UNIT = SIZE / (2 * LIMIT);
 const HEIGHT = 400;
-const STRIP_X = 410;
-const STRIP_W = 40;
+const STRIP_X = 404;
+const STRIP_W = 30;
 const STRIP_CENTER = STRIP_X + STRIP_W / 2;
 const MIN_BAND = 10;
 
@@ -123,7 +123,7 @@ export function plotModel(test: TestResult): PlotModel {
   const social = test.axes["social"];
   const prog = test.axes["progressive"];
   const hasStrip = prog !== undefined;
-  const width = hasStrip ? STRIP_X + STRIP_W + 30 : HEIGHT;
+  const width = hasStrip ? STRIP_X + STRIP_W + 36 : HEIGHT;
   const half = SIZE / 2;
 
   const quadrants: Quadrant[] = [
@@ -137,10 +137,10 @@ export function plotModel(test: TestResult): PlotModel {
     { x1: CENTER, y1: PAD, x2: CENTER, y2: PAD + SIZE },
   ];
   const labels: Label[] = [
-    { text: "Authority", x: CENTER, y: 16, anchor: "middle", rotate: 0 },
-    { text: "Liberty", x: CENTER, y: 392, anchor: "middle", rotate: 0 },
-    { text: "Left", x: 14, y: CENTER, anchor: "middle", rotate: -90 },
-    { text: "Right", x: 386, y: CENTER, anchor: "middle", rotate: 90 },
+    { text: "Authority", x: CENTER, y: 19, anchor: "middle", rotate: 0 },
+    { text: "Liberty", x: CENTER, y: 394, anchor: "middle", rotate: 0 },
+    { text: "Left", x: 20, y: CENTER, anchor: "middle", rotate: -90 },
+    { text: "Right", x: 380, y: CENTER, anchor: "middle", rotate: 90 },
   ];
 
   const thinAxes: string[] = [];
@@ -238,8 +238,9 @@ export function plotModel(test: TestResult): PlotModel {
       notice: mark === null ? "not enough evidence" : null,
     };
     labels.push(
-      { text: "Progressive", x: STRIP_CENTER, y: 16, anchor: "middle", rotate: 0 },
-      { text: "Conservative", x: STRIP_CENTER, y: 392, anchor: "middle", rotate: 0 },
+      // Rotated beside the strip, like the colour bar of the command line plot.
+      { text: "Progressive", x: STRIP_X + STRIP_W + 18, y: PAD, anchor: "end", rotate: -90 },
+      { text: "Conservative", x: STRIP_X + STRIP_W + 18, y: PAD + SIZE, anchor: "start", rotate: -90 },
     );
   }
 
@@ -279,7 +280,7 @@ function dots(list: Dot[]): SVGElement[] {
 /** Draw the model as an SVG element. It is an image with an aria-label; the table next to it is the text version. */
 export function renderPlot(model: PlotModel): SVGElement {
   const root = svg("svg", {
-    class: "plot",
+    class: model.strip ? "plot plot-has-strip" : "plot",
     viewBox: model.viewBox,
     role: "img",
     "aria-label": model.ariaLabel,

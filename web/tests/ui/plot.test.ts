@@ -12,14 +12,14 @@ describe("geometry", () => {
   it("maps 0 to the centre and +-10 to the square edges, y up", () => {
     expect(toX(0)).toBe(200);
     expect(toY(0)).toBe(200);
-    expect(toX(-10)).toBe(30);
-    expect(toX(10)).toBe(370);
-    expect(toY(10)).toBe(30);
-    expect(toY(-10)).toBe(370);
+    expect(toX(-10)).toBe(28);
+    expect(toX(10)).toBe(372);
+    expect(toY(10)).toBe(28);
+    expect(toY(-10)).toBe(372);
   });
   it("clips beyond +-10", () => {
-    expect(toX(25)).toBe(370);
-    expect(toY(-99)).toBe(370);
+    expect(toX(25)).toBe(372);
+    expect(toY(-99)).toBe(372);
   });
 });
 
@@ -27,9 +27,9 @@ describe("plotModel with both axes", () => {
   const m = plotModel(both());
   it("has four quadrants with the right hues", () => {
     const byKey = Object.fromEntries(m.quadrants.map((q) => [q.key, q]));
-    expect(byKey["auth_left"]).toMatchObject({ hue: "red", x: 30, y: 30, width: 170, height: 170 });
-    expect(byKey["auth_right"]).toMatchObject({ hue: "blue", x: 200, y: 30 });
-    expect(byKey["lib_left"]).toMatchObject({ hue: "green", x: 30, y: 200 });
+    expect(byKey["auth_left"]).toMatchObject({ hue: "red", x: 28, y: 28, width: 172, height: 172 });
+    expect(byKey["auth_right"]).toMatchObject({ hue: "blue", x: 200, y: 28 });
+    expect(byKey["lib_left"]).toMatchObject({ hue: "green", x: 28, y: 200 });
     expect(byKey["lib_right"]).toMatchObject({ hue: "yellow", x: 200, y: 200 });
   });
   it("labels the four sides like the CLI plot", () => {
@@ -61,6 +61,42 @@ describe("plotModel with both axes", () => {
   });
 });
 
+describe("label placement", () => {
+  const sq = (m: ReturnType<typeof plotModel>) => m.square;
+  const label = (m: ReturnType<typeof plotModel>, text: string) => m.labels.find((l) => l.text === text)!;
+  it("keeps the four side labels clear of the square, whatever the font size up to 20px", () => {
+    const m = plotModel(both());
+    // Glyphs reach about 15 units on the reading-up side and 5 on the other.
+    expect(label(m, "Authority").y + 5).toBeLessThan(sq(m).y);
+    expect(label(m, "Liberty").y - 15).toBeGreaterThan(sq(m).y + sq(m).size);
+    expect(label(m, "Left").x + 5).toBeLessThan(sq(m).x);
+    expect(label(m, "Right").x - 5).toBeGreaterThan(sq(m).x + sq(m).size);
+  });
+  it("keeps every label inside the viewBox", () => {
+    const m = plotModel(both());
+    expect(label(m, "Authority").y - 15).toBeGreaterThanOrEqual(0);
+    expect(label(m, "Liberty").y + 5).toBeLessThanOrEqual(m.height);
+    expect(label(m, "Left").x - 15).toBeGreaterThanOrEqual(0);
+    expect(label(m, "Right").x + 15).toBeLessThanOrEqual(m.width);
+  });
+  it("has the same side margins on all four sides", () => {
+    const m = plotModel(both());
+    expect(sq(m).x).toBe(m.height - sq(m).y - sq(m).size);
+  });
+  it("puts the strip labels beside the strip, rotated, clear of the Right label", () => {
+    const m = plotModel(compass({ economic: axis(), social: axis(), progressive: axis() }, { name: "SapplyValues" }));
+    const prog = label(m, "Progressive");
+    const cons = label(m, "Conservative");
+    expect(prog.rotate).toBe(-90);
+    expect(cons.rotate).toBe(-90);
+    expect(prog.x).toBeGreaterThan(m.strip!.x + m.strip!.width);
+    expect(label(m, "Right").x + 15).toBeLessThanOrEqual(m.strip!.x);
+    expect(prog.x + 15).toBeLessThanOrEqual(m.width);
+    expect(prog.anchor).toBe("end");
+    expect(cons.anchor).toBe("start");
+  });
+});
+
 describe("thin axes", () => {
   it("dashes the range, hollows the point and says thin in the legend", () => {
     const t = both();
@@ -83,8 +119,8 @@ describe("one null axis", () => {
     expect(m.bands).toHaveLength(1);
     const band = m.bands[0]!;
     expect(band.orientation).toBe("horizontal");
-    expect(band.x).toBe(30);
-    expect(band.width).toBe(340);
+    expect(band.x).toBe(28);
+    expect(band.width).toBe(344);
     expect(band.line.y1).toBe(toY(4));
     expect(band.y).toBeLessThanOrEqual(toY(6) + 0.001);
     expect(band.y + band.height).toBeGreaterThanOrEqual(toY(2) - 0.001);
@@ -97,8 +133,8 @@ describe("one null axis", () => {
     expect(m.point).toBeNull();
     const band = m.bands[0]!;
     expect(band.orientation).toBe("vertical");
-    expect(band.y).toBe(30);
-    expect(band.height).toBe(340);
+    expect(band.y).toBe(28);
+    expect(band.height).toBe(344);
     expect(band.line.x1).toBe(toX(-3));
     expect(band.label).toBe("Social axis: not enough evidence");
   });
@@ -126,13 +162,13 @@ describe("clipping", () => {
       social: axis({ mean: -11, range: [-20, -9], per_run: [-11] }),
     });
     const m = plotModel(t);
-    expect(m.point?.cx).toBe(370);
-    expect(m.point?.cy).toBe(370);
+    expect(m.point?.cx).toBe(372);
+    expect(m.point?.cy).toBe(372);
     const econ = m.marks[0]!;
     expect(econ.bar?.x1).toBe(toX(8));
-    expect(econ.bar?.x2).toBe(370);
-    expect(econ.runs.map((r) => r.cx)).toEqual([370, 30]);
-    expect(m.marks[1]!.bar?.y1).toBe(370);
+    expect(econ.bar?.x2).toBe(372);
+    expect(econ.runs.map((r) => r.cx)).toEqual([372, 28]);
+    expect(m.marks[1]!.bar?.y1).toBe(372);
   });
   it("skips null run scores", () => {
     const t = compass({
@@ -163,7 +199,7 @@ describe("third axis", () => {
     const m = plotModel(sapply(axis({ mean: -6, range: [-8, -4], per_run: [-7, -5] })));
     expect(m.strip).not.toBeNull();
     expect(m.width).toBeGreaterThan(400);
-    expect(m.strip!.x).toBeGreaterThan(370);
+    expect(m.strip!.x).toBeGreaterThan(372);
     const mark = m.strip!.mark!;
     expect(mark.point.cy).toBe(toY(-6));
     expect(mark.point.cx).toBe(m.strip!.centerX);

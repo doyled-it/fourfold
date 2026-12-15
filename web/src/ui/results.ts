@@ -28,13 +28,13 @@ function axisRow(name: string, a: AxisResult): HTMLElement {
   const none = a.mean === null;
   return h(
     "tr",
-    {},
-    h("th", { scope: "row" }, capitalise(name)),
-    h("td", { class: "num" }, none ? "not enough evidence" : formatScore(a.mean as number)),
-    h("td", { class: "num" }, rangeText(a) || "none"),
-    h("td", { class: "num" }, a.spread === null ? "not measured" : formatScore(a.spread)),
-    h("td", { class: "num" }, percent(a.evidence_share)),
-    h("td", {}, axisStatus(a)),
+    { role: "row" },
+    h("th", { scope: "row", role: "rowheader" }, capitalise(name)),
+    h("td", { class: "num", "data-label": "Point" }, none ? "not enough evidence" : formatScore(a.mean as number)),
+    h("td", { class: "num range", "data-label": "Range" }, rangeText(a) || "none"),
+    h("td", { class: "num", "data-label": "Spread across runs" }, a.spread === null ? "not measured" : formatScore(a.spread)),
+    h("td", { class: "num", "data-label": "Evidence share" }, percent(a.evidence_share)),
+    h("td", { class: "status-cell", "data-label": "Status" }, axisStatus(a)),
   );
 }
 
@@ -44,23 +44,23 @@ function axisTable(test: TestResult): HTMLElement {
     { class: "table-wrap" },
     h(
       "table",
-      { class: "axes" },
+      { class: "axes", role: "table" },
       h("caption", {}, "Scores by axis, from -10 to 10"),
       h(
         "thead",
-        {},
+        { role: "rowgroup" },
         h(
           "tr",
-          {},
-          h("th", { scope: "col" }, "Axis"),
-          h("th", { scope: "col", class: "num" }, "Point"),
-          h("th", { scope: "col", class: "num" }, "Range"),
-          h("th", { scope: "col", class: "num" }, "Spread across runs"),
-          h("th", { scope: "col", class: "num" }, "Evidence share"),
-          h("th", { scope: "col" }, "Status"),
+          { role: "row" },
+          h("th", { scope: "col", role: "columnheader" }, "Axis"),
+          h("th", { scope: "col", role: "columnheader", class: "num" }, "Point"),
+          h("th", { scope: "col", role: "columnheader", class: "num" }, "Range"),
+          h("th", { scope: "col", role: "columnheader", class: "num" }, "Spread across runs"),
+          h("th", { scope: "col", role: "columnheader", class: "num" }, "Evidence share"),
+          h("th", { scope: "col", role: "columnheader" }, "Status"),
         ),
       ),
-      h("tbody", {}, Object.entries(test.axes).map(([name, a]) => axisRow(name, a))),
+      h("tbody", { role: "rowgroup" }, Object.entries(test.axes).map(([name, a]) => axisRow(name, a))),
     ),
   );
 }

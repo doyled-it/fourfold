@@ -187,8 +187,7 @@ select.input { padding-right: 8px; }
 .dropzone.is-over { border-color: var(--accent); background: var(--surface); }
 .dropzone.is-busy { opacity: 0.6; }
 
-.chip { display: inline-flex; align-items: center; min-height: 32px; padding: 2px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); font-size: 0.9375rem; }
-.chip-on { border-color: var(--accent); }
+.detected { margin: 0; min-height: 1.5em; color: var(--muted); font-size: 0.9375rem; }
 
 .privacy { display: flex; gap: 8px; align-items: flex-start; font-size: 0.9375rem; }
 .status { display: flex; gap: 8px; align-items: flex-start; font-size: 0.9375rem; }
@@ -239,7 +238,23 @@ th, td { padding: 8px 12px; text-align: left; vertical-align: top; border-top: 1
 thead th { background: var(--surface-2); font-weight: 600; white-space: nowrap; }
 tbody th { font-weight: 600; }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
-table.axes td:not(.num) { white-space: nowrap; }
+table.axes td.range { white-space: nowrap; }
+table.axes td.status-cell { min-width: 9rem; }
+table.axes thead th { white-space: normal; }
+table.axes thead th:first-child, table.axes tbody th { white-space: nowrap; }
+@media (max-width: 639px) {
+  /* One stacked block per axis. The table roles are set in the markup, so the
+     text equivalent of the plot survives display: block. */
+  .table-wrap:has(table.axes) { border: 0; overflow: visible; }
+  table.axes, table.axes tbody { display: block; }
+  table.axes thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  table.axes caption { display: block; padding: 0 0 8px; }
+  table.axes tr { display: block; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 10px; background: var(--surface); }
+  table.axes tbody th { display: block; padding: 10px 12px; background: var(--surface-2); border-top: 0; border-radius: var(--radius) var(--radius) 0 0; }
+  table.axes td { display: grid; grid-template-columns: minmax(7rem, 9rem) 1fr; gap: 8px; padding: 6px 12px; text-align: left; border-top: 1px solid var(--border); }
+  table.axes td::before { content: attr(data-label); color: var(--muted); font-weight: 600; }
+  table.axes td.status-cell { min-width: 0; }
+}
 table.props { min-width: 640px; }
 table.props .prop { min-width: 16rem; font-weight: 400; }
 table.props .quote { min-width: 12rem; font-style: italic; }
@@ -263,13 +278,21 @@ table.props .quote { min-width: 12rem; font-style: italic; }
 .plot-run { fill: var(--plot-ink); fill-opacity: 0.35; }
 .plot-point { fill: var(--plot-ink); stroke: var(--plot-bg); stroke-width: 2; }
 .plot-hollow { fill: var(--plot-bg); stroke: var(--plot-ink); stroke-width: 2.5; }
-.plot-label { fill: var(--plot-ink); font: 600 13px var(--font); }
+/* Sizes are in viewBox units: 15 renders at 12.75px in a 340px square plot, and the
+   wider SapplyValues viewBox gets 17 so it still reads at 12px or more. */
+.plot-label { fill: var(--plot-ink); font: 600 15px var(--font); }
+.plot-has-strip .plot-label { font-size: 17px; }
 .plot-note, .plot-message {
-  fill: var(--plot-ink); font: 600 12px var(--font);
+  fill: var(--plot-ink); font: 600 15px var(--font);
   paint-order: stroke; stroke: var(--plot-bg); stroke-width: 4; stroke-linejoin: round;
 }
-.plot-message { font-size: 15px; }
+.plot-message { font-size: 17px; }
+.plot-has-strip .plot-note { font-size: 17px; }
 
+/* On a phone the results belong above the inputs once there is one. */
+@media (max-width: 959px) {
+  .layout.has-result .col-results { order: -1; }
+}
 @media (max-width: 420px) {
   .step, .results { padding: 12px; }
   .layout { padding: 12px; }
