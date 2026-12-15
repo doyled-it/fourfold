@@ -83,6 +83,14 @@ describe("fetch proxy: same origin", () => {
     expect(f.calls).toHaveLength(0);
   });
 
+  it("does not touch the limiter or reveal the kill switch for a rejected origin", async () => {
+    stubFetch(() => html("x"));
+    const env = makeEnv({ PROXY_ENABLED: "false" });
+    const { res } = await run("https://example.com/", env, { origin: "https://evil.example" });
+    expect(res.status).toBe(403);
+    expect(env.fetchLimiter.keys).toEqual([]);
+  });
+
   it("accepts same Origin with or without Sec-Fetch-Site same-origin", async () => {
     stubFetch(() => html("ok"));
     expect((await run("https://example.com/")).res.status).toBe(200);

@@ -9,6 +9,7 @@ import {
   forbiddenOrigin,
   isSameOrigin,
   jsonError,
+  readCapped,
   methodNotAllowed,
   readBodyText,
 } from "./common.ts";
@@ -27,10 +28,10 @@ function relayFailed(): Response {
 
 export async function handleRelay(request: Request, env: Env): Promise<Response> {
   if (request.method !== "POST") return methodNotAllowed();
+  if (!isSameOrigin(request)) return forbiddenOrigin();
   if (env.RELAY_ENABLED !== "true") return jsonError(503, "disabled", "The OpenAI relay is turned off on this server.");
   const limited = await checkRateLimit(env.RELAY_LIMITER, request);
   if (limited) return limited;
-  if (!isSameOrigin(request)) return forbiddenOrigin();
 
   const authorization = request.headers.get("authorization");
   if (!authorization || !AUTH_PATTERN.test(authorization)) {
@@ -60,7 +61,9 @@ export async function handleRelay(request: Request, env: Env): Promise<Response>
       headers: { authorization, "content-type": "application/json" },
       body: body.text,
     });
-    text = await upstream.text();
+    const read = await readCapped(upstream.body, MAX_BODY_BYTES);
+    if (!read) return relayFailed();
+    text = new TextDecoder().decode(read.bytes);
   } catch {
     return relayFailed();
   }

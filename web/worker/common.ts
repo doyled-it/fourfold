@@ -25,6 +25,10 @@ export function methodNotAllowed(): Response {
 }
 
 /**
+ * Origin is spoofable by non-browser clients, so this only defends against
+ * cross-site browser requests. The rate limit, the size caps and validateTarget
+ * are the real abuse controls.
+ *
  * Same-origin only: the Origin header must equal the request URL origin, and
  * Sec-Fetch-Site, when a browser sends it, must say same-origin.
  */
@@ -60,27 +64,40 @@ export type BodyResult =
   | { ok: true; text: string }
   | { ok: false; reason: "too_large" | "invalid" };
 
-/** Read a request body as UTF-8 text, giving up as soon as it passes `max` bytes. */
-export async function readBodyText(request: Request, max: number): Promise<BodyResult> {
-  const declared = Number(request.headers.get("content-length"));
-  if (Number.isFinite(declared) && declared > max) return { ok: false, reason: "too_large" };
+/**
+ * Read a stream fully, giving up (and cancelling it) as soon as it passes `max`
+ * bytes. Never holds more than max plus nothing: an over-cap chunk is dropped.
+ */
+export async function readCapped(
+  body: ReadableStream<Uint8Array> | null,
+  max: number,
+): Promise<{ bytes: Uint8Array; total: number } | null> {
   const chunks: Uint8Array[] = [];
   let total = 0;
-  if (request.body) {
-    const reader = request.body.getReader();
+  if (body) {
+    const reader = body.getReader();
     for (;;) {
       const { done, value } = await reader.read();
       if (done) break;
       if (total + value.length > max) {
         await reader.cancel().catch(() => {});
-        return { ok: false, reason: "too_large" };
+        return null;
       }
       chunks.push(value);
       total += value.length;
     }
   }
+  return { bytes: concat(chunks, total), total };
+}
+
+/** Read a request body as UTF-8 text, giving up as soon as it passes `max` bytes. */
+export async function readBodyText(request: Request, max: number): Promise<BodyResult> {
+  const declared = Number(request.headers.get("content-length"));
+  if (Number.isFinite(declared) && declared > max) return { ok: false, reason: "too_large" };
+  const read = await readCapped(request.body, max);
+  if (!read) return { ok: false, reason: "too_large" };
   try {
-    return { ok: true, text: new TextDecoder("utf-8", { fatal: true, ignoreBOM: false }).decode(concat(chunks, total)) };
+    return { ok: true, text: new TextDecoder("utf-8", { fatal: true, ignoreBOM: false }).decode(read.bytes) };
   } catch {
     return { ok: false, reason: "invalid" };
   }

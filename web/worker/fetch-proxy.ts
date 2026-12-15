@@ -1,6 +1,6 @@
 import {
   checkRateLimit,
-  concat,
+  readCapped,
   forbiddenOrigin,
   isSameOrigin,
   jsonError,
@@ -82,7 +82,7 @@ function decode(bytes: Uint8Array, label: string): string {
   }
 }
 
-async function readCapped(res: Response): Promise<{ bytes: Uint8Array; total: number }> {
+async function readPage(res: Response): Promise<{ bytes: Uint8Array; total: number }> {
   const tooLarge = () =>
     new ProxyError(413, "response_too_large", "That page is larger than 2 MB. Upload the file instead.");
   const declared = Number(res.headers.get("content-length"));
@@ -90,22 +90,9 @@ async function readCapped(res: Response): Promise<{ bytes: Uint8Array; total: nu
     await res.body?.cancel().catch(() => {});
     throw tooLarge();
   }
-  const chunks: Uint8Array[] = [];
-  let total = 0;
-  if (res.body) {
-    const reader = res.body.getReader();
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      if (total + value.length > MAX_RESPONSE_BYTES) {
-        await reader.cancel().catch(() => {});
-        throw tooLarge();
-      }
-      chunks.push(value);
-      total += value.length;
-    }
-  }
-  return { bytes: concat(chunks, total), total };
+  const read = await readCapped(res.body, MAX_RESPONSE_BYTES);
+  if (!read) throw tooLarge();
+  return read;
 }
 
 async function fetchPage(target: URL, signal: AbortSignal) {
@@ -149,17 +136,17 @@ async function fetchPage(target: URL, signal: AbortSignal) {
       "Only text and HTML pages work here. Upload the file instead (PDF, DOCX, text or Markdown).",
     );
   }
-  const { bytes, total } = await readCapped(res);
+  const { bytes, total } = await readPage(res);
   const text = decode(bytes, pickCharset(contentTypeHeader, type, bytes));
   return { url: current.href, contentType: type, text, truncated: false, bytes: total };
 }
 
 export async function handleFetch(request: Request, env: Env): Promise<Response> {
   if (request.method !== "POST") return methodNotAllowed();
+  if (!isSameOrigin(request)) return forbiddenOrigin();
   if (env.PROXY_ENABLED !== "true") return jsonError(503, "disabled", "Fetching a URL is turned off on this server.");
   const limited = await checkRateLimit(env.FETCH_LIMITER, request);
   if (limited) return limited;
-  if (!isSameOrigin(request)) return forbiddenOrigin();
 
   const body = await readBodyText(request, MAX_REQUEST_BYTES);
   if (!body.ok) {

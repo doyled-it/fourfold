@@ -182,6 +182,17 @@ describe("relay gates", () => {
     expect(f.calls).toHaveLength(0);
   });
 
+  it("does not touch the limiter or reveal the kill switch for a rejected origin", async () => {
+    stubFetch(() => ok());
+    const env = makeEnv({ RELAY_ENABLED: "false" });
+    const { res } = await call(
+      post("/api/relay/openai", BODY, { authorization: AUTH, origin: "https://evil.example" }),
+      env,
+    );
+    expect(res.status).toBe(403);
+    expect(env.relayLimiter.keys).toEqual([]);
+  });
+
   it("rejects a missing Origin with 403", async () => {
     const f = stubFetch(() => ok());
     const req = new Request(`${ORIGIN}/api/relay/openai`, {
@@ -213,6 +224,29 @@ describe("relay never leaks the key", () => {
     expect(res.status).toBe(502);
     expect(text).not.toContain(KEY);
     expect(JSON.parse(text).error).toBe("relay_failed");
+  });
+
+  it("aborts an oversized streamed upstream body with the generic error", async () => {
+    const CHUNK = 64 * 1024;
+    const state = { pulled: 0, cancelled: false };
+    const stream = new ReadableStream<Uint8Array>(
+      {
+        pull(controller) {
+          state.pulled += 1;
+          controller.enqueue(new Uint8Array(CHUNK).fill(0x20));
+        },
+        cancel() {
+          state.cancelled = true;
+        },
+      },
+      { highWaterMark: 0 },
+    );
+    stubFetch(() => new Response(stream, { headers: { "content-type": "application/json" } }));
+    const { res, text } = await call(post("/api/relay/openai", BODY, { authorization: AUTH }));
+    expect(res.status).toBe(502);
+    expect(JSON.parse(text).error).toBe("relay_failed");
+    expect(state.cancelled).toBe(true);
+    expect(state.pulled * CHUNK).toBeLessThanOrEqual(4 * 1024 * 1024 + 2 * CHUNK);
   });
 
   it("does not follow or pass on an upstream redirect", async () => {
