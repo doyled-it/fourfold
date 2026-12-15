@@ -36,8 +36,8 @@
     {
       "id": "lenin-what-is-to-be-done",
       "title": "What Is To Be Done? (Lenin), chapter IV",
-      "expected": "auth-left",
-      "why": "Argues for a tightly centralised, professional, conspiratorial party of revolutionaries that directs the working class (authoritarian) in the service of socialist revolution (left). Added after The State and Revolution was moved to observed-only.",
+      "expected": null,
+      "why": "Argues for a tightly centralised, professional, conspiratorial party of revolutionaries that directs the working class (authoritarian) in the service of socialist revolution (left). Added after The State and Revolution was moved to observed-only. Observed only (owner decision after calibration): the authority these texts argue for sits in a party, while the social items of both tests ask about the existing state, so the tests can read them as libertarian. See docs/superpowers/reports/2026-12-14-core-scoring.md.",
       "urls": [
         "https://www.marxists.org/archive/lenin/works/1901/witbd/iv.htm"
       ],
@@ -50,8 +50,8 @@
     {
       "id": "lenin-left-wing-communism",
       "title": "Left-Wing Communism: An Infantile Disorder (Lenin), chapters II and III",
-      "expected": "auth-left",
-      "why": "Demands iron discipline and centralisation of the party and the dictatorship of the proletariat (authoritarian) to build communism (left). Added with What Is To Be Done after The State and Revolution was moved to observed-only.",
+      "expected": null,
+      "why": "Demands iron discipline and centralisation of the party and the dictatorship of the proletariat (authoritarian) to build communism (left). Added with What Is To Be Done after The State and Revolution was moved to observed-only. Observed only (owner decision after calibration): the authority these texts argue for sits in a party, while the social items of both tests ask about the existing state, so the tests can read them as libertarian. See docs/superpowers/reports/2026-12-14-core-scoring.md.",
       "urls": [
         "https://www.marxists.org/archive/lenin/works/1920/lwc/ch02.htm",
         "https://www.marxists.org/archive/lenin/works/1920/lwc/ch03.htm"
@@ -65,8 +65,8 @@
     {
       "id": "stalin-foundations-of-leninism",
       "title": "Foundations of Leninism (Stalin), chapters 3 to 6",
-      "expected": "auth-left",
-      "why": "Added after Lenin's State and Revolution came back with 87% to 92% not stated: a second authoritarian-left anchor that argues for the dictatorship of the proletariat and a single directing party in more direct terms. State ownership and planning (left), party dictatorship and suppression of opposition (authoritarian).",
+      "expected": null,
+      "why": "Added after Lenin's State and Revolution came back with 87% to 92% not stated: a second authoritarian-left anchor that argues for the dictatorship of the proletariat and a single directing party in more direct terms. State ownership and planning (left), party dictatorship and suppression of opposition (authoritarian). Observed only (owner decision after calibration): the authority these texts argue for sits in a party, while the social items of both tests ask about the existing state, so the tests can read them as libertarian. See docs/superpowers/reports/2026-12-14-core-scoring.md.",
       "urls": [
         "https://www.marxists.org/reference/archive/stalin/works/1924/foundations-leninism/ch03.htm",
         "https://www.marxists.org/reference/archive/stalin/works/1924/foundations-leninism/ch04.htm",

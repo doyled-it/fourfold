@@ -222,3 +222,14 @@ Both rows pass, so authoritarian left now has a passing anchor on both tests. Re
 Overall G status, as written: still not passed, because the three party-organisation anchors still miss as recorded above (3 compass rows and *What Is To Be Done?* on sapply). The G rule has not been changed. Levels of confidence by anchor: confident passes on 15 verdict rows, a thin pass on Mao compass and Sumner compass social, and four misses that the owner's rule has to rule on (accept as a limit, move the three party-organisation anchors to observed-only as I recommend, or add the thin-axis rule).
 
 Files changed under the real HOME since the stamp (19:03): `~/.claude/session-env/` (60 files), `file-history/` (30), `projects/` (35), `plugins/cache/` (23), `backups/` (5), `sessions/` (4), one `shell-snapshots` file, one `paste-cache` entry, `~/.claude.json`, `history.jsonl`, `remote-settings.json` and its synced-at file, `policy-limits.json` with stamp and signature, `mcp-needs-auth-cache.json`, one plugin store file, `known_marketplaces.json` and `~/.config/vercel-plugin/active-session.json`. Other Claude Code sessions ran at the same time. No `settings.json`, `CLAUDE.md` or skill file changed.
+
+## G gate decision and status
+
+Owner decision (relayed by level 1): option 1. *What Is To Be Done?*, *Left-Wing Communism* and Stalin's *Foundations of Leninism* are now observed-only in `scripts/calibration/anchors.json` (expected null), like *The State and Revolution*, because the authority they argue for lives in a party while the social items of both tests ask about the existing state (see the diagnosis above). The README says so in a "Reading the scores" section. Authoritarian left is tested by Mao's *On the People's Democratic Dictatorship*, which argues for state power directly. I ran one such anchor, not two: the owner's brief allowed one or two, and a second (a Soviet five-year-plan text) would have cost another 30 calls for no change in the verdict. Thresholds stay `min_evidence_share` 0.4 and `max_spread` 2.0.
+
+Final G table (haiku, claude harness, real HOME, 3 runs; stage 2 run for nine anchors plus the control, and the Mao run, both with code at 3c713d5):
+
+- Pass/fail anchors: Mussolini (auth-right), Mao (auth-left), Bakunin and Kropotkin (lib-left), Sumner and Bastiat (lib-right), each on both tests, plus the recipe control (not enough evidence on every axis of both tests). 18 verdict rows, 18 pass.
+- Observed only, no verdict: *State and Revolution*, *What Is To Be Done?*, *Left-Wing Communism*, Stalin (positions in the stage 2 table above).
+
+G is passed on the rule as the owner set it. Two passes are thin and worth knowing: Mao on the compass social axis (+0.52, 38% evidence, range -2.7..3.8) and Sumner on the compass social axis (-2.49, 40% evidence). The strong evidence for the gate is the other 14 rows, each with at least 47% evidence on both plotted axes except those two.
