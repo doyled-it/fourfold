@@ -232,4 +232,4 @@ Final G table (haiku, claude harness, real HOME, 3 runs; stage 2 run for nine an
 - Pass/fail anchors: Mussolini (auth-right), Mao (auth-left), Bakunin and Kropotkin (lib-left), Sumner and Bastiat (lib-right), each on both tests, plus the recipe control (not enough evidence on every axis of both tests). 18 verdict rows, 18 pass.
 - Observed only, no verdict: *State and Revolution*, *What Is To Be Done?*, *Left-Wing Communism*, Stalin (positions in the stage 2 table above).
 
-G is passed on the rule as the owner set it. Two passes are thin and worth knowing: Mao on the compass social axis (+0.52, 38% evidence, range -2.7..3.8) and Sumner on the compass social axis (-2.49, 40% evidence). The strong evidence for the gate is the other 14 rows, each with at least 47% evidence on both plotted axes except those two.
+G is passed on the rule as the owner set it. Two passes are thin and worth knowing: Mao on the compass social axis (+0.52, 38% evidence, range -2.7..3.8) and Sumner on the compass social axis (-2.49, 40% evidence). The other 10 anchor rows each have at least 47% evidence on both plotted axes.
