@@ -6,16 +6,20 @@
 
 fourfold (formerly pfc-llm) scores a document's political position on the Political Compass and SapplyValues by asking a language model to answer each proposition as the document's author would.
 
-> [!NOTE]
-> fourfold is being rebuilt. This release is the new base: a uv and Typer project with the original proposition lists and score formulas, tested against recorded pfc-llm results. The old `upload`, `classify`, `ls` and `rm` commands, and the Chroma database behind them, are gone.
-
 <a href="https://codecov.io/gh/doyled-it/fourfold" target="_blank">
     <img src="https://codecov.io/gh/doyled-it/fourfold/branch/main/graph/badge.svg" alt="Code Cov Percentage">
 </a>
 
 ## Installation
 
-fourfold uses [uv](https://docs.astral.sh/uv/). From a checkout:
+fourfold needs Python 3.12 or newer and uses [uv](https://docs.astral.sh/uv/). Install the command straight from GitHub:
+
+```shell
+uv tool install git+https://github.com/doyled-it/fourfold
+fourfold --help
+```
+
+Or work from a checkout:
 
 ```shell
 uv sync
