@@ -6,7 +6,7 @@ export async function extractDocx(
   source: string | null = null,
 ): Promise<ExtractedDocument> {
   const mod = await import("mammoth");
-  const mammoth = (mod as { default?: typeof mod }).default ?? mod;
+  const mammoth = mod.default ?? mod;
   let value: string;
   try {
     // Mammoth's browser build reads `arrayBuffer`, its Node build reads `buffer`.
