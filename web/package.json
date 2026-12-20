@@ -1,0 +1,28 @@
+{
+  "name": "fourfold-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch",
+    "serve": "node build.mjs && wrangler dev --local --port 8787",
+    "example": "esbuild scripts/make-example.ts --bundle --platform=node --format=esm --outfile=node_modules/.fourfold/make-example.mjs --log-level=warning && node node_modules/.fourfold/make-example.mjs",
+    "test": "vitest run",
+    "test:live": "vitest run --config vitest.live.config.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p worker/tsconfig.json"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261211.1",
+    "esbuild": "0.28.2",
+    "linkedom": "0.18.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.173.1"
+  },
+  "dependencies": {
+    "@mozilla/readability": "0.6.0",
+    "lucide": "1.91.0",
+    "mammoth": "1.13.1",
+    "pdfjs-dist": "6.5.438"
+  }
+}
