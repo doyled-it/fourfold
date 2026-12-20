@@ -107,7 +107,10 @@ def main() -> None:
         scenario(
             "stable compass, three runs, mixed bases",
             "compass",
-            [make_run("compass", random_chooser(mixed, weights=[5, 3, 1]), u) for u in (0, 2, 1)],
+            [
+                make_run("compass", random_chooser(mixed, weights=[5, 3, 1]), u)
+                for u in (0, 2, 1)
+            ],
         ),
         scenario(
             "thin economic axis in compass",
