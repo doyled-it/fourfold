@@ -227,6 +227,12 @@ select.input { padding-right: 8px; }
 
 /* ------------------------------------------------------------- results */
 .tools { gap: 10px; }
+/* On a phone the two actions share one row, each taking half. The label wraps
+   inside its button rather than the pair stacking (holds down to 320 px). */
+@media (max-width: 639px) {
+  .tools { display: grid; grid-template-columns: 1fr 1fr; }
+  .tools .btn { padding: 8px 10px; text-align: center; line-height: 1.25; min-width: 0; }
+}
 .empty { background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); padding: 24px 16px; display: grid; gap: 8px; max-width: 60ch; }
 .results { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: grid; gap: 14px; min-width: 0; }
 .results-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
