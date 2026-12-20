@@ -12,12 +12,14 @@ const dist = join(here, "dist");
 const assets = join(dist, "assets");
 const brand = resolve(here, "../assets/brand");
 const palette = JSON.parse(readFileSync(join(brand, "palette.json"), "utf8"));
+const series = JSON.parse(readFileSync(join(here, "src/ui/series.json"), "utf8"));
 
-/** Colour tokens from the brand palette, prepended to the stylesheet. */
+/** Colour tokens from the brand palette and the compare series, prepended to the stylesheet. */
 function paletteCss() {
   const hues = Object.entries(palette.source).map(([name, hex]) => `  --hue-${name}: ${hex};`);
+  const seriesVars = (theme) => series[theme].map((hex, i) => `  --series-${i + 1}: ${hex};`);
   return [
-    "/* Generated from assets/brand/palette.json by build.mjs. */",
+    "/* Generated from assets/brand/palette.json and src/ui/series.json by build.mjs. */",
     ":root {",
     ...hues,
     `  --tint-red: ${palette.quadrants.auth_left};`,
@@ -26,6 +28,15 @@ function paletteCss() {
     `  --tint-yellow: ${palette.quadrants.lib_right};`,
     `  --quad-alpha-light: ${palette.alpha};`,
     `  --plot-bg-light: ${palette.background};`,
+    ...seriesVars("light"),
+    "}",
+    "@media (prefers-color-scheme: dark) {",
+    '  :root:not([data-theme="light"]) {',
+    ...seriesVars("dark").map((l) => `  ${l}`),
+    "  }",
+    "}",
+    ':root[data-theme="dark"] {',
+    ...seriesVars("dark"),
     "}",
     "",
   ].join("\n");
@@ -72,7 +83,11 @@ ${markSvg()}
 <p class="tagline">A model answers two political questionnaires as the author of your text, several times in shuffled order, and fourfold shows the point and how far the runs and the evidence let you trust it.</p>
 </header>
 <noscript><p class="noscript">fourfold runs in your browser, so it needs JavaScript. Turn JavaScript on for this page and reload.</p></noscript>
-<main id="app"></main>
+<div id="views-slot" class="views-slot"></div>
+<main>
+<div id="app"></div>
+<div id="compare" hidden></div>
+</main>
 <script type="module" src="assets/main.js"></script>
 </body>
 </html>

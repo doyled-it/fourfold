@@ -376,7 +376,7 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
         h("div", { class: "status", role: "status" }, status),
         sets.length === 0
           ? h("div", { class: "empty" }, h("h3", {}, "No sets yet"), h("p", {}, "Add a result file to see where it lands, then add more to compare them side by side."))
-          : [setList(sets), plotSection(tab, keys)],
+          : h("div", { class: "cmp-layout" }, h("div", { class: "cmp-side" }, setList(sets)), h("div", { class: "cmp-main" }, plotSection(tab, keys))),
       ),
     );
 
