@@ -15,8 +15,8 @@ describe("theme", () => {
     expect(nextTheme("dark")).toBe("light");
     expect(nextTheme("light")).toBe("dark");
   });
-  it("labels the button by what it will switch to", () => {
-    expect(themeLabel("dark")).toEqual({ text: "Light theme", icon: "sun" });
-    expect(themeLabel("light")).toEqual({ text: "Dark theme", icon: "moon" });
+  it("shows only the current theme's symbol and names the switch in its label", () => {
+    expect(themeLabel("light")).toEqual({ icon: "sun", label: "Switch to dark theme" });
+    expect(themeLabel("dark")).toEqual({ icon: "moon", label: "Switch to light theme" });
   });
 });

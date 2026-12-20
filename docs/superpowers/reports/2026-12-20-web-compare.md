@@ -64,3 +64,7 @@ Not covered on screen: a non-null progressive axis in the strip (the fixtures ha
 - S: screens at 390 and 1280 px, light and dark, 2 and 8 sets (recaptured after the rebase onto web-single so the dark quadrant tints are current), plus phone shots of the button pairs; no horizontal scroll at 390, 360 or 320 px, button pairs share one row. Screens with only a light variant (focus ring, bad file, add button) and the sapply light and export shots predate the rebase and show no dark quadrants. Not covered on screen: a non-null progressive axis in the strip (unit tested only).
 - Final checks on the pushed head: `cd web && npm test` 717 passed, 2 skipped; `npm run typecheck` clean; `npm run build` clean (initial JS 32.5 KB gzip, Compare chunk about 8 KB gzip).
 - U and M: open (owner and level 1). Stacked on web-single (PR #33): merge #33 first.
+
+## Owner change in this PR (theme toggle)
+
+The theme toggle shows no text, only the symbol of the current theme (sun in light mode, moon in dark mode), with an `aria-label` and `title` naming the switch ("Switch to dark theme" or "Switch to light theme"). The button is 52 x 44 px. Test first (red, then green) in `web/tests/ui/theme.test.ts`. All web-single and web-compare screens were recaptured and the 320 px, 390 px light and dark and 1280 px light shots inspected. Final checks: 717 tests passed, typecheck and build clean.

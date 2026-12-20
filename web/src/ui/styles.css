@@ -130,6 +130,7 @@ a { color: var(--accent); }
 .tagline { grid-column: 1 / -1; color: var(--muted); max-width: 62ch; }
 #theme-slot { justify-self: end; }
 #theme-slot .btn { white-space: nowrap; }
+.theme-toggle { min-width: 44px; padding: 8px; }
 .noscript {
   max-width: 1200px; margin: 16px auto; padding: 16px; border: 1px solid var(--warn-border);
   background: var(--warn-bg); color: var(--warn-ink); border-radius: var(--radius);
