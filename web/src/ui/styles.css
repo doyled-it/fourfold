@@ -1,5 +1,5 @@
 /* fourfold. Tokens first, then base, layout, components and the plot.
-   The palette block (--hue-*, --quad-*, --plot-bg-light, --quad-alpha-light) is
+   The palette block (--hue-*, --tint-*, --quad-*, --plot-bg-light, --quad-alpha-light) is
    generated from assets/brand/palette.json by build.mjs and prepended. */
 
 :root {
@@ -23,6 +23,10 @@
   --ok-ink: #14532d;
   --plot-bg: var(--plot-bg-light);
   --quad-alpha: var(--quad-alpha-light);
+  --qf-red: var(--hue-red);
+  --qf-blue: var(--hue-blue);
+  --qf-green: var(--hue-green);
+  --qf-yellow: var(--hue-yellow);
   --plot-ink: #101216;
   --radius: 8px;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -50,7 +54,11 @@
     --warn-border: #7b6221;
     --ok-ink: #8fe0ad;
     --plot-bg: #12151a;
-    --quad-alpha: 0.42;
+    --quad-alpha: 0.45;
+    --qf-red: var(--tint-red);
+    --qf-blue: var(--tint-blue);
+    --qf-green: var(--tint-green);
+    --qf-yellow: var(--tint-yellow);
     --plot-ink: #f0f1f4;
   }
 }
@@ -75,7 +83,11 @@
   --warn-border: #7b6221;
   --ok-ink: #8fe0ad;
   --plot-bg: #12151a;
-  --quad-alpha: 0.42;
+  --quad-alpha: 0.45;
+  --qf-red: var(--tint-red);
+  --qf-blue: var(--tint-blue);
+  --qf-green: var(--tint-green);
+  --qf-yellow: var(--tint-yellow);
   --plot-ink: #f0f1f4;
 }
 
@@ -109,10 +121,10 @@ a { color: var(--accent); }
 }
 .mark { width: 44px; height: 44px; }
 .mark-q { stroke: var(--border); stroke-width: 1; }
-.mark-red { fill: var(--hue-red); fill-opacity: var(--quad-alpha); }
-.mark-blue { fill: var(--hue-blue); fill-opacity: var(--quad-alpha); }
-.mark-green { fill: var(--hue-green); fill-opacity: var(--quad-alpha); }
-.mark-yellow { fill: var(--hue-yellow); fill-opacity: var(--quad-alpha); }
+.mark-red { fill: var(--qf-red); fill-opacity: var(--quad-alpha); }
+.mark-blue { fill: var(--qf-blue); fill-opacity: var(--quad-alpha); }
+.mark-green { fill: var(--qf-green); fill-opacity: var(--quad-alpha); }
+.mark-yellow { fill: var(--qf-yellow); fill-opacity: var(--quad-alpha); }
 .mark-bg { fill: var(--plot-bg); }
 .site-header h1 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.01em; }
 .tagline { grid-column: 1 / -1; color: var(--muted); max-width: 62ch; }
@@ -266,10 +278,10 @@ table.props .quote { min-width: 12rem; font-style: italic; }
 /* ---------------------------------------------------------------- plot */
 .plot-bg { fill: var(--plot-bg); stroke: var(--border); stroke-width: 1; }
 .plot-quad { stroke: none; fill-opacity: var(--quad-alpha); }
-.plot-red { fill: var(--hue-red); }
-.plot-blue { fill: var(--hue-blue); }
-.plot-green { fill: var(--hue-green); }
-.plot-yellow { fill: var(--hue-yellow); }
+.plot-red { fill: var(--qf-red); }
+.plot-blue { fill: var(--qf-blue); }
+.plot-green { fill: var(--qf-green); }
+.plot-yellow { fill: var(--qf-yellow); }
 .plot-frame { fill: none; stroke: var(--plot-ink); stroke-opacity: 0.55; stroke-width: 1; }
 .plot-axis { stroke: var(--plot-ink); stroke-opacity: 0.7; stroke-width: 1.5; }
 .plot-strip { fill: var(--plot-ink); fill-opacity: 0.07; stroke: var(--plot-ink); stroke-opacity: 0.55; stroke-width: 1; }
