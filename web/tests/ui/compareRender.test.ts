@@ -40,6 +40,10 @@ describe("renderCompare", () => {
     expect(root.textContent).toContain("Alpha");
     expect(root.textContent).not.toContain("Hidden one");
   });
+  it("names the four sides of the square like the single plot", () => {
+    const sides = all(".plot-label").map((t) => t.textContent);
+    expect(sides).toEqual(expect.arrayContaining(["Authority", "Liberty", "Left", "Right"]));
+  });
   it("colours each set through its own class", () => {
     expect(all(".cmp-s1").length).toBeGreaterThan(0);
     expect(all(".cmp-s2").length).toBeGreaterThan(0);

@@ -13,6 +13,7 @@ import {
   drawFrame,
   plotFrame,
   plotModel,
+  textEl,
   toX,
   toY,
   type Bar,
@@ -492,6 +493,7 @@ export function renderCompare(model: CompareModel): SVGElement {
     focusable: "false",
   });
   drawFrame(root, model.frame);
+  for (const l of model.frame.labels) root.append(textEl(l, "plot-label"));
   if (model.strip) {
     const st = model.strip;
     root.append(svg("rect", { class: "cmp-strip", x: st.rect.x, y: st.rect.y, width: st.rect.w, height: st.rect.h }));
