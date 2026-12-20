@@ -199,7 +199,7 @@ const overlap = (a: Rect, b: Rect, pad = 2): number => {
 const outside = (r: Rect, bounds: Rect): number => {
   const inside = Math.max(0, Math.min(r.x + r.w, bounds.x + bounds.w) - Math.max(r.x, bounds.x)) *
     Math.max(0, Math.min(r.y + r.h, bounds.y + bounds.h) - Math.max(r.y, bounds.y));
-  return r.w * r.h - inside;
+  return Math.max(0, r.w * r.h - inside);
 };
 
 interface Candidate {
@@ -222,7 +222,7 @@ function pick(cands: Candidate[], taken: Rect[], bounds: Rect): Candidate {
   let bestCost = Infinity;
   for (const c of cands) {
     const cost = taken.reduce((sum, t) => sum + overlap(c.box, t), 0) + outside(c.box, bounds) * 50;
-    if (cost === 0) return c;
+    if (cost < 1e-6) return c;
     if (cost < bestCost) {
       best = c;
       bestCost = cost;

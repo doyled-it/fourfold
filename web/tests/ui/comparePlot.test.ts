@@ -109,6 +109,14 @@ describe("compareModel", () => {
     }
   });
 
+  it("puts a lone label right beside its marker, with no leader (no float error pushes it away)", () => {
+    for (const [e, sc] of [[6, 6], [-4.76, 2.14], [3, 0], [7, -6], [-2, 3]] as const) {
+      const m = compareModel([input(1, "set1", both(e, sc))], "compass");
+      const l = m.series[0]?.label;
+      expect(l?.leader, `${e},${sc}`).toBeNull();
+    }
+  });
+
   it("keeps labels clear of every marker when points sit near a corner", () => {
     const sets = Array.from({ length: 6 }, (_, i) => input(i + 1, `Corner ${i}`, both(9 - i * 0.2, 9 - i * 0.2)));
     const m = compareModel(sets, "compass");
