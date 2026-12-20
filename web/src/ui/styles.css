@@ -187,7 +187,8 @@ select.input { padding-right: 8px; }
 .dropzone.is-over { border-color: var(--accent); background: var(--surface); }
 .dropzone.is-busy { opacity: 0.6; }
 
-.detected { margin: 0; min-height: 1.5em; color: var(--muted); font-size: 0.9375rem; }
+.detected:empty { display: none; }
+.detected { margin: 0; color: var(--muted); font-size: 0.9375rem; }
 
 .privacy { display: flex; gap: 8px; align-items: flex-start; font-size: 0.9375rem; }
 .status { display: flex; gap: 8px; align-items: flex-start; font-size: 0.9375rem; }
