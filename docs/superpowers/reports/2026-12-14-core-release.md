@@ -43,3 +43,7 @@ After the fixes: 314 tests pass, ruff clean, wheel rebuilt without `golden.json`
 - Every action is pinned by full commit SHA with the version in a comment (checkout v7.0.1, setup-uv v10.4.2, upload-artifact v7.0.2, download-artifact v8.0.2, gh-action-pypi-publish v1.14.3). No cache in this workflow; checkout does not persist credentials.
 - Checks: `actionlint` clean; version-extraction commands run against a local 1.0.0 build (both print 1.0.0); Sonnet 5.5 review found no blockers and three nits (inline event name moved to env; pre-releases are not filtered out, left as is because a release candidate on PyPI is a legitimate use; a two-wheel `dist/` fails with an unclear but closed error).
 - Not done by me: tag, GitHub release, publisher registration on pypi.org (project `fourfold`, owner `doyled-it`, repository `fourfold`, workflow `release.yml`, environment `pypi`; use a pending publisher if the project does not exist yet) and creating the `pypi` environment in the repository settings. These need the owner.
+
+## Closing note
+
+Release v1.0.0 was published by level 1 after the owner registered the pending trusted publisher. The build and publish jobs of `release.yml` succeeded and PyPI shows fourfold 1.0.0. Issue #13 is closed and the core epic is complete. The release workflow ran as designed on its first use, including the tag-equals-version check.
