@@ -547,7 +547,7 @@ const hue = palette.source;
 export function exportCss(): string {
   const a = palette.alpha;
   const rules = [
-    `.plot-bg{fill:${WHITE};stroke:#cfd3d9;stroke-width:1}`,
+    `.plot-bg{fill:${WHITE};stroke:none}`,
     `.plot-quad{stroke:none;fill-opacity:${a}}`,
     `.plot-red{fill:${hue.red}}`,
     `.plot-blue{fill:${hue.blue}}`,

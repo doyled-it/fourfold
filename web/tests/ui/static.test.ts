@@ -20,4 +20,9 @@ describe("ui sources", () => {
       expect(readFileSync(new URL(f, dir), "utf8"), f).not.toMatch(/console\./);
     }
   });
+  it("keep the comparison in memory: no storage and no network in the compare sources", () => {
+    for (const f of ["compare.ts", "comparePlot.ts", "compareStore.ts", "views.ts"]) {
+      expect(readFileSync(new URL(f, dir), "utf8"), f).not.toMatch(/localStorage|sessionStorage|indexedDB|document\.cookie|\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon/);
+    }
+  });
 });
