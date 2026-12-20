@@ -32,3 +32,14 @@ No blockers. One major and four minors, all fixed on this branch:
 5. Minor: the data file validator rejects an axis with no non-zero proposition weight (one test).
 
 After the fixes: 314 tests pass, ruff clean, wheel rebuilt without `golden.json` and `utils`. The reviewer found no problems in key handling, the harness subprocess, the seams between the data file, docs, golden and result schema, or the end-to-end failure paths.
+
+## Release workflow (PyPI Trusted Publishing)
+
+`.github/workflows/release.yml`, added after #32 merged (owner approved merge, tag and PyPI for 1.0.0; no PyPI credentials exist on the build machine, so publishing goes through OIDC from GitHub Actions).
+
+- Triggers: `release: published`, and `workflow_dispatch` with an optional `tag` input. A manual run builds and checks only; the publish job has `if: github.event_name == 'release'`.
+- Build job (`contents: read`): `uv sync --locked`, ruff, pytest, `uv build`, then a check that the wheel and sdist versions agree and that `v<version>` equals the tag. It fails on a mismatch, on a release event without a tag, and on a wheel/sdist disagreement. The tag reaches the shell only through `env`. The build is uploaded as the `dist` artifact.
+- Publish job: `environment: pypi`, `id-token: write` (the only job with it), downloads `dist`, runs `pypa/gh-action-pypi-publish`.
+- Every action is pinned by full commit SHA with the version in a comment (checkout v7.0.1, setup-uv v10.4.2, upload-artifact v7.0.2, download-artifact v8.0.2, gh-action-pypi-publish v1.14.3). No cache in this workflow; checkout does not persist credentials.
+- Checks: `actionlint` clean; version-extraction commands run against a local 1.0.0 build (both print 1.0.0); Sonnet 5.5 review found no blockers and three nits (inline event name moved to env; pre-releases are not filtered out, left as is because a release candidate on PyPI is a legitimate use; a two-wheel `dist/` fails with an unclear but closed error).
+- Not done by me: tag, GitHub release, publisher registration on pypi.org (project `fourfold`, owner `doyled-it`, repository `fourfold`, workflow `release.yml`, environment `pypi`; use a pending publisher if the project does not exist yet) and creating the `pypi` environment in the repository settings. These need the owner.

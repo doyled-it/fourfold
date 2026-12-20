@@ -1,0 +1,100 @@
+name: Release
+
+# Publishes to PyPI through Trusted Publishing (OIDC), so no token is stored.
+# One-time setup on pypi.org: add a publisher for this repository with workflow
+# "release.yml" and environment "pypi", and create the "pypi" environment in the
+# repository settings (a required reviewer there makes every upload need approval).
+#
+# Publishing runs only when a GitHub release is published. A manual run
+# (workflow_dispatch) builds and checks the package but never uploads it.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag the build must match, for example v1.0.0 (optional)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: false
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Run tests
+        run: uv run pytest -q
+
+      - name: Build
+        run: uv build
+
+      - name: Check the built version equals the tag
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -eu
+          wheel=$(ls dist/*.whl)
+          sdist=$(ls dist/*.tar.gz)
+          wheel_version=$(basename "$wheel" | cut -d- -f2)
+          sdist_version=$(basename "$sdist" .tar.gz | sed 's/^[^-]*-//')
+          echo "wheel $wheel_version, sdist $sdist_version, tag '${TAG:-none}'"
+          [ "$wheel_version" = "$sdist_version" ] || { echo "wheel and sdist versions differ"; exit 1; }
+          if [ -z "${TAG:-}" ]; then
+            if [ "$EVENT" = "release" ]; then
+              echo "release event without a tag"; exit 1
+            fi
+            echo "No tag given on a manual run; version check skipped."
+          else
+            [ "v$wheel_version" = "$TAG" ] || { echo "built version v$wheel_version does not match tag $TAG"; exit 1; }
+          fi
+
+      - name: Upload the build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    name: Publish to PyPI
+    needs: build
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/fourfold/
+    permissions:
+      id-token: write
+    steps:
+      - name: Download the build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
