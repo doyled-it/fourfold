@@ -1,0 +1,646 @@
+// The comparison plot. `compareModel` is pure: it turns the sets that have the
+// chosen test into marker geometry and label positions, reusing `plotModel` for
+// the single-set rules (thin axes hollow and dashed, null axes with no point).
+// `renderCompare` draws that model; `exportCompareSvg` builds the standalone
+// file. Sets are told apart by colour, marker shape and a direct text label.
+import palette from "../../../assets/brand/palette.json";
+import type { TestResult } from "../scoring/aggregate";
+import { svg } from "./dom";
+import {
+  PAD,
+  SIZE,
+  bar,
+  drawFrame,
+  plotFrame,
+  plotModel,
+  toX,
+  toY,
+  type Bar,
+  type PlotFrame,
+} from "./plot";
+import series from "./series.json";
+import { summarize } from "./summary";
+
+export type Shape = "circle" | "square" | "diamond" | "triangle" | "triangle-down" | "plus" | "pentagon" | "hexagon";
+export const SHAPES: readonly Shape[] = ["circle", "square", "diamond", "triangle", "triangle-down", "plus", "pentagon", "hexagon"];
+
+export interface Rect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+const R = 7; // marker radius in viewBox units
+const FONT = 15;
+const LABEL_H = 18;
+const BAND_LABEL_NAME = 12;
+const POINT_LABEL_NAME = 16;
+const STRIP_Y = 424;
+const STRIP_H = 30;
+const ROW_PITCH = 20;
+const STRIP_ROWS_Y = STRIP_Y + STRIP_H + 10;
+const BOUNDS: Rect = { x: PAD + 2, y: PAD + 2, w: SIZE - 4, h: SIZE - 4 };
+
+export const seriesColours = (theme: "light" | "dark"): readonly string[] => series[theme];
+
+export interface SeriesInput {
+  id: number;
+  /** Colour and marker slot, 0 to 7. */
+  slot: number;
+  name: string;
+  /** The set's result for the chosen test, or undefined when the set does not have that test. */
+  test: TestResult | undefined;
+  visible: boolean;
+}
+
+export interface PlacedLabel {
+  text: string;
+  x: number;
+  y: number;
+  anchor: "start" | "middle" | "end";
+  rotate: number;
+  /** A thin line from the marker to the label, when the label had to move away. */
+  leader: Bar | null;
+  box: Rect;
+}
+export interface BarMark {
+  bar: Bar;
+  dashed: boolean;
+}
+export interface BandMark {
+  rect: Rect;
+  line: Bar;
+  dashed: boolean;
+  label: PlacedLabel;
+}
+export interface StripEntry {
+  cx: number;
+  cy: number;
+  hollow: boolean;
+  bar: Bar | null;
+  dashed: boolean;
+  label: PlacedLabel;
+}
+export interface SeriesMarks {
+  id: number;
+  slot: number;
+  name: string;
+  shape: Shape;
+  point: { cx: number; cy: number; hollow: boolean } | null;
+  bars: BarMark[];
+  bands: BandMark[];
+  label: PlacedLabel | null;
+  strip: StripEntry | null;
+  /** True when neither compass axis has a value. */
+  noEvidence: boolean;
+}
+export interface MissingRow {
+  id: number;
+  slot: number;
+  shape: Shape;
+  text: string;
+  glyph: { cx: number; cy: number };
+  x: number;
+  y: number;
+}
+export interface StripBlock {
+  rect: Rect;
+  zeroX: number;
+  ends: { text: string; x: number; y: number; anchor: "start" | "end" }[];
+  missing: MissingRow[];
+}
+export interface LegendItem {
+  id: number;
+  slot: number;
+  name: string;
+  shape: Shape;
+  visible: boolean;
+  hasData: boolean;
+  note: string | null;
+}
+export interface CompareModel {
+  frame: PlotFrame;
+  viewBox: string;
+  width: number;
+  height: number;
+  series: SeriesMarks[];
+  strip: StripBlock | null;
+  legend: LegendItem[];
+  legendText: string;
+  notes: string[];
+  ariaLabel: string;
+  empty: string | null;
+}
+
+// ------------------------------------------------------------------ geometry
+
+export type MarkerGeometry = { kind: "circle"; cx: number; cy: number; r: number } | { kind: "polygon"; points: string };
+
+const fmt = (n: number): string => String(Math.round(n * 100) / 100);
+const poly = (pts: [number, number][]): MarkerGeometry => ({ kind: "polygon", points: pts.map(([x, y]) => `${fmt(x)},${fmt(y)}`).join(" ") });
+const regular = (cx: number, cy: number, r: number, sides: number): [number, number][] =>
+  Array.from({ length: sides }, (_, i) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / sides;
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  });
+
+/** The outline of a marker centred on (cx, cy). Every shape fits in a circle of about 1.2 r. */
+export function markerGeometry(shape: Shape, cx: number, cy: number, r: number): MarkerGeometry {
+  switch (shape) {
+    case "circle":
+      return { kind: "circle", cx, cy, r };
+    case "square": {
+      const s = r * 0.9;
+      return poly([[cx - s, cy - s], [cx + s, cy - s], [cx + s, cy + s], [cx - s, cy + s]]);
+    }
+    case "diamond": {
+      const s = r * 1.2;
+      return poly([[cx, cy - s], [cx + s, cy], [cx, cy + s], [cx - s, cy]]);
+    }
+    case "triangle": {
+      const s = r * 1.15;
+      return poly([[cx, cy - s], [cx + s, cy + s * 0.8], [cx - s, cy + s * 0.8]]);
+    }
+    case "triangle-down": {
+      const s = r * 1.15;
+      return poly([[cx, cy + s], [cx + s, cy - s * 0.8], [cx - s, cy - s * 0.8]]);
+    }
+    case "plus": {
+      const a = r * 1.1;
+      const b = r * 0.4;
+      return poly([
+        [cx - b, cy - a], [cx + b, cy - a], [cx + b, cy - b], [cx + a, cy - b], [cx + a, cy + b], [cx + b, cy + b],
+        [cx + b, cy + a], [cx - b, cy + a], [cx - b, cy + b], [cx - a, cy + b], [cx - a, cy - b], [cx - b, cy - b],
+      ]);
+    }
+    case "pentagon":
+      return poly(regular(cx, cy, r * 1.15, 5));
+    case "hexagon":
+      return poly(regular(cx, cy, r * 1.1, 6));
+  }
+}
+
+const shapeFor = (slot: number): Shape => SHAPES[slot % SHAPES.length] ?? "circle";
+const codePoints = (s: string): string[] => Array.from(s);
+/** At most `max` characters, ending in an ellipsis when shortened. */
+export function shorten(name: string, max: number): string {
+  const chars = codePoints(name);
+  return chars.length <= max ? name : `${chars.slice(0, max - 1).join("").trimEnd()}…`;
+}
+const textWidth = (text: string): number => codePoints(text).length * FONT * 0.58 + 4;
+
+const overlap = (a: Rect, b: Rect, pad = 2): number => {
+  const w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) + pad;
+  const h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) + pad;
+  return w > 0 && h > 0 ? w * h : 0;
+};
+const outside = (r: Rect, bounds: Rect): number => {
+  const inside = Math.max(0, Math.min(r.x + r.w, bounds.x + bounds.w) - Math.max(r.x, bounds.x)) *
+    Math.max(0, Math.min(r.y + r.h, bounds.y + bounds.h) - Math.max(r.y, bounds.y));
+  return r.w * r.h - inside;
+};
+
+interface Candidate {
+  box: Rect;
+  anchor: "start" | "middle" | "end";
+  rotate: number;
+  tx: number;
+  ty: number;
+  leader: Bar | null;
+}
+
+function textPoint(box: Rect, anchor: Candidate["anchor"]): { tx: number; ty: number } {
+  const tx = anchor === "start" ? box.x + 2 : anchor === "end" ? box.x + box.w - 2 : box.x + box.w / 2;
+  return { tx, ty: box.y + 14 };
+}
+
+/** The first candidate that touches nothing, else the one that touches least. */
+function pick(cands: Candidate[], taken: Rect[], bounds: Rect): Candidate {
+  let best = cands[0] as Candidate;
+  let bestCost = Infinity;
+  for (const c of cands) {
+    const cost = taken.reduce((sum, t) => sum + overlap(c.box, t), 0) + outside(c.box, bounds) * 50;
+    if (cost === 0) return c;
+    if (cost < bestCost) {
+      best = c;
+      bestCost = cost;
+    }
+  }
+  return best;
+}
+
+function leaderTo(cx: number, cy: number, box: Rect): Bar | null {
+  const nx = Math.max(box.x, Math.min(cx, box.x + box.w));
+  const ny = Math.max(box.y, Math.min(cy, box.y + box.h));
+  const dx = nx - cx;
+  const dy = ny - cy;
+  const len = Math.hypot(dx, dy);
+  if (len < R + 6) return null;
+  return { x1: cx + (dx / len) * (R + 1), y1: cy + (dy / len) * (R + 1), x2: nx, y2: ny };
+}
+
+/** Directions to try, in degrees clockwise from east: the eight compass points, then the eight between them. */
+const ANGLES = [0, 180, 270, 90, 315, 45, 225, 135, 292.5, 337.5, 22.5, 67.5, 112.5, 157.5, 202.5, 247.5];
+const RINGS = [R + 4, R + 20, R + 38, R + 58, R + 82, R + 108];
+
+/** Positions around a point, near first, then further out with a leader line. */
+function pointCandidates(cx: number, cy: number, text: string): Candidate[] {
+  const w = textWidth(text);
+  const h = LABEL_H;
+  const out: Candidate[] = [];
+  for (const d of RINGS) {
+    for (const deg of ANGLES) {
+      const rad = (deg * Math.PI) / 180;
+      const dx = Math.cos(rad);
+      const dy = Math.sin(rad);
+      const px = cx + dx * d;
+      const py = cy + dy * d;
+      const anchor: Candidate["anchor"] = dx > 0.35 ? "start" : dx < -0.35 ? "end" : "middle";
+      const x = anchor === "start" ? px : anchor === "end" ? px - w : px - w / 2;
+      const y = dy < -0.35 ? py - h : dy > 0.35 ? py : py - h / 2;
+      const box = { x, y, w, h };
+      out.push({ box, anchor, rotate: 0, ...textPoint(box, anchor), leader: d > R + 6 ? leaderTo(cx, cy, box) : null });
+    }
+  }
+  return out;
+}
+
+function bandCandidates(orientation: "horizontal" | "vertical", rect: Rect, text: string): Candidate[] {
+  const out: Candidate[] = [];
+  const step = LABEL_H + 2;
+  if (orientation === "horizontal") {
+    const w = textWidth(text);
+    for (let k = 0; k < 4; k++) {
+      for (const y of [rect.y - LABEL_H - 1 - k * step, rect.y + rect.h + 1 + k * step]) {
+        for (const x of [PAD + 4, PAD + SIZE - w - 4]) {
+          const box = { x, y, w, h: LABEL_H };
+          out.push({ box, anchor: "start", rotate: 0, tx: box.x + 2, ty: box.y + 14, leader: null });
+        }
+      }
+    }
+  } else {
+    const h = textWidth(text);
+    for (let k = 0; k < 4; k++) {
+      for (const x of [rect.x - LABEL_H - 1 - k * step, rect.x + rect.w + 1 + k * step]) {
+        for (const y of [PAD + SIZE / 2 - h / 2, PAD + 4, PAD + SIZE - h - 4]) {
+          const box = { x, y, w: LABEL_H, h };
+          out.push({ box, anchor: "middle", rotate: -90, tx: box.x + 14, ty: box.y + h / 2, leader: null });
+        }
+      }
+    }
+  }
+  return out;
+}
+
+const placed = (text: string, c: Candidate): PlacedLabel => ({ text, x: c.tx, y: c.ty, anchor: c.anchor, rotate: c.rotate, leader: c.leader, box: c.box });
+
+// --------------------------------------------------------------------- model
+
+const LEGEND_TEXT =
+  "Each set has its own colour, marker shape and name. The marker is the mean of the runs and the bars are its range. A hollow marker with a dashed bar means thin evidence. A set with no evidence on an axis has no marker for it.";
+const STRIP_TEXT = " The strip under the square shows the progressive axis, from conservative on the left to progressive on the right.";
+
+export function compareModel(inputs: SeriesInput[], testKey: string): CompareModel {
+  const withData = inputs.filter((i): i is SeriesInput & { test: TestResult } => i.test !== undefined);
+  const hasStrip = withData.some((i) => i.test.axes["progressive"] !== undefined);
+  const drawn = withData.filter((i) => i.visible);
+  const baseFrame = plotFrame(false);
+
+  const marks: SeriesMarks[] = drawn.map((i) => {
+    const m = plotModel(i.test);
+    const bars: BarMark[] = m.marks.flatMap((mk) => (mk.bar ? [{ bar: mk.bar, dashed: mk.dashed }] : []));
+    return {
+      id: i.id,
+      slot: i.slot,
+      name: i.name,
+      shape: shapeFor(i.slot),
+      point: m.point,
+      bars,
+      bands: [],
+      label: null,
+      strip: null,
+      noEvidence: m.message !== null,
+    };
+  });
+
+  // Labels next to the markers. Reading order keeps the result stable.
+  const taken: Rect[] = [];
+  for (const s of marks) {
+    if (s.point) taken.push({ x: s.point.cx - R - 2, y: s.point.cy - R - 2, w: 2 * R + 4, h: 2 * R + 4 });
+  }
+  const byPosition = marks.filter((s) => s.point).sort((a, b) => (a.point?.cy ?? 0) - (b.point?.cy ?? 0) || (a.point?.cx ?? 0) - (b.point?.cx ?? 0) || a.id - b.id);
+  for (const s of byPosition) {
+    const p = s.point as { cx: number; cy: number };
+    const text = shorten(s.name, POINT_LABEL_NAME);
+    const c = pick(pointCandidates(p.cx, p.cy, text), taken, BOUNDS);
+    s.label = placed(text, c);
+    taken.push(c.box);
+  }
+
+  // Labelled bands for sets with one compass axis missing.
+  for (const s of marks) {
+    const input = drawn.find((i) => i.id === s.id);
+    if (!input) continue;
+    for (const b of plotModel(input.test).bands) {
+      const rect = { x: b.x, y: b.y, w: b.width, h: b.height };
+      const text = `${shorten(s.name, BAND_LABEL_NAME)}: no ${b.axis} evidence`;
+      const c = pick(bandCandidates(b.orientation, rect, text), taken, BOUNDS);
+      taken.push(c.box);
+      s.bands.push({ rect, line: b.line, dashed: b.dashed, label: placed(text, c) });
+    }
+  }
+
+  // The progressive strip, laid out under the square so every label stays horizontal.
+  let strip: StripBlock | null = null;
+  let height = baseFrame.height;
+  if (hasStrip) {
+    const midY = STRIP_Y + STRIP_H / 2;
+    type Entry = { s: SeriesMarks; mean: number; range: [number, number] | null; thin: boolean };
+    const entries: Entry[] = [];
+    const missing: MissingRow[] = [];
+    for (const s of marks) {
+      const prog = drawn.find((i) => i.id === s.id)?.test.axes["progressive"];
+      if (!prog) continue;
+      if (prog.mean === null) {
+        s.strip = null;
+        missing.push({ id: s.id, slot: s.slot, shape: s.shape, text: "", glyph: { cx: 0, cy: 0 }, x: 0, y: 0 });
+      } else {
+        entries.push({ s, mean: prog.mean, range: prog.range, thin: prog.thin });
+      }
+    }
+    entries.sort((a, b) => a.mean - b.mean || a.s.id - b.s.id);
+    const lanes: { cx: number; lane: number }[] = [];
+    const rows: Rect[][] = [];
+    for (const e of entries) {
+      const cx = toX(e.mean);
+      const free = [0, -8, 8].find((lane) => lanes.every((l) => l.lane !== lane || Math.abs(l.cx - cx) >= 16));
+      const lane = free ?? [0, -8, 8][lanes.length % 3] ?? 0;
+      lanes.push({ cx, lane });
+      const cy = midY + lane;
+      const text = shorten(e.s.name, POINT_LABEL_NAME);
+      const w = textWidth(text);
+      const x = Math.max(PAD, Math.min(PAD + SIZE - w, cx - 4));
+      const asBox = { x: x - 4, w: w + 8 };
+      const clashes = (r: number): boolean => (rows[r] ?? []).some((b) => asBox.x < b.x + b.w && b.x < asBox.x + asBox.w);
+      // A row is free when nothing in it overlaps and the straight drop from the marker crosses no earlier label.
+      const crossed = (r: number): boolean => rows.slice(0, r).some((row) => row.some((b) => cx >= b.x && cx <= b.x + b.w));
+      let r = 0;
+      while (r < 8 && (clashes(r) || crossed(r))) r++;
+      if (r >= 8) {
+        r = 0;
+        while (r < 8 && clashes(r)) r++;
+      }
+      const box = { x, y: STRIP_ROWS_Y + r * ROW_PITCH, w, h: LABEL_H };
+      (rows[r] ??= []).push(box);
+      const leader = leaderTo(cx, cy, box);
+      const label: PlacedLabel = { text, x: box.x + 2, y: box.y + 14, anchor: "start", rotate: 0, leader, box };
+      e.s.strip = {
+        cx,
+        cy,
+        hollow: e.thin,
+        bar: e.range ? { x1: toX(e.range[0]), y1: cy, x2: toX(e.range[1]), y2: cy } : null,
+        dashed: e.thin,
+        label,
+      };
+    }
+    let rowY = STRIP_ROWS_Y + rows.length * ROW_PITCH + (rows.length > 0 && missing.length > 0 ? 6 : 0);
+    for (const row of missing) {
+      const s = marks.find((m) => m.id === row.id);
+      if (!s) continue;
+      row.text = `${shorten(s.name, 22)}: not enough evidence`;
+      row.glyph = { cx: PAD + 8, cy: rowY + LABEL_H / 2 };
+      row.x = PAD + 22;
+      row.y = rowY + 14;
+      rowY += ROW_PITCH;
+    }
+    height = Math.max(STRIP_Y + STRIP_H + 14, rowY + 4);
+    strip = {
+      rect: { x: PAD, y: STRIP_Y, w: SIZE, h: STRIP_H },
+      zeroX: toX(0),
+      ends: [
+        { text: "Conservative", x: PAD, y: STRIP_Y - 8, anchor: "start" },
+        { text: "Progressive", x: PAD + SIZE, y: STRIP_Y - 8, anchor: "end" },
+      ],
+      missing,
+    };
+  }
+
+  const notes = marks.filter((s) => s.noEvidence).map((s) => `${s.name}: not enough evidence on either axis`);
+  const legend: LegendItem[] = inputs.map((i) => ({
+    id: i.id,
+    slot: i.slot,
+    name: i.name,
+    shape: shapeFor(i.slot),
+    visible: i.visible,
+    hasData: i.test !== undefined,
+    note: i.test === undefined ? "not in this test" : marks.find((s) => s.id === i.id)?.noEvidence ? "not enough evidence on either axis" : null,
+  }));
+
+  let empty: string | null = null;
+  if (drawn.length === 0) {
+    empty = inputs.length === 0 ? "Add a result to start a comparison." : withData.length === 0 ? "None of these sets has this test." : "Every set is hidden. Press a set in the legend to show it.";
+  }
+
+  const testName = withData[0]?.test.name ?? testKey;
+  const sets = `${drawn.length} set${drawn.length === 1 ? "" : "s"}`;
+  const body = drawn.map((i) => `${i.name}: ${summarize((i as SeriesInput & { test: TestResult }).test)}`).join(". ");
+  const frame: PlotFrame = { ...baseFrame, height, viewBox: `0 0 ${baseFrame.width} ${height}` };
+  return {
+    frame,
+    viewBox: frame.viewBox,
+    width: frame.width,
+    height,
+    series: marks,
+    strip,
+    legend,
+    legendText: LEGEND_TEXT + (hasStrip ? STRIP_TEXT : ""),
+    notes,
+    ariaLabel: `${testName}, comparison of ${sets}.${body === "" ? "" : ` ${body}.`}`,
+    empty,
+  };
+}
+
+// ------------------------------------------------------------------ drawing
+
+/** A marker element. Class names carry every colour. */
+export function markerEl(shape: Shape, cx: number, cy: number, r: number, hollow: boolean): SVGElement {
+  const cls = hollow ? "cmp-mark cmp-hollow" : "cmp-mark";
+  const g = markerGeometry(shape, cx, cy, r);
+  return g.kind === "circle" ? svg("circle", { class: cls, cx: g.cx, cy: g.cy, r: g.r }) : svg("polygon", { class: cls, points: g.points });
+}
+
+function labelEl(l: PlacedLabel): SVGElement {
+  const attrs: Record<string, string | number> = { class: "cmp-label", x: l.x, y: l.y, "text-anchor": l.anchor };
+  if (l.rotate !== 0) attrs["transform"] = `rotate(${l.rotate} ${l.x} ${l.y})`;
+  return svg("text", attrs, l.text);
+}
+
+const group = (slot: number): SVGElement => svg("g", { class: `cmp-series cmp-s${slot + 1}` });
+const barPair = (b: Bar, dashed: boolean): SVGElement[] => [
+  bar(b, "cmp-bar-halo"),
+  bar(b, dashed ? "cmp-bar cmp-dashed" : "cmp-bar"),
+];
+
+/** Draw the model. The result is an image; the legend and tables next to it are the text version. */
+export function renderCompare(model: CompareModel): SVGElement {
+  const root = svg("svg", {
+    class: model.strip ? "plot cmp-plot cmp-has-strip" : "plot cmp-plot",
+    viewBox: model.viewBox,
+    role: "img",
+    "aria-label": model.ariaLabel,
+    focusable: "false",
+  });
+  drawFrame(root, model.frame);
+  if (model.strip) {
+    const st = model.strip;
+    root.append(svg("rect", { class: "cmp-strip", x: st.rect.x, y: st.rect.y, width: st.rect.w, height: st.rect.h }));
+    root.append(bar({ x1: st.zeroX, y1: st.rect.y, x2: st.zeroX, y2: st.rect.y + st.rect.h }, "plot-axis"));
+    for (const e of st.ends) root.append(svg("text", { class: "plot-label", x: e.x, y: e.y, "text-anchor": e.anchor }, e.text));
+  }
+  // Under layer: bands and range bars. Then markers. Then leaders and labels, so a marker never hides a name.
+  for (const s of model.series) {
+    const g = group(s.slot);
+    for (const b of s.bands) {
+      g.append(svg("rect", { class: "cmp-band", x: b.rect.x, y: b.rect.y, width: b.rect.w, height: b.rect.h }), ...barPair(b.line, b.dashed));
+    }
+    for (const b of s.bars) g.append(...barPair(b.bar, b.dashed));
+    if (s.strip?.bar) g.append(...barPair(s.strip.bar, s.strip.dashed));
+    root.append(g);
+  }
+  for (const s of model.series) {
+    const g = group(s.slot);
+    if (s.point) g.append(markerEl(s.shape, s.point.cx, s.point.cy, R, s.point.hollow));
+    if (s.strip) g.append(markerEl(s.shape, s.strip.cx, s.strip.cy, R - 1, s.strip.hollow));
+    root.append(g);
+  }
+  for (const s of model.series) {
+    const g = group(s.slot);
+    for (const l of [s.label, s.strip?.label, ...s.bands.map((b) => b.label)]) {
+      if (!l) continue;
+      if (l.leader) g.append(bar(l.leader, "cmp-leader"));
+      g.append(labelEl(l));
+    }
+    root.append(g);
+  }
+  if (model.strip) {
+    for (const row of model.strip.missing) {
+      const g = group(row.slot);
+      g.append(markerEl(row.shape, row.glyph.cx, row.glyph.cy, R - 2, true));
+      g.append(svg("text", { class: "cmp-label", x: row.x, y: row.y, "text-anchor": "start" }, row.text));
+      root.append(g);
+    }
+  }
+  return root;
+}
+
+// -------------------------------------------------------------------- export
+
+const FONT_STACK = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+const INK = "#101216";
+const WHITE = palette.background;
+const hue = palette.source;
+
+/** Literal light-theme rules for every class the exported SVG uses, so the file needs no page CSS. */
+export function exportCss(): string {
+  const a = palette.alpha;
+  const rules = [
+    `.plot-bg{fill:${WHITE};stroke:#cfd3d9;stroke-width:1}`,
+    `.plot-quad{stroke:none;fill-opacity:${a}}`,
+    `.plot-red{fill:${hue.red}}`,
+    `.plot-blue{fill:${hue.blue}}`,
+    `.plot-green{fill:${hue.green}}`,
+    `.plot-yellow{fill:${hue.yellow}}`,
+    `.plot-frame{fill:none;stroke:${INK};stroke-opacity:0.55;stroke-width:1}`,
+    `.plot-axis{stroke:${INK};stroke-opacity:0.7;stroke-width:1.5}`,
+    `.plot-label{fill:${INK};font:600 ${FONT}px ${FONT_STACK}}`,
+    `.cmp-strip{fill:${INK};fill-opacity:0.07;stroke:${INK};stroke-opacity:0.55;stroke-width:1}`,
+    `.cmp-band{fill-opacity:0.14}`,
+    `.cmp-bar-halo{stroke:${WHITE};stroke-width:5;stroke-linecap:butt}`,
+    `.cmp-bar{stroke-width:2.5;stroke-linecap:butt}`,
+    `.cmp-dashed{stroke-dasharray:7 5}`,
+    `.cmp-mark{stroke:${WHITE};stroke-width:2}`,
+    `.cmp-hollow{fill:${WHITE};stroke-width:2.5}`,
+    `.cmp-leader{stroke:${INK};stroke-opacity:0.6;stroke-width:1}`,
+    `.cmp-label{fill:${INK};font:600 ${FONT}px ${FONT_STACK};paint-order:stroke;stroke:${WHITE};stroke-width:4;stroke-linejoin:round}`,
+    `.cmp-export-bg{fill:${WHITE}}`,
+    `.cmp-export-title{fill:${INK};font:700 14px ${FONT_STACK}}`,
+    `.cmp-export-name{fill:${INK};font:600 14px ${FONT_STACK}}`,
+    `.cmp-export-note{fill:#4d535c;font:400 12px ${FONT_STACK}}`,
+  ];
+  series.light.forEach((c, i) => {
+    const n = i + 1;
+    rules.push(
+      `.cmp-s${n} .cmp-bar{stroke:${c}}`,
+      `.cmp-s${n} .cmp-band{fill:${c}}`,
+      `.cmp-s${n} .cmp-mark{fill:${c}}`,
+      `.cmp-s${n} .cmp-hollow{fill:${WHITE};stroke:${c}}`,
+    );
+  });
+  return rules.join("\n");
+}
+
+const escapeXml = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** Serialise by hand: outerHTML is HTML, and some engines leave "<" and "&" raw inside attribute values. */
+function toXml(node: Node): string {
+  if (node.nodeType === 3) return escapeXml(node.textContent ?? "");
+  if (node.nodeType !== 1) return "";
+  const el = node as Element;
+  const name = el.localName || el.tagName;
+  const attrs = Array.from(el.attributes)
+    .map((a) => ` ${a.name}="${escapeXml(a.value)}"`)
+    .join("");
+  const kids = Array.from(el.childNodes).map(toXml).join("");
+  return kids === "" ? `<${name}${attrs}/>` : `<${name}${attrs}>${kids}</${name}>`;
+}
+
+function wrap(text: string, max: number): string[] {
+  const lines: string[] = [];
+  let line = "";
+  for (const word of text.split(" ")) {
+    if (line !== "" && line.length + 1 + word.length > max) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = line === "" ? word : `${line} ${word}`;
+    }
+  }
+  if (line !== "") lines.push(line);
+  return lines;
+}
+
+/** One standalone SVG: the plot with the legend baked in under it, on a light background. */
+export function exportCompareSvg(model: CompareModel, testName: string): string {
+  const shown = model.legend.filter((l) => l.visible);
+  const note = wrap(model.legendText, 62);
+  const top = model.height + 18;
+  const rows = shown.length;
+  const legendH = 22 + rows * 22 + 8 + note.length * 16 + 12;
+  const total = model.height + legendH + 6;
+  const root = renderCompare(model);
+  root.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  root.setAttribute("viewBox", `0 0 ${model.width} ${total}`);
+  root.setAttribute("width", String(model.width * 2));
+  root.setAttribute("height", String(total * 2));
+  root.removeAttribute("class");
+  root.removeAttribute("focusable");
+  root.setAttribute("aria-label", model.ariaLabel);
+  root.insertBefore(svg("rect", { class: "cmp-export-bg", x: 0, y: 0, width: model.width, height: total }), root.firstChild);
+  root.insertBefore(svg("desc", {}, `${model.ariaLabel} ${model.legendText}`), root.firstChild);
+  root.insertBefore(svg("title", {}, `fourfold comparison: ${testName}`), root.firstChild);
+  root.insertBefore(svg("style", {}, exportCss()), root.firstChild);
+
+  root.append(svg("text", { class: "cmp-export-title", x: PAD, y: top + 4 }, "Sets"));
+  shown.forEach((l, i) => {
+    const y = top + 24 + i * 22;
+    const g = group(l.slot);
+    g.append(markerEl(l.shape, PAD + 8, y - 5, 6, false));
+    root.append(g);
+    root.append(svg("text", { class: "cmp-export-name", x: PAD + 24, y }, l.name));
+    if (l.note) root.append(svg("text", { class: "cmp-export-note", x: PAD + 24 + codePoints(l.name).length * 7.6 + 8, y }, l.note));
+  });
+  const notesTop = top + 24 + rows * 22 + 6;
+  note.forEach((line, i) => root.append(svg("text", { class: "cmp-export-note", x: PAD, y: notesTop + i * 16 }, line)));
+  return `<?xml version="1.0" encoding="UTF-8"?>\n${toXml(root)}\n`;
+}

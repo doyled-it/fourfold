@@ -1,0 +1,225 @@
+import { describe, expect, it } from "vitest";
+import palette from "../../../assets/brand/palette.json";
+import {
+  SHAPES,
+  compareModel,
+  markerGeometry,
+  seriesColours,
+  type Rect,
+  type SeriesInput,
+} from "../../src/ui/comparePlot";
+import { toX, toY } from "../../src/ui/plot";
+import { axis, compass, nullAxis } from "./fixtures";
+
+const both = (e: number, s: number, over = {}) =>
+  compass({ economic: axis({ mean: e, range: [e - 1, e + 1], per_run: [e], ...over }), social: axis({ mean: s, range: [s - 1, s + 1], per_run: [s], ...over }) });
+
+const input = (id: number, name: string, test: SeriesInput["test"], over: Partial<SeriesInput> = {}): SeriesInput => ({
+  id,
+  slot: id - 1,
+  name,
+  test,
+  visible: true,
+  ...over,
+});
+
+const hits = (a: Rect, b: Rect): boolean => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+describe("compareModel", () => {
+  it("draws one marker per visible set at the same place the single plot would", () => {
+    const m = compareModel([input(1, "A", both(-4, 5)), input(2, "B", both(3, -2))], "compass");
+    expect(m.series).toHaveLength(2);
+    expect(m.series[0]?.point).toEqual({ cx: toX(-4), cy: toY(5), hollow: false });
+    expect(m.series[1]?.point).toEqual({ cx: toX(3), cy: toY(-2), hollow: false });
+    expect(m.viewBox).toBe("0 0 400 400");
+  });
+
+  it("gives every slot its own shape and colour", () => {
+    expect(new Set(SHAPES).size).toBe(8);
+    const m = compareModel(Array.from({ length: 8 }, (_, i) => input(i + 1, `S${i}`, both(i - 4, i - 4))), "compass");
+    expect(new Set(m.series.map((s) => s.shape)).size).toBe(8);
+    expect(new Set(seriesColours("light")).size).toBe(8);
+    expect(new Set(seriesColours("dark")).size).toBe(8);
+  });
+
+  it("omits hidden sets from the plot but keeps them in the legend", () => {
+    const m = compareModel([input(1, "A", both(0, 0)), input(2, "B", both(1, 1), { visible: false })], "compass");
+    expect(m.series.map((s) => s.name)).toEqual(["A"]);
+    expect(m.legend.map((l) => [l.name, l.visible, l.hasData])).toEqual([
+      ["A", true, true],
+      ["B", false, true],
+    ]);
+  });
+
+  it("marks a set that lacks the chosen test as having no data", () => {
+    const m = compareModel([input(1, "A", both(0, 0)), input(2, "B", undefined)], "compass");
+    expect(m.series).toHaveLength(1);
+    expect(m.legend[1]).toMatchObject({ name: "B", hasData: false });
+  });
+
+  it("draws a thin axis as a dashed range and the point hollow", () => {
+    const test = compass({ economic: axis({ mean: 2, range: [1, 3], thin: true }), social: axis({ mean: 2, range: [1, 3] }) });
+    const s = compareModel([input(1, "A", test)], "compass").series[0];
+    expect(s?.point?.hollow).toBe(true);
+    expect(s?.bars.map((b) => b.dashed)).toEqual([true, false]);
+  });
+
+  it("draws no point for a null axis, only a labelled band in the set's own colour", () => {
+    const test = compass({ economic: nullAxis(), social: axis({ mean: 3, range: [2, 4] }) });
+    const s = compareModel([input(1, "Essay", test)], "compass").series[0];
+    expect(s?.point).toBeNull();
+    expect(s?.bands).toHaveLength(1);
+    expect(s?.bands[0]?.label.text).toBe("Essay: no economic evidence");
+  });
+
+  it("says so when both axes are null", () => {
+    const test = compass({ economic: nullAxis(), social: nullAxis() });
+    const m = compareModel([input(1, "A", test)], "compass");
+    expect(m.series[0]?.point).toBeNull();
+    expect(m.series[0]?.bands).toHaveLength(0);
+    expect(m.series[0]?.noEvidence).toBe(true);
+    expect(m.notes).toContain("A: not enough evidence on either axis");
+  });
+
+  it("says when nothing is shown", () => {
+    expect(compareModel([], "compass").empty).toMatch(/Add a result/);
+    const hiddenOnly = compareModel([input(1, "A", both(0, 0), { visible: false })], "compass");
+    expect(hiddenOnly.empty).toMatch(/hidden/i);
+  });
+
+  it("shortens long names on the plot but keeps them whole in the legend", () => {
+    const long = "A very long document name that goes on and on";
+    const m = compareModel([input(1, long, both(0, 0))], "compass");
+    expect(m.series[0]?.label?.text.length).toBeLessThanOrEqual(16);
+    expect(m.series[0]?.label?.text.endsWith("…")).toBe(true);
+    expect(m.legend[0]?.name).toBe(long);
+  });
+
+  it("places 8 labels on 8 coincident points without overlap, and inside the square", () => {
+    const m = compareModel(Array.from({ length: 8 }, (_, i) => input(i + 1, `Same place ${i}`, both(1, 1))), "compass");
+    const boxes = m.series.map((s) => s.label?.box as Rect);
+    expect(boxes.every(Boolean)).toBe(true);
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) expect(hits(boxes[i] as Rect, boxes[j] as Rect), `${i} vs ${j}`).toBe(false);
+      const b = boxes[i] as Rect;
+      expect(b.x).toBeGreaterThanOrEqual(28);
+      expect(b.y).toBeGreaterThanOrEqual(28);
+      expect(b.x + b.w).toBeLessThanOrEqual(372);
+      expect(b.y + b.h).toBeLessThanOrEqual(372);
+    }
+  });
+
+  it("keeps labels clear of every marker when points sit near a corner", () => {
+    const sets = Array.from({ length: 6 }, (_, i) => input(i + 1, `Corner ${i}`, both(9 - i * 0.2, 9 - i * 0.2)));
+    const m = compareModel(sets, "compass");
+    for (const s of m.series) {
+      for (const other of m.series) {
+        const p = other.point as { cx: number; cy: number };
+        const marker: Rect = { x: p.cx - 6, y: p.cy - 6, w: 12, h: 12 };
+        expect(hits(s.label?.box as Rect, marker)).toBe(false);
+      }
+    }
+  });
+
+  it("is deterministic", () => {
+    const sets = [input(1, "A", both(1, 1)), input(2, "B", both(1.2, 1.1)), input(3, "C", both(1, 1.3))];
+    expect(compareModel(sets, "compass")).toEqual(compareModel(sets, "compass"));
+  });
+
+  it("describes the sets for the plot's accessible name", () => {
+    const m = compareModel([input(1, "A", both(-4, 5))], "compass");
+    expect(m.ariaLabel).toContain("A: Economic -4.0");
+    expect(m.ariaLabel).toContain("1 set");
+  });
+});
+
+describe("compareModel with a progressive axis", () => {
+  const sapply = (prog: ReturnType<typeof axis>, e = 0, s = 0) =>
+    compass({ economic: axis({ mean: e }), social: axis({ mean: s }), progressive: prog }, { name: "SapplyValues" });
+
+  it("puts a horizontal strip under the square, so labels stay horizontal and the width stays 400", () => {
+    const m = compareModel([input(1, "A", sapply(axis({ mean: 4, range: [3, 5] })))], "sapply");
+    expect(m.width).toBe(400);
+    expect(m.height).toBeGreaterThan(400);
+    expect(m.strip).not.toBeNull();
+    const e = m.series[0]?.strip;
+    expect(e?.cx).toBe(toX(4));
+    expect(e?.bar?.x1).toBe(toX(3));
+    expect(e?.bar?.x2).toBe(toX(5));
+    expect(m.strip?.ends.map((l) => l.text)).toEqual(["Conservative", "Progressive"]);
+  });
+
+  it("draws a thin progressive axis hollow and dashed", () => {
+    const e = compareModel([input(1, "A", sapply(axis({ mean: 4, range: [3, 5], thin: true })))], "sapply").series[0]?.strip;
+    expect(e).toMatchObject({ hollow: true, dashed: true });
+  });
+
+  it("lists a set with a null progressive axis under the strip instead of drawing a point", () => {
+    const m = compareModel([input(1, "Essay", sapply(nullAxis()))], "sapply");
+    expect(m.series[0]?.strip).toBeNull();
+    expect(m.strip?.missing.map((x) => x.text)).toEqual(["Essay: not enough evidence"]);
+  });
+
+  it("does not overlap strip labels for coincident points", () => {
+    const sets = Array.from({ length: 8 }, (_, i) => input(i + 1, `Same ${i}`, sapply(axis({ mean: 2 }), i, i)));
+    const m = compareModel(sets, "sapply");
+    const boxes = m.series.map((s) => s.strip?.label.box as Rect);
+    for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) expect(hits(boxes[i] as Rect, boxes[j] as Rect)).toBe(false);
+    expect(Math.max(...boxes.map((b) => b.y + b.h))).toBeLessThanOrEqual(m.height);
+  });
+
+  it("keeps the frame the same size when a set is hidden", () => {
+    const a = input(1, "A", sapply(axis({ mean: 1 })));
+    const b = input(2, "B", sapply(axis({ mean: 2 })));
+    expect(compareModel([a, { ...b, visible: false }], "sapply").width).toBe(400);
+    expect(compareModel([a, b], "sapply").viewBox.startsWith("0 0 400")).toBe(true);
+  });
+});
+
+describe("markerGeometry", () => {
+  it("returns a circle for circle and a polygon centred on the point for the rest", () => {
+    expect(markerGeometry("circle", 10, 20, 6)).toEqual({ kind: "circle", cx: 10, cy: 20, r: 6 });
+    for (const shape of SHAPES.filter((s) => s !== "circle")) {
+      const g = markerGeometry(shape, 100, 100, 7);
+      expect(g.kind).toBe("polygon");
+      if (g.kind === "polygon") {
+        const pts = g.points.split(" ").map((p) => p.split(",").map(Number) as [number, number]);
+        expect(pts.length).toBeGreaterThanOrEqual(3);
+        expect(pts.every(([x, y]) => Number.isFinite(x) && Number.isFinite(y))).toBe(true);
+        const near = pts.every(([x, y]) => Math.hypot(x - 100, y - 100) <= 12);
+        expect(near, shape).toBe(true);
+      }
+    }
+  });
+});
+
+// ------------------------------------------------------------------ colour
+
+const hex = (h: string): [number, number, number] => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255) as [number, number, number];
+const lin = (c: number): number => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+const lum = ([r, g, b]: [number, number, number]): number => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+const ratio = (a: [number, number, number], b: [number, number, number]): number => {
+  const [x, y] = [lum(a), lum(b)];
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+};
+const over = (fg: [number, number, number], a: number, bg: [number, number, number]): [number, number, number] =>
+  fg.map((c, i) => c * a + (bg[i] as number) * (1 - a)) as [number, number, number];
+
+describe("series colours", () => {
+  const tints = (bg: string, alpha: number) => {
+    const base = hex(bg);
+    return [base, ...Object.values(palette.source).map((h) => over(hex(h), alpha, base))];
+  };
+  it("keep 3:1 against the plot background and every quadrant tint, in light and dark", () => {
+    const light = tints(palette.background, palette.alpha);
+    const dark = tints("#12151a", 0.42);
+    for (const [name, colours, backgrounds] of [
+      ["light", seriesColours("light"), light],
+      ["dark", seriesColours("dark"), dark],
+    ] as const) {
+      for (const c of colours) {
+        for (const bg of backgrounds) expect(ratio(hex(c), bg), `${name} ${c}`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+});
