@@ -338,7 +338,7 @@
       "title": "fourfold v1.0 release",
       "detail": "Final review, tag and GitHub release; PyPI only if the owner approves.",
       "epic": "core",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "plot-cli"
       ],
@@ -346,15 +346,19 @@
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/fourfold/pull/32"
         },
         {
           "gate": "M",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/fourfold/releases/tag/v1.0.0"
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-20"
         }
       ],
       "ref": "doyled-it/fourfold#13",
@@ -394,7 +398,7 @@
       "title": "Single-document site with BYOK",
       "detail": "Static front end and Worker at fourfold.doyled-it.com; browser extraction; URL proxy with caps; BYOK in localStorage with forget button; relay fallback labeled.",
       "epic": "web",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "cors-spike",
         "scoring",
@@ -410,19 +414,24 @@
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/fourfold/pull/33"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/fourfold/pull/33"
         },
         {
           "gate": "M",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/fourfold/pull/33"
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-20"
         }
       ],
       "ref": "doyled-it/fourfold#15",
@@ -433,7 +442,7 @@
       "title": "Compare several documents on the site",
       "detail": "Named sets in the browser plotted together, like the CLI's multi-file plot.",
       "epic": "web",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "web-single"
       ],
@@ -441,7 +450,9 @@
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-20"
         },
         {
           "gate": "R",
@@ -606,6 +617,18 @@
       "author": "fourfold level 1 (claude-opus-5-5)",
       "title": "Free mode cut; 1.0.0 approved for release",
       "text": "The owner cut free mode: Workers AI's free tier allows about 5 to 9 scores a day at the design's 3 runs of both tests, under the 20 a day bar (estimate in docs/superpowers/reports/2026-12-15-free-mode.md on branch doyled-it/free-mode). The site stays bring-your-own-key only; issue #16 closed as not planned and removed from the roadmap (version 3). The owner approved merge, tag and PyPI for fourfold 1.0.0; release prep PR #32 merged. Publishing uses PyPI Trusted Publishing and waits on a release workflow and the owner registering the publisher. cli-release gates R, M and U stay open until the release ships."
+    },
+    {
+      "date": "2026-12-20",
+      "author": "fourfold level 1 (claude-opus-5-5)",
+      "title": "fourfold 1.0.0 released",
+      "text": "v1.0.0 is tagged on GitHub and published to PyPI as fourfold through Trusted Publishing (release workflow PR #35). The core epic is done. The repo stays private; the web epic continues with web-single awaiting the owner's U approval and web-compare in progress."
+    },
+    {
+      "date": "2026-12-20",
+      "author": "fourfold level 1 (claude-opus-5-5)",
+      "title": "Single-document site merged",
+      "text": "The owner approved web-single (PR #33) after two changes: dark mode uses palette A tints at 45% over the dark plot, and the example and result-file buttons share one row on phones. Not deployed: fourfold.doyled-it.com needs the owner's OK with the exact command. Provider calls are verified against documented formats, not live keys, by the owner's choice. web-compare design approved and in progress; it also makes the theme toggle icon-only."
     }
   ],
   "agreed_by": "the owner",
