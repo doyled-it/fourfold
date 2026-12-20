@@ -249,7 +249,7 @@ export function createApp(root: HTMLElement, deps: Deps): App {
     modelInput,
     modelList,
     h("label", { class: "check-row", for: "remember" }, rememberBox, "Remember this key on this device"),
-    h("div", { class: "row wrap" }, checkButton, forgetButton),
+    h("div", { class: "row wrap pair" }, checkButton, forgetButton),
     keyStatus,
     notices,
     privacy,
@@ -310,7 +310,7 @@ export function createApp(root: HTMLElement, deps: Deps): App {
   const resultsCol = h(
     "div",
     { class: "col-results" },
-    h("div", { class: "row wrap tools" }, exampleButton, loadButton, resultInput),
+    h("div", { class: "row wrap tools pair" }, exampleButton, loadButton, resultInput),
     loadError,
     resultsBox,
   );

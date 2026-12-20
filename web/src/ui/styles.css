@@ -129,6 +129,7 @@ a { color: var(--accent); }
 .site-header h1 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.01em; }
 .tagline { grid-column: 1 / -1; color: var(--muted); max-width: 62ch; }
 #theme-slot { justify-self: end; }
+#theme-slot .btn { white-space: nowrap; }
 .noscript {
   max-width: 1200px; margin: 16px auto; padding: 16px; border: 1px solid var(--warn-border);
   background: var(--warn-bg); color: var(--warn-ink); border-radius: var(--radius);
@@ -227,11 +228,11 @@ select.input { padding-right: 8px; }
 
 /* ------------------------------------------------------------- results */
 .tools { gap: 10px; }
-/* On a phone the two actions share one row, each taking half. The label wraps
+/* On a phone a pair of related buttons shares one row, each taking half. The label wraps
    inside its button rather than the pair stacking (holds down to 320 px). */
 @media (max-width: 639px) {
-  .tools { display: grid; grid-template-columns: 1fr 1fr; }
-  .tools .btn { padding: 8px 10px; text-align: center; line-height: 1.25; min-width: 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; }
+  .pair .btn { padding: 8px 10px; text-align: center; line-height: 1.25; min-width: 0; }
 }
 .empty { background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); padding: 24px 16px; display: grid; gap: 8px; max-width: 60ch; }
 .results { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: grid; gap: 14px; min-width: 0; }
