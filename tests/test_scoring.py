@@ -161,3 +161,15 @@ def test_invalid_input_raises():
         score_answers("compass", {0: Judgement("implied", None)})
     ok = score_answers("compass", {0: Judgement("not_addressed", None)})
     assert ok.axes["economic"].guessed == ok.axes["economic"].total
+
+
+def test_data_file_with_an_axis_that_has_no_weighted_proposition_is_rejected():
+    from fourfold.scoring.data import ScoringData
+
+    raw = json.loads(
+        resources.files("fourfold").joinpath("data/fourfold-data.json").read_text("utf-8")
+    )
+    for prop in raw["tests"]["compass"]["propositions"]:
+        prop["weights"]["social"] = 0
+    with pytest.raises(ValueError, match="no proposition with a non-zero weight"):
+        ScoringData.model_validate(raw)

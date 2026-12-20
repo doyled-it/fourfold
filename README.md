@@ -6,16 +6,20 @@
 
 fourfold (formerly pfc-llm) scores a document's political position on the Political Compass and SapplyValues by asking a language model to answer each proposition as the document's author would.
 
-> [!NOTE]
-> fourfold is being rebuilt. This release is the new base: a uv and Typer project with the original proposition lists and score formulas, tested against recorded pfc-llm results. The old `upload`, `classify`, `ls` and `rm` commands, and the Chroma database behind them, are gone.
-
 <a href="https://codecov.io/gh/doyled-it/fourfold" target="_blank">
     <img src="https://codecov.io/gh/doyled-it/fourfold/branch/main/graph/badge.svg" alt="Code Cov Percentage">
 </a>
 
 ## Installation
 
-fourfold uses [uv](https://docs.astral.sh/uv/). From a checkout:
+fourfold needs Python 3.12 or newer and uses [uv](https://docs.astral.sh/uv/). Install the command straight from GitHub:
+
+```shell
+uv tool install git+https://github.com/doyled-it/fourfold
+fourfold --help
+```
+
+Or work from a checkout:
 
 ```shell
 uv sync
@@ -33,7 +37,7 @@ fourfold score FILE|URL|- [--endpoint URL] [--model NAME] [--harness claude|code
 fourfold plot RESULT.json [RESULT.json ...] [-o fourfold.png] [--test compass|sapply]
 ```
 
-`score` reads a document (a file, an http(s) URL, or `-` for stdin), asks the model every proposition `--runs` times in shuffled order, and writes one JSON result. The backend is any OpenAI-compatible endpoint (`--endpoint` and `--model`, with the key read from the variable named by `--api-key-env`) or a local agent CLI (`--harness claude` or `--harness codex`). `FOURFOLD_ENDPOINT` and `FOURFOLD_MODEL` set the defaults for `--endpoint` and `--model`. Text longer than the model can take (`--max-chars` overrides the guess) is condensed first.
+`score` reads a document (a file, an http(s) URL, or `-` for stdin), asks the model every proposition `--runs` times in shuffled order, and writes one JSON result. The backend is any OpenAI-compatible endpoint (`--endpoint` and `--model`, with the key read from the variable named by `--api-key-env`, or from `FOURFOLD_API_KEY`; `OPENAI_API_KEY` is used only when the endpoint is api.openai.com, so it is never sent to another host) or a local agent CLI (`--harness claude` or `--harness codex`). `FOURFOLD_ENDPOINT` and `FOURFOLD_MODEL` set the defaults for `--endpoint` and `--model`. A URL is fetched as typed (so a local server works), but a redirect to a loopback, private or link-local address is refused, and the cloud metadata address is never followed. Text longer than the model can take (`--max-chars` overrides the guess) is condensed first.
 
 The JSON goes to stdout when stdout is not a terminal, so `fourfold score essay.pdf > essay.json` works. In a terminal it is written to `essay.fourfold.json` in the current directory. `-o` picks the path. Progress goes to stderr; `--quiet` turns it off. Errors are one line and exit 1. The result format is in [docs/scoring-data.md](docs/scoring-data.md).
 

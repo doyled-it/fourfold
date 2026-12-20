@@ -259,5 +259,117 @@ def test_url_redirect_to_file_scheme_is_refused(monkeypatch):
 
     monkeypatch.setattr(extract_mod.Path, "read_text", no_local_reads)
     monkeypatch.setattr(extract_mod.Path, "is_file", no_local_reads)
-    with pytest.raises(ExtractionError, match="Could not fetch"):
+    with pytest.raises(ExtractionError, match="http and https"):
         extract("https://example.com/redir")
+
+
+class _Redirect:
+    def __init__(self, location):
+        self.status_code = 302
+        self.headers = {"Location": location}
+
+    def close(self):
+        pass
+
+
+class _Page:
+    status_code = 200
+    headers = {"Content-Type": "text/plain"}
+
+    def iter_content(self, chunk_size):
+        yield b"Plain page text."
+
+    def close(self):
+        pass
+
+
+def _serve(monkeypatch, responses):
+    calls = []
+
+    def fake_get(url, **kw):
+        calls.append((url, kw))
+        return responses[url]
+
+    monkeypatch.setattr(extract_mod.requests, "get", fake_get)
+    return calls
+
+
+@pytest.mark.parametrize(
+    "target",
+    [
+        "http://169.254.169.254/latest/meta-data/",
+        "http://127.0.0.1:8080/admin",
+        "http://localhost/x",
+        "http://10.0.0.5/x",
+        "http://[::1]/x",
+    ],
+)
+def test_url_redirect_to_internal_host_is_refused(monkeypatch, target):
+    calls = _serve(monkeypatch, {"https://example.com/a": _Redirect(target)})
+    with pytest.raises(ExtractionError, match="internal address"):
+        extract("https://example.com/a")
+    assert [c[0] for c in calls] == ["https://example.com/a"]
+    assert calls[0][1]["allow_redirects"] is False
+
+
+def test_url_redirect_to_a_name_that_resolves_internally_is_refused(monkeypatch):
+    _serve(monkeypatch, {"https://example.com/a": _Redirect("https://sneaky.test/x")})
+
+    def resolve(host, *a, **k):
+        ip = "10.1.2.3" if host == "sneaky.test" else "93.184.216.34"
+        return [(2, 1, 6, "", (ip, 0))]
+
+    monkeypatch.setattr(extract_mod.socket, "getaddrinfo", resolve)
+    with pytest.raises(ExtractionError, match="internal address"):
+        extract("https://example.com/a")
+
+
+def test_url_public_redirect_is_followed(monkeypatch):
+    calls = _serve(
+        monkeypatch,
+        {
+            "https://example.com/a": _Redirect("/b"),
+            "https://example.com/b": _Page(),
+        },
+    )
+    monkeypatch.setattr(
+        extract_mod.socket,
+        "getaddrinfo",
+        lambda *a, **k: [(2, 1, 6, "", ("93.184.216.34", 0))],
+    )
+    doc = extract("https://example.com/a")
+    assert doc.text.strip() == "Plain page text."
+    assert [c[0] for c in calls] == ["https://example.com/a", "https://example.com/b"]
+
+
+def test_url_typed_local_address_is_fetched_and_may_redirect_locally(monkeypatch):
+    calls = _serve(
+        monkeypatch,
+        {
+            "http://localhost:8000/a": _Redirect("http://127.0.0.1:8000/b"),
+            "http://127.0.0.1:8000/b": _Page(),
+        },
+    )
+    doc = extract("http://localhost:8000/a")
+    assert doc.text.strip() == "Plain page text."
+    assert len(calls) == 2
+
+
+def test_url_typed_local_address_still_refuses_metadata_redirect(monkeypatch):
+    _serve(
+        monkeypatch,
+        {"http://localhost:8000/a": _Redirect("http://169.254.169.254/latest/")},
+    )
+    with pytest.raises(ExtractionError, match="internal address"):
+        extract("http://localhost:8000/a")
+
+
+def test_url_too_many_redirects(monkeypatch):
+    monkeypatch.setattr(
+        extract_mod.socket,
+        "getaddrinfo",
+        lambda *a, **k: [(2, 1, 6, "", ("93.184.216.34", 0))],
+    )
+    _serve(monkeypatch, {"https://example.com/a": _Redirect("https://example.com/a")})
+    with pytest.raises(ExtractionError, match="too many redirects"):
+        extract("https://example.com/a")

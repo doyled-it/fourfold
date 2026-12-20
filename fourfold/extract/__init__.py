@@ -1,10 +1,12 @@
 """Turn a file, URL or stdin into plain text for scoring."""
 
 import io
+import ipaddress
+import socket
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import requests
 
@@ -29,6 +31,7 @@ __all__ = [
 
 MAX_DOWNLOAD_BYTES = 20 * 1024 * 1024
 FETCH_TIMEOUT_SECONDS = 30
+MAX_REDIRECTS = 5
 
 _PLAIN = {".txt": "text", ".md": "markdown"}
 _MARKITDOWN = {".docx": "docx", ".pptx": "pptx", ".html": "html", ".htm": "html"}
@@ -126,14 +129,76 @@ def _markitdown(convert, source: str, kind: str) -> Document:
     return _finish(result.markdown, source, kind, result.title)
 
 
-def _from_url(url: str) -> Document:
-    scheme = urlparse(url).scheme.lower()
-    if scheme not in ("http", "https"):
+def _check_scheme(url: str) -> None:
+    if urlparse(url).scheme.lower() not in ("http", "https"):
         raise ExtractionError(
             "Only http and https URLs are supported. Download the file and pass its path."
         )
+
+
+def _host_addresses(host: str) -> list[ipaddress.IPv4Address | ipaddress.IPv6Address]:
     try:
-        resp = requests.get(url, stream=True, timeout=FETCH_TIMEOUT_SECONDS)
+        return [ipaddress.ip_address(host)]
+    except ValueError:
+        pass
+    try:
+        infos = socket.getaddrinfo(host, None)
+    except OSError:
+        return []
+    return [ipaddress.ip_address(info[4][0].split("%")[0]) for info in infos]
+
+
+def _is_internal(host: str) -> bool:
+    """Loopback, private or link-local (cloud metadata) targets."""
+    host = host.lower().removesuffix(".")
+    if host == "localhost" or host.endswith(".localhost"):
+        return True
+    return any(
+        ip.is_loopback or ip.is_private or ip.is_link_local or ip.is_unspecified
+        for ip in _host_addresses(host)
+    )
+
+
+def _is_link_local(host: str) -> bool:
+    return any(ip.is_link_local for ip in _host_addresses(host.lower().removesuffix(".")))
+
+
+def _get_following_redirects(url: str) -> requests.Response:
+    """Fetch url, following redirects by hand.
+
+    The address the user typed is fetched as typed, so a local server works. A redirect
+    may not lead from there to a loopback, private or link-local host unless the typed
+    address was already such a host, and a link-local address (cloud metadata) is
+    never followed.
+    """
+    typed_host = urlparse(url).hostname or ""
+    typed_internal = _is_internal(typed_host) if typed_host else False
+    current = url
+    for _ in range(MAX_REDIRECTS + 1):
+        resp = requests.get(
+            current, stream=True, timeout=FETCH_TIMEOUT_SECONDS, allow_redirects=False
+        )
+        if resp.status_code not in (301, 302, 303, 307, 308):
+            return resp
+        location = resp.headers.get("Location")
+        resp.close()
+        if not location:
+            raise ExtractionError(f"Could not fetch {url}: a redirect had no target.")
+        current = urljoin(current, location)
+        _check_scheme(current)
+        host = urlparse(current).hostname or ""
+        if _is_link_local(host) or (not typed_internal and _is_internal(host)):
+            raise ExtractionError(
+                f"{url} redirects to an internal address, which fourfold will not "
+                "follow. Fetch the page yourself and pass the file."
+            )
+    raise ExtractionError(f"Could not fetch {url}: too many redirects.")
+
+
+def _from_url(url: str) -> Document:
+    _check_scheme(url)
+    try:
+        resp = _get_following_redirects(url)
     except requests.RequestException as err:
         raise ExtractionError(
             f"Could not fetch {url} ({type(err).__name__}). Check the address and your "
