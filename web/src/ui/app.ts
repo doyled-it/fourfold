@@ -441,7 +441,11 @@ export function createApp(root: HTMLElement, deps: Deps): App {
     }
   }
 
+  /** Stops the shown results listening to the comparison; called before every redraw so listeners never pile up. */
+  let stopWatchingCompare: (() => void) | null = null;
   function renderResultsBlock(): void {
+    stopWatchingCompare?.();
+    stopWatchingCompare = null;
     if (state.result === null) {
       replace(
         resultsBox,
@@ -474,6 +478,11 @@ export function createApp(root: HTMLElement, deps: Deps): App {
             return made.ok
               ? { ok: true, message: `Added to the comparison as ${made.set.name}. Open the Compare tab to see it.` }
               : { ok: false, message: made.message };
+          },
+          subscribe: (listener) => {
+            const off = deps.compare?.subscribe(listener);
+            stopWatchingCompare = off ?? null;
+            return off ?? (() => {});
           },
         },
       }),

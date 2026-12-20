@@ -16,6 +16,8 @@ export interface ResultsOptions {
   compare?: {
     isFull: () => boolean;
     add: () => { ok: boolean; message: string };
+    /** Calls the listener on every store change. Returns the function that stops listening. */
+    subscribe?: (listener: () => void) => () => void;
   };
 }
 
@@ -186,7 +188,8 @@ export function renderResults(result: ResultDict, opts: ResultsOptions): HTMLEle
   });
   const current = result.tests[tab];
   const cmp = opts.compare;
-  const note = h("p", { class: "status compare-note", role: "status" }, cmp?.isFull() ? "The comparison is full (8 sets). Remove one in the Compare tab to add this result." : "");
+  const FULL_NOTE = "The comparison is full (8 sets). Remove one in the Compare tab to add this result.";
+  const note = h("p", { class: "status compare-note", role: "status" }, cmp?.isFull() ? FULL_NOTE : "");
   const addButton = cmp
     ? (h(
         "button",
@@ -197,13 +200,25 @@ export function renderResults(result: ResultDict, opts: ResultsOptions): HTMLEle
           onClick: () => {
             const out = cmp.add();
             replace(note, out.message);
-            if (cmp.isFull()) addButton?.setAttribute("disabled", "");
+            syncFull();
           },
         },
         icon("plus"),
         "Add to comparison",
       ) as HTMLButtonElement)
     : null;
+  const downloadButton = h("button", { type: "button", class: "btn", onClick: opts.onDownload }, icon("download"), "Download result");
+  /** Disabled button and the full note follow the store, not the moment the view was drawn. */
+  function syncFull(): void {
+    if (!cmp || !addButton) return;
+    const full = cmp.isFull();
+    if (full) addButton.setAttribute("disabled", "");
+    else addButton.removeAttribute("disabled");
+    // A fresh "Added" message stays; only the full note is kept in step.
+    if (full && note.textContent === "") replace(note, FULL_NOTE);
+    else if (!full && note.textContent === FULL_NOTE) replace(note, "");
+  }
+  cmp?.subscribe?.(syncFull);
   return h(
     "section",
     { class: "results", "aria-labelledby": "results-heading" },
@@ -212,8 +227,9 @@ export function renderResults(result: ResultDict, opts: ResultsOptions): HTMLEle
       { class: "results-head" },
       h("h2", { id: "results-heading", tabindex: "-1" }, "Results"),
       demo && h("span", { class: "badge" }, "Demo data"),
-      addButton,
-      h("button", { type: "button", class: "btn", onClick: opts.onDownload }, icon("download"), "Download result"),
+      addButton
+        ? h("div", { class: "row wrap pair" }, addButton, downloadButton)
+        : downloadButton,
     ),
     h("p", { class: "muted" }, meta(result)),
     cmp && note,

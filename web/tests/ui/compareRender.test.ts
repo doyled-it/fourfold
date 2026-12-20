@@ -96,3 +96,26 @@ describe("exportCompareSvg", () => {
     expect(text).toMatch(/\swidth="800"/);
   });
 });
+
+describe("exportCompareSvg with hostile text", () => {
+  // Every code point XML 1.0 allows. Anything else makes the file not well formed.
+  const illegal = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]|[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/;
+  const nasty = "a\u0000b\u000bc\ud800d\udc00e\ufffef\uffff&<>\"'g\t\u{1F600}";
+  const text = exportCompareSvg(compareModel([input(1, nasty, both(1, 1)), input(2, "Plain", both(2, 2))], "compass"), `Test ${nasty}`);
+
+  it("leaves no character that XML 1.0 forbids", () => {
+    expect(text).not.toMatch(illegal);
+  });
+  it("keeps the legal text and the escapes around the stripped characters", () => {
+    expect(text).toContain("abcdef&amp;&lt;&gt;&quot;'g");
+    expect(text).toContain("\u{1F600}");
+  });
+  it("is clean in attributes too", () => {
+    const m = compareModel([input(1, "ok", both(1, 1))], "compass");
+    m.ariaLabel = `label\u0000\u000b\ud800 "x"`;
+    const out = exportCompareSvg(m, "t");
+    expect(out).not.toMatch(illegal);
+    expect(out).toContain('aria-label="label &quot;x&quot;');
+  });
+});
+

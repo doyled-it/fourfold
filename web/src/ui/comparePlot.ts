@@ -582,7 +582,12 @@ export function exportCss(): string {
   return rules.join("\n");
 }
 
-const escapeXml = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+/** Code points XML 1.0 forbids: C0 controls except tab, LF and CR, lone surrogates, U+FFFE and U+FFFF. */
+const XML_ILLEGAL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\ud800-\udfff\ufffe\uffff]/gu;
+
+/** Drop what XML cannot hold, then escape. Text and attribute values both pass through here, so no file-controlled string can make the export malformed. */
+const escapeXml = (s: string): string =>
+  s.replace(XML_ILLEGAL, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** Serialise by hand: outerHTML is HTML, and some engines leave "<" and "&" raw inside attribute values. */
 function toXml(node: Node): string {

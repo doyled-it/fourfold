@@ -49,3 +49,10 @@ Names are `<desktop|phone>-<light|dark>-<N>sets.png` (full page) and `...-plot.p
 - `export-sapply-8sets.svg` and its rendered PNG: the standalone export with the baked legend.
 
 Not covered on screen: a non-null progressive axis in the strip (the fixtures have none; the model has unit tests for it).
+
+## Review round 1
+
+- The SVG export now strips characters XML 1.0 forbids (C0 controls except tab, LF and CR, lone surrogates, U+FFFE, U+FFFF) in `escapeXml`, so text and attribute values from result files cannot make the file malformed. Tests cover set names, the test name and the aria label.
+- The Add to comparison button and its "full" note now follow the store through `subscribe`. The app keeps one subscription for the shown results and drops it before every redraw, so listeners do not pile up. Tests: fill to 8, remove one, the button is enabled and the note is empty; a count of live listeners stays at 1 across redraws.
+- Phone button pairs: a `.btn-pair` class (and `.tools`) puts two related buttons on one row below 640 px, equal columns, label wrapping inside the button. Applied to Add to comparison with Download result, See an example with Load a result file, and Check key with Forget my key. The Compare tab has no adjacent button pair (Add result files sits beside a count, Download SVG beside text, Remove beside the name field).
+- Measured in Chromium at 390, 360 and 320 px, light and dark: every pair shares one top, no horizontal scroll. Screenshots: `phone-<light|dark>-score-buttons.png` and `phone-<light|dark>-compare-buttons.png`.

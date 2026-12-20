@@ -164,4 +164,20 @@ describe("add to comparison button", () => {
     addButton(el)!.click();
     expect(addButton(el)?.hasAttribute("disabled")).toBe(true);
   });
+  it("follows the store: enabled again and the full note gone once a set is removed", () => {
+    let full = true;
+    const listeners = new Set<() => void>();
+    const cmp = { isFull: () => full, add: () => ({ ok: true, message: "" }), subscribe: (l: () => void) => (listeners.add(l), () => void listeners.delete(l)) };
+    const el = renderResults(result(), { ...base, compare: cmp });
+    expect(addButton(el)?.hasAttribute("disabled")).toBe(true);
+    expect(el.querySelector(".compare-note")?.textContent).toMatch(/full/i);
+    full = false;
+    for (const l of listeners) l();
+    expect(addButton(el)?.hasAttribute("disabled")).toBe(false);
+    expect(el.querySelector(".compare-note")?.textContent).toBe("");
+    full = true;
+    for (const l of listeners) l();
+    expect(addButton(el)?.hasAttribute("disabled")).toBe(true);
+    expect(el.querySelector(".compare-note")?.textContent).toMatch(/full/i);
+  });
 });

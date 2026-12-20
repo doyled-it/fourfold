@@ -360,6 +360,23 @@ describe("add to comparison", () => {
     button("Add to comparison").click();
     expect(compareStore.sets().map((s) => s.name)).toEqual(["essay.txt", "essay.txt (2)"]);
   });
+  it("re-enables the button when a set is removed in Compare, and does not leak listeners across redraws", async () => {
+    const { createCompareStore } = await import("../../src/ui/compareStore");
+    const real = createCompareStore();
+    let live = 0;
+    const compareStore = { ...real, subscribe: (l: () => void) => { live++; const off = real.subscribe(l); let done = false; return () => { if (!done) { done = true; live--; } off(); }; } };
+    setup({ compare: compareStore, loadExample: async () => JSON.stringify(sample) });
+    button("See an example").click();
+    await flush();
+    for (let i = 0; i < 8; i++) real.add(`Set ${i}`, sample as never);
+    expect(button("Add to comparison").hasAttribute("disabled")).toBe(true);
+    expect(q(".compare-note").textContent).toMatch(/full/i);
+    real.remove(real.sets()[0]!.id);
+    expect(button("Add to comparison").hasAttribute("disabled")).toBe(false);
+    expect(q(".compare-note").textContent).toBe("");
+    for (let i = 0; i < 3; i++) q<HTMLButtonElement>(".tab").click();
+    expect(live).toBe(1);
+  });
   it("names a loaded result file after the file", async () => {
     const { createCompareStore } = await import("../../src/ui/compareStore");
     const compareStore = createCompareStore();
