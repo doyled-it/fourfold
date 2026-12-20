@@ -5,10 +5,10 @@ import type { AxisResult, TestResult } from "../scoring/aggregate";
 import { svg } from "./dom";
 import { capitalise, summarize } from "./summary";
 
-const LIMIT = 10;
-const CENTER = 200;
-const PAD = 28;
-const SIZE = 344;
+export const LIMIT = 10;
+export const CENTER = 200;
+export const PAD = 28;
+export const SIZE = 344;
 const UNIT = SIZE / (2 * LIMIT);
 const HEIGHT = 400;
 const STRIP_X = 404;
@@ -118,14 +118,20 @@ function legendFor(test: TestResult, thinAxes: string[]): string {
   return text;
 }
 
-export function plotModel(test: TestResult): PlotModel {
-  const econ = test.axes["economic"];
-  const social = test.axes["social"];
-  const prog = test.axes["progressive"];
-  const hasStrip = prog !== undefined;
+/** The static parts of a plot: the square, its quadrants, the axis lines and the side labels. */
+export interface PlotFrame {
+  viewBox: string;
+  width: number;
+  height: number;
+  square: { x: number; y: number; size: number };
+  quadrants: Quadrant[];
+  axisLines: Bar[];
+  labels: Label[];
+}
+
+export function plotFrame(hasStrip: boolean): PlotFrame {
   const width = hasStrip ? STRIP_X + STRIP_W + 36 : HEIGHT;
   const half = SIZE / 2;
-
   const quadrants: Quadrant[] = [
     { key: "auth_left", hue: "red", x: PAD, y: PAD, width: half, height: half },
     { key: "auth_right", hue: "blue", x: CENTER, y: PAD, width: half, height: half },
@@ -142,6 +148,31 @@ export function plotModel(test: TestResult): PlotModel {
     { text: "Left", x: 20, y: CENTER, anchor: "middle", rotate: -90 },
     { text: "Right", x: 380, y: CENTER, anchor: "middle", rotate: 90 },
   ];
+  if (hasStrip) {
+    labels.push(
+      // Rotated beside the strip, like the colour bar of the command line plot.
+      { text: "Progressive", x: STRIP_X + STRIP_W + 18, y: PAD, anchor: "end", rotate: -90 },
+      { text: "Conservative", x: STRIP_X + STRIP_W + 18, y: PAD + SIZE, anchor: "start", rotate: -90 },
+    );
+  }
+  return {
+    viewBox: `0 0 ${width} ${HEIGHT}`,
+    width,
+    height: HEIGHT,
+    square: { x: PAD, y: PAD, size: SIZE },
+    quadrants,
+    axisLines,
+    labels,
+  };
+}
+
+export function plotModel(test: TestResult): PlotModel {
+  const econ = test.axes["economic"];
+  const social = test.axes["social"];
+  const prog = test.axes["progressive"];
+  const hasStrip = prog !== undefined;
+  const frame = plotFrame(hasStrip);
+  const { quadrants, axisLines, labels } = frame;
 
   const thinAxes: string[] = [];
   for (const [name, a] of Object.entries(test.axes)) if (a.thin && a.mean !== null) thinAxes.push(name);
@@ -237,19 +268,14 @@ export function plotModel(test: TestResult): PlotModel {
       mark,
       notice: mark === null ? "not enough evidence" : null,
     };
-    labels.push(
-      // Rotated beside the strip, like the colour bar of the command line plot.
-      { text: "Progressive", x: STRIP_X + STRIP_W + 18, y: PAD, anchor: "end", rotate: -90 },
-      { text: "Conservative", x: STRIP_X + STRIP_W + 18, y: PAD + SIZE, anchor: "start", rotate: -90 },
-    );
   }
 
   const summary = summarize(test);
   return {
-    viewBox: `0 0 ${width} ${HEIGHT}`,
-    width,
-    height: HEIGHT,
-    square: { x: PAD, y: PAD, size: SIZE },
+    viewBox: frame.viewBox,
+    width: frame.width,
+    height: frame.height,
+    square: frame.square,
     quadrants,
     axisLines,
     labels,
@@ -264,10 +290,10 @@ export function plotModel(test: TestResult): PlotModel {
   };
 }
 
-const bar = (b: Bar, cls: string): SVGElement =>
+export const bar = (b: Bar, cls: string): SVGElement =>
   svg("line", { class: cls, x1: b.x1, y1: b.y1, x2: b.x2, y2: b.y2 });
 
-function textEl(l: Label, cls: string): SVGElement {
+export function textEl(l: Label, cls: string): SVGElement {
   const attrs: Record<string, string | number> = { class: cls, x: l.x, y: l.y, "text-anchor": l.anchor };
   if (l.rotate !== 0) attrs["transform"] = `rotate(${l.rotate} ${l.x} ${l.y})`;
   return svg("text", attrs, l.text);
@@ -275,6 +301,17 @@ function textEl(l: Label, cls: string): SVGElement {
 
 function dots(list: Dot[]): SVGElement[] {
   return list.map((d) => svg("circle", { class: "plot-run", cx: d.cx, cy: d.cy, r: 3 }));
+}
+
+/** The background, the four quadrants, the frame and the two axis lines. */
+export function drawFrame(root: SVGElement, frame: PlotFrame): void {
+  root.append(svg("rect", { class: "plot-bg", x: 0, y: 0, width: frame.width, height: frame.height, rx: 6 }));
+  for (const q of frame.quadrants) {
+    root.append(svg("rect", { class: `plot-quad plot-${q.hue}`, x: q.x, y: q.y, width: q.width, height: q.height }));
+  }
+  const s = frame.square;
+  root.append(svg("rect", { class: "plot-frame", x: s.x, y: s.y, width: s.size, height: s.size }));
+  for (const line of frame.axisLines) root.append(bar(line, "plot-axis"));
 }
 
 /** Draw the model as an SVG element. It is an image with an aria-label; the table next to it is the text version. */
@@ -286,13 +323,7 @@ export function renderPlot(model: PlotModel): SVGElement {
     "aria-label": model.ariaLabel,
     focusable: "false",
   });
-  root.append(svg("rect", { class: "plot-bg", x: 0, y: 0, width: model.width, height: model.height, rx: 6 }));
-  for (const q of model.quadrants) {
-    root.append(svg("rect", { class: `plot-quad plot-${q.hue}`, x: q.x, y: q.y, width: q.width, height: q.height }));
-  }
-  const s = model.square;
-  root.append(svg("rect", { class: "plot-frame", x: s.x, y: s.y, width: s.size, height: s.size }));
-  for (const line of model.axisLines) root.append(bar(line, "plot-axis"));
+  drawFrame(root, model);
 
   if (model.strip) {
     const st = model.strip;
