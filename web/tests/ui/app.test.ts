@@ -346,3 +346,36 @@ describe("example and result files", () => {
     expect(JSON.parse(saveFile.mock.calls[0]?.[1] as string).schema).toBe(2);
   });
 });
+
+describe("add to comparison", () => {
+  it("adds the shown result to the store under the document name and announces it", async () => {
+    const { createCompareStore } = await import("../../src/ui/compareStore");
+    const compareStore = createCompareStore();
+    setup({ compare: compareStore, loadExample: async () => JSON.stringify({ ...sample, source: "essay.txt" }) });
+    button("See an example").click();
+    await flush();
+    button("Add to comparison").click();
+    expect(compareStore.sets().map((s) => s.name)).toEqual(["essay.txt"]);
+    expect(q(".compare-note").textContent).toMatch(/Added to the comparison as essay\.txt/);
+    button("Add to comparison").click();
+    expect(compareStore.sets().map((s) => s.name)).toEqual(["essay.txt", "essay.txt (2)"]);
+  });
+  it("names a loaded result file after the file", async () => {
+    const { createCompareStore } = await import("../../src/ui/compareStore");
+    const compareStore = createCompareStore();
+    setup({ compare: compareStore });
+    const input = q<HTMLInputElement>("#result-file");
+    const file = { name: "gpt run.json", text: async () => JSON.stringify(sample) } as unknown as File;
+    Object.defineProperty(input, "files", { value: [file], configurable: true });
+    input.dispatchEvent(ev("change"));
+    await flush();
+    button("Add to comparison").click();
+    expect(compareStore.sets().map((s) => s.name)).toEqual(["gpt run"]);
+  });
+  it("offers no button when there is no store", async () => {
+    setup();
+    button("See an example").click();
+    await flush();
+    expect(button("Add to comparison")).toBeUndefined();
+  });
+});

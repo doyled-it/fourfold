@@ -19,6 +19,7 @@ import type { ExtractedDocument } from "../extract/types";
 import type { ResultDict } from "../scoring/aggregate";
 import { testKeys } from "../scoring/data";
 import { scoreDocument as realScoreDocument } from "../scoring/run";
+import { defaultSetName, type CompareStore } from "./compareStore";
 import { h, replace, show } from "./dom";
 import { describeFailure } from "./errors";
 import { icon } from "./icons";
@@ -48,7 +49,9 @@ export interface Deps {
   createAsk: typeof realCreateAsk;
   checkKey: typeof realCheckKey;
   loadExample: () => Promise<string>;
-  saveFile: (name: string, text: string) => void;
+  saveFile: (name: string, text: string, type?: string) => void;
+  /** The comparison sets, when the page has a Compare tab. */
+  compare?: CompareStore;
 }
 
 export interface App {
@@ -91,6 +94,8 @@ export function createApp(root: HTMLElement, deps: Deps): App {
   let lastProvider: ProviderId | null | undefined;
   let controller: AbortController | null = null;
   let extractController: AbortController | null = null;
+  /** The name of the result file on screen, when it came from one. */
+  let resultFile: string | null = null;
 
   // ---------------------------------------------------------------- step 1
   const modeRadios = (["paste", "file", "url"] as DocMode[]).map((mode) => {
@@ -422,7 +427,8 @@ export function createApp(root: HTMLElement, deps: Deps): App {
     }
   }
 
-  function showResult(result: ResultDict): void {
+  function showResult(result: ResultDict, fileName: string | null = null): void {
+    resultFile = fileName;
     state.result = result;
     state.tab = Object.keys(result.tests).includes("compass") ? "compass" : (Object.keys(result.tests)[0] ?? "");
     state.loadError = null;
@@ -460,12 +466,22 @@ export function createApp(root: HTMLElement, deps: Deps): App {
           if (wasTab) document.getElementById(`tab-${key}`)?.focus();
         },
         onDownload: () => deps.saveFile(resultFileName(), serialiseResult(result)),
+        compare: deps.compare && {
+          isFull: () => deps.compare?.isFull() ?? true,
+          add: () => {
+            const made = deps.compare?.add(defaultSetName(result, resultFile), result);
+            if (!made) return { ok: false, message: "" };
+            return made.ok
+              ? { ok: true, message: `Added to the comparison as ${made.set.name}. Open the Compare tab to see it.` }
+              : { ok: false, message: made.message };
+          },
+        },
       }),
     );
   }
 
   /** Validate, then render. A render failure becomes a message, never a half drawn page. */
-  function openResult(text: string, failure: string): void {
+  function openResult(text: string, failure: string, fileName: string | null = null): void {
     const outcome = parseResultFile(text);
     if (!outcome.ok) {
       state.loadError = outcome.message;
@@ -473,7 +489,7 @@ export function createApp(root: HTMLElement, deps: Deps): App {
       return;
     }
     try {
-      showResult(outcome.result);
+      showResult(outcome.result, fileName);
     } catch {
       state.result = null;
       renderResultsBlock();
@@ -493,7 +509,7 @@ export function createApp(root: HTMLElement, deps: Deps): App {
 
   async function doLoadResult(file: File): Promise<void> {
     try {
-      openResult(await file.text(), "This result file could not be shown. It may be damaged.");
+      openResult(await file.text(), "This result file could not be shown. It may be damaged.", file.name ?? null);
     } catch {
       state.loadError = "This result file could not be read.";
       refresh();
