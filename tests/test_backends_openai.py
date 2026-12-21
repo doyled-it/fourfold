@@ -165,3 +165,38 @@ def test_lookalike_hosts_do_not_get_the_openai_key(monkeypatch, url):
 def test_case_and_trailing_dot_still_match_openai(monkeypatch, url):
     monkeypatch.setenv("OPENAI_API_KEY", "sk-oa")
     assert OpenAICompatBackend("m", base_url=url)._secrets() == ["sk-oa"]
+
+
+def test_a_one_off_schema_rejection_after_a_success_does_not_latch():
+    from unittest.mock import MagicMock
+
+    import openai
+
+    backend = OpenAICompatBackend("test-model", base_url=LOCAL)
+    calls = []
+
+    def create(**kwargs):
+        calls.append(kwargs["response_format"]["type"])
+        if len(calls) == 2:  # the second request is rejected once
+            response = MagicMock(status_code=400)
+            raise openai.BadRequestError(
+                "Error code: 400 - odd", response=response, body=None
+            )
+
+        class Msg:
+            content = '{"verdict": "agree"}'
+
+        class Choice:
+            message = Msg()
+
+        class Reply:
+            choices = [Choice()]
+            usage = None
+
+        return Reply()
+
+    backend._client.chat.completions.create = create
+    assert backend.ask("q", Verdict).verdict == "agree"
+    assert backend.ask("q", Verdict).verdict == "agree"  # 400, then a second try
+    assert backend._json_object_only is False
+    assert calls == ["json_schema", "json_schema", "json_schema"]

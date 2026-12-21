@@ -62,6 +62,9 @@ class OpenAICompatBackend(BackendBase):
         self.model = model
         self.base_url = base_url
         self._json_object_only = False
+        # True once a json_schema request has worked: a later 400 is then a
+        # one-off, not a sign that the endpoint lacks json_schema support.
+        self._schema_worked = False
         # Running totals for cost accounting (calibration reads them).
         self.usage = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
         self._api_key = self._resolve_key(api_key, base_url)
@@ -128,21 +131,29 @@ class OpenAICompatBackend(BackendBase):
 
     def _raw_json(self, prompt: str, response_model: type[BaseModel]) -> str:
         schema = strict_schema(response_model)
+        schema_error: Exception | None = None
         try:
             if not self._json_object_only:
-                try:
-                    return self._call(
-                        prompt,
-                        {
-                            "type": "json_schema",
-                            "json_schema": {
-                                "name": response_model.__name__,
-                                "schema": schema,
-                                "strict": True,
-                            },
-                        },
-                    )
-                except (openai.BadRequestError, openai.UnprocessableEntityError):
+                schema_format = {
+                    "type": "json_schema",
+                    "json_schema": {
+                        "name": response_model.__name__,
+                        "schema": schema,
+                        "strict": True,
+                    },
+                }
+                # After a success, one more try before treating a 400 as real.
+                for attempt in range(2 if self._schema_worked else 1):
+                    try:
+                        reply = self._call(prompt, schema_format)
+                        self._schema_worked = True
+                        return reply
+                    except (
+                        openai.BadRequestError,
+                        openai.UnprocessableEntityError,
+                    ) as error:
+                        schema_error = error
+                if not self._schema_worked:
                     self._json_object_only = True
             return self._call(
                 f"{prompt}\n\nReply with only a JSON object matching this JSON "
@@ -165,4 +176,7 @@ class OpenAICompatBackend(BackendBase):
             ) from None
         except openai.APIStatusError as error:
             detail = truncate(redact(str(error), self._secrets()))
+            if schema_error is not None:
+                first = truncate(redact(str(schema_error), self._secrets()))
+                detail = f"{detail} (the json_schema request failed first: {first})"
             raise BackendError(f"{self.name}: request failed: {detail}") from None
