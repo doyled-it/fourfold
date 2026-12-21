@@ -1,0 +1,6 @@
+{
+  "note": "Categorical series colours for the compare plot. Checked for 3:1 contrast against the plot background and the four quadrant tints in each theme. Build.mjs turns these into --series-N custom properties and the compare code imports the same file for the SVG download.",
+  "names": ["blue", "orange", "teal", "purple", "gold", "magenta", "slate", "green"],
+  "light": ["#1a44c4", "#b03208", "#0b6159", "#7a1fc8", "#705400", "#b0124f", "#3f4b5c", "#12692f"],
+  "dark": ["#bcd0ff", "#ffc0a0", "#8eeadf", "#e4c9ff", "#f9df8a", "#ffbedc", "#dde4ef", "#b3f0bc"]
+}

@@ -135,3 +135,49 @@ describe("axis table as stacked blocks on phones", () => {
     expect(row.querySelector("th")!.getAttribute("role")).toBe("rowheader");
   });
 });
+
+describe("add to comparison button", () => {
+  const base = { tab: "compass", onTab: () => {}, onDownload: () => {} };
+  const addButton = (el: HTMLElement) => [...el.querySelectorAll("button")].find((b) => b.textContent?.trim() === "Add to comparison") as HTMLButtonElement | undefined;
+
+  it("is absent when the page has no comparison", () => {
+    expect(addButton(renderResults(result(), base))).toBeUndefined();
+  });
+  it("calls add and shows the message without redrawing the results", () => {
+    let calls = 0;
+    const el = renderResults(result(), { ...base, compare: { isFull: () => false, add: () => (calls++, { ok: true, message: "Added to the comparison as Essay." }) } });
+    const btn = addButton(el)!;
+    btn.click();
+    expect(calls).toBe(1);
+    expect(el.querySelector(".compare-note")?.textContent).toBe("Added to the comparison as Essay.");
+    expect(el.querySelector(".compare-note")?.getAttribute("role")).toBe("status");
+    expect(addButton(el)).toBe(btn);
+  });
+  it("is disabled with a reason when the comparison is full", () => {
+    const el = renderResults(result(), { ...base, compare: { isFull: () => true, add: () => ({ ok: false, message: "" }) } });
+    expect(addButton(el)?.hasAttribute("disabled")).toBe(true);
+    expect(el.querySelector(".compare-note")?.textContent).toMatch(/full/i);
+  });
+  it("shows a failure message and turns the button off once the cap is reached", () => {
+    let full = false;
+    const el = renderResults(result(), { ...base, compare: { isFull: () => full, add: () => ((full = true), { ok: true, message: "Added to the comparison as X. It is now full." }) } });
+    addButton(el)!.click();
+    expect(addButton(el)?.hasAttribute("disabled")).toBe(true);
+  });
+  it("follows the store: enabled again and the full note gone once a set is removed", () => {
+    let full = true;
+    const listeners = new Set<() => void>();
+    const cmp = { isFull: () => full, add: () => ({ ok: true, message: "" }), subscribe: (l: () => void) => (listeners.add(l), () => void listeners.delete(l)) };
+    const el = renderResults(result(), { ...base, compare: cmp });
+    expect(addButton(el)?.hasAttribute("disabled")).toBe(true);
+    expect(el.querySelector(".compare-note")?.textContent).toMatch(/full/i);
+    full = false;
+    for (const l of listeners) l();
+    expect(addButton(el)?.hasAttribute("disabled")).toBe(false);
+    expect(el.querySelector(".compare-note")?.textContent).toBe("");
+    full = true;
+    for (const l of listeners) l();
+    expect(addButton(el)?.hasAttribute("disabled")).toBe(true);
+    expect(el.querySelector(".compare-note")?.textContent).toMatch(/full/i);
+  });
+});

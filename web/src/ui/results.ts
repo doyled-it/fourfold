@@ -2,7 +2,7 @@
 // line, the plot, a notice, the axis table and the per-proposition answers.
 import type { AxisResult, PropositionResult, ResultDict, TestResult } from "../scoring/aggregate";
 import { data } from "../scoring/data";
-import { h } from "./dom";
+import { h, replace } from "./dom";
 import { icon } from "./icons";
 import { plotModel, renderPlot } from "./plot";
 import { axisStatus, capitalise, formatScore, percent, rangeText, summarize } from "./summary";
@@ -12,6 +12,13 @@ export interface ResultsOptions {
   tab: string;
   onTab: (key: string) => void;
   onDownload: () => void;
+  /** Present when the page has a comparison to add to. */
+  compare?: {
+    isFull: () => boolean;
+    add: () => { ok: boolean; message: string };
+    /** Calls the listener on every store change. Returns the function that stops listening. */
+    subscribe?: (listener: () => void) => () => void;
+  };
 }
 
 const ANSWER_LABELS = Object.fromEntries(data.scale.answers.map((a) => [a.id, a.label]));
@@ -180,6 +187,38 @@ export function renderResults(result: ResultDict, opts: ResultsOptions): HTMLEle
     );
   });
   const current = result.tests[tab];
+  const cmp = opts.compare;
+  const FULL_NOTE = "The comparison is full (8 sets). Remove one in the Compare tab to add this result.";
+  const note = h("p", { class: "status compare-note", role: "status" }, cmp?.isFull() ? FULL_NOTE : "");
+  const addButton = cmp
+    ? (h(
+        "button",
+        {
+          type: "button",
+          class: "btn",
+          disabled: cmp.isFull(),
+          onClick: () => {
+            const out = cmp.add();
+            replace(note, out.message);
+            syncFull();
+          },
+        },
+        icon("plus"),
+        "Add to comparison",
+      ) as HTMLButtonElement)
+    : null;
+  const downloadButton = h("button", { type: "button", class: "btn", onClick: opts.onDownload }, icon("download"), "Download result");
+  /** Disabled button and the full note follow the store, not the moment the view was drawn. */
+  function syncFull(): void {
+    if (!cmp || !addButton) return;
+    const full = cmp.isFull();
+    if (full) addButton.setAttribute("disabled", "");
+    else addButton.removeAttribute("disabled");
+    // A fresh "Added" message stays; only the full note is kept in step.
+    if (full && note.textContent === "") replace(note, FULL_NOTE);
+    else if (!full && note.textContent === FULL_NOTE) replace(note, "");
+  }
+  cmp?.subscribe?.(syncFull);
   return h(
     "section",
     { class: "results", "aria-labelledby": "results-heading" },
@@ -188,9 +227,12 @@ export function renderResults(result: ResultDict, opts: ResultsOptions): HTMLEle
       { class: "results-head" },
       h("h2", { id: "results-heading", tabindex: "-1" }, "Results"),
       demo && h("span", { class: "badge" }, "Demo data"),
-      h("button", { type: "button", class: "btn", onClick: opts.onDownload }, icon("download"), "Download result"),
+      addButton
+        ? h("div", { class: "row wrap pair" }, addButton, downloadButton)
+        : downloadButton,
     ),
     h("p", { class: "muted" }, meta(result)),
+    cmp && note,
     h("div", { class: "tabs", role: "tablist", "aria-label": "Questionnaire" }, tabs),
     h("div", { role: "tabpanel", id: "tabpanel", "aria-labelledby": `tab-${tab}`, tabindex: "-1" }, current && renderTestPanel(current)),
   );

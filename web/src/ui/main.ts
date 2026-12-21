@@ -4,11 +4,13 @@ import { createAsk } from "../providers/ask";
 import { createKeyStore } from "../providers/storage";
 import { scoreDocument } from "../scoring/run";
 import { createApp } from "./app";
+import { createCompareStore } from "./compareStore";
 import { h } from "./dom";
 import { themeToggle } from "./theme";
+import { mountViews } from "./views";
 
-function saveFile(name: string, text: string): void {
-  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+function saveFile(name: string, text: string, type = "application/json"): void {
+  const url = URL.createObjectURL(new Blob([text], { type }));
   const link = h("a", { href: url, download: name });
   document.body.append(link);
   link.click();
@@ -23,7 +25,10 @@ async function loadExample(): Promise<string> {
 }
 
 const mount = document.getElementById("app");
+const comparePanel = document.getElementById("compare");
+const tabsSlot = document.getElementById("views-slot");
 if (mount) {
+  const compareStore = createCompareStore();
   createApp(mount, {
     store: createKeyStore(),
     extractFile,
@@ -33,6 +38,11 @@ if (mount) {
     checkKey,
     loadExample,
     saveFile,
+    compare: compareStore,
   });
+  if (comparePanel && tabsSlot) {
+    // The compare view and its plot code load the first time the tab opens.
+    mountViews({ tabsSlot, scorePanel: mount, comparePanel, store: compareStore, saveFile, loadCompare: () => import("./compare") });
+  }
   document.getElementById("theme-slot")?.append(themeToggle());
 }

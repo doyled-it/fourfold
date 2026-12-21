@@ -130,6 +130,7 @@ a { color: var(--accent); }
 .tagline { grid-column: 1 / -1; color: var(--muted); max-width: 62ch; }
 #theme-slot { justify-self: end; }
 #theme-slot .btn { white-space: nowrap; }
+.theme-toggle { min-width: 44px; padding: 8px; }
 .noscript {
   max-width: 1200px; margin: 16px auto; padding: 16px; border: 1px solid var(--warn-border);
   background: var(--warn-bg); color: var(--warn-ink); border-radius: var(--radius);
@@ -308,6 +309,79 @@ table.props .quote { min-width: 12rem; font-style: italic; }
 }
 .plot-message { font-size: 17px; }
 .plot-has-strip .plot-note { font-size: 17px; }
+
+/* ------------------------------------------------------------- compare */
+.views-slot { max-width: 1200px; margin: 0 auto; padding: 12px 16px 0; }
+.view-tabs { margin: 0; }
+.view-tab { font-size: 1.0625rem; padding: 8px 18px; }
+#compare { max-width: 1200px; margin: 0 auto; padding: 16px; }
+.compare { gap: 12px; }
+.compare h2 { font-size: 1.25rem; }
+.cmp-layout { display: grid; gap: 18px; min-width: 0; }
+.cmp-side, .cmp-main { min-width: 0; display: grid; gap: 14px; align-content: start; }
+@media (min-width: 960px) {
+  .cmp-layout { grid-template-columns: minmax(260px, 4fr) minmax(0, 8fr); gap: 24px; }
+  .cmp-side { position: sticky; top: 12px; align-self: start; }
+}
+.cmp-errors { list-style: none; padding: 0; display: grid; gap: 6px; }
+.compare-note:empty { display: none; }
+
+.cmp-sets { list-style: none; padding: 0; display: grid; gap: 10px; }
+.cmp-set { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 10px; align-items: start; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.cmp-set > .cmp-swatch { margin-top: 12px; }
+.cmp-set-body { display: grid; gap: 2px; min-width: 0; }
+.cmp-set-body .muted { font-size: 0.875rem; }
+.cmp-remove { padding-inline: 12px; }
+
+.cmp-swatch { width: 20px; height: 20px; flex: none; }
+.cmp-s1 { --series: var(--series-1); } .cmp-s2 { --series: var(--series-2); }
+.cmp-s3 { --series: var(--series-3); } .cmp-s4 { --series: var(--series-4); }
+.cmp-s5 { --series: var(--series-5); } .cmp-s6 { --series: var(--series-6); }
+.cmp-s7 { --series: var(--series-7); } .cmp-s8 { --series: var(--series-8); }
+
+.cmp-legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.cmp-legend-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; max-width: 100%; padding: 6px 12px;
+  font: inherit; font-weight: 600; color: var(--ink); background: var(--surface); cursor: pointer;
+  border: 2px solid var(--ink); border-radius: var(--radius); text-align: left;
+}
+.cmp-legend-btn:hover { background: var(--surface-2); }
+.cmp-legend-btn.is-off { border: 2px dashed var(--control); color: var(--muted); background: var(--surface-2); font-weight: 500; }
+.cmp-legend-btn.is-off .cmp-legend-name { text-decoration: line-through; }
+.cmp-legend-btn:disabled { cursor: not-allowed; opacity: 0.75; border-style: dotted; }
+.cmp-legend-name { overflow-wrap: anywhere; }
+.cmp-legend-note { font-weight: 400; font-size: 0.875rem; color: var(--muted); }
+.cmp-notes { list-style: none; padding: 0; color: var(--muted); font-size: 0.875rem; text-align: center; }
+.cmp-empty { display: flex; gap: 8px; align-items: center; justify-content: center; min-height: 12rem; padding: 16px; text-align: center; border: 1px dashed var(--border); border-radius: var(--radius); width: 100%; }
+.cmp-plot-section { display: grid; gap: 12px; min-width: 0; }
+.cmp-cell-name { display: inline-flex; align-items: center; gap: 8px; }
+table.cmp-table td.status-cell { min-width: 8rem; }
+table.cmp-table td.range { white-space: nowrap; }
+.cmp-table caption { font-weight: 600; color: var(--ink); }
+
+.cmp-mark { fill: var(--series); stroke: var(--plot-bg); stroke-width: 2; }
+.cmp-hollow { fill: var(--plot-bg); stroke: var(--series); stroke-width: 2.5; }
+.cmp-swatch .cmp-mark, .cmp-swatch .cmp-hollow { stroke-width: 1.5; }
+.cmp-swatch .cmp-hollow { stroke-width: 2; }
+.cmp-bar { stroke: var(--series); stroke-width: 2.5; stroke-linecap: butt; }
+.cmp-bar-halo { stroke: var(--plot-bg); stroke-width: 5; stroke-linecap: butt; }
+.cmp-dashed { stroke-dasharray: 7 5; }
+.cmp-band { fill: var(--series); fill-opacity: 0.14; }
+.cmp-strip { fill: var(--plot-ink); fill-opacity: 0.07; stroke: var(--plot-ink); stroke-opacity: 0.55; stroke-width: 1; }
+.cmp-leader { stroke: var(--plot-ink); stroke-opacity: 0.6; stroke-width: 1; }
+.cmp-label { fill: var(--plot-ink); font: 600 15px var(--font); paint-order: stroke; stroke: var(--plot-bg); stroke-width: 4; stroke-linejoin: round; }
+.cmp-plot { max-width: 520px; }
+@media (max-width: 600px) {
+  .views-slot { padding-inline: 12px; }
+  #compare { padding: 12px; }
+  /* One short row per set, so eight sets do not push the plot off the screen. */
+  .cmp-set { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; padding: 6px 10px; }
+  .cmp-set > .cmp-swatch { margin-top: 0; }
+  .cmp-set-body .muted { display: none; }
+  table.cmp-table td.status-cell { min-width: 0; }
+  table.cmp-table td.range { white-space: normal; }
+  table.cmp-table th, table.cmp-table td { padding-inline: 6px; }
+}
 
 /* On a phone the results belong above the inputs once there is one. */
 @media (max-width: 959px) {
