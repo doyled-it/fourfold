@@ -25,7 +25,10 @@ from pathlib import Path
 
 from fourfold.backends import make_backend
 from fourfold.extract import extract
-from fourfold.scoring import score_document
+from fourfold.scoring import load_data, score_document
+from fourfold.scoring.agreement import compare_direct
+from fourfold.scoring.data import DirectAxis
+from fourfold.scoring.direct import score_direct
 
 MANIFEST = Path(__file__).parent / "calibration" / "anchors.json"
 
@@ -88,6 +91,38 @@ def fmt_range(axis: dict) -> str:
     return f"{axis['range'][0]:.1f}..{axis['range'][1]:.1f}"
 
 
+def direct_rows(anchor: dict, direct: dict, tests: tuple[str, ...]) -> list[tuple]:
+    """One row per test for the direct-placement table (the same verdict rule)."""
+    rows = []
+    for key in tests:
+        axes = direct["tests"][key]["axes"]
+        e, s = axes["economic"], axes["social"]
+        got = quadrant(e["mean"], s["mean"])
+        want = anchor.get("expected")
+        rows.append((anchor["id"], key, want, got, e, s, verdict(want, got, axes)))
+    return rows
+
+
+def format_direct_row(row: tuple, states: dict[str, str] | None) -> str:
+    aid, key, want, got, e, s, result = row
+    agree = (
+        "-"
+        if not states
+        else "/".join(states.get(a, "-") for a in ("economic", "social"))
+    )
+    return (
+        f"{aid} | {key} | {want} | {got} | {fmt_range_mean(e)} | {fmt_range_mean(s)} | "
+        f"{e['n_scored']}/{e['n_passages']} {s['n_scored']}/{s['n_passages']} | "
+        f"{agree} | {result}"
+    )
+
+
+def fmt_range_mean(axis: dict) -> str:
+    if axis["mean"] is None:
+        return "none"
+    return f"{axis['mean']:.2f} [{fmt_range(axis)}]"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--endpoint")
@@ -98,6 +133,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--batch-size", type=int, default=12)
     parser.add_argument("--seed", type=int, default=20261214)
     parser.add_argument("--tests", default="compass,sapply")
+    parser.add_argument(
+        "--methods",
+        default="questionnaire",
+        help="comma separated: questionnaire, direct (either or both)",
+    )
+    parser.add_argument(
+        "--compass-social",
+        choices=["authority", "cultural"],
+        default="authority",
+        help="which direct scale feeds the compass social axis (see the research report)",
+    )
+    parser.add_argument("--direct-batch-size", type=int, default=None)
     parser.add_argument("--only", help="comma separated anchor ids")
     parser.add_argument("--out", type=Path, default=Path("calibration-out"))
     args = parser.parse_args(argv)
@@ -110,10 +157,36 @@ def main(argv: list[str] | None = None) -> int:
     backend = make_backend(args.endpoint, args.model, args.harness)
     args.out.mkdir(parents=True, exist_ok=True)
     tests = tuple(args.tests.split(","))
+    methods = tuple(args.methods.split(","))
+    axes = None
+    if args.compass_social != "authority":
+        axes = {k: dict(v) for k, v in load_data().direct.axes.items()}
+        axes["compass"]["social"] = DirectAxis(prompt=args.compass_social, sign=1)
     rows = []
+    direct_table = []
     for anchor in anchors:
         text = load_text(anchor, args.chars)
         print(f"scoring {anchor['id']} ({len(text)} chars)...", flush=True)
+        if "direct" in methods:
+            direct = score_direct(
+                text,
+                backend,
+                tests=tests,
+                batch_size=args.direct_batch_size,
+                seed=args.seed,
+                hide=anchor.get("hide", []),
+                progress=lambda message: print("  " + message, flush=True),
+                axes=axes,
+            )
+            direct_dict = direct.to_dict()
+        if "questionnaire" not in methods:
+            (args.out / f"{anchor['id']}.direct.json").write_text(
+                json.dumps(direct_dict, indent=2)
+            )
+            direct_table.extend(
+                (r, None) for r in direct_rows(anchor, direct_dict, tests)
+            )
+            continue
         result = score_document(
             text,
             backend,
@@ -125,8 +198,19 @@ def main(argv: list[str] | None = None) -> int:
             hide=anchor.get("hide", []),
             progress=lambda message: print("  " + message, flush=True),
         )
+        states = {}
+        if "direct" in methods:
+            from dataclasses import replace
+
+            result = replace(result, methods={"direct": direct})
+            gap = load_data().direct.agreement.min_gap
+            states = {k: a.axes for k, a in compare_direct(result, gap).items()}
         data = result.to_dict()
         (args.out / f"{anchor['id']}.json").write_text(json.dumps(data, indent=2))
+        if "direct" in methods:
+            direct_table.extend(
+                (r, states.get(r[1])) for r in direct_rows(anchor, direct_dict, tests)
+            )
         for key in tests:
             test = data["tests"][key]
             axes = test["axes"]
@@ -147,7 +231,19 @@ def main(argv: list[str] | None = None) -> int:
             f"{fmt_range(e)}/{fmt_range(s)} | {t['quotes_unverified']} | {result}"
         )
     failed = [r for r in rows if r[6] == "FAIL"]
-    print(f"\n{len(failed)} anchor row(s) missed their expected result.")
+    if rows:
+        print(f"\n{len(failed)} anchor row(s) missed their expected result.")
+    if direct_table:
+        print(
+            f"\ndirect placement (compass social scale: {args.compass_social})\n"
+            "anchor | test | expected | got | economic mean [range] | social mean [range] | "
+            "scored e / s | agreement e/s | verdict"
+        )
+        for row, states in direct_table:
+            print(format_direct_row(row, states))
+        missed = [r for r, _ in direct_table if r[6] == "FAIL"]
+        print(f"\n{len(missed)} direct placement row(s) missed their expected result.")
+        failed = failed + missed
     return 1 if failed else 0
 
 

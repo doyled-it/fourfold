@@ -24,7 +24,13 @@ from pydantic import BaseModel, Field, model_validator
 from fourfold.backends.base import Backend
 from fourfold.extract.length import _neutralize as neutralize_document
 from fourfold.scoring.anonymise import anonymise
-from fourfold.scoring.data import DirectPrompt, DirectSpec, ScoringData, load_data
+from fourfold.scoring.data import (
+    DirectAxis,
+    DirectPrompt,
+    DirectSpec,
+    ScoringData,
+    load_data,
+)
 from fourfold.scoring.sentences import split_passages
 
 MAX_DIRECT_BATCH = 50
@@ -305,8 +311,12 @@ def score_direct(
     seed: int | None = None,
     hide: Sequence[str] = (),
     progress: Callable[[str], None] | None = None,
+    axes: dict[str, dict[str, DirectAxis]] | None = None,
 ) -> DirectResult:
     """Rate every passage of the text on each scale the chosen tests need.
+
+    ``axes`` replaces the data file's axis-to-scale map. Calibration uses it to
+    compare two scales for one axis; normal runs leave it out.
 
     The text is anonymised first. A BackendError from any batch propagates; there
     are no partial results. The same scale is asked once even when two tests use
@@ -331,9 +341,10 @@ def score_direct(
     if seed is None:
         seed = secrets.randbits(32)
     ordered = [t for t in data.tests if t in tests]
+    axis_map = axes if axes is not None else spec.axes
     needed: list[str] = []
     for test in ordered:
-        for entry in spec.axes[test].values():
+        for entry in axis_map[test].values():
             if entry.prompt not in needed:
                 needed.append(entry.prompt)
 
@@ -360,7 +371,7 @@ def score_direct(
         name = data.tests[test].name
         axes: dict[str, DirectAxisResult] = {}
         reasons: list[str] = []
-        for axis, entry in spec.axes[test].items():
+        for axis, entry in axis_map[test].items():
             a = aggregate_axis(scored[entry.prompt], data, entry.sign)
             axes[axis] = a
             reasons.extend(_reasons(name, axis, a, spec.min_scored))

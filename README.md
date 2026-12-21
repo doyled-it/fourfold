@@ -33,6 +33,7 @@ fourfold --version
 fourfold score FILE|URL|- [--endpoint URL] [--model NAME] [--harness claude|codex]
                [--api-key-env VAR] [--runs 1-7] [--tests compass,sapply]
                [--batch-size N] [--seed N] [--max-chars N] [--extractor auto|docling]
+               [--methods questionnaire,direct] [--direct-batch-size N]
                [-o RESULT.json] [--plot PLOT.png] [--plot-runs] [--quiet]
 fourfold plot RESULT.json [RESULT.json ...] [-o fourfold.png] [--test compass|sapply] [--runs]
 ```
@@ -57,7 +58,9 @@ Reading the plot (the image at the top is a sample drawn with `--runs`; without 
 - **Not enough evidence.** An axis with no score (`mean` is null in the result file) cannot be placed. The file is named in the legend with "not enough evidence", has no marker, and `fourfold plot` says so on stderr. If no file can be placed at all, `plot` exits with an error and writes no image. On the SapplyValues side bar, a missing score reads "not enough evidence".
 - **One run** has no range box and no run dot, only the mean marker, and the legend marks it "single run".
 
-`score` also prints a short table on stderr (score, range and evidence share for each axis); `--quiet` skips it. The note that nothing could be plotted is printed even under `--quiet`. The result files use `"schema": 2`; `plot` rejects other schemas and says to re-run `score`. The sample images come from a scripted fake model, not a real one (`scripts/build_samples.py`).
+`--methods questionnaire,direct` also places the text with direct passage placement: the text is cut into sentences, the model rates each sentence on an economic, an authority and a cultural scale from 0 to 100 (null when a sentence is off the topic), and the mean is the score. It adds about 50 short requests for a 50,000 character text, and the result file becomes schema 3 with a `methods` block. It prints a second table and, for each test, whether the two methods agree, disagree or are mixed, with the quadrant each one gives. Agreement is not accuracy: both methods use the same model. Direct placement reads the whole text even when the questionnaire had to condense it. See [docs/superpowers/reports/2026-12-20-alt-methods-research.md](docs/superpowers/reports/2026-12-20-alt-methods-research.md) for the evidence and the limits. It has not been calibrated yet, so it is off by default.
+
+`score` also prints a short table on stderr (score, range and evidence share for each axis); `--quiet` skips it. The note that nothing could be plotted is printed even under `--quiet`. The result files use `"schema": 2`, or `"schema": 3` when they carry a `methods` block; `plot` reads both, rejects other schemas and says to re-run `score`. The sample images come from a scripted fake model, not a real one (`scripts/build_samples.py`).
 
 ## Upgrading from pfc-llm
 
