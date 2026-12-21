@@ -14,7 +14,7 @@ import {
   type Cloud,
   type StripCloud,
 } from "./cloud";
-import { svg } from "./dom";
+import { h, svg } from "./dom";
 import {
   CENTER,
   HEIGHT,
@@ -27,7 +27,7 @@ import {
   toX,
   toY,
 } from "./geometry";
-import { capitalise, summarize } from "./summary";
+import { capitalise, summarize, thinSentence } from "./summary";
 
 export { CENTER, LIMIT, PAD, SIZE, toX, toY };
 export type { Bar };
@@ -97,6 +97,9 @@ export interface PlotModel {
   legend: string;
   summary: string;
   ariaLabel: string;
+  /** The test name and the thin-evidence sentence, for the accessible name of the mean marker. */
+  name: string;
+  thin: string | null;
 }
 
 const present = (axis: AxisResult | undefined): axis is AxisResult & { mean: number } =>
@@ -104,9 +107,9 @@ const present = (axis: AxisResult | undefined): axis is AxisResult & { mean: num
 
 function legendFor(test: TestResult, thinAxes: string[]): string {
   let text =
-    "The large marker is the mean of the runs. Each numbered dot is one run, and the table lists every score. The shaded box is the range: a crisp edge means enough evidence on that axis, a faded edge means thin evidence.";
+    "The large marker is the mean of the runs, and the table lists every score. Select the marker to see each run as a numbered dot and the range as a shaded box: a crisp box edge means enough evidence on that axis, a faded edge means thin evidence.";
   if (thinAxes.length > 0) {
-    text += ` Evidence is thin on the ${thinAxes.join(" and ")} axis, and a tag gives its share.`;
+    text += ` Evidence is thin on the ${thinAxes.join(" and ")} axis, and a tag gives its share when the runs are shown.`;
   }
   if (Object.values(test.axes).every((a) => a.per_run.length <= 1)) {
     text += " With a single run there is no range, so only the mean is drawn.";
@@ -274,6 +277,8 @@ export function plotModel(test: TestResult): PlotModel {
     legend: legendFor(test, thinAxes),
     summary,
     ariaLabel: `${test.name}. ${summary}`,
+    name: test.name,
+    thin: thinSentence(test),
   };
 }
 
@@ -301,13 +306,48 @@ export function drawFrame(root: SVGElement, frame: PlotFrame): void {
 
 let plotCount = 0;
 
-/** Draw the model as an SVG element. It is an image with an aria-label; the tables next to it are the text version. */
-export function renderPlot(model: PlotModel): SVGElement {
+/** The line under the plot that tells people the markers can be selected. */
+export const PLOT_HINT = "Select a marker to see its runs";
+
+export interface PlotOptions {
+  /** Show the range box, the numbered run dots and the thin-evidence tag. Off by default: only the mean is drawn. */
+  open?: boolean;
+}
+
+/**
+ * A mean marker that can be pressed: a large invisible circle to hit, the visible mean, and a ring that shows
+ * keyboard focus. The first one on the plot is the keyboard stop and carries the accessible name; the others
+ * (the progressive side bar) do the same thing for a pointer.
+ */
+function meanButton(c: { cx: number; cy: number }, r: number, extra: { label: string; open: boolean; stop: boolean }): SVGElement {
+  const attrs: Record<string, string | number> = { class: "cloud-mean-g", "data-mean": "" };
+  if (extra.stop) {
+    attrs["role"] = "button";
+    attrs["tabindex"] = 0;
+    attrs["aria-pressed"] = extra.open ? "true" : "false";
+    attrs["aria-label"] = extra.label;
+  } else {
+    attrs["aria-hidden"] = "true";
+  }
+  // The wide hit circle is only for finding a small marker. Open, it would sit over the run dots next to the mean.
+  const hit = extra.open ? [] : [svg("circle", { class: "cloud-mean-hit", cx: c.cx, cy: c.cy, r: Math.max(r + 8, 18) })];
+  return svg(
+    "g",
+    attrs,
+    ...hit,
+    svg("circle", { class: "cloud-ring", cx: c.cx, cy: c.cy, r: r + 5 }),
+    svg("circle", { class: "cloud-mean", cx: c.cx, cy: c.cy, r }, svg("title", {}, "Mean of the runs")),
+  );
+}
+
+/** Draw the model as an SVG element. The mean markers can be pressed; the tables next to the plot are the text version. */
+export function renderPlot(model: PlotModel, options: PlotOptions = {}): SVGElement {
+  const open = options.open ?? false;
   const id = `cloud${++plotCount}`;
   const root = svg("svg", {
-    class: model.strip ? "plot plot-solo plot-has-strip" : "plot plot-solo",
+    class: `${model.strip ? "plot plot-solo plot-has-strip" : "plot plot-solo"}${open ? " is-open" : ""}`,
     viewBox: model.viewBox,
-    role: "img",
+    role: "group",
     "aria-label": model.ariaLabel,
     focusable: "false",
   });
@@ -337,17 +377,22 @@ export function renderPlot(model: PlotModel): SVGElement {
     root.append(svg("text", attrs, band.label));
   }
 
+  const label = `${model.name}: ${model.summary}.${model.thin === null ? "" : ` ${model.thin}`} Press to ${open ? "hide" : "show"} its runs.`;
+  let stop = true;
   const drawCloud = (c: Cloud | StripCloud, key: string, meanRadius: number, tags: Cloud["tags"]): void => {
     const g = svg("g", { class: key === "s" ? "cloud cloud-strip" : "cloud" });
-    if (c.box) {
-      const made = boxEls(c.box, `${id}-${key}`);
-      defs.append(...made.defs);
-      g.append(made.box);
+    if (open) {
+      if (c.box) {
+        const made = boxEls(c.box, `${id}-${key}`);
+        defs.append(...made.defs);
+        g.append(made.box);
+      }
+      g.append(...spokeEls(c.spokes));
+      g.append(...tagEls(tags));
+      g.append(...runEls(c.runs, true));
     }
-    g.append(...spokeEls(c.spokes));
-    g.append(...tagEls(tags));
-    g.append(...runEls(c.runs, true));
-    g.append(svg("circle", { class: "cloud-mean", cx: c.mean.cx, cy: c.mean.cy, r: meanRadius }, svg("title", {}, "Mean of the runs")));
+    g.append(meanButton(c.mean, meanRadius, { label, open, stop }));
+    stop = false;
     root.append(g);
   };
   if (model.cloud) drawCloud(model.cloud, "c", MEAN_RADIUS, model.cloud.tags);
@@ -364,4 +409,69 @@ export function renderPlot(model: PlotModel): SVGElement {
     root.append(textEl({ ...model.message, anchor: "middle", rotate: 0 }, "plot-message"));
   }
   return root;
+}
+
+/**
+ * The plot on the page: the drawing and the hint under it. Nothing but the mean is drawn until a marker is
+ * pressed (click, tap, or Enter or Space when it has focus). Pressing it again, pressing Escape, or pressing
+ * empty plot space hides the runs again.
+ */
+const escapeWatchers = new WeakMap<Element, (e: Event) => void>();
+
+/**
+ * While a result is open, Escape closes it wherever focus is. Pressing a run dot or a tag moves focus to the page,
+ * so a listener on the plot alone would miss it. The listener is removed when the result closes or the plot leaves the page.
+ */
+export function watchEscape(holder: Element, active: boolean, close: () => void): void {
+  const doc = holder.ownerDocument;
+  const previous = escapeWatchers.get(holder);
+  if (previous) {
+    doc.removeEventListener("keydown", previous);
+    escapeWatchers.delete(holder);
+  }
+  if (!active) return;
+  const onKey = (e: Event): void => {
+    if (!holder.isConnected) {
+      doc.removeEventListener("keydown", onKey);
+      escapeWatchers.delete(holder);
+    } else if ((e as KeyboardEvent).key === "Escape") close();
+  };
+  escapeWatchers.set(holder, onKey);
+  doc.addEventListener("keydown", onKey);
+}
+
+/** What an open result draws. Pressing any of it keeps the result open; the rest of the plot closes it. */
+const DETAIL = ".cloud-run, .cloud-box, .cloud-spoke, .cloud-tag";
+
+export function mountPlot(model: PlotModel): HTMLElement {
+  let open = false;
+  let current = renderPlot(model, { open });
+  const holder = h("div", { class: "plot-holder" }, current, h("p", { class: "plot-hint" }, PLOT_HINT));
+  const set = (next: boolean, focus = false): void => {
+    if (next === open) return;
+    const hadFocus = focus || (typeof document !== "undefined" && current.contains(document.activeElement));
+    open = next;
+    watchEscape(holder, open, () => set(false));
+    const fresh = renderPlot(model, { open });
+    current.replaceWith(fresh);
+    current = fresh;
+    if (hadFocus) (fresh.querySelector('[role="button"]') as SVGElement | null)?.focus();
+  };
+  holder.addEventListener("click", (e) => {
+    const t = e.target as Element | null;
+    if (!t || !current.contains(t)) return;
+    if (t.closest("[data-mean]")) set(!open, true);
+    else if (!t.closest(DETAIL)) set(false);
+  });
+  holder.addEventListener("keydown", (e) => {
+    const k = e as KeyboardEvent;
+    const t = k.target as Element | null;
+    if ((k.key === "Enter" || k.key === " ") && t?.closest?.("[data-mean]")) {
+      k.preventDefault();
+      set(!open);
+    } else if (k.key === "Escape" && open) {
+      set(false);
+    }
+  });
+  return holder;
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseHTML } from "linkedom";
-import { plotModel, renderPlot, toX, toY } from "../../src/ui/plot";
+import { mountPlot, plotModel, renderPlot, toX, toY } from "../../src/ui/plot";
 import { axis, compass, nullAxis } from "./fixtures";
 
 const { document } = parseHTML("<!doctype html><html><body></body></html>");
@@ -120,7 +120,7 @@ describe("thin axes", () => {
     expect(c.tags.map((g) => g.lines)).toEqual([["Social axis", "thin evidence 26%"]]);
   });
   it("keeps the mean a filled marker, never a hollow one", () => {
-    const root = renderPlot(plotModel(thin()));
+    const root = renderPlot(plotModel(thin()), { open: true });
     expect(root.querySelectorAll(".cloud-mean")).toHaveLength(1);
     expect(root.outerHTML).not.toMatch(/hollow|dash/);
   });
@@ -241,7 +241,7 @@ describe("third axis", () => {
     expect(m.strip!.cloud!.box!.fadeY).toBe(true);
     expect(m.strip!.cloud!.tag?.lines).toEqual(["thin 33%"]);
     expect(m.legend).toContain("progressive");
-    const html = renderPlot(m).outerHTML;
+    const html = renderPlot(m, { open: true }).outerHTML;
     expect(html).not.toMatch(/hollow|dash/);
   });
   it("compass has no strip and keeps the 400 square", () => {
@@ -258,5 +258,120 @@ describe("a single run", () => {
     expect(m.cloud?.box).toBeNull();
     expect(m.cloud?.runs).toEqual([]);
     expect(m.legend).toContain("single run");
+  });
+});
+
+describe("the mean marker as a button", () => {
+  const model = () => plotModel(both());
+  const thin = () => {
+    const t = both();
+    t.axes["social"] = axis({ mean: 5, range: [3, 7], per_run: [4, 6], thin: true, low_confidence: true, evidence_share: 0.26 });
+    return t;
+  };
+  const sapply = (prog: ReturnType<typeof axis>) => compass({ economic: axis({ mean: -2, range: [-3, -1] }), social: axis({ mean: 3, range: [2, 4] }), progressive: prog }, { name: "SapplyValues" });
+  const press = (el: Element, type: string, init: Record<string, unknown> = {}) => {
+    const e = new (el.ownerDocument.defaultView as unknown as { Event: typeof Event }).Event(type, { bubbles: true });
+    Object.assign(e, init);
+    el.dispatchEvent(e);
+  };
+  it("draws only the mean by default: no box, run dots, spokes or tags", () => {
+    const root = renderPlot(plotModel(thin()));
+    expect(root.querySelectorAll(".cloud-mean")).toHaveLength(1);
+    expect(root.querySelectorAll(".cloud-box, .cloud-run, .cloud-spoke, .cloud-tag")).toHaveLength(0);
+    expect(root.getAttribute("class")).not.toContain("is-open");
+  });
+  it("draws the box, numbered runs, spokes and tag when open", () => {
+    const root = renderPlot(plotModel(thin()), { open: true });
+    expect(root.querySelectorAll(".cloud-box")).toHaveLength(1);
+    expect(root.querySelectorAll(".cloud-run").length).toBeGreaterThan(0);
+    expect(root.querySelectorAll(".cloud-tag").length).toBeGreaterThan(0);
+  });
+  it("is one keyboard stop with a name that includes the scores and the thin-evidence note", () => {
+    const root = renderPlot(plotModel(thin()));
+    const b = root.querySelectorAll("[role='button']");
+    expect(b).toHaveLength(1);
+    expect(b[0]?.getAttribute("tabindex")).toBe("0");
+    expect(b[0]?.getAttribute("aria-pressed")).toBe("false");
+    const label = b[0]?.getAttribute("aria-label") ?? "";
+    expect(label).toContain("Political Compass:");
+    expect(label).toContain("Thin evidence on the social axis (26%).");
+    expect(label).toContain("Press to show its runs");
+  });
+  it("opens on a press, closes on a second press, Escape and empty plot space, and answers Enter and Space", () => {
+    const holder = mountPlot(model());
+    const root = () => holder.querySelector("svg") as unknown as Element;
+    const marker = () => holder.querySelector("[role='button']") as unknown as Element;
+    expect(holder.querySelector(".plot-hint")?.textContent).toBe("Select a marker to see its runs");
+    expect(root().querySelectorAll(".cloud-box")).toHaveLength(0);
+    press(marker(), "click");
+    expect(root().querySelectorAll(".cloud-box")).toHaveLength(1);
+    expect(marker().getAttribute("aria-pressed")).toBe("true");
+    expect(marker().getAttribute("aria-label")).toContain("Press to hide its runs");
+    press(marker(), "click");
+    expect(root().querySelectorAll(".cloud-box")).toHaveLength(0);
+    press(marker(), "keydown", { key: "Enter", preventDefault() {} });
+    expect(root().querySelectorAll(".cloud-box")).toHaveLength(1);
+    press(marker(), "keydown", { key: "Escape" });
+    expect(root().querySelectorAll(".cloud-box")).toHaveLength(0);
+    press(marker(), "keydown", { key: " ", preventDefault() {} });
+    expect(root().querySelectorAll(".cloud-box")).toHaveLength(1);
+    press(root().querySelector(".plot-bg") as Element, "click");
+    expect(root().querySelectorAll(".cloud-box")).toHaveLength(0);
+  });
+  it("stays open when a run dot is pressed", () => {
+    const holder = mountPlot(model());
+    press(holder.querySelector("[role='button']") as Element, "click");
+    press(holder.querySelector(".cloud-run") as Element, "click");
+    expect(holder.querySelectorAll(".cloud-box")).toHaveLength(1);
+  });
+  it("opens and closes both the compass cloud and the progressive side bar from either marker", () => {
+    const holder = mountPlot(plotModel(sapply(axis({ mean: 3, range: [1, 5], thin: true, evidence_share: 0.33 }))));
+    const means = [...holder.querySelectorAll("[data-mean]")];
+    expect(means).toHaveLength(2);
+    expect(holder.querySelectorAll("[role='button']")).toHaveLength(1);
+    press(means[1] as Element, "click");
+    expect(holder.querySelectorAll(".cloud-box")).toHaveLength(2);
+    expect([...holder.querySelectorAll(".cloud-tag")].some((t) => t.textContent?.includes("thin 33%"))).toBe(true);
+  });
+  it("has no invisible hit circle over the run dots while open, so a dot near the mean can be reached", () => {
+    expect(renderPlot(model()).querySelectorAll(".cloud-mean-hit")).toHaveLength(1);
+    expect(renderPlot(model(), { open: true }).querySelectorAll(".cloud-mean-hit")).toHaveLength(0);
+  });
+  it("stays open when the box, a spoke or the tag is pressed, and closes on bare plot space", () => {
+    const holder = mountPlot(plotModel(thin()));
+    press(holder.querySelector("[role='button']") as Element, "click");
+    for (const sel of [".cloud-box", ".cloud-spoke", ".cloud-tag"]) {
+      const el = holder.querySelector(sel) as Element | null;
+      expect(el, sel).not.toBeNull();
+      press(el as Element, "click");
+      expect(holder.querySelectorAll(".cloud-box"), sel).toHaveLength(1);
+    }
+    press(holder.querySelector(".plot-bg") as Element, "click");
+    expect(holder.querySelectorAll(".cloud-box")).toHaveLength(0);
+  });
+  it("puts focus on the marker after a pointer press, so Escape works", () => {
+    const holder = mountPlot(model());
+    const proto = Object.getPrototypeOf(holder.querySelector("[role='button']")) as { focus?: () => void };
+    const before = proto.focus;
+    const focused: Element[] = [];
+    proto.focus = function (this: Element) {
+      focused.push(this);
+    };
+    try {
+      press(holder.querySelector("[role='button']") as Element, "click");
+    } finally {
+      proto.focus = before as () => void;
+    }
+    expect(focused).toHaveLength(1);
+    expect(focused[0]?.getAttribute("role")).toBe("button");
+  });
+  it("closes on Escape even when focus has moved off the marker, such as after pressing a run dot", () => {
+    const holder = mountPlot(model());
+    document.body.append(holder);
+    press(holder.querySelector("[role='button']") as Element, "click");
+    expect(holder.querySelectorAll(".cloud-box")).toHaveLength(1);
+    press(document.body, "keydown", { key: "Escape" });
+    expect(holder.querySelectorAll(".cloud-box")).toHaveLength(0);
+    holder.remove();
   });
 });

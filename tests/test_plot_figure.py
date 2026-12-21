@@ -15,9 +15,15 @@ from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
 
 from fourfold.plot.palette import QUADRANTS  # noqa: E402
-from fourfold.plot.plot import build_figure, plot_files  # noqa: E402
+from fourfold.plot.plot import build_figure as _build_figure  # noqa: E402
+from fourfold.plot.plot import plot_files  # noqa: E402
 from fourfold.plot.results import PlotError  # noqa: E402
 from fourfold.scoring import DocumentResult, score_document  # noqa: E402
+
+
+def build_figure(results, labels=None, test="compass", runs=True):
+    """Most tests look at the run cloud, so they draw it. The default is tested apart."""
+    return _build_figure(results, labels, test, runs)
 
 
 def varied(test, pid, call):
@@ -746,3 +752,100 @@ def test_run_table_stays_clear_of_legend_bar_and_caption():
     assert box.x1 <= fig.bbox.x1
     (caption,) = found(fig, "caption")
     assert box.y0 > caption.get_window_extent().y1
+
+
+# means only by default, runs on request
+
+
+def means_only(results, **kw):
+    return _build_figure(results, **kw)
+
+
+def test_default_draws_only_the_mean_markers():
+    fig = means_only([make(runs=3)])
+    assert len(found(fig, "mean-point")) == 1
+    for gid in (
+        "range-box",
+        "range-edge",
+        "run-dot",
+        "run-number",
+        "run-spoke",
+        "thin-tag",
+    ):
+        assert found(fig, gid) == [], gid
+    for gid in (
+        "progressive-box",
+        "progressive-edge",
+        "progressive-dot",
+        "progressive-tag",
+    ):
+        assert found(fig, gid) == [], gid
+    assert len(found(fig, "progressive-point")) == 1
+
+
+def test_default_still_draws_every_mean_for_many_results():
+    fig = means_only([make(source=f"s{i}.txt", seed=i) for i in range(6)])
+    assert len(found(fig, "mean-point")) == 6
+    assert found(fig, "run-dot") == []
+
+
+def test_default_keeps_the_run_table_and_the_not_enough_evidence_labels():
+    assert len(found(means_only([make(runs=3)]), "run-table")) == 1
+    result = edit(make(), economic={"mean": None, "range": None, "per_run": [None] * 3})
+    fig = means_only([result, make(source="b", seed=2)], labels=["gap", "b"])
+    legend = fig.axes[0].get_legend()
+    assert any("not enough evidence" in t.get_text() for t in legend.get_texts())
+
+
+def test_default_says_thin_evidence_in_the_legend_with_no_box_or_tag():
+    result = edit(make(runs=3), social=thin(-3.0, 3.0, mean=0.0))
+    fig = means_only([result])
+    texts = [t.get_text() for t in fig.axes[0].get_legend().get_texts()]
+    assert any("thin evidence: social" in t for t in texts)
+    assert found(fig, "range-box") == [] and found(fig, "thin-tag") == []
+
+
+def test_default_caption_points_to_the_runs_flag_without_cloud_text():
+    text = caption_of(means_only([make(runs=3)]))
+    assert "Each marker is the mean of the runs." in text
+    assert "--runs" in text
+    assert "shaded box" not in text and "small dot" not in text
+    assert "single run has no range" not in caption_of(means_only([make(runs=1)]))
+
+
+def test_runs_flag_brings_back_boxes_dots_numbers_and_tags():
+    fig = _build_figure([edit(make(runs=3), social=thin(-3.0, 3.0, mean=0.0))], runs=True)
+    assert len(found(fig, "range-box")) == 1
+    assert len(found(fig, "run-dot")) == 3
+    assert len(found(fig, "run-number")) == 3
+    assert len(found(fig, "thin-tag")) == 1
+    assert len(found(fig, "progressive-box")) == 1
+
+
+def test_plot_files_passes_runs_through(tmp_path):
+    result = make(runs=3)
+    src = tmp_path / "r.json"
+    src.write_text(__import__("json").dumps(result.to_dict()))
+    closed = tmp_path / "closed.png"
+    opened = tmp_path / "open.png"
+    plot_files([src], closed)
+    plot_files([src], opened, runs=True)
+    assert closed.read_bytes() != opened.read_bytes()
+
+
+def test_default_legend_names_a_thin_progressive_axis():
+    data = copy.deepcopy(make(runs=3).to_dict())
+    data["tests"]["sapply"]["axes"]["progressive"].update(thin=True, evidence_share=0.25)
+    fig = means_only([DocumentResult.from_dict(data)])
+    assert any(
+        "thin evidence: progressive" in " ".join(t.split()) for t in legend_text(fig)
+    )
+
+
+def test_runs_legend_also_names_a_thin_progressive_axis():
+    data = copy.deepcopy(make(runs=3).to_dict())
+    data["tests"]["sapply"]["axes"]["progressive"].update(thin=True, evidence_share=0.25)
+    fig = _build_figure([DocumentResult.from_dict(data)], runs=True)
+    assert any(
+        "thin evidence: progressive" in " ".join(t.split()) for t in legend_text(fig)
+    )

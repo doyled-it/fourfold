@@ -22,8 +22,10 @@ describe("renderCompare", () => {
   const root = renderCompare(model);
   const all = (sel: string) => [...root.querySelectorAll(sel)];
 
-  it("is an image with a label and no inline style", () => {
-    expect(root.getAttribute("role")).toBe("img");
+  it("is a labelled group with no inline style, and each mean marker is a button", () => {
+    expect(root.getAttribute("role")).toBe("group");
+    expect(all("[role='button']")).toHaveLength(2);
+    expect(all("[role='button']").every((b) => b.getAttribute("aria-pressed") === "false" && b.getAttribute("tabindex") === "0")).toBe(true);
     expect(root.getAttribute("aria-label")).toContain("Alpha");
     expect(root.outerHTML).not.toMatch(/\sstyle=/);
   });
@@ -31,12 +33,31 @@ describe("renderCompare", () => {
     expect(all(".cmp-mark")).toHaveLength(2);
     expect(root.outerHTML).not.toMatch(/hollow|dash/);
   });
-  it("draws a numbered run dot for every run, a range box, and a labelled band for the null axis", () => {
-    expect(all(".cloud-run").length).toBeGreaterThan(0);
-    expect(all(".cloud-num").length).toBeGreaterThan(0);
-    expect(all(".cloud-fill")).toHaveLength(2);
+  it("draws only the means and names until a set is open, and keeps the labelled band for the null axis", () => {
+    expect(all(".cloud-run")).toHaveLength(0);
+    expect(all(".cloud-box")).toHaveLength(0);
+    expect(all(".cloud-tag")).toHaveLength(0);
     expect(all(".cmp-band")).toHaveLength(1);
     expect(root.textContent).toContain("Gamma: no economic evidence");
+  });
+  it("draws the numbered runs, spokes, range box and tag of the open set only", () => {
+    const open = renderCompare(model, { openId: 2 });
+    const q = (sel: string) => [...open.querySelectorAll(sel)];
+    expect(q(".cloud-run")).toHaveLength(3);
+    expect(q(".cloud-num").length).toBe(3);
+    expect(q(".cloud-fill")).toHaveLength(1);
+    expect(q(".cloud-spoke")).toHaveLength(3);
+    expect(q(".cloud-tag").length).toBeGreaterThan(0);
+    expect(q(".cloud-run").every((el) => el.closest(".cmp-series")?.getAttribute("data-set") === "2")).toBe(true);
+    expect(q("[aria-pressed='true']")).toHaveLength(1);
+    expect(open.outerHTML).not.toMatch(/dash|hollow/);
+  });
+  it("draws plain shapes in an exported drawing, with no buttons", () => {
+    const flat = renderCompare(model, { interactive: false, openId: 1 });
+    expect(flat.getAttribute("role")).toBe("img");
+    expect(flat.querySelectorAll("[role='button']")).toHaveLength(0);
+    expect(flat.querySelectorAll(".cmp-mark")).toHaveLength(2);
+    expect(flat.querySelectorAll(".cloud-run")).toHaveLength(3);
   });
   it("names every drawn set on the plot, and leaves the hidden set out", () => {
     expect(root.textContent).toContain("Alpha");
@@ -70,8 +91,17 @@ describe("exportCompareSvg", () => {
     expect(text).toContain("Alpha");
     expect(text).toContain("Gamma");
     expect(text).not.toContain("Hidden one");
-    expect(text).toContain("the shaded box is the range");
+    expect(text).toContain("The marker is the mean of the runs");
+    expect(text).not.toContain("Select a marker");
     expect(text).not.toMatch(/hollow|dashed/);
+  });
+  it("shows only means and names when no set is open, and the open set's runs when one is", () => {
+    expect(text).not.toContain('class="cloud-run"');
+    expect(text).not.toContain('class="cloud-box');
+    const open = exportCompareSvg(model, "Political Compass", 1);
+    expect(open.match(/class="cloud-run"/g)).toHaveLength(3);
+    expect(open).toContain("Alpha is open: The numbered dots are the runs and the shaded box is the range");
+    expect(open).toContain("a faded edge means thin evidence");
   });
   it("escapes set names", () => {
     expect(text).not.toContain("<b>");

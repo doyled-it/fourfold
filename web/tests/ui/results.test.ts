@@ -61,8 +61,11 @@ describe("renderTestPanel", () => {
     const panel = renderTestPanel(t);
     expect(panel.querySelector(".summary")?.textContent).toBe(summarize(t));
     const svg = panel.querySelector("svg");
-    expect(svg?.getAttribute("role")).toBe("img");
+    expect(svg?.getAttribute("role")).toBe("group");
     expect(svg?.getAttribute("aria-label")).toBe(`Political Compass. ${summarize(t)}`);
+    expect(panel.querySelector("[role='button']")?.getAttribute("aria-label")).toContain("Thin evidence on the social axis (20%)");
+    expect(panel.querySelector(".plot-hint")?.textContent).toBe("Select a marker to see its runs");
+    expect(panel.querySelectorAll(".cloud-box, .cloud-run")).toHaveLength(0);
     const rows = panel.querySelectorAll("table.axes tbody tr");
     expect(rows).toHaveLength(2);
     expect(rows[0]?.textContent).toContain("-3.2");

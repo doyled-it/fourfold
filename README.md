@@ -33,8 +33,8 @@ fourfold --version
 fourfold score FILE|URL|- [--endpoint URL] [--model NAME] [--harness claude|codex]
                [--api-key-env VAR] [--runs 1-7] [--tests compass,sapply]
                [--batch-size N] [--seed N] [--max-chars N] [--extractor auto|docling]
-               [-o RESULT.json] [--plot PLOT.png] [--quiet]
-fourfold plot RESULT.json [RESULT.json ...] [-o fourfold.png] [--test compass|sapply]
+               [-o RESULT.json] [--plot PLOT.png] [--plot-runs] [--quiet]
+fourfold plot RESULT.json [RESULT.json ...] [-o fourfold.png] [--test compass|sapply] [--runs]
 ```
 
 `score` reads a document (a file, an http(s) URL, or `-` for stdin), asks the model every proposition `--runs` times in shuffled order, and writes one JSON result. The backend is any OpenAI-compatible endpoint (`--endpoint` and `--model`, with the key read from the variable named by `--api-key-env`, or from `FOURFOLD_API_KEY`; `OPENAI_API_KEY` is used only when the endpoint is api.openai.com, so it is never sent to another host) or a local agent CLI (`--harness claude` or `--harness codex`). `FOURFOLD_ENDPOINT` and `FOURFOLD_MODEL` set the defaults for `--endpoint` and `--model`. A URL is fetched as typed (so a local server works), but a redirect to a loopback, private or link-local address is refused, and the cloud metadata address is never followed. Text longer than the model can take (`--max-chars` overrides the guess) is condensed first.
@@ -44,14 +44,15 @@ The JSON goes to stdout when stdout is not a terminal, so `fourfold score essay.
 ```shell
 fourfold score essay.pdf --endpoint http://localhost:11434/v1 --model gemma3 -o essay.json --plot essay.png
 fourfold plot essay.json other.json -o both.png
+fourfold plot essay.json -o runs.png --runs
 ```
 
-`plot` draws each result file as a run cloud, labelled by its source. It writes a PNG, or an SVG when the name ends in `.svg`. `--test sapply` plots the SapplyValues economic and social scores on the main square instead. When any result has a SapplyValues progressive score, that axis is drawn as a side bar in the same style.
+`plot` draws each result file as its mean marker, labelled by its source. Add `--runs` to draw every run as a numbered dot inside a shaded range box (a run cloud). On `score`, `--plot-runs` does the same for `--plot`, because `--runs` there is the number of scoring runs. It writes a PNG, or an SVG when the name ends in `.svg`. `--test sapply` plots the SapplyValues economic and social scores on the main square instead. When any result has a SapplyValues progressive score, that axis is drawn as a side bar in the same style.
 
-Reading the plot (the image at the top is a sample):
+Reading the plot (the image at the top is a sample drawn with `--runs`; without it you get the marker alone, as in [this one](docs/img/sample-plot-means.png)):
 
-- **The large marker** is the mean over the runs. With three or fewer results, each run is a small numbered dot at its own economic and social score, joined to the mean by a thin line, and a run table beside the plot lists every score. With more results the dots stay small and unnumbered so the plot stays readable.
-- **The shaded box** is the plausible range on each axis (the 95% span the result file stores, not the lowest and highest run). Where the evidence on an axis is enough, the box has crisp edges. Where it is thin, the box fades out at both ends on that axis, and a tag such as "Social axis: thin evidence 26%" gives the share of propositions with a stated or implied basis. Nothing is drawn dashed or hollow.
+- **The large marker** is the mean over the runs, and it is all you see by default. With `--runs` and three or fewer results, each run is a small numbered dot at its own economic and social score, joined to the mean by a thin line, and a run table beside the plot lists every score. With more results the dots stay small and unnumbered so the plot stays readable.
+- **The shaded box** (with `--runs`) is the plausible range on each axis (the 95% span the result file stores, not the lowest and highest run). Where the evidence on an axis is enough, the box has crisp edges. Where it is thin, the box fades out at both ends on that axis, and a tag such as "Social axis: thin evidence 26%" gives the share of propositions with a stated or implied basis. Nothing is drawn dashed or hollow. Without `--runs` there is no box, so the legend names the thin axes ("thin evidence: social") instead.
 - **Low confidence.** "low confidence" in the legend means the result is flagged (the runs disagree, the text gives thin evidence, or there are fewer than three runs). Read it as a hint, not a measurement.
 - **Not enough evidence.** An axis with no score (`mean` is null in the result file) cannot be placed. The file is named in the legend with "not enough evidence", has no marker, and `fourfold plot` says so on stderr. If no file can be placed at all, `plot` exits with an error and writes no image. On the SapplyValues side bar, a missing score reads "not enough evidence".
 - **One run** has no range box and no run dot, only the mean marker, and the legend marks it "single run".

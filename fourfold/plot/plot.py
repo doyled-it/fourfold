@@ -92,8 +92,13 @@ def _short(label: str) -> str:
     return label if len(label) <= LABEL_CHARS else label[: LABEL_CHARS - 3] + "..."
 
 
-def _thin_names(test: TestResult) -> list[str]:
-    return [n for n in ("economic", "social") if test.axes[n].thin]
+def _thin_names(test: TestResult, result: DocumentResult | None = None) -> list[str]:
+    names = [n for n in ("economic", "social") if test.axes[n].thin]
+    if result is not None and "sapply" in result.tests:
+        progressive = result.tests["sapply"].axes.get("progressive")
+        if progressive is not None and progressive.thin and progressive.mean is not None:
+            names.append("progressive")
+    return names
 
 
 def _legend_text(
@@ -119,7 +124,9 @@ def _legend_text(
     )
 
 
-def _caption(results: Sequence[DocumentResult], test: str, numbered: bool) -> str:
+def _caption(
+    results: Sequence[DocumentResult], test: str, numbered: bool, runs_shown: bool
+) -> str:
     name = results[0].tests[test].name
     models = sorted({r.model or "unknown model" for r in results})
     runs = sorted({r.runs for r in results})
@@ -132,18 +139,27 @@ def _caption(results: Sequence[DocumentResult], test: str, numbered: bool) -> st
     seed_text = (
         f"seed {seeds[0]}" if len(seeds) == 1 else "seeds " + ", ".join(map(str, seeds))
     )
+    if runs_shown:
+        reading = (
+            "The large marker is the mean of the runs. Each small dot is one run"
+            + (", numbered by run" if numbered else "")
+            + ". The shaded box is the plausible range. A crisp box edge means the "
+            "evidence for that axis is enough; a faded edge means it is thin."
+        )
+    else:
+        reading = (
+            "Each marker is the mean of the runs. Add --runs to draw every run "
+            "and its range. Thin evidence is noted in the legend."
+        )
     parts = [
         f"fourfold, {name}.",
         f"Model: {'; '.join(models)}.",
         f"{run_text}, {seed_text}.",
-        "The large marker is the mean of the runs. Each small dot is one run"
-        + (", numbered by run" if numbered else "")
-        + ". The shaded box is the plausible range. A crisp box edge means the "
-        "evidence for that axis is enough; a faded edge means it is thin.",
+        reading,
     ]
     if any("sapply" in r.tests for r in results):
         parts.append("The side bar is the SapplyValues progressive axis.")
-    if any(r.runs == 1 for r in results):
+    if runs_shown and any(r.runs == 1 for r in results):
         parts.append("A single run has no range.")
     return " ".join(parts)
 
@@ -443,7 +459,9 @@ def _run_table(result: DocumentResult, test: TestResult) -> str | None:
     return "\n".join(lines)
 
 
-def _draw_progressive(fig, results, styles, numbered: bool) -> None:
+def _draw_progressive(
+    fig, results, styles, numbered: bool, runs_shown: bool = True
+) -> None:
     ax = fig.add_axes(_frac(BAR_LEFT, AXES_BOTTOM, BAR_WIDTH, AXES_SIZE))
     ax.set_facecolor(_BAR_BG)
     ax.set_xlim(0, 1)
@@ -484,7 +502,7 @@ def _draw_progressive(fig, results, styles, numbered: bool) -> None:
                 color="#777777",
             )
             continue
-        if result.runs > 1 and axis.range is not None:
+        if runs_shown and result.runs > 1 and axis.range is not None:
             low, high = _visible_range(axis)
             _draw_box(
                 ax,
@@ -514,7 +532,7 @@ def _draw_progressive(fig, results, styles, numbered: bool) -> None:
                 tag.set_gid("progressive-tag")
         runs = (
             [(n, y) for n, y in enumerate(axis.per_run, start=1) if y is not None]
-            if result.runs > 1
+            if runs_shown and result.runs > 1
             else []
         )
         lane_of: dict[int, float] = {}
@@ -545,7 +563,7 @@ def _draw_progressive(fig, results, styles, numbered: bool) -> None:
             axis.mean,
             colour,
             marker,
-            9 if numbered else 7,
+            9 if numbered or not runs_shown else 7,
             "progressive-point",
         )
     _lock(ax, (0, 1), (-LIMIT, LIMIT), equal=False)
@@ -555,8 +573,13 @@ def build_figure(
     results: Sequence[DocumentResult],
     labels: Sequence[str] | None = None,
     test: str = "compass",
+    runs: bool = False,
 ) -> Figure:
-    """Build the figure. ``test`` picks the questionnaire for the main plot."""
+    """Build the figure. ``test`` picks the questionnaire for the main plot.
+
+    By default each result is its mean marker alone. ``runs`` also draws the
+    range box, the numbered run dots and the thin-evidence tags.
+    """
     if test not in MAIN_TESTS:
         raise PlotError(f"--test must be compass or sapply, not {test!r}.")
     if not results:
@@ -583,7 +606,7 @@ def build_figure(
 
     styles = [_style(i) for i in range(len(results))]
     plotted = [i for i, r in enumerate(results) if has_point(r, test)]
-    numbered = len(plotted) <= MAX_NUMBERED
+    numbered = runs and len(plotted) <= MAX_NUMBERED
     alpha = FILL_ALPHA if numbered else FILL_ALPHA_MANY
     handles: list = []
     marks: list = []  # (colour, mean, [(run number, x, y)]) for the dots
@@ -603,7 +626,7 @@ def build_figure(
                 )
             )
             continue
-        if result.runs > 1 and econ.range is not None and soc.range is not None:
+        if runs and result.runs > 1 and econ.range is not None and soc.range is not None:
             xs, ys = _visible_range(econ), _visible_range(soc)
             _draw_box(
                 ax, xs, ys, colour, alpha, econ.thin, soc.thin, "range-box", "range-edge"
@@ -617,7 +640,8 @@ def build_figure(
                         f"{name_} axis: thin evidence {round(axis.evidence_share * 100)}%"
                     )
                     tags.append((text, (*xs, *ys), side))
-        marks.append((colour, (econ.mean, soc.mean), _run_pairs(result, t)))
+        if runs:
+            marks.append((colour, (econ.mean, soc.mean), _run_pairs(result, t)))
         handles.append(
             _point(
                 ax,
@@ -625,9 +649,11 @@ def build_figure(
                 soc.mean,
                 colour,
                 marker,
-                11 if numbered else 9,
+                11 if numbered or not runs else 9,
                 "mean-point",
-                label=_legend_text(name, result.runs, _thin_names(t), t.low_confidence),
+                label=_legend_text(
+                    name, result.runs, _thin_names(t, result), t.low_confidence
+                ),
             )
         )
     shown = [(c, mean, p) for c, mean, pairs in marks for p in pairs]
@@ -659,7 +685,7 @@ def build_figure(
         borderaxespad=0,
     )
     if has_bar:
-        _draw_progressive(fig, list(results), styles, numbered)
+        _draw_progressive(fig, list(results), styles, numbered, runs)
 
     if len(results) == 1 and has_point(results[0], test):
         table = _run_table(results[0], results[0].tests[test])
@@ -679,7 +705,7 @@ def build_figure(
     caption = fig.text(
         0.02,
         0.02,
-        textwrap.fill(_caption(results, test, numbered), 118),
+        textwrap.fill(_caption(results, test, numbered, runs), 118),
         fontsize=7.5,
         va="bottom",
         ha="left",
@@ -705,13 +731,16 @@ def plot_results(
     labels: Sequence[str],
     output: str | Path,
     test: str = "compass",
+    runs: bool = False,
 ) -> list[str]:
     """Draw ``results`` (one point each) and write the image to ``output``.
+
+    ``runs`` adds each result's range box and numbered run dots.
 
     Returns the labels of results that had no point to draw (an axis with no
     score). They are still listed in the legend.
     """
-    fig = build_figure(results, labels, test)
+    fig = build_figure(results, labels, test, runs)
     try:
         save_figure(fig, output)
     except OSError as exc:
@@ -722,7 +751,10 @@ def plot_results(
 
 
 def plot_files(
-    paths: Sequence[str | Path], output: str | Path, test: str = "compass"
+    paths: Sequence[str | Path],
+    output: str | Path,
+    test: str = "compass",
+    runs: bool = False,
 ) -> list[str]:
     """Read result files and write one plot. Each file is one labelled point.
 
@@ -730,4 +762,4 @@ def plot_files(
     """
     results = [load_result(p) for p in paths]
     labels = [r.source or Path(p).stem for r, p in zip(results, paths)]
-    return plot_results(results, labels, output, test)
+    return plot_results(results, labels, output, test, runs)

@@ -315,6 +315,15 @@ table.props .quote { min-width: 12rem; font-style: italic; }
 .cloud-run { cursor: default; }
 .cloud-run:hover .cloud-dot, .cloud-run:focus .cloud-dot { stroke: var(--plot-ink); stroke-width: 2; }
 .cloud-mean { fill: var(--series); stroke: var(--plot-ink); stroke-width: 2.5; }
+/* A mean marker is a button: a large hit area, a ring for keyboard focus and hover. */
+.cloud-mean-g, .cmp-mark-g { cursor: pointer; }
+.cloud-mean-hit, .cmp-mark-hit { fill: transparent; }
+.cloud-ring, .cmp-ring { fill: none; stroke: var(--focus); stroke-width: 3; opacity: 0; }
+.cloud-mean-g:focus, .cmp-mark-g:focus { outline: none; }
+.cloud-mean-g:focus-visible .cloud-ring, .cmp-mark-g:focus-visible .cmp-ring { opacity: 1; }
+.cloud-mean-g:hover .cloud-ring, .cmp-mark-g:hover .cmp-ring { opacity: 0.45; stroke: var(--plot-ink); stroke-width: 2; }
+.plot-holder { display: grid; gap: 6px; justify-items: center; width: 100%; max-width: 560px; }
+.plot-hint { margin: 0; color: var(--muted); font-size: 0.875rem; text-align: center; }
 .cloud-tag {
   fill: var(--plot-ink); font: 600 13.5px var(--font);
   paint-order: stroke; stroke: var(--plot-bg); stroke-width: 3; stroke-linejoin: round;
@@ -390,21 +399,6 @@ table.cmp-table td.range { white-space: nowrap; }
 .cmp-leader { stroke: var(--plot-ink); stroke-opacity: 0.6; stroke-width: 1; }
 .cmp-label { fill: var(--plot-ink); font: 600 15px var(--font); paint-order: stroke; stroke: var(--plot-bg); stroke-width: 4; stroke-linejoin: round; }
  .cmp-plot { max-width: 520px; }
-/* With more than three sets the marks stay quiet until a set is hovered, focused or pressed. */
-.cmp-quiet .cloud-fill { fill-opacity: 0.07; }
-.cmp-quiet .cloud-edge { stroke-opacity: 0.7; stroke-width: 1.5; }
-.cmp-quiet .cloud-spoke { stroke-opacity: 0; }
-.cmp-quiet .cloud-rs { transform: scale(0.6); }
-.cmp-quiet .cloud-num { display: none; }
-.cmp-quiet .cmp-series.is-focus .cloud-fill { fill-opacity: 0.16; }
-.cmp-quiet .cmp-series.is-focus .cloud-edge { stroke-opacity: 1; stroke-width: 2; }
-.cmp-quiet .cmp-series.is-focus .cloud-spoke { stroke-opacity: 0.55; }
-.cmp-quiet .cmp-series.is-focus .cloud-rs { transform: scale(1.15); }
-.cmp-quiet .cmp-series.is-focus .cloud-num { display: inline; font-size: 9px; }
-.cmp-plot[data-focus] .cmp-series:not(.is-focus) { opacity: 0.25; }
-.cmp-legend-btn.is-focus { background: var(--surface-2); outline: 2px solid var(--series-1); outline-offset: 1px; }
-.cmp-series { transition: opacity 0.12s; }
-@media (prefers-reduced-motion: reduce) { .cmp-series { transition: none; } }
 table.runs .mean-row th, table.runs .mean-row td { font-weight: 700; border-top: 2px solid var(--border); }
 table.cmp-table td.runs-cell { min-width: 9rem; }
 @media (max-width: 600px) {

@@ -180,6 +180,13 @@ def score(
     plot_path: Annotated[
         Path | None, typer.Option("--plot", help="Also write a plot (.png or .svg).")
     ] = None,
+    plot_runs: Annotated[
+        bool,
+        typer.Option(
+            "--plot-runs",
+            help="With --plot, also draw each run and its range (means only by default).",
+        ),
+    ] = False,
     quiet: Annotated[
         bool, typer.Option("--quiet", help="No progress messages on stderr.")
     ] = False,
@@ -189,7 +196,7 @@ def score(
     try:
         _run_score(
             source, endpoint, model, harness, api_key_env, runs, tests, batch_size,
-            seed, max_chars, extractor, output, plot_path, quiet,
+            seed, max_chars, extractor, output, plot_path, plot_runs, quiet,
         )  # fmt: skip
     except (ExtractionError, BackendError, PlotError, ValueError, OSError) as exc:
         raise _fail(str(exc), (secret,)) from None
@@ -197,7 +204,7 @@ def score(
 
 def _run_score(
     source, endpoint, model, harness, api_key_env, runs, tests, batch_size,
-    seed, max_chars, extractor, output, plot_path, quiet,
+    seed, max_chars, extractor, output, plot_path, plot_runs, quiet,
 ) -> None:  # fmt: skip
     if not 1 <= runs <= MAX_RUNS:
         raise ValueError(f"--runs must be between 1 and {MAX_RUNS}, got {runs}.")
@@ -265,7 +272,7 @@ def _run_score(
         label = result.source or "stdin"
         main_test = "compass" if "compass" in result.tests else next(iter(result.tests))
         if has_point(result, main_test):
-            plot_results([result], [label], plot_path, main_test)
+            plot_results([result], [label], plot_path, main_test, plot_runs)
             say(f"Wrote {plot_path}")
         else:
             _err.print(
@@ -298,9 +305,17 @@ def plot(
     test: Annotated[
         str, typer.Option("--test", help="Main plot: compass or sapply.")
     ] = "compass",
+    runs: Annotated[
+        bool,
+        typer.Option(
+            "--runs",
+            help="Also draw each run as a numbered dot and the range as a box. "
+            "Without it each result is its mean marker alone.",
+        ),
+    ] = False,
 ) -> None:
     try:
-        skipped = plot_files(results, output, test)
+        skipped = plot_files(results, output, test, runs)
     except (PlotError, OSError) as exc:
         raise _fail(str(exc)) from None
     for name in skipped:

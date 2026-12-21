@@ -1,17 +1,18 @@
 // The comparison plot. `compareModel` is pure: it turns the sets that have the
 // chosen test into marker geometry and label positions, reusing `plotModel` for
 // the single-set rules (null axes with no point). Each set is a run cloud, as
-// in the single plot (see cloud.ts): up to three sets show numbered dots and
-// range boxes at once; with more, the marks stay quiet until a set is hovered
-// or focused. `renderCompare` draws that model; `exportCompareSvg` builds the
-// standalone file. Sets are told apart by colour, marker shape and a direct text label.
+// in the single plot (see cloud.ts), but only the mean marker and its label are
+// drawn until a marker is selected; then that one set shows its range box,
+// numbered run dots and thin-evidence tag. `renderCompare` draws the model for
+// the chosen open set; `exportCompareSvg` builds the standalone file of what is
+// shown. Sets are told apart by colour, marker shape and a direct text label.
 import palette from "../../../assets/brand/palette.json";
 import type { TestResult } from "../scoring/aggregate";
 import { boxEls, cloudModel, runEls, spokeEls, tagEls, type Bar, type Cloud, type CloudBox, type RunDot } from "./cloud";
-import { svg } from "./dom";
-import { PAD, SIZE, bar, drawFrame, plotFrame, plotModel, textEl, toX, toY, type PlotFrame } from "./plot";
+import { h, svg } from "./dom";
+import { PAD, SIZE, bar, drawFrame, plotFrame, plotModel, textEl, toX, toY, watchEscape, type PlotFrame } from "./plot";
 import series from "./series.json";
-import { formatScore, summarize } from "./summary";
+import { formatScore, summarize, thinSentence } from "./summary";
 
 export type Shape = "circle" | "square" | "diamond" | "triangle" | "triangle-down" | "plus" | "pentagon" | "hexagon";
 export const SHAPES: readonly Shape[] = ["circle", "square", "diamond", "triangle", "triangle-down", "plus", "pentagon", "hexagon"];
@@ -82,6 +83,9 @@ export interface SeriesMarks {
   strip: StripEntry | null;
   /** True when neither compass axis has a value. */
   noEvidence: boolean;
+  /** The scores in words, and the thin-evidence sentence, for the marker's accessible name. */
+  summary: string;
+  thin: string | null;
 }
 export interface MissingRow {
   id: number;
@@ -116,8 +120,6 @@ export interface CompareModel {
   strip: StripBlock | null;
   legend: LegendItem[];
   legendText: string;
-  /** True when few enough sets are drawn that every run is numbered and every box shown at once. */
-  detail: boolean;
   notes: string[];
   ariaLabel: string;
   empty: string | null;
@@ -287,14 +289,15 @@ const placed = (text: string, c: Candidate): PlacedLabel => ({ text, x: c.tx, y:
 
 // --------------------------------------------------------------------- model
 
-const LEGEND_TEXT =
-  "Each set has its own colour, marker shape and name. The marker is the mean of the runs, each dot is one run, and the shaded box is the range. A crisp box edge means enough evidence on that axis; a faded edge means thin evidence. A set with no evidence on an axis has no marker for it.";
-const QUIET_TEXT = " With more than three sets, press or hover a set, in the plot or in the list, to see its runs numbered.";
+const BASE_TEXT = "Each set has its own colour, marker shape and name. The marker is the mean of the runs.";
+const SELECT_TEXT =
+  " Select a marker to see its runs as numbered dots and its range as a shaded box: a crisp box edge means enough evidence on that axis; a faded edge means thin evidence.";
+const OPEN_TEXT = " The numbered dots are the runs and the shaded box is the range: a crisp box edge means enough evidence on that axis; a faded edge means thin evidence.";
+const NO_EVIDENCE_TEXT = " A set with no evidence on an axis has no marker for it.";
 const STRIP_TEXT = " The strip under the square shows the progressive axis, from conservative on the left to progressive on the right.";
-/** Up to this many sets show every run and box at once. */
-export const DETAIL_SETS = 3;
-const DETAIL_RADIUS = 9;
-const QUIET_RADIUS = 6;
+/** The line under the plot that tells people the markers can be selected. */
+export const COMPARE_HINT = "Select a marker to see its runs";
+const RUN_RADIUS = 9;
 const STRIP_RUN_RADIUS = 3.5;
 
 export function compareModel(inputs: SeriesInput[], testKey: string): CompareModel {
@@ -303,11 +306,9 @@ export function compareModel(inputs: SeriesInput[], testKey: string): CompareMod
   const drawn = withData.filter((i) => i.visible);
   const baseFrame = plotFrame(false);
 
-  const plotted = drawn.filter((i) => i.test.axes["economic"]?.mean != null && i.test.axes["social"]?.mean != null).length;
-  const detail = plotted <= DETAIL_SETS;
   const marks: SeriesMarks[] = drawn.map((i) => {
     const m = plotModel(i.test);
-    const cloud = cloudModel(i.test, { runRadius: detail ? DETAIL_RADIUS : QUIET_RADIUS, spokes: true, tags: detail, name: i.name });
+    const cloud = cloudModel(i.test, { runRadius: RUN_RADIUS, spokes: true, tags: true, name: i.name });
     return {
       id: i.id,
       slot: i.slot,
@@ -319,6 +320,8 @@ export function compareModel(inputs: SeriesInput[], testKey: string): CompareMod
       label: null,
       strip: null,
       noEvidence: m.message !== null,
+      summary: summarize(i.test),
+      thin: thinSentence(i.test),
     };
   });
 
@@ -437,7 +440,10 @@ export function compareModel(inputs: SeriesInput[], testKey: string): CompareMod
     };
   }
 
-  const notes = marks.filter((s) => s.noEvidence).map((s) => `${s.name}: not enough evidence on either axis`);
+  const notes = [
+    ...marks.filter((s) => s.noEvidence).map((s) => `${s.name}: not enough evidence on either axis`),
+    ...marks.filter((s) => s.thin !== null).map((s) => `${s.name}: ${(s.thin as string).replace(/^Thin/, "thin")}`),
+  ];
   const legend: LegendItem[] = inputs.map((i) => ({
     id: i.id,
     slot: i.slot,
@@ -465,8 +471,7 @@ export function compareModel(inputs: SeriesInput[], testKey: string): CompareMod
     series: marks,
     strip,
     legend,
-    legendText: LEGEND_TEXT + (detail ? "" : QUIET_TEXT) + (hasStrip ? STRIP_TEXT : ""),
-    detail,
+    legendText: BASE_TEXT + SELECT_TEXT + NO_EVIDENCE_TEXT + (hasStrip ? STRIP_TEXT : ""),
     notes,
     ariaLabel: `${testName}, comparison of ${sets}.${body === "" ? "" : ` ${body}.`}`,
     empty,
@@ -488,30 +493,59 @@ function labelEl(l: PlacedLabel): SVGElement {
   return svg("text", attrs, l.text);
 }
 
-const group = (slot: number, id?: number, quiet = false): SVGElement => {
-  const attrs: Record<string, string | number> = { class: `cmp-series cmp-s${slot + 1}${quiet ? " is-quiet" : ""}` };
+const group = (slot: number, id?: number): SVGElement => {
+  const attrs: Record<string, string | number> = { class: `cmp-series cmp-s${slot + 1}` };
   if (id !== undefined) attrs["data-set"] = id;
   return svg("g", attrs);
 };
 
 export interface RenderOptions {
-  /** On screen (the default) a quiet set keeps numbered dots that grow on focus. In an exported file there is no focus, so it keeps small unnumbered dots and no spokes. */
+  /** On screen (the default) the markers are buttons. In an exported file they are plain shapes. */
   interactive?: boolean;
+  /** The set whose range box, run dots and tags are drawn. Every other set shows only its mean and label. */
+  openId?: number | null;
 }
 
 let compareCount = 0;
 
+/** What an open set draws. Pressing any of it keeps the set open; the rest of the plot closes it. */
+const DETAIL = ".cloud-run, .cloud-box, .cloud-spoke, .cloud-tag";
+
+/** The accessible name of a set's mean marker. */
+export const markName = (s: SeriesMarks, open: boolean): string =>
+  `${s.name}: ${s.summary}.${s.thin === null ? "" : ` ${s.thin}`} Press to ${open ? "hide" : "show"} its runs.`;
+
+/** A mean marker that can be pressed: a large hit area, a ring for keyboard focus, then the shape. */
+function pressable(s: SeriesMarks, cx: number, cy: number, r: number, stop: boolean, open: boolean): SVGElement {
+  const attrs: Record<string, string | number> = { class: "cmp-mark-g", "data-mean": "" };
+  if (stop) {
+    attrs["role"] = "button";
+    attrs["tabindex"] = 0;
+    attrs["aria-pressed"] = open ? "true" : "false";
+    attrs["aria-label"] = markName(s, open);
+  } else {
+    attrs["aria-hidden"] = "true";
+  }
+  // The wide hit circle is only for finding a small marker. Open, it would sit over the run dots next to the mean.
+  const hit = open ? [] : [svg("circle", { class: "cmp-mark-hit", cx, cy, r: 18 })];
+  return svg(
+    "g",
+    attrs,
+    ...hit,
+    svg("circle", { class: "cmp-ring", cx, cy, r: r + 5 }),
+    markerEl(s.shape, cx, cy, r),
+  );
+}
+
 /** Draw the model. The result is an image; the legend and tables next to it are the text version. */
 export function renderCompare(model: CompareModel, options: RenderOptions = {}): SVGElement {
   const interactive = options.interactive ?? true;
-  const quiet = !model.detail;
-  const numbers = !quiet || interactive;
-  const spokes = !quiet || interactive;
+  const openId = options.openId ?? null;
   const uid = `cmpx${++compareCount}`;
   const root = svg("svg", {
-    class: `${model.strip ? "plot cmp-plot cmp-has-strip" : "plot cmp-plot"}${quiet ? " cmp-quiet" : ""}`,
+    class: model.strip ? "plot cmp-plot cmp-has-strip" : "plot cmp-plot",
     viewBox: model.viewBox,
-    role: "img",
+    role: interactive ? "group" : "img",
     "aria-label": model.ariaLabel,
     focusable: "false",
   });
@@ -525,19 +559,20 @@ export function renderCompare(model: CompareModel, options: RenderOptions = {}):
   }
   const defs = svg("defs");
   root.append(defs);
-  const at = (s: SeriesMarks): SVGElement => group(s.slot, s.id, quiet);
-  // Under layer: bands and range boxes. Then spokes, run dots and markers. Then leaders and labels, so a marker never hides a name.
+  const at = (s: SeriesMarks): SVGElement => group(s.slot, s.id);
+  const isOpen = (s: SeriesMarks): boolean => s.id === openId;
+  // Under layer: bands and the open set's range boxes. Then its spokes and run dots, then markers and tags, then leaders and labels, so a marker never hides a name.
   for (const s of model.series) {
     const g = at(s);
     for (const b of s.bands) {
       g.append(svg("rect", { class: "cmp-band", x: b.rect.x, y: b.rect.y, width: b.rect.w, height: b.rect.h }), bar(b.line, "cmp-bar-halo"), bar(b.line, "cmp-bar"));
     }
-    if (s.cloud?.box) {
+    if (isOpen(s) && s.cloud?.box) {
       const made = boxEls(s.cloud.box, `${uid}-${s.id}c`);
       defs.append(...made.defs);
       g.append(made.box);
     }
-    if (s.strip?.box) {
+    if (isOpen(s) && s.strip?.box) {
       const made = boxEls(s.strip.box, `${uid}-${s.id}s`);
       defs.append(...made.defs);
       g.append(made.box);
@@ -545,21 +580,29 @@ export function renderCompare(model: CompareModel, options: RenderOptions = {}):
     root.append(g);
   }
   for (const s of model.series) {
+    if (!isOpen(s)) continue;
     const g = at(s);
-    if (spokes && s.cloud) g.append(...spokeEls(s.cloud.spokes));
+    if (s.cloud) g.append(...spokeEls(s.cloud.spokes));
     root.append(g);
   }
   for (const s of model.series) {
+    if (!isOpen(s)) continue;
     const g = at(s);
-    if (s.cloud) g.append(...runEls(s.cloud.runs, numbers));
+    if (s.cloud) g.append(...runEls(s.cloud.runs, true));
     if (s.strip) g.append(...runEls(s.strip.runs, false));
     root.append(g);
   }
   for (const s of model.series) {
     const g = at(s);
-    if (s.cloud) g.append(...tagEls(s.cloud.tags));
-    if (s.point) g.append(markerEl(s.shape, s.point.cx, s.point.cy, R));
-    if (s.strip) g.append(markerEl(s.shape, s.strip.cx, s.strip.cy, R - 1));
+    if (isOpen(s) && s.cloud) g.append(...tagEls(s.cloud.tags));
+    const open = isOpen(s);
+    if (interactive) {
+      if (s.point) g.append(pressable(s, s.point.cx, s.point.cy, R, true, open));
+      if (s.strip) g.append(pressable(s, s.strip.cx, s.strip.cy, R - 1, !s.point, open));
+    } else {
+      if (s.point) g.append(markerEl(s.shape, s.point.cx, s.point.cy, R));
+      if (s.strip) g.append(markerEl(s.shape, s.strip.cx, s.strip.cy, R - 1));
+    }
     root.append(g);
   }
   for (const s of model.series) {
@@ -573,13 +616,63 @@ export function renderCompare(model: CompareModel, options: RenderOptions = {}):
   }
   if (model.strip) {
     for (const row of model.strip.missing) {
-      const g = group(row.slot, row.id, quiet);
+      const g = group(row.slot, row.id);
       g.append(markerEl(row.shape, row.glyph.cx, row.glyph.cy, R - 2));
       g.append(svg("text", { class: "cmp-label", x: row.x, y: row.y, "text-anchor": "start" }, row.text));
       root.append(g);
     }
   }
   return root;
+}
+
+/**
+ * The comparison plot on the page: the drawing and the hint under it. Only one set is open at a time. Pressing a
+ * marker (or its name) opens that set and closes any other; pressing it again, pressing Escape, or pressing empty
+ * plot space closes it. `onChange` is told the open set so the page can keep it across redraws.
+ */
+export function mountCompare(model: CompareModel, initial: number | null, onChange: (id: number | null) => void): HTMLElement {
+  let openId = initial !== null && model.series.some((s) => s.id === initial) ? initial : null;
+  if (openId !== initial) onChange(openId);
+  let current = renderCompare(model, { openId });
+  const holder = h("div", { class: "plot-holder" }, current, h("p", { class: "plot-hint" }, COMPARE_HINT));
+  if (openId !== null) watchEscape(holder, true, () => set(null));
+  const set = (next: number | null, focus = false): void => {
+    if (next === openId) return;
+    const hadFocus = focus || (typeof document !== "undefined" && current.contains(document.activeElement));
+    const active = typeof document !== "undefined" ? (document.activeElement as Element | null) : null;
+    const focusedSet = focus ? (next === null ? null : String(next)) : hadFocus ? (active?.closest?.("[data-set]")?.getAttribute("data-set") ?? null) : null;
+    openId = next;
+    watchEscape(holder, openId !== null, () => set(null));
+    onChange(next);
+    const fresh = renderCompare(model, { openId });
+    current.replaceWith(fresh);
+    current = fresh;
+    if (hadFocus) {
+      const target = focusedSet === null ? null : (fresh.querySelector(`[data-set="${focusedSet}"] [role="button"]`) as SVGElement | null);
+      (target ?? (fresh.querySelector('[role="button"]') as SVGElement | null))?.focus();
+    }
+  };
+  holder.addEventListener("click", (e) => {
+    const t = e.target as Element | null;
+    if (!t || !current.contains(t)) return;
+    const hit = t.closest("[data-mean], .cmp-label");
+    const id = hit?.closest("[data-set]")?.getAttribute("data-set");
+    const has = id !== null && id !== undefined && model.series.some((s) => s.id === Number(id) && (s.point || s.strip));
+    if (hit && has) set(openId === Number(id) ? null : Number(id), true);
+    else if (!hit && !t.closest(DETAIL)) set(null);
+  });
+  holder.addEventListener("keydown", (e) => {
+    const k = e as KeyboardEvent;
+    const t = k.target as Element | null;
+    if ((k.key === "Enter" || k.key === " ") && t?.closest?.("[data-mean]")) {
+      k.preventDefault();
+      const id = Number(t.closest("[data-set]")?.getAttribute("data-set"));
+      set(openId === id ? null : id);
+    } else if (k.key === "Escape" && openId !== null) {
+      set(null);
+    }
+  });
+  return holder;
 }
 
 // -------------------------------------------------------------------- export
@@ -610,10 +703,7 @@ export function exportCss(): string {
     `.cmp-bar{stroke-width:2.5;stroke-linecap:butt}`,
     `.cmp-mark{stroke:${INK};stroke-width:1.6}`,
     `.cloud-fill{fill-opacity:0.16}`,
-    `.is-quiet .cloud-fill{fill-opacity:0.07}`,
-    `.cmp-quiet .cloud-rs{transform:scale(0.6);transform-box:fill-box;transform-origin:center}`,
     `.cloud-edge{stroke-width:2;stroke-linecap:butt}`,
-    `.is-quiet .cloud-edge{stroke-opacity:0.7;stroke-width:1.5}`,
     `.cloud-spoke{stroke-width:1.2;stroke-opacity:0.55}`,
     `.cloud-dot{stroke:${WHITE};stroke-width:1.5}`,
     `.cloud-num{fill:${WHITE};font:700 12px ${FONT_STACK};text-anchor:middle;dominant-baseline:central}`,
@@ -676,16 +766,21 @@ function wrap(text: string, max: number): string[] {
   return lines;
 }
 
-/** One standalone SVG: the plot with the legend baked in under it, on a light background. */
-export function exportCompareSvg(model: CompareModel, testName: string): string {
+/** One standalone SVG: the plot as it is shown (the open set with its runs and range, if there is one), with the legend baked in under it, on a light background. */
+export function exportCompareSvg(model: CompareModel, testName: string, openId: number | null = null): string {
   const shown = model.legend.filter((l) => l.visible);
-  const legendText = model.legendText.replace(QUIET_TEXT, " With more than three sets the run dots are small and unnumbered in this file.");
+  const open = openId === null ? undefined : model.series.find((s) => s.id === openId);
+  const legendText =
+    BASE_TEXT +
+    (open ? ` ${open.name} is open: ${OPEN_TEXT.trim()}` : "") +
+    NO_EVIDENCE_TEXT +
+    (model.strip ? STRIP_TEXT : "");
   const note = wrap(legendText, 62);
   const top = model.height + 18;
   const rows = shown.length;
   const legendH = 22 + rows * 22 + 8 + note.length * 16 + 12;
   const total = model.height + legendH + 6;
-  const root = renderCompare(model, { interactive: false });
+  const root = renderCompare(model, { interactive: false, openId: open ? open.id : null });
   root.setAttribute("xmlns", "http://www.w3.org/2000/svg");
   root.setAttribute("viewBox", `0 0 ${model.width} ${total}`);
   root.setAttribute("width", String(model.width * 2));

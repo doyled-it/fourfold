@@ -3,7 +3,7 @@
 // store or the chosen test changes, and puts focus back on the control that
 // had it (found by its data-fk key), so keyboard use is never interrupted.
 import type { AxisResult, TestResult } from "../scoring/aggregate";
-import { SHAPES, compareModel, exportCompareSvg, markerEl, renderCompare, type LegendItem, type SeriesInput } from "./comparePlot";
+import { SHAPES, compareModel, exportCompareSvg, markerEl, mountCompare, type LegendItem, type SeriesInput } from "./comparePlot";
 import { MAX_NAME, MAX_SETS, defaultSetName, type CompareSet, type CompareStore } from "./compareStore";
 import { h, replace, show, svg } from "./dom";
 import { icon } from "./icons";
@@ -191,7 +191,6 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
               "aria-pressed": l.visible ? "true" : "false",
               disabled: !l.hasData,
               "data-fk": `leg-${l.id}`,
-              "data-legend-set": l.id,
               onClick: () => {
                 mine(() => store.setVisible(l.id, !l.visible));
                 pendingFocus = `leg-${l.id}`;
@@ -264,50 +263,8 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
     );
   }
 
-  /** The set whose runs are shown in full while the pointer or keyboard is on it. A press on a set in the plot pins it. */
-  let hovered: number | null = null;
-  let pinned: number | null = null;
-
-  function applyFocus(figure: Element): void {
-    const id = pinned ?? hovered;
-    const plot = figure.querySelector(".cmp-plot");
-    if (plot) {
-      if (id === null) plot.removeAttribute("data-focus");
-      else plot.setAttribute("data-focus", String(id));
-    }
-    for (const el of Array.from(figure.querySelectorAll("[data-set]"))) el.classList.toggle("is-focus", id !== null && el.getAttribute("data-set") === String(id));
-    for (const el of Array.from(figure.querySelectorAll("[data-legend-set]"))) el.classList.toggle("is-focus", id !== null && el.getAttribute("data-legend-set") === String(id));
-  }
-
-  function wireFocus(figure: HTMLElement): void {
-    const idOf = (e: Event): number | null => {
-      const t = e.target as Element | null;
-      const el = t?.closest?.("[data-set], [data-legend-set]");
-      if (!el) return null;
-      const raw = el.getAttribute("data-set") ?? el.getAttribute("data-legend-set");
-      return raw === null ? null : Number(raw);
-    };
-    const set = (id: number | null): void => {
-      hovered = id;
-      applyFocus(figure);
-    };
-    figure.addEventListener("pointerover", (e) => set(idOf(e)));
-    figure.addEventListener("pointerleave", () => set(null));
-    figure.addEventListener("focusin", (e) => {
-      const id = idOf(e);
-      if (id !== null) set(id);
-    });
-    figure.addEventListener("focusout", () => set(null));
-    figure.addEventListener("click", (e) => {
-      const t = e.target as Element | null;
-      const el = t?.closest?.("[data-set]");
-      if (!el || t?.closest?.("[data-legend-set]")) return;
-      const id = Number(el.getAttribute("data-set"));
-      pinned = pinned === id ? null : id;
-      applyFocus(figure);
-    });
-    applyFocus(figure);
-  }
+  /** The set whose range box and runs are shown, or null. Kept across redraws while that set is still plotted. */
+  let openId: number | null = null;
 
   function plotSection(key: string, keys: string[]): HTMLElement {
     const model = compareModel(inputs(key), key);
@@ -351,12 +308,11 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
     const figure = h(
       "figure",
       { class: "plot-figure" },
-      model.empty ? h("p", { class: "cmp-empty" }, icon("info"), model.empty) : renderCompare(model),
+      model.empty ? h("p", { class: "cmp-empty" }, icon("info"), model.empty) : mountCompare(model, openId, (id) => (openId = id)),
       legendList(model.legend),
       model.notes.length > 0 && h("ul", { class: "cmp-notes" }, model.notes.map((n) => h("li", {}, n))),
       h("figcaption", { class: "legend" }, `${model.legendText} The tables below give the same numbers as text.`),
     );
-    wireFocus(figure);
     return h(
       "div",
       { class: "cmp-plot-section" },
@@ -376,12 +332,12 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
               class: "btn",
               disabled: model.series.length === 0,
               "data-fk": "download",
-              onClick: () => deps.saveFile(`fourfold-comparison-${key}.svg`, exportCompareSvg(model, testName(key)), "image/svg+xml"),
+              onClick: () => deps.saveFile(`fourfold-comparison-${key}.svg`, exportCompareSvg(model, testName(key), model.series.some((x) => x.id === openId) ? openId : null), "image/svg+xml"),
             },
             icon("download"),
             "Download SVG",
           ),
-          h("span", { class: "muted" }, "Saves the sets shown in the plot, with the legend, as one image."),
+          h("span", { class: "muted" }, "Saves the plot as it is now, with the legend, as one image."),
         ),
         axisTables(key),
       ),

@@ -42,3 +42,12 @@ export function axisStatus(axis: AxisResult): string {
 export function percent(share: number): string {
   return `${Math.round(share * 100)}%`;
 }
+
+/** "Thin evidence on the social axis (26%)." for the axes that have a value but little evidence behind it, or null. */
+export function thinSentence(test: TestResult): string | null {
+  const thin = Object.entries(test.axes).filter(([, a]) => a.thin && a.mean !== null);
+  if (thin.length === 0) return null;
+  const names = thin.map(([name]) => name).join(" and ");
+  const shares = thin.map(([, a]) => percent(a.evidence_share)).join(" and ");
+  return `Thin evidence on the ${names} ${thin.length === 1 ? "axis" : "axes"} (${shares}).`;
+}

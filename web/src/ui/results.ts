@@ -4,7 +4,7 @@ import type { AxisResult, PropositionResult, ResultDict, TestResult } from "../s
 import { data } from "../scoring/data";
 import { h, replace } from "./dom";
 import { icon } from "./icons";
-import { plotModel, renderPlot } from "./plot";
+import { mountPlot, plotModel } from "./plot";
 import { axisStatus, capitalise, formatScore, percent, rangeText, summarize } from "./summary";
 
 export interface ResultsOptions {
@@ -191,7 +191,7 @@ export function renderTestPanel(test: TestResult): HTMLElement {
     { class: "panel" },
     h("h3", {}, test.name),
     h("p", { class: "summary" }, summarize(test)),
-    h("figure", { class: "plot-figure" }, renderPlot(model), h("figcaption", { class: "legend" }, model.legend)),
+    h("figure", { class: "plot-figure" }, mountPlot(model), h("figcaption", { class: "legend" }, model.legend)),
     notice(test),
     runTable(test),
     axisTable(test),

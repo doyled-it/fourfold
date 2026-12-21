@@ -63,15 +63,17 @@ describe("compareModel", () => {
     expect(s?.cloud?.box).toMatchObject({ fadeX: true, fadeY: false });
     expect(s?.cloud?.box?.edges.map((e) => e.side).sort()).toEqual(["bottom", "top"]);
   });
-  it("numbers every run when three or fewer sets are drawn, and goes quiet beyond that", () => {
-    const few = compareModel([1, 2, 3].map((i) => input(i, `S${i}`, both(i, i))), "compass");
-    expect(few.detail).toBe(true);
-    expect(few.series[0]?.cloud?.runs[0]?.r).toBeGreaterThan(6);
-    expect(few.series[0]?.cloud?.tags).toBeDefined();
-    const many = compareModel([1, 2, 3, 4].map((i) => input(i, `S${i}`, both(i, i))), "compass");
-    expect(many.detail).toBe(false);
-    expect(many.series[0]?.cloud?.runs[0]?.r).toBeLessThan(8);
-    expect(many.legendText).toContain("more than three sets");
+  it("builds the same detail for any number of sets, and says how to open it", () => {
+    const many = compareModel([1, 2, 3, 4, 5].map((i) => input(i, `S${i}`, both(i, i))), "compass");
+    expect(many.series[0]?.cloud?.runs[0]?.r).toBeGreaterThan(6);
+    expect(many.legendText).toContain("Select a marker to see its runs");
+    expect(many.legendText).not.toMatch(/dash|hollow|hover/);
+  });
+  it("notes thin evidence for a set, so it is visible without the box", () => {
+    const thin = compass({ economic: axis({ mean: 1, range: [0, 2] }), social: axis({ mean: 2, range: [1, 3], thin: true, evidence_share: 0.26 }) });
+    const m = compareModel([input(1, "A", thin)], "compass");
+    expect(m.series[0]?.thin).toBe("Thin evidence on the social axis (26%).");
+    expect(m.notes).toContain("A: thin evidence on the social axis (26%).");
   });
   it("keeps every run score reachable through its tooltip, with the set name", () => {
     const test = compass({ economic: axis({ mean: 2, range: [1, 3], per_run: [1, 3] }), social: axis({ mean: 2, range: [1, 3], per_run: [2, 2] }) });
