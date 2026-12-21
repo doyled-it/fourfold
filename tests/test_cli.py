@@ -292,7 +292,7 @@ def test_direct_method_adds_a_methods_block_and_agreement_lines(both, prose):
     data = json.loads(result.stdout)
     assert data["schema"] == 3
     direct = data["methods"]["direct"]
-    assert direct["passages"] == 30 and direct["calls"] == 6
+    assert direct["passages"] == 30 and direct["calls"] == 90
     assert direct["seed"] == data["seed"]
     assert direct["tests"]["compass"]["axes"]["economic"]["mean"] == pytest.approx(3.0)
     assert "Direct placement" in result.stderr

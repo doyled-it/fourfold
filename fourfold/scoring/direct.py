@@ -323,11 +323,13 @@ def score_direct(
     hide: Sequence[str] = (),
     progress: Callable[[str], None] | None = None,
     axes: dict[str, dict[str, DirectAxis]] | None = None,
+    prompts: dict[str, DirectPrompt] | None = None,
 ) -> DirectResult:
     """Rate every passage of the text on each scale the chosen tests need.
 
     ``axes`` replaces the data file's axis-to-scale map. Calibration uses it to
-    compare two scales for one axis; normal runs leave it out.
+    compare two scales for one axis; ``prompts`` replaces the data file's prompt
+    wording (calibration's robustness checks). Normal runs leave both out.
 
     The text is anonymised first. A BackendError from any batch propagates; there
     are no partial results. The same scale is asked once even when two tests use
@@ -353,6 +355,7 @@ def score_direct(
         seed = secrets.randbits(32)
     ordered = [t for t in data.tests if t in tests]
     axis_map = axes if axes is not None else spec.axes
+    prompt_map = prompts if prompts is not None else spec.prompts
     needed: list[str] = []
     for test in ordered:
         for entry in axis_map[test].values():
@@ -367,7 +370,7 @@ def score_direct(
         scores: list[float | None] = [None] * len(passages)
         for number, batch in enumerate(batches, start=1):
             reply = backend.ask(
-                build_direct_prompt(spec.prompts[prompt_id], batch),
+                build_direct_prompt(prompt_map[prompt_id], batch),
                 scores_model([pid for pid, _ in batch]),
             )
             calls += 1

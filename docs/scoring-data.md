@@ -141,8 +141,9 @@ reference scorer that does not share code with the package.
 A second method places a document without the questionnaire. The text is cut
 into passages, a model rates each passage on one scale at a time, and the mean
 of the scored passages is the axis score. It follows Le Mens and Gallego (2025,
-<https://arxiv.org/abs/2311.16639>) with one change: passages go to the model in
-batches, not one per call. The design and the evidence are in
+<https://arxiv.org/abs/2311.16639>) and its protocol: one sentence
+per request. A larger `batch_size` is allowed but shifts the scores (see the
+calibration report). The design and the evidence are in
 `docs/superpowers/reports/2026-12-20-alt-methods-research.md`. Direct placement
 is added to the questionnaire, not a replacement for it.
 
@@ -151,7 +152,7 @@ The `direct` section of the data file:
 | Field | Meaning |
 |---|---|
 | `prompt_version` | Integer, 1. Bump it when a prompt's wording changes. |
-| `batch_size` | Passages per request, 25. |
+| `batch_size` | Passages per request, 1 (the paper's protocol; a batch of 25 was tested and moved some axis means by more than 3 points). |
 | `scale` | `min` 0, `max` 100, `centre` 50, `divisor` 5. A passage score maps to the questionnaire scale as `(score - centre) / divisor`, so 0 to 100 becomes -10 to +10. `(max - centre) / divisor` must equal `formula.axis_scale`. |
 | `min_scored` | An axis is thin when fewer passages than this were scored on it (20, provisional). |
 | `samples` | `extreme` (3): how many of the lowest and of the highest scored passages are kept; `random` (10): how many more, drawn with a seed. |

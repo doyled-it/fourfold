@@ -983,7 +983,7 @@
  },
  "direct": {
   "prompt_version": 1,
-  "batch_size": 25,
+  "batch_size": 1,
   "scale": {
    "min": 0,
    "max": 100,

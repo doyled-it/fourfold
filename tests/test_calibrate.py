@@ -162,3 +162,18 @@ def test_both_methods_over_two_anchors(tmp_path, monkeypatch, capsys):
     assert code == 0
     assert "one | compass" in out and "two | compass" in out
     assert (tmp_path / "out" / "two.json").exists()
+
+
+def test_variants_reword_or_reverse_the_scales():
+    from fourfold.scoring import load_data
+
+    data = load_data()
+    prompts, axes = calibrate.variant_overrides("paraphrase", data)
+    assert prompts["economic"].question != data.direct.prompts["economic"].question
+    assert prompts["economic"].low == "Far left"
+    assert axes["sapply"]["progressive"].sign == -1
+    prompts, axes = calibrate.variant_overrides("flipped", data)
+    assert prompts["economic"].low == "Extremely right"
+    assert axes["compass"]["economic"].sign == -1
+    assert axes["sapply"]["progressive"].sign == 1
+    assert set(prompts) == set(data.direct.prompts)

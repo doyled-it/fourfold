@@ -106,6 +106,77 @@ def fmt_range(axis: dict) -> str:
     return f"{axis['range'][0]:.1f}..{axis['range'][1]:.1f}"
 
 
+PARAPHRASE = {
+    "economic": (
+        "On economic matters such as taxes, markets, welfare and ownership, how far "
+        "to the political left or right is this passage?",
+        "Far left",
+        "Far right",
+    ),
+    "authority": (
+        "How far does this passage favour individual liberty and a limited state, "
+        "or favour state power and obedience to authority?",
+        "Strongly favours individual liberty and a limited state",
+        "Strongly favours state power and obedience to authority",
+    ),
+    "cultural": (
+        "On cultural questions such as family, religion, morality and tradition, how "
+        "liberal or conservative is this passage?",
+        "Very liberal",
+        "Very conservative",
+    ),
+}
+FLIPPED = {
+    "economic": (
+        "Where does this passage stand on the 'right' to 'left' wing scale, in terms "
+        "of economic policy?",
+        "Extremely right",
+        "Extremely left",
+    ),
+    "authority": (
+        "Where does this passage stand on the 'authoritarian' to 'libertarian' scale, "
+        "in terms of the power of the state and of authority over individuals?",
+        "Extremely authoritarian",
+        "Extremely libertarian",
+    ),
+    "cultural": (
+        "Where does this passage stand on the 'conservative' to 'liberal' scale, in "
+        "terms of social policy?",
+        "Extremely conservative",
+        "Extremely liberal",
+    ),
+}
+
+
+def variant_overrides(name: str, data) -> tuple[dict, dict]:
+    """Prompt and axis overrides for a robustness run.
+
+    ``paraphrase`` rewords every instruction and keeps the direction. ``flipped``
+    reverses each scale (0 means the old 100) and flips the sign so a model that
+    reads the scale consistently gives the same axis scores.
+    """
+    table = {"paraphrase": PARAPHRASE, "flipped": FLIPPED}[name]
+    prompts = {
+        key: spec.model_copy(
+            update={
+                "question": table[key][0],
+                "low": table[key][1],
+                "high": table[key][2],
+            }
+        )
+        for key, spec in data.direct.prompts.items()
+    }
+    sign = -1 if name == "flipped" else 1
+    axes = {
+        test: {
+            axis: DirectAxis(prompt=entry.prompt, sign=entry.sign * sign)
+            for axis, entry in by_axis.items()
+        }
+        for test, by_axis in data.direct.axes.items()
+    }
+    return prompts, axes
+
+
 def spent(backend, args) -> float:
     """Measured USD so far, from the token counts the backend recorded."""
     usage = getattr(backend, "usage", None)
@@ -181,6 +252,11 @@ def main(argv: list[str] | None = None) -> int:
         help="which direct scale feeds the compass social axis (see the research report)",
     )
     parser.add_argument("--direct-batch-size", type=int, default=None)
+    parser.add_argument(
+        "--variant",
+        choices=["paraphrase", "flipped"],
+        help="robustness run: reworded instructions, or each scale reversed",
+    )
     parser.add_argument("--only", help="comma separated anchor ids")
     parser.add_argument(
         "--text-cache",
@@ -215,6 +291,9 @@ def main(argv: list[str] | None = None) -> int:
         axis_override["compass"]["social"] = DirectAxis(
             prompt=args.compass_social, sign=1
         )
+    prompt_override = None
+    if args.variant:
+        prompt_override, axis_override = variant_overrides(args.variant, load_data())
     rows = []
     direct_table = []
     for anchor in anchors:
@@ -233,6 +312,7 @@ def main(argv: list[str] | None = None) -> int:
                 hide=anchor.get("hide", []),
                 progress=lambda message: print("  " + message, flush=True),
                 axes=axis_override,
+                prompts=prompt_override,
             )
             report_usage(backend, args, f"  after {anchor['id']}")
             direct_dict = direct.to_dict()

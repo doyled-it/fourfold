@@ -108,8 +108,8 @@ def test_score_direct_scores_each_scale_once_and_maps_to_both_tests():
     )
     result = score_direct(DOC, backend, seed=1)
     assert result.passages == 30
-    assert result.calls == 6  # 3 scales x 2 batches of 25 and 5
-    assert result.batch_size == 25 and result.prompt_version == 1
+    assert result.calls == 90  # one passage per request: 3 scales x 30
+    assert result.batch_size == 1 and result.prompt_version == 1
     compass, sapply = result.tests["compass"], result.tests["sapply"]
     assert compass.axes["economic"].mean == pytest.approx(6.0)
     assert sapply.axes["economic"].mean == pytest.approx(6.0)
@@ -124,7 +124,7 @@ def test_score_direct_scores_each_scale_once_and_maps_to_both_tests():
 def test_score_direct_only_asks_the_scales_the_tests_need():
     backend = FakeDirectBackend()
     result = score_direct(DOC, backend, tests=("compass",), seed=1)
-    assert result.calls == 4  # economic and authority, two batches each
+    assert result.calls == 60  # economic and authority, one passage per request
     assert set(result.tests) == {"compass"}
     assert all("libertarian" in p or "left" in p for p in backend.prompts)
 
@@ -199,3 +199,40 @@ def test_round_trip_through_a_dict():
     backend = FakeDirectBackend(lambda prompt, pid, text: (pid * 7) % 101)
     result = score_direct(DOC, backend, seed=3)
     assert DirectResult.from_dict(result.to_dict()) == result
+
+
+def test_a_larger_batch_size_sends_fewer_requests():
+    result = score_direct(DOC, FakeDirectBackend(), batch_size=25, seed=1)
+    assert result.calls == 6  # 3 scales x batches of 25 and 5
+    assert result.batch_size == 25
+
+
+def test_prompt_wording_can_be_replaced_for_robustness_runs():
+    import json
+    import re
+
+    from fourfold.backends.base import BackendBase
+    from fourfold.scoring.data import load_data
+
+    class Recorder(BackendBase):
+        name = "fake"
+        model = "m"
+
+        def __init__(self):
+            self.prompts = []
+
+        def _raw_json(self, prompt, response_model):
+            self.prompts.append(prompt)
+            ids = re.findall(r"^\[(\d+)\] ", prompt, re.MULTILINE)
+            return json.dumps({"scores": [{"id": int(i), "score": 50} for i in ids]})
+
+        def complete_text(self, prompt):
+            return ""
+
+    prompts = {
+        k: v.model_copy(update={"question": f"REWORDED {k}"})
+        for k, v in load_data().direct.prompts.items()
+    }
+    backend = Recorder()
+    score_direct(DOC, backend, tests=("compass",), seed=1, prompts=prompts)
+    assert backend.prompts and all("REWORDED" in p for p in backend.prompts)
