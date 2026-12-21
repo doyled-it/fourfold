@@ -1,6 +1,6 @@
 # Other placement methods: research and design proposal (gate D)
 
-Issue: doyled-it/fourfold#29 (`alt-methods`, epic Other methods). Date: 2026-12-20. Status: proposal for the owner's approval. Nothing has been built and no live model call has been made.
+Issue: doyled-it/fourfold#29 (`alt-methods`, epic Other methods). Date: 2026-12-20. Status: gate D approved by the owner on 2026-12-21 (see section 7). Nothing has been built and no live model call has been made as of this report.
 
 ## Summary
 
@@ -97,7 +97,6 @@ Two points. First, batching 25 sentences per call is my change to the paper's pr
 
 - M1 runs in the browser with the user's own key through the existing provider layer and call pool. It needs no logprobs, no new Worker route and no new provider capability, because it sends short stateless prompts.
 - A "Also place with direct scoring" option on the Score tab shows the call count before it runs, and results show a methods panel under the questionnaire result.
-- Free mode stays questionnaire-only. M1 is unvalidated on small models, and the free allowance is tight; revisit only if a measurement shows room.
 - The Compare tab gets a second marker series per set, so one result file draws both methods with no new loading path. M2 would add a "Rank" panel for sets of three or more, with the two-document case shown as a direction.
 - The browser needs a deterministic sentence splitter. Python and TypeScript must split identically, so the rules live in the shared data file with golden cases, as scoring does today. `Intl.Segmenter` is not used, because it would differ from the Python splitter.
 
@@ -169,7 +168,7 @@ What the anchors can show: gross discrimination between quadrants. They cannot s
 - **Selection by "NA".** The paper's accuracy figures cover only the sentences or tweets the model chose to score (62% of tweets for GPT-4o), and scored tweets were the more political ones. If a model scores only extreme sentences the mean is biased outward. Mitigation: report coverage, require a minimum scored count, check the recipe control.
 - **Genre.** The paper's texts are tweets, manifestos and parliamentary speeches. Fourfold scores essays, treatises and speeches, where many sentences are not policy statements. The anchors cover this only for the 10 texts.
 - **Party versus state.** The questionnaire's known blind spot may not repeat in M1, which would be a benefit, but it may also have its own blind spot (a theory of the state's withering away may score as libertarian on the authority wording). The observed-only anchors test this.
-- **Small models.** The paper's weakest open models scored r .37 to .42 on tweets (Mistral 7B) and .18 (Llama 2 7B) [1]. Free mode and small local models should not get M1 by default.
+- **Small models.** The paper's weakest open models scored r .37 to .42 on tweets (Mistral 7B) and .18 (Llama 2 7B) [1]. Small local models should not get M1 by default, and the CLI should warn.
 - **Splitter drift.** Different sentence splits in Python and TypeScript would make the same text score differently on the two sides. Mitigation: one rule set in the data file, golden cases, tested on both.
 - **Batching departs from the validated protocol.** Section 4 item 5 checks it.
 - **M2 evidence gap.** No paper validates pairwise comparison for ideological placement of texts. Wu et al. never score a text [3]; Licht et al. use non-ideology constructs [4]; the CGCoT study scores aversion to parties in tweets [5]; the argument study is on a different sample for each condition [6]. Position bias is untested in Wu et al. and is handled by 4 orderings per pair in Licht et al.
@@ -200,14 +199,19 @@ What the anchors can show: gross discrimination between quadrants. They cannot s
 
 **Code touched** (from the CodeGraph blast radius): `DocumentResult.to_dict` and `from_dict` (16 and 8 callers), the plot code in `fourfold/plot`, the CLI `score` command, and in `web/` the result parser, `compareStore`, `comparePlot` and the results view. `score_document` (53 callers) does not change; M1 is a separate function called beside it.
 
-## 7. Decisions for the owner
+## 7. Decisions
 
-1. Approve M1 now and M2 as a gated second step, or M1 only.
-2. Default: should `--methods direct` be on by default once G passes? I recommend yes for the CLI and an opt-in checkbox on the site.
-3. Social wording rule: accept the pre-set rule in section 2.2.
-4. Free mode: leave at questionnaire only. I recommend yes.
-5. Schema 3 as an additive block: accept.
-6. Validation spend and call volume in section 4: approve when level 1 is ready for the run. Not requested yet.
+Approved on 2026-12-21 (owner, with level 1):
+
+1. M1 now. M2 only if M1's validation results justify it, in the compare view only. No semantic scaling.
+2. Once gate G passes, the CLI runs M1 by default and the site offers it as an opt-in checkbox.
+3. Agreement is shown as agree, mixed or disagree per axis, plus the quadrant sentence and the same-model note (section 3).
+4. Schema 3 as an additive `methods` block. Schema 2 files must still load, and `golden.json`, `docs/scoring-data.md` and the TypeScript scorer must stay in step.
+5. The pre-set social wording rule in section 2.2 is accepted.
+6. Free mode no longer exists (the owner removed it), so the design drops every free-mode point.
+7. Build order: scoring layer, CLI and schema first; plot and site integration only after the display epic (#41) merges.
+
+Still open: the validation spend and call volume in section 4. The exact commands, model, call count and cost go to level 1 for the owner's OK before any run.
 
 ## 8. How this was checked, and what I could not verify
 
