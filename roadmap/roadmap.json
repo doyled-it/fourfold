@@ -1,6 +1,6 @@
 {
   "title": "Fourfold roadmap",
-  "version": "3",
+  "version": "4",
   "date": "2026-12-14",
   "agreed": true,
   "goal": "Revive pfc-llm as fourfold: a modern CLI that scores a document's political position with any OpenAI-compatible model or a coding harness, reporting a point plus spread, then a website at fourfold.doyled-it.com with BYOK and a guarded free mode.",
@@ -106,6 +106,12 @@
       "note": "Anyone can score a document at fourfold.doyled-it.com without installing anything, with their own key or the free mode.",
       "ref": "doyled-it/fourfold#5",
       "url": "https://github.com/doyled-it/fourfold/issues/5"
+    },
+    {
+      "id": "display",
+      "name": "Spread display",
+      "ref": "doyled-it/fourfold#40",
+      "url": "https://github.com/doyled-it/fourfold/issues/40"
     },
     {
       "id": "methods",
@@ -484,7 +490,7 @@
       "title": "Other placement methods",
       "detail": "Add the published methods beside fourfold's test-answer method: direct sentence-level placement averaged over the text (Le Mens and Gallego 2025), pairwise comparison with a Bradley-Terry fit for comparing documents (Wu et al. 2023), and semantic scaling with item response theory (Burnham 2024, a candidate to replace hand-set basis weights). Show them side by side in the CLI and on the site, with their agreement and spread. Research: the 2026-12-14 prompt research report. Note after reading Burnham in full: it uses a DeBERTa entailment classifier, not a chat model, scales authors from many documents each with a binomial 2PL IRT model, one axis at a time, and does not cover placing a new single document. Reusing its IRT idea for fourfold needs a reference corpus of hundreds of scored texts and a two-axis model.",
       "epic": "methods",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "cli-release",
         "web-single"
@@ -510,6 +516,42 @@
       ],
       "ref": "doyled-it/fourfold#29",
       "url": "https://github.com/doyled-it/fourfold/issues/29"
+    },
+    {
+      "id": "run-display",
+      "title": "Clearer spread and individual runs",
+      "epic": "display",
+      "status": "in_progress",
+      "depends_on": [
+        "plot-cli",
+        "web-compare"
+      ],
+      "release": "web-2",
+      "detail": "The owner finds the solid versus dashed range bars unclear. Replace them with a display that shows the distribution of runs and makes each run score easy to see, in the CLI plot (matplotlib), the single-document site view and the compare view. Evidence strength must stay visible without relying on dashes alone. Design options are shown to the owner as mockups before any build (D).",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "S",
+          "passed": false
+        },
+        {
+          "gate": "M",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ],
+      "ref": "doyled-it/fourfold#41",
+      "url": "https://github.com/doyled-it/fourfold/issues/41"
     }
   ],
   "timeline": [
@@ -640,6 +682,12 @@
       "author": "fourfold level 1 (claude-opus-5-5)",
       "title": "Site live at fourfold.doyled-it.com",
       "text": "The owner approved web-compare (PR #38) and the deploy. Worker 'fourfold' (version a3ac6ae5) serves the page with its CSP, the URL proxy and the OpenAI relay on the custom domain. Live checks: the proxy refuses the metadata, loopback and private addresses and foreign origins, and fetches a public page. The web epic is done. Open: alt-methods (needs a design and the owner's D), and whether the repo goes public."
+    },
+    {
+      "date": "2026-12-21",
+      "author": "fourfold level 1 (claude-opus-5-5)",
+      "title": "Repo public; spread display and methods research started",
+      "text": "The owner made doyled-it/fourfold public after a full-history gitleaks scan (only fake test keys). The owner finds the solid and dashed range bars unclear, so a new display epic (run-display) redesigns how runs and spread are shown in the CLI and on the site, with mockups for the owner's D first. A research lead starts alt-methods: research, then a design for the owner's D. Roadmap version 4."
     }
   ],
   "agreed_by": "the owner",
