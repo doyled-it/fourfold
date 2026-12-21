@@ -92,12 +92,81 @@ class TestSpec(_Strict):
         return sum(1 for p in self.propositions if p.weights[axis] != 0)
 
 
+class DirectScale(_Strict):
+    min: float
+    max: float
+    centre: float
+    divisor: float
+
+
+class DirectSamples(_Strict):
+    extreme: int
+    random: int
+
+
+class DirectSplitter(_Strict):
+    min_words: int
+    max_chars: int
+    abbreviations: list[str]
+
+
+class DirectAgreement(_Strict):
+    min_gap: float
+
+
+class DirectPrompt(_Strict):
+    question: str
+    low: str
+    high: str
+    topic: str
+
+
+class DirectAxis(_Strict):
+    prompt: str
+    sign: int
+
+
+class DirectSpec(_Strict):
+    """Method 1, direct passage placement. See docs/scoring-data.md."""
+
+    prompt_version: int
+    batch_size: int
+    scale: DirectScale
+    min_scored: int
+    samples: DirectSamples
+    splitter: DirectSplitter
+    agreement: DirectAgreement
+    prompts: dict[str, DirectPrompt]
+    axes: dict[str, dict[str, DirectAxis]]
+
+
 class ScoringData(_Strict):
     version: int
     scale: Scale
     formula: Formula
     confidence: Confidence
     tests: dict[str, TestSpec]
+    direct: DirectSpec
+
+    @model_validator(mode="after")
+    def _direct_matches_tests(self) -> ScoringData:
+        if set(self.direct.axes) != set(self.tests):
+            raise ValueError("direct.axes must cover exactly the tests")
+        for key, spec in self.tests.items():
+            mapped = self.direct.axes[key]
+            if set(mapped) != set(spec.axes):
+                raise ValueError(f"direct.axes.{key} must cover exactly the axes")
+            for axis, entry in mapped.items():
+                if entry.prompt not in self.direct.prompts:
+                    raise ValueError(f"direct.axes.{key}.{axis} names an unknown prompt")
+                if entry.sign not in (-1, 1):
+                    raise ValueError(f"direct.axes.{key}.{axis} sign must be 1 or -1")
+        scale = self.direct.scale
+        if (scale.max - scale.centre) / scale.divisor != self.formula.axis_scale:
+            raise ValueError(
+                "direct.scale must map the passage range onto formula.axis_scale"
+            )
+        return self
 
 
 @cache

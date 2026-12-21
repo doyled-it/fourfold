@@ -1,6 +1,7 @@
 """The fourfold command line, driven with a fake backend. No network."""
 
 import json
+import re
 
 import pytest
 from fakes import DOC, FakeBackend
@@ -230,6 +231,120 @@ def test_short_document_is_not_summarised(backend, doc):
         cli, ["score", str(doc), "--model", "m", "--runs", "1", "--tests", "compass"]
     )
     assert backend.texts == []
+
+
+class BothBackend(FakeBackend):
+    """Answers questionnaire prompts and direct-placement prompts."""
+
+    def __init__(self, direct_score=65):
+        super().__init__(lambda test, pid, call: ("agree", "disagree")[pid % 2])
+        self.direct_prompts: list[str] = []
+        self.direct_score = direct_score
+
+    def _raw_json(self, prompt, response_model):
+        if "Questionnaire:" in prompt:
+            return super()._raw_json(prompt, response_model)
+        self.direct_prompts.append(prompt)
+        rows = re.findall(r"^\[(\d+)\] ", prompt, re.MULTILINE)
+        scores = [{"id": int(i), "score": self.direct_score} for i in rows]
+        return json.dumps({"scores": scores})
+
+
+@pytest.fixture
+def both(monkeypatch):
+    fake = BothBackend()
+    monkeypatch.setattr(cli_module, "make_backend", lambda *a, **k: fake)
+    return fake
+
+
+@pytest.fixture
+def prose(tmp_path):
+    path = tmp_path / "prose.txt"
+    path.write_text(
+        " ".join(f"Sentence number {n} says something quite plain." for n in range(30))
+    )
+    return path
+
+
+def test_methods_default_to_the_questionnaire_alone(both, prose):
+    result = runner.invoke(cli, ["score", str(prose), "--model", "m", "--runs", "1"])
+    assert result.exit_code == 0, result.output
+    assert both.direct_prompts == []
+    data = json.loads(result.stdout)
+    assert data["schema"] == 2 and "methods" not in data
+
+
+def test_direct_method_adds_a_methods_block_and_agreement_lines(both, prose):
+    result = runner.invoke(
+        cli,
+        [
+            "score",
+            str(prose),
+            "--model",
+            "m",
+            "--runs",
+            "1",
+            "--methods",
+            "questionnaire,direct",
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    data = json.loads(result.stdout)
+    assert data["schema"] == 3
+    direct = data["methods"]["direct"]
+    assert direct["passages"] == 30 and direct["calls"] == 6
+    assert direct["seed"] == data["seed"]
+    assert direct["tests"]["compass"]["axes"]["economic"]["mean"] == pytest.approx(3.0)
+    assert "Direct placement" in result.stderr
+    assert "Agreement, compass:" in result.stderr
+    assert "same model" in result.stderr
+
+
+def test_direct_placement_reads_the_whole_document_even_when_the_questionnaire_is_summarised(
+    both, tmp_path
+):
+    big = tmp_path / "big.txt"
+    big.write_text(("A paragraph about taxes and trade today. " * 20 + "\n\n") * 10)
+    result = runner.invoke(
+        cli,
+        ["score", str(big), "--model", "m", "--max-chars", "800", "--runs", "1",
+         "--tests", "compass", "--methods", "questionnaire,direct"],
+    )  # fmt: skip
+    assert result.exit_code == 0, result.output
+    assert both.texts, "the questionnaire was not summarised"
+    assert "digest" in both.prompts[0]
+    assert any("A paragraph about taxes" in p for p in both.direct_prompts)
+    assert not any("digest" in p for p in both.direct_prompts)
+
+
+def test_direct_batch_size_option(both, prose):
+    result = runner.invoke(
+        cli,
+        ["score", str(prose), "--model", "m", "--runs", "1", "--tests", "compass",
+         "--methods", "questionnaire,direct", "--direct-batch-size", "10"],
+    )  # fmt: skip
+    assert result.exit_code == 0, result.output
+    assert json.loads(result.stdout)["methods"]["direct"]["batch_size"] == 10
+    assert len(both.direct_prompts) == 6  # economic and authority, 3 batches of 10
+
+
+@pytest.mark.parametrize(
+    "args, message",
+    [
+        (["--methods", "bogus"], "bogus"),
+        (["--methods", "direct"], "questionnaire"),
+        (["--methods", ""], "--methods"),
+        (
+            ["--methods", "questionnaire,direct", "--direct-batch-size", "99"],
+            "direct-batch-size",
+        ),
+    ],
+)
+def test_method_option_errors(both, prose, args, message):
+    result = runner.invoke(cli, ["score", str(prose), "--model", "m", *args])
+    assert result.exit_code == 1
+    assert message in result.stderr
+    assert len(result.stderr.strip().splitlines()) == 1
 
 
 @pytest.mark.parametrize(

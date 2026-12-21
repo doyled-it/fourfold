@@ -64,3 +64,37 @@ class FakeBackend(BackendBase):
     def complete_text(self, prompt: str) -> str:
         self.texts.append(prompt)
         return self.text
+
+
+def direct_prompt_id(prompt: str) -> str:
+    for key, spec in load_data().direct.prompts.items():
+        if spec.question in prompt:
+            return key
+    raise AssertionError("no direct question in prompt")
+
+
+class FakeDirectBackend(BackendBase):
+    """Replies to direct-placement prompts from ``respond(prompt id, passage id, text)``.
+
+    ``respond`` returns a number from 0 to 100, or None for a passage off the topic.
+    """
+
+    name = "fake"
+
+    def __init__(self, respond=None, model="fake-model"):
+        self.respond = respond or (lambda prompt, pid, text: 50)
+        self.model = model
+        self.prompts: list[str] = []
+
+    def _raw_json(self, prompt, response_model):
+        self.prompts.append(prompt)
+        key = direct_prompt_id(prompt)
+        body = prompt.split("Your previous reply was rejected")[0]
+        rows = re.findall(r"^\[(\d+)\] (.*)$", body, re.MULTILINE)
+        scores = [
+            {"id": int(i), "score": self.respond(key, int(i), text)} for i, text in rows
+        ]
+        return json.dumps({"scores": scores})
+
+    def complete_text(self, prompt: str) -> str:
+        return "digest"
