@@ -123,6 +123,32 @@ describe("renderResults", () => {
   });
 });
 
+describe("run table", () => {
+  it("lists every run score, numbered like the dots in the plot, then the mean", () => {
+    const panel = renderTestPanel(thinTest());
+    const table = panel.querySelector("table.runs")!;
+    const heads = [...table.querySelectorAll("thead th")].map((th) => th.textContent);
+    expect(heads).toEqual(["Run", "Economic", "Social"]);
+    const rows = [...table.querySelectorAll("tbody tr")].map((tr) => [...tr.children].map((c) => c.textContent));
+    expect(rows).toEqual([
+      ["Run 1", "-3.0", "4.0"],
+      ["Run 2", "-3.4", "none"],
+      ["Run 3", "-3.2", "none"],
+      ["Mean", "-3.2", "4.1"],
+    ]);
+  });
+  it("has a real table role and a caption that names the dots", () => {
+    const table = renderTestPanel(thinTest()).querySelector("table.runs")!;
+    expect(table.getAttribute("role")).toBe("table");
+    expect(table.querySelector("caption")?.textContent).toContain("dots");
+  });
+  it("shows none for an axis with no evidence", () => {
+    const t = compass({ economic: axis({ per_run: [1, 2] }), social: nullAxis() });
+    const row = renderTestPanel(t).querySelector("table.runs tbody tr")!;
+    expect([...row.children].map((c) => c.textContent)).toEqual(["Run 1", "1.0", "none"]);
+  });
+});
+
 describe("axis table as stacked blocks on phones", () => {
   it("labels every data cell so CSS can stack it, and keeps real table roles", () => {
     const panel = renderTestPanel(compass({ economic: axis(), social: axis() }));

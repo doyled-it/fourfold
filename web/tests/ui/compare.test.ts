@@ -244,6 +244,47 @@ describe("the tests and the tables", () => {
   });
 });
 
+describe("evidence and run columns", () => {
+  beforeEach(() => setup([["Alpha", result(-4, 5)]]));
+  it("gives the evidence share and every run score of each set in the table", () => {
+    const table = qa("table")[0]!;
+    const heads = [...table.querySelectorAll("thead th")].map((th) => th.textContent);
+    expect(heads).toEqual(["Set", "Point", "Range", "Evidence share", "Runs", "Status"]);
+    const cells = [...table.querySelectorAll("tbody tr td")].map((td) => td.textContent);
+    expect(cells[2]).toMatch(/%$/);
+  });
+});
+
+describe("focusing a set", () => {
+  beforeEach(() => setup(Array.from({ length: 5 }, (_, i): [string, ResultDict] => [`Set ${i + 1}`, result(-4 + i, 5 - i)])));
+  const legendButton = (name: string) => qa(".cmp-legend button").find((b) => b.textContent?.includes(name)) as unknown as HTMLElement;
+  const figure = () => q<HTMLElement>("figure");
+  const bubble = (el: Element, type: string) =>
+    el.dispatchEvent(new (el.ownerDocument.defaultView as unknown as { Event: typeof Event }).Event(type, { bubbles: true }));
+
+  it("is quiet with more than three sets, with no focus at first", () => {
+    expect(q(".cmp-plot").getAttribute("class")).toContain("cmp-quiet");
+    expect(q(".cmp-plot").hasAttribute("data-focus")).toBe(false);
+  });
+  it("marks the hovered set and dims the others, then clears on leave", () => {
+    bubble(legendButton("Set 2"), "pointerover");
+    expect(q(".cmp-plot").getAttribute("data-focus")).toBe("2");
+    expect(qa(".cmp-series.is-focus").length).toBeGreaterThan(0);
+    expect(qa(".cmp-series.is-focus").every((el) => el.getAttribute("data-set") === "2")).toBe(true);
+    figure().dispatchEvent(ev("pointerleave"));
+    expect(q(".cmp-plot").hasAttribute("data-focus")).toBe(false);
+    expect(qa(".cmp-series.is-focus")).toHaveLength(0);
+  });
+  it("pins a set when it is pressed in the plot and releases it when pressed again", () => {
+    bubble(qa(".cmp-series[data-set='3']")[0]!, "click");
+    expect(q(".cmp-plot").getAttribute("data-focus")).toBe("3");
+    figure().dispatchEvent(ev("pointerleave"));
+    expect(q(".cmp-plot").getAttribute("data-focus")).toBe("3");
+    bubble(qa(".cmp-series[data-set='3']")[0]!, "click");
+    expect(q(".cmp-plot").hasAttribute("data-focus")).toBe(false);
+  });
+});
+
 describe("download", () => {
   it("saves the shown sets as one SVG file", () => {
     setup([["Alpha", result()], ["Beta", result(1, 1)]]);

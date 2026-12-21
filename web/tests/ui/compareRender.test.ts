@@ -27,12 +27,14 @@ describe("renderCompare", () => {
     expect(root.getAttribute("aria-label")).toContain("Alpha");
     expect(root.outerHTML).not.toMatch(/\sstyle=/);
   });
-  it("draws a marker per set that has a point, and a hollow one for thin evidence", () => {
+  it("draws one filled marker per set that has a point, and never a hollow or dashed mark", () => {
     expect(all(".cmp-mark")).toHaveLength(2);
-    expect(all(".cmp-hollow")).toHaveLength(1);
+    expect(root.outerHTML).not.toMatch(/hollow|dash/);
   });
-  it("draws a dashed range bar for thin evidence and a labelled band for the null axis", () => {
-    expect(all(".cmp-dashed").length).toBeGreaterThan(0);
+  it("draws a numbered run dot for every run, a range box, and a labelled band for the null axis", () => {
+    expect(all(".cloud-run").length).toBeGreaterThan(0);
+    expect(all(".cloud-num").length).toBeGreaterThan(0);
+    expect(all(".cloud-fill")).toHaveLength(2);
     expect(all(".cmp-band")).toHaveLength(1);
     expect(root.textContent).toContain("Gamma: no economic evidence");
   });
@@ -62,13 +64,14 @@ describe("exportCompareSvg", () => {
   });
   it("has no external references, scripts or inline event handlers", () => {
     const withoutNamespace = text.replace("http://www.w3.org/2000/svg", "");
-    expect(withoutNamespace).not.toMatch(/https?:|\/\/|href|url\(|@import|<image|<script|foreignObject|<use\b|\son[a-z]+=/i);
+    expect(withoutNamespace).not.toMatch(/https?:|\/\/|href|url\((?!#)|@import|<image|<script|foreignObject|<use\b|\son[a-z]+=/i);
   });
   it("bakes the legend into the file with every visible set and a plain explanation", () => {
     expect(text).toContain("Alpha");
     expect(text).toContain("Gamma");
     expect(text).not.toContain("Hidden one");
-    expect(text).toContain("hollow marker");
+    expect(text).toContain("the shaded box is the range");
+    expect(text).not.toMatch(/hollow|dashed/);
   });
   it("escapes set names", () => {
     expect(text).not.toContain("<b>");

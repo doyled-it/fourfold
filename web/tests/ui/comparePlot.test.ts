@@ -29,8 +29,8 @@ describe("compareModel", () => {
   it("draws one marker per visible set at the same place the single plot would", () => {
     const m = compareModel([input(1, "A", both(-4, 5)), input(2, "B", both(3, -2))], "compass");
     expect(m.series).toHaveLength(2);
-    expect(m.series[0]?.point).toEqual({ cx: toX(-4), cy: toY(5), hollow: false });
-    expect(m.series[1]?.point).toEqual({ cx: toX(3), cy: toY(-2), hollow: false });
+    expect(m.series[0]?.point).toEqual({ cx: toX(-4), cy: toY(5) });
+    expect(m.series[1]?.point).toEqual({ cx: toX(3), cy: toY(-2) });
     expect(m.viewBox).toBe("0 0 400 400");
   });
 
@@ -57,11 +57,26 @@ describe("compareModel", () => {
     expect(m.legend[1]).toMatchObject({ name: "B", hasData: false });
   });
 
-  it("draws a thin axis as a dashed range and the point hollow", () => {
+  it("fades the range box across a thin axis and keeps the mean filled", () => {
     const test = compass({ economic: axis({ mean: 2, range: [1, 3], thin: true }), social: axis({ mean: 2, range: [1, 3] }) });
     const s = compareModel([input(1, "A", test)], "compass").series[0];
-    expect(s?.point?.hollow).toBe(true);
-    expect(s?.bars.map((b) => b.dashed)).toEqual([true, false]);
+    expect(s?.cloud?.box).toMatchObject({ fadeX: true, fadeY: false });
+    expect(s?.cloud?.box?.edges.map((e) => e.side).sort()).toEqual(["bottom", "top"]);
+  });
+  it("numbers every run when three or fewer sets are drawn, and goes quiet beyond that", () => {
+    const few = compareModel([1, 2, 3].map((i) => input(i, `S${i}`, both(i, i))), "compass");
+    expect(few.detail).toBe(true);
+    expect(few.series[0]?.cloud?.runs[0]?.r).toBeGreaterThan(6);
+    expect(few.series[0]?.cloud?.tags).toBeDefined();
+    const many = compareModel([1, 2, 3, 4].map((i) => input(i, `S${i}`, both(i, i))), "compass");
+    expect(many.detail).toBe(false);
+    expect(many.series[0]?.cloud?.runs[0]?.r).toBeLessThan(8);
+    expect(many.legendText).toContain("more than three sets");
+  });
+  it("keeps every run score reachable through its tooltip, with the set name", () => {
+    const test = compass({ economic: axis({ mean: 2, range: [1, 3], per_run: [1, 3] }), social: axis({ mean: 2, range: [1, 3], per_run: [2, 2] }) });
+    const s = compareModel([input(1, "Alpha", test)], "compass").series[0];
+    expect(s?.cloud?.runs.map((r) => r.tip)).toEqual(["Alpha, run 1: economic 1.0, social 2.0", "Alpha, run 2: economic 3.0, social 2.0"]);
   });
 
   it("draws no point for a null axis, only a labelled band in the set's own colour", () => {
@@ -152,14 +167,16 @@ describe("compareModel with a progressive axis", () => {
     expect(m.strip).not.toBeNull();
     const e = m.series[0]?.strip;
     expect(e?.cx).toBe(toX(4));
-    expect(e?.bar?.x1).toBe(toX(3));
-    expect(e?.bar?.x2).toBe(toX(5));
+    expect(e?.box?.x).toBe(toX(3));
+    expect(e?.box?.width).toBe(toX(5) - toX(3));
     expect(m.strip?.ends.map((l) => l.text)).toEqual(["Conservative", "Progressive"]);
   });
 
-  it("draws a thin progressive axis hollow and dashed", () => {
-    const e = compareModel([input(1, "A", sapply(axis({ mean: 4, range: [3, 5], thin: true })))], "sapply").series[0]?.strip;
-    expect(e).toMatchObject({ hollow: true, dashed: true });
+  it("fades a thin progressive range box at both ends and draws the run dots on the strip", () => {
+    const e = compareModel([input(1, "A", sapply(axis({ mean: 4, range: [3, 5], per_run: [3, 5], thin: true })))], "sapply").series[0]?.strip;
+    expect(e?.box).toMatchObject({ fadeX: true, fadeY: false });
+    expect(e?.box?.edges.map((x) => x.side).sort()).toEqual(["bottom", "top"]);
+    expect(e?.runs.map((r) => r.tx)).toEqual([toX(3), toX(5)]);
   });
 
   it("lists a set with a null progressive axis under the strip instead of drawing a point", () => {

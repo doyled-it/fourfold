@@ -1,26 +1,17 @@
 // The comparison plot. `compareModel` is pure: it turns the sets that have the
 // chosen test into marker geometry and label positions, reusing `plotModel` for
-// the single-set rules (thin axes hollow and dashed, null axes with no point).
-// `renderCompare` draws that model; `exportCompareSvg` builds the standalone
-// file. Sets are told apart by colour, marker shape and a direct text label.
+// the single-set rules (null axes with no point). Each set is a run cloud, as
+// in the single plot (see cloud.ts): up to three sets show numbered dots and
+// range boxes at once; with more, the marks stay quiet until a set is hovered
+// or focused. `renderCompare` draws that model; `exportCompareSvg` builds the
+// standalone file. Sets are told apart by colour, marker shape and a direct text label.
 import palette from "../../../assets/brand/palette.json";
 import type { TestResult } from "../scoring/aggregate";
+import { boxEls, cloudModel, runEls, spokeEls, tagEls, type Bar, type Cloud, type CloudBox, type RunDot } from "./cloud";
 import { svg } from "./dom";
-import {
-  PAD,
-  SIZE,
-  bar,
-  drawFrame,
-  plotFrame,
-  plotModel,
-  textEl,
-  toX,
-  toY,
-  type Bar,
-  type PlotFrame,
-} from "./plot";
+import { PAD, SIZE, bar, drawFrame, plotFrame, plotModel, textEl, toX, toY, type PlotFrame } from "./plot";
 import series from "./series.json";
-import { summarize } from "./summary";
+import { formatScore, summarize } from "./summary";
 
 export type Shape = "circle" | "square" | "diamond" | "triangle" | "triangle-down" | "plus" | "pentagon" | "hexagon";
 export const SHAPES: readonly Shape[] = ["circle", "square", "diamond", "triangle", "triangle-down", "plus", "pentagon", "hexagon"];
@@ -38,7 +29,7 @@ const LABEL_H = 18;
 const BAND_LABEL_NAME = 12;
 const POINT_LABEL_NAME = 16;
 const STRIP_Y = 424;
-const STRIP_H = 30;
+const STRIP_H = 44;
 const ROW_PITCH = 20;
 const STRIP_ROWS_Y = STRIP_Y + STRIP_H + 10;
 const BOUNDS: Rect = { x: PAD + 2, y: PAD + 2, w: SIZE - 4, h: SIZE - 4 };
@@ -65,22 +56,17 @@ export interface PlacedLabel {
   leader: Bar | null;
   box: Rect;
 }
-export interface BarMark {
-  bar: Bar;
-  dashed: boolean;
-}
 export interface BandMark {
   rect: Rect;
   line: Bar;
-  dashed: boolean;
   label: PlacedLabel;
 }
 export interface StripEntry {
   cx: number;
   cy: number;
-  hollow: boolean;
-  bar: Bar | null;
-  dashed: boolean;
+  /** The range along the strip, faded at both ends when the evidence is thin. */
+  box: CloudBox | null;
+  runs: RunDot[];
   label: PlacedLabel;
 }
 export interface SeriesMarks {
@@ -88,8 +74,9 @@ export interface SeriesMarks {
   slot: number;
   name: string;
   shape: Shape;
-  point: { cx: number; cy: number; hollow: boolean } | null;
-  bars: BarMark[];
+  point: { cx: number; cy: number } | null;
+  /** The runs, spokes, range box and thin-evidence tags of the set. */
+  cloud: Cloud | null;
   bands: BandMark[];
   label: PlacedLabel | null;
   strip: StripEntry | null;
@@ -129,6 +116,8 @@ export interface CompareModel {
   strip: StripBlock | null;
   legend: LegendItem[];
   legendText: string;
+  /** True when few enough sets are drawn that every run is numbered and every box shown at once. */
+  detail: boolean;
   notes: string[];
   ariaLabel: string;
   empty: string | null;
@@ -299,8 +288,14 @@ const placed = (text: string, c: Candidate): PlacedLabel => ({ text, x: c.tx, y:
 // --------------------------------------------------------------------- model
 
 const LEGEND_TEXT =
-  "Each set has its own colour, marker shape and name. The marker is the mean of the runs and the bars are its range. A hollow marker with a dashed bar means thin evidence. A set with no evidence on an axis has no marker for it.";
+  "Each set has its own colour, marker shape and name. The marker is the mean of the runs, each dot is one run, and the shaded box is the range. A crisp box edge means enough evidence on that axis; a faded edge means thin evidence. A set with no evidence on an axis has no marker for it.";
+const QUIET_TEXT = " With more than three sets, press or hover a set, in the plot or in the list, to see its runs numbered.";
 const STRIP_TEXT = " The strip under the square shows the progressive axis, from conservative on the left to progressive on the right.";
+/** Up to this many sets show every run and box at once. */
+export const DETAIL_SETS = 3;
+const DETAIL_RADIUS = 8;
+const QUIET_RADIUS = 6;
+const STRIP_RUN_RADIUS = 3.5;
 
 export function compareModel(inputs: SeriesInput[], testKey: string): CompareModel {
   const withData = inputs.filter((i): i is SeriesInput & { test: TestResult } => i.test !== undefined);
@@ -308,16 +303,18 @@ export function compareModel(inputs: SeriesInput[], testKey: string): CompareMod
   const drawn = withData.filter((i) => i.visible);
   const baseFrame = plotFrame(false);
 
+  const plotted = drawn.filter((i) => i.test.axes["economic"]?.mean != null && i.test.axes["social"]?.mean != null).length;
+  const detail = plotted <= DETAIL_SETS;
   const marks: SeriesMarks[] = drawn.map((i) => {
     const m = plotModel(i.test);
-    const bars: BarMark[] = m.marks.flatMap((mk) => (mk.bar ? [{ bar: mk.bar, dashed: mk.dashed }] : []));
+    const cloud = cloudModel(i.test, { runRadius: detail ? DETAIL_RADIUS : QUIET_RADIUS, spokes: true, tags: detail, name: i.name });
     return {
       id: i.id,
       slot: i.slot,
       name: i.name,
       shape: shapeFor(i.slot),
-      point: m.point,
-      bars,
+      point: cloud ? cloud.mean : null,
+      cloud,
       bands: [],
       label: null,
       strip: null,
@@ -348,7 +345,7 @@ export function compareModel(inputs: SeriesInput[], testKey: string): CompareMod
       const text = `${shorten(s.name, BAND_LABEL_NAME)}: no ${b.axis} evidence`;
       const c = pick(bandCandidates(b.orientation, rect, text), taken, BOUNDS);
       taken.push(c.box);
-      s.bands.push({ rect, line: b.line, dashed: b.dashed, label: placed(text, c) });
+      s.bands.push({ rect, line: b.line, label: placed(text, c) });
     }
   }
 
@@ -357,7 +354,7 @@ export function compareModel(inputs: SeriesInput[], testKey: string): CompareMod
   let height = baseFrame.height;
   if (hasStrip) {
     const midY = STRIP_Y + STRIP_H / 2;
-    type Entry = { s: SeriesMarks; mean: number; range: [number, number] | null; thin: boolean };
+    type Entry = { s: SeriesMarks; mean: number; range: [number, number] | null; thin: boolean; per_run: (number | null)[]; share: number };
     const entries: Entry[] = [];
     const missing: MissingRow[] = [];
     for (const s of marks) {
@@ -367,7 +364,7 @@ export function compareModel(inputs: SeriesInput[], testKey: string): CompareMod
         s.strip = null;
         missing.push({ id: s.id, slot: s.slot, shape: s.shape, text: "", glyph: { cx: 0, cy: 0 }, x: 0, y: 0 });
       } else {
-        entries.push({ s, mean: prog.mean, range: prog.range, thin: prog.thin });
+        entries.push({ s, mean: prog.mean, range: prog.range, thin: prog.thin, per_run: prog.per_run, share: prog.evidence_share });
       }
     }
     entries.sort((a, b) => a.mean - b.mean || a.s.id - b.s.id);
@@ -396,14 +393,27 @@ export function compareModel(inputs: SeriesInput[], testKey: string): CompareMod
       (rows[r] ??= []).push(box);
       const leader = leaderTo(cx, cy, box);
       const label: PlacedLabel = { text, x: box.x + 2, y: box.y + 14, anchor: "start", rotate: 0, leader, box };
-      e.s.strip = {
-        cx,
-        cy,
-        hollow: e.thin,
-        bar: e.range ? { x1: toX(e.range[0]), y1: cy, x2: toX(e.range[1]), y2: cy } : null,
-        dashed: e.thin,
-        label,
-      };
+      const barH = 10;
+      let rangeBox: CloudBox | null = null;
+      if (e.range) {
+        const x0 = toX(Math.min(e.range[0], e.range[1]));
+        const x1 = toX(Math.max(e.range[0], e.range[1]));
+        const w = Math.max(x1 - x0, 8);
+        const x = Math.min(x0, PAD + SIZE - w);
+        const y = cy - barH / 2;
+        const edges: CloudBox["edges"] = [
+          { side: "top", x1: x, y1: y, x2: x + w, y2: y },
+          { side: "bottom", x1: x, y1: y + barH, x2: x + w, y2: y + barH },
+        ];
+        if (!e.thin) edges.push({ side: "left", x1: x, y1: y, x2: x, y2: y + barH }, { side: "right", x1: x + w, y1: y, x2: x + w, y2: y + barH });
+        rangeBox = { x, y, width: w, height: barH, fadeX: e.thin, fadeY: false, edges };
+      }
+      const runs: RunDot[] = e.per_run.flatMap((v, k) =>
+        v === null
+          ? []
+          : [{ n: k + 1, cx: toX(v), cy, tx: toX(v), ty: cy, r: STRIP_RUN_RADIUS, tip: `${e.s.name}, run ${k + 1}: progressive ${formatScore(v)}` }],
+      );
+      e.s.strip = { cx, cy, box: rangeBox, runs, label };
     }
     let rowY = STRIP_ROWS_Y + rows.length * ROW_PITCH + (rows.length > 0 && missing.length > 0 ? 6 : 0);
     for (const row of missing) {
@@ -455,7 +465,8 @@ export function compareModel(inputs: SeriesInput[], testKey: string): CompareMod
     series: marks,
     strip,
     legend,
-    legendText: LEGEND_TEXT + (hasStrip ? STRIP_TEXT : ""),
+    legendText: LEGEND_TEXT + (detail ? "" : QUIET_TEXT) + (hasStrip ? STRIP_TEXT : ""),
+    detail,
     notes,
     ariaLabel: `${testName}, comparison of ${sets}.${body === "" ? "" : ` ${body}.`}`,
     empty,
@@ -477,16 +488,28 @@ function labelEl(l: PlacedLabel): SVGElement {
   return svg("text", attrs, l.text);
 }
 
-const group = (slot: number): SVGElement => svg("g", { class: `cmp-series cmp-s${slot + 1}` });
-const barPair = (b: Bar, dashed: boolean): SVGElement[] => [
-  bar(b, "cmp-bar-halo"),
-  bar(b, dashed ? "cmp-bar cmp-dashed" : "cmp-bar"),
-];
+const group = (slot: number, id?: number, quiet = false): SVGElement => {
+  const attrs: Record<string, string | number> = { class: `cmp-series cmp-s${slot + 1}${quiet ? " is-quiet" : ""}` };
+  if (id !== undefined) attrs["data-set"] = id;
+  return svg("g", attrs);
+};
+
+export interface RenderOptions {
+  /** On screen (the default) a quiet set keeps numbered dots that grow on focus. In an exported file there is no focus, so it keeps small unnumbered dots and no spokes. */
+  interactive?: boolean;
+}
+
+let compareCount = 0;
 
 /** Draw the model. The result is an image; the legend and tables next to it are the text version. */
-export function renderCompare(model: CompareModel): SVGElement {
+export function renderCompare(model: CompareModel, options: RenderOptions = {}): SVGElement {
+  const interactive = options.interactive ?? true;
+  const quiet = !model.detail;
+  const numbers = !quiet || interactive;
+  const spokes = !quiet || interactive;
+  const uid = `cmpx${++compareCount}`;
   const root = svg("svg", {
-    class: model.strip ? "plot cmp-plot cmp-has-strip" : "plot cmp-plot",
+    class: `${model.strip ? "plot cmp-plot cmp-has-strip" : "plot cmp-plot"}${quiet ? " cmp-quiet" : ""}`,
     viewBox: model.viewBox,
     role: "img",
     "aria-label": model.ariaLabel,
@@ -500,24 +523,47 @@ export function renderCompare(model: CompareModel): SVGElement {
     root.append(bar({ x1: st.zeroX, y1: st.rect.y, x2: st.zeroX, y2: st.rect.y + st.rect.h }, "plot-axis"));
     for (const e of st.ends) root.append(svg("text", { class: "plot-label", x: e.x, y: e.y, "text-anchor": e.anchor }, e.text));
   }
-  // Under layer: bands and range bars. Then markers. Then leaders and labels, so a marker never hides a name.
+  const defs = svg("defs");
+  root.append(defs);
+  const at = (s: SeriesMarks): SVGElement => group(s.slot, s.id, quiet);
+  // Under layer: bands and range boxes. Then spokes, run dots and markers. Then leaders and labels, so a marker never hides a name.
   for (const s of model.series) {
-    const g = group(s.slot);
+    const g = at(s);
     for (const b of s.bands) {
-      g.append(svg("rect", { class: "cmp-band", x: b.rect.x, y: b.rect.y, width: b.rect.w, height: b.rect.h }), ...barPair(b.line, b.dashed));
+      g.append(svg("rect", { class: "cmp-band", x: b.rect.x, y: b.rect.y, width: b.rect.w, height: b.rect.h }), bar(b.line, "cmp-bar-halo"), bar(b.line, "cmp-bar"));
     }
-    for (const b of s.bars) g.append(...barPair(b.bar, b.dashed));
-    if (s.strip?.bar) g.append(...barPair(s.strip.bar, s.strip.dashed));
+    if (s.cloud?.box) {
+      const made = boxEls(s.cloud.box, `${uid}-${s.id}c`);
+      defs.append(...made.defs);
+      g.append(made.box);
+    }
+    if (s.strip?.box) {
+      const made = boxEls(s.strip.box, `${uid}-${s.id}s`);
+      defs.append(...made.defs);
+      g.append(made.box);
+    }
     root.append(g);
   }
   for (const s of model.series) {
-    const g = group(s.slot);
-    if (s.point) g.append(markerEl(s.shape, s.point.cx, s.point.cy, R, s.point.hollow));
-    if (s.strip) g.append(markerEl(s.shape, s.strip.cx, s.strip.cy, R - 1, s.strip.hollow));
+    const g = at(s);
+    if (spokes && s.cloud) g.append(...spokeEls(s.cloud.spokes));
     root.append(g);
   }
   for (const s of model.series) {
-    const g = group(s.slot);
+    const g = at(s);
+    if (s.cloud) g.append(...runEls(s.cloud.runs, numbers));
+    if (s.strip) g.append(...runEls(s.strip.runs, false));
+    root.append(g);
+  }
+  for (const s of model.series) {
+    const g = at(s);
+    if (s.cloud) g.append(...tagEls(s.cloud.tags));
+    if (s.point) g.append(markerEl(s.shape, s.point.cx, s.point.cy, R, false));
+    if (s.strip) g.append(markerEl(s.shape, s.strip.cx, s.strip.cy, R - 1, false));
+    root.append(g);
+  }
+  for (const s of model.series) {
+    const g = at(s);
     for (const l of [s.label, s.strip?.label, ...s.bands.map((b) => b.label)]) {
       if (!l) continue;
       if (l.leader) g.append(bar(l.leader, "cmp-leader"));
@@ -527,8 +573,8 @@ export function renderCompare(model: CompareModel): SVGElement {
   }
   if (model.strip) {
     for (const row of model.strip.missing) {
-      const g = group(row.slot);
-      g.append(markerEl(row.shape, row.glyph.cx, row.glyph.cy, R - 2, true));
+      const g = group(row.slot, row.id, quiet);
+      g.append(markerEl(row.shape, row.glyph.cx, row.glyph.cy, R - 2, false));
       g.append(svg("text", { class: "cmp-label", x: row.x, y: row.y, "text-anchor": "start" }, row.text));
       root.append(g);
     }
@@ -554,15 +600,26 @@ export function exportCss(): string {
     `.plot-green{fill:${hue.green}}`,
     `.plot-yellow{fill:${hue.yellow}}`,
     `.plot-frame{fill:none;stroke:${INK};stroke-opacity:0.55;stroke-width:1}`,
+    `.plot-grid{stroke:${INK};stroke-opacity:0.18;stroke-width:1}`,
     `.plot-axis{stroke:${INK};stroke-opacity:0.7;stroke-width:1.5}`,
+    `.plot-tick{fill:${INK};fill-opacity:0.75;font:500 11px ${FONT_STACK}}`,
     `.plot-label{fill:${INK};font:600 ${FONT}px ${FONT_STACK}}`,
     `.cmp-strip{fill:${INK};fill-opacity:0.07;stroke:${INK};stroke-opacity:0.55;stroke-width:1}`,
     `.cmp-band{fill-opacity:0.14}`,
     `.cmp-bar-halo{stroke:${WHITE};stroke-width:5;stroke-linecap:butt}`,
     `.cmp-bar{stroke-width:2.5;stroke-linecap:butt}`,
-    `.cmp-dashed{stroke-dasharray:7 5}`,
-    `.cmp-mark{stroke:${WHITE};stroke-width:2}`,
-    `.cmp-hollow{fill:${WHITE};stroke-width:2.5}`,
+    `.cmp-mark{stroke:${INK};stroke-width:1.6}`,
+    `.cloud-fill{fill-opacity:0.16}`,
+    `.is-quiet .cloud-fill{fill-opacity:0.07}`,
+    `.cmp-quiet .cloud-rs{transform:scale(0.6);transform-box:fill-box;transform-origin:center}`,
+    `.cloud-edge{stroke-width:2;stroke-linecap:butt}`,
+    `.is-quiet .cloud-edge{stroke-opacity:0.7;stroke-width:1.5}`,
+    `.cloud-spoke{stroke-width:1.2;stroke-opacity:0.55}`,
+    `.cloud-dot{stroke:${WHITE};stroke-width:1.5}`,
+    `.cloud-num{fill:${WHITE};font:700 10.5px ${FONT_STACK};text-anchor:middle;dominant-baseline:central}`,
+    `.cloud-hit{fill:none}`,
+    `.cloud-box,.cloud-run,.cloud-rs{pointer-events:none}`,
+    `.cloud-tag{fill:${INK};font:600 12px ${FONT_STACK};paint-order:stroke;stroke:${WHITE};stroke-width:3;stroke-linejoin:round}`,
     `.cmp-leader{stroke:${INK};stroke-opacity:0.6;stroke-width:1}`,
     `.cmp-label{fill:${INK};font:600 ${FONT}px ${FONT_STACK};paint-order:stroke;stroke:${WHITE};stroke-width:4;stroke-linejoin:round}`,
     `.cmp-export-bg{fill:${WHITE}}`,
@@ -576,7 +633,9 @@ export function exportCss(): string {
       `.cmp-s${n} .cmp-bar{stroke:${c}}`,
       `.cmp-s${n} .cmp-band{fill:${c}}`,
       `.cmp-s${n} .cmp-mark{fill:${c}}`,
-      `.cmp-s${n} .cmp-hollow{fill:${WHITE};stroke:${c}}`,
+      `.cmp-s${n} .cloud-fill{fill:${c}}`,
+      `.cmp-s${n} .cloud-edge,.cmp-s${n} .cloud-spoke{stroke:${c}}`,
+      `.cmp-s${n} .cloud-dot{fill:${c}}`,
     );
   });
   return rules.join("\n");
@@ -620,12 +679,13 @@ function wrap(text: string, max: number): string[] {
 /** One standalone SVG: the plot with the legend baked in under it, on a light background. */
 export function exportCompareSvg(model: CompareModel, testName: string): string {
   const shown = model.legend.filter((l) => l.visible);
-  const note = wrap(model.legendText, 62);
+  const legendText = model.legendText.replace(QUIET_TEXT, " With more than three sets the run dots are small and unnumbered in this file.");
+  const note = wrap(legendText, 62);
   const top = model.height + 18;
   const rows = shown.length;
   const legendH = 22 + rows * 22 + 8 + note.length * 16 + 12;
   const total = model.height + legendH + 6;
-  const root = renderCompare(model);
+  const root = renderCompare(model, { interactive: false });
   root.setAttribute("xmlns", "http://www.w3.org/2000/svg");
   root.setAttribute("viewBox", `0 0 ${model.width} ${total}`);
   root.setAttribute("width", String(model.width * 2));
@@ -634,7 +694,7 @@ export function exportCompareSvg(model: CompareModel, testName: string): string 
   root.removeAttribute("focusable");
   root.setAttribute("aria-label", model.ariaLabel);
   root.insertBefore(svg("rect", { class: "cmp-export-bg", x: 0, y: 0, width: model.width, height: total }), root.firstChild);
-  root.insertBefore(svg("desc", {}, `${model.ariaLabel} ${model.legendText}`), root.firstChild);
+  root.insertBefore(svg("desc", {}, `${model.ariaLabel} ${legendText}`), root.firstChild);
   root.insertBefore(svg("title", {}, `fourfold comparison: ${testName}`), root.firstChild);
   root.insertBefore(svg("style", {}, exportCss()), root.firstChild);
 

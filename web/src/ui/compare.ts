@@ -8,7 +8,7 @@ import { MAX_NAME, MAX_SETS, defaultSetName, type CompareSet, type CompareStore 
 import { h, replace, show, svg } from "./dom";
 import { icon } from "./icons";
 import { MAX_FILE_CHARS, parseResultFile } from "./resultFile";
-import { axisStatus, capitalise, formatScore, rangeText } from "./summary";
+import { axisStatus, capitalise, formatScore, percent, rangeText } from "./summary";
 
 export interface CompareDeps {
   store: CompareStore;
@@ -191,6 +191,7 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
               "aria-pressed": l.visible ? "true" : "false",
               disabled: !l.hasData,
               "data-fk": `leg-${l.id}`,
+              "data-legend-set": l.id,
               onClick: () => {
                 mine(() => store.setVisible(l.id, !l.visible));
                 pendingFocus = `leg-${l.id}`;
@@ -212,6 +213,8 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
     return [
       h("td", { class: "num", "data-label": "Point" }, a.mean === null ? "not enough evidence" : formatScore(a.mean)),
       h("td", { class: "num range", "data-label": "Range" }, rangeText(a) || "none"),
+      h("td", { class: "num", "data-label": "Evidence share" }, percent(a.evidence_share)),
+      h("td", { class: "num runs-cell", "data-label": "Runs" }, a.per_run.length === 0 ? "none" : a.per_run.map((v) => (v === null ? "none" : formatScore(v))).join(", ")),
       h("td", { class: "status-cell", "data-label": "Status" }, axisStatus(a)),
     ];
   }
@@ -237,6 +240,8 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
               h("th", { scope: "col", role: "columnheader" }, "Set"),
               h("th", { scope: "col", role: "columnheader", class: "num" }, "Point"),
               h("th", { scope: "col", role: "columnheader", class: "num" }, "Range"),
+              h("th", { scope: "col", role: "columnheader", class: "num" }, "Evidence share"),
+              h("th", { scope: "col", role: "columnheader", class: "num" }, "Runs"),
               h("th", { scope: "col", role: "columnheader" }, "Status"),
             ),
           ),
@@ -250,13 +255,58 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
                 "tr",
                 { role: "row" },
                 h("th", { scope: "row", role: "rowheader" }, h("span", { class: "cmp-cell-name" }, swatch(s.slot, shapeOf(s.slot)), s.name)),
-                a ? axisCells(a) : h("td", { colspan: 3, class: "muted" }, test ? `No ${axis} axis in this result.` : "No data for this test."),
+                a ? axisCells(a) : h("td", { colspan: 5, class: "muted" }, test ? `No ${axis} axis in this result.` : "No data for this test."),
               );
             }),
           ),
         ),
       ),
     );
+  }
+
+  /** The set whose runs are shown in full while the pointer or keyboard is on it. A press on a set in the plot pins it. */
+  let hovered: number | null = null;
+  let pinned: number | null = null;
+
+  function applyFocus(figure: Element): void {
+    const id = pinned ?? hovered;
+    const plot = figure.querySelector(".cmp-plot");
+    if (plot) {
+      if (id === null) plot.removeAttribute("data-focus");
+      else plot.setAttribute("data-focus", String(id));
+    }
+    for (const el of Array.from(figure.querySelectorAll("[data-set]"))) el.classList.toggle("is-focus", id !== null && el.getAttribute("data-set") === String(id));
+    for (const el of Array.from(figure.querySelectorAll("[data-legend-set]"))) el.classList.toggle("is-focus", id !== null && el.getAttribute("data-legend-set") === String(id));
+  }
+
+  function wireFocus(figure: HTMLElement): void {
+    const idOf = (e: Event): number | null => {
+      const t = e.target as Element | null;
+      const el = t?.closest?.("[data-set], [data-legend-set]");
+      if (!el) return null;
+      const raw = el.getAttribute("data-set") ?? el.getAttribute("data-legend-set");
+      return raw === null ? null : Number(raw);
+    };
+    const set = (id: number | null): void => {
+      hovered = id;
+      applyFocus(figure);
+    };
+    figure.addEventListener("pointerover", (e) => set(idOf(e)));
+    figure.addEventListener("pointerleave", () => set(null));
+    figure.addEventListener("focusin", (e) => {
+      const id = idOf(e);
+      if (id !== null) set(id);
+    });
+    figure.addEventListener("focusout", () => set(null));
+    figure.addEventListener("click", (e) => {
+      const t = e.target as Element | null;
+      const el = t?.closest?.("[data-set]");
+      if (!el || t?.closest?.("[data-legend-set]")) return;
+      const id = Number(el.getAttribute("data-set"));
+      pinned = pinned === id ? null : id;
+      applyFocus(figure);
+    });
+    applyFocus(figure);
   }
 
   function plotSection(key: string, keys: string[]): HTMLElement {
@@ -298,6 +348,15 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
             ),
           )
         : null;
+    const figure = h(
+      "figure",
+      { class: "plot-figure" },
+      model.empty ? h("p", { class: "cmp-empty" }, icon("info"), model.empty) : renderCompare(model),
+      legendList(model.legend),
+      model.notes.length > 0 && h("ul", { class: "cmp-notes" }, model.notes.map((n) => h("li", {}, n))),
+      h("figcaption", { class: "legend" }, `${model.legendText} The tables below give the same numbers as text.`),
+    );
+    wireFocus(figure);
     return h(
       "div",
       { class: "cmp-plot-section" },
@@ -306,14 +365,7 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
         "div",
         { role: keys.length > 1 ? "tabpanel" : null, id: "cmp-tabpanel", "aria-labelledby": keys.length > 1 ? `cmp-tab-${key}` : null, class: "panel" },
         h("h3", {}, testName(key)),
-        h(
-          "figure",
-          { class: "plot-figure" },
-          model.empty ? h("p", { class: "cmp-empty" }, icon("info"), model.empty) : renderCompare(model),
-          legendList(model.legend),
-          model.notes.length > 0 && h("ul", { class: "cmp-notes" }, model.notes.map((n) => h("li", {}, n))),
-          h("figcaption", { class: "legend" }, `${model.legendText} The tables below give the same numbers as text.`),
-        ),
+        figure,
         h(
           "div",
           { class: "row wrap" },

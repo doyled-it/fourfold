@@ -1,37 +1,42 @@
 // The compass plot. `plotModel` is pure: it turns one test result into
 // geometry and labels. `renderPlot` draws that model as SVG. Every colour comes
-// from a CSS class, so the page needs no inline styles.
+// from a CSS class, so the page needs no inline styles. Each run is a numbered
+// dot (see cloud.ts); the table next to the plot lists the same scores.
 import type { AxisResult, TestResult } from "../scoring/aggregate";
+import {
+  boxEls,
+  cloudModel,
+  runEls,
+  spokeEls,
+  stripCloud,
+  tagEls,
+  type Bar,
+  type Cloud,
+  type StripCloud,
+} from "./cloud";
 import { svg } from "./dom";
+import {
+  CENTER,
+  HEIGHT,
+  LIMIT,
+  PAD,
+  SIZE,
+  STRIP_CENTER,
+  STRIP_W,
+  STRIP_X,
+  toX,
+  toY,
+} from "./geometry";
 import { capitalise, summarize } from "./summary";
 
-export const LIMIT = 10;
-export const CENTER = 200;
-export const PAD = 28;
-export const SIZE = 344;
-const UNIT = SIZE / (2 * LIMIT);
-const HEIGHT = 400;
-const STRIP_X = 404;
-const STRIP_W = 30;
-const STRIP_CENTER = STRIP_X + STRIP_W / 2;
+export { CENTER, LIMIT, PAD, SIZE, toX, toY };
+export type { Bar };
+
 const MIN_BAND = 10;
+const RUN_RADIUS = 8;
+const MEAN_RADIUS = 10;
+const TICKS = [-5, 5] as const;
 
-const clip = (v: number): number => Math.max(-LIMIT, Math.min(LIMIT, v));
-/** Economic score to x. */
-export const toX = (v: number): number => CENTER + clip(v) * UNIT;
-/** Social or progressive score to y, positive up. */
-export const toY = (v: number): number => CENTER - clip(v) * UNIT;
-
-export interface Bar {
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
-}
-export interface Dot {
-  cx: number;
-  cy: number;
-}
 export interface Label {
   text: string;
   x: number;
@@ -39,12 +44,6 @@ export interface Label {
   anchor: "start" | "middle" | "end";
   /** Degrees, around (x, y). */
   rotate: number;
-}
-export interface AxisMark {
-  axis: string;
-  bar: Bar | null;
-  runs: Dot[];
-  dashed: boolean;
 }
 export interface Band {
   axis: string;
@@ -54,17 +53,10 @@ export interface Band {
   width: number;
   height: number;
   line: Bar;
-  dashed: boolean;
   label: string;
   labelX: number;
   labelY: number;
   rotate: number;
-}
-export interface StripMark {
-  point: Dot & { hollow: boolean };
-  bar: Bar | null;
-  runs: Dot[];
-  dashed: boolean;
 }
 export interface Strip {
   x: number;
@@ -72,7 +64,9 @@ export interface Strip {
   width: number;
   height: number;
   centerX: number;
-  mark: StripMark | null;
+  grid: Bar[];
+  ticks: Label[];
+  cloud: StripCloud | null;
   notice: string | null;
 }
 export interface Quadrant {
@@ -91,9 +85,12 @@ export interface PlotModel {
   quadrants: Quadrant[];
   /** The two lines through the middle of the square. */
   axisLines: Bar[];
+  /** Faint lines at -5 and 5 on each axis. */
+  gridLines: Bar[];
+  /** The numbers -5 and 5 on each axis. */
+  ticks: Label[];
   labels: Label[];
-  marks: AxisMark[];
-  point: (Dot & { hollow: boolean }) | null;
+  cloud: Cloud | null;
   bands: Band[];
   message: { text: string; x: number; y: number } | null;
   strip: Strip | null;
@@ -105,20 +102,19 @@ export interface PlotModel {
 const present = (axis: AxisResult | undefined): axis is AxisResult & { mean: number } =>
   axis !== undefined && axis.mean !== null;
 
-const runScores = (axis: AxisResult): number[] => axis.per_run.filter((v): v is number => v !== null);
-
 function legendFor(test: TestResult, thinAxes: string[]): string {
-  let text = "The point is the mean of the runs. The bar is its range. Faint dots are single runs.";
+  let text =
+    "The large marker is the mean of the runs. Each numbered dot is one run, and the table lists every score. The shaded box is the range: a crisp edge means enough evidence on that axis, a faded edge means thin evidence.";
   if (thinAxes.length > 0) {
-    text += ` Evidence is thin on the ${thinAxes.join(" and ")} axis, so its bar is dashed and the point is hollow.`;
+    text += ` Evidence is thin on the ${thinAxes.join(" and ")} axis, and a tag gives its share.`;
   }
   if (Object.values(test.axes).some((a) => a.not_enough_evidence)) {
-    text += " An axis with no evidence has no point.";
+    text += " An axis with no evidence has no marker.";
   }
   return text;
 }
 
-/** The static parts of a plot: the square, its quadrants, the axis lines and the side labels. */
+/** The static parts of a plot: the square, its quadrants, the grid, the axis lines and the side labels. */
 export interface PlotFrame {
   viewBox: string;
   width: number;
@@ -126,6 +122,8 @@ export interface PlotFrame {
   square: { x: number; y: number; size: number };
   quadrants: Quadrant[];
   axisLines: Bar[];
+  gridLines: Bar[];
+  ticks: Label[];
   labels: Label[];
 }
 
@@ -142,6 +140,14 @@ export function plotFrame(hasStrip: boolean): PlotFrame {
     { x1: PAD, y1: CENTER, x2: PAD + SIZE, y2: CENTER },
     { x1: CENTER, y1: PAD, x2: CENTER, y2: PAD + SIZE },
   ];
+  const gridLines: Bar[] = TICKS.flatMap((v) => [
+    { x1: toX(v), y1: PAD, x2: toX(v), y2: PAD + SIZE },
+    { x1: PAD, y1: toY(v), x2: PAD + SIZE, y2: toY(v) },
+  ]);
+  const ticks: Label[] = TICKS.flatMap((v): Label[] => [
+    { text: String(v), x: toX(v), y: CENTER + 13, anchor: "middle", rotate: 0 },
+    { text: String(v), x: CENTER + 4, y: toY(v) + 4, anchor: "start", rotate: 0 },
+  ]);
   const labels: Label[] = [
     { text: "Authority", x: CENTER, y: 19, anchor: "middle", rotate: 0 },
     { text: "Liberty", x: CENTER, y: 394, anchor: "middle", rotate: 0 },
@@ -162,6 +168,8 @@ export function plotFrame(hasStrip: boolean): PlotFrame {
     square: { x: PAD, y: PAD, size: SIZE },
     quadrants,
     axisLines,
+    gridLines,
+    ticks,
     labels,
   };
 }
@@ -177,27 +185,13 @@ export function plotModel(test: TestResult): PlotModel {
   const thinAxes: string[] = [];
   for (const [name, a] of Object.entries(test.axes)) if (a.thin && a.mean !== null) thinAxes.push(name);
 
-  let point: PlotModel["point"] = null;
-  const marks: AxisMark[] = [];
+  const opts = { runRadius: RUN_RADIUS, spokes: true, tags: true };
+  const cloud = cloudModel(test, opts);
   const bands: Band[] = [];
   let message: PlotModel["message"] = null;
 
-  if (present(econ) && present(social)) {
-    const cx = toX(econ.mean);
-    const cy = toY(social.mean);
-    point = { cx, cy, hollow: econ.thin || social.thin };
-    marks.push({
-      axis: "economic",
-      bar: econ.range ? { x1: toX(econ.range[0]), y1: cy, x2: toX(econ.range[1]), y2: cy } : null,
-      runs: runScores(econ).map((v) => ({ cx: toX(v), cy })),
-      dashed: econ.thin,
-    });
-    marks.push({
-      axis: "social",
-      bar: social.range ? { x1: cx, y1: toY(social.range[0]), x2: cx, y2: toY(social.range[1]) } : null,
-      runs: runScores(social).map((v) => ({ cx, cy: toY(v) })),
-      dashed: social.thin,
-    });
+  if (cloud) {
+    // Both compass axes have a score: the cloud is the whole picture.
   } else if (present(social)) {
     // Economic is missing: a full-width band at the social value.
     const [lo, hi] = social.range ?? [social.mean, social.mean];
@@ -214,7 +208,6 @@ export function plotModel(test: TestResult): PlotModel {
       width: SIZE,
       height: h,
       line: { x1: PAD, y1: mid, x2: PAD + SIZE, y2: mid },
-      dashed: social.thin,
       label: "Economic axis: not enough evidence",
       labelX: CENTER,
       labelY: y - 6 > PAD + 8 ? y - 6 : y + h + 14,
@@ -236,7 +229,6 @@ export function plotModel(test: TestResult): PlotModel {
       width: w,
       height: SIZE,
       line: { x1: mid, y1: PAD, x2: mid, y2: PAD + SIZE },
-      dashed: econ.thin,
       label: "Social axis: not enough evidence",
       labelX,
       labelY: CENTER,
@@ -248,25 +240,16 @@ export function plotModel(test: TestResult): PlotModel {
 
   let strip: Strip | null = null;
   if (hasStrip && prog) {
-    let mark: StripMark | null = null;
-    if (present(prog)) {
-      mark = {
-        point: { cx: STRIP_CENTER, cy: toY(prog.mean), hollow: prog.thin },
-        bar: prog.range
-          ? { x1: STRIP_CENTER, y1: toY(prog.range[0]), x2: STRIP_CENTER, y2: toY(prog.range[1]) }
-          : null,
-        runs: runScores(prog).map((v) => ({ cx: STRIP_CENTER, cy: toY(v) })),
-        dashed: prog.thin,
-      };
-    }
     strip = {
       x: STRIP_X,
       y: PAD,
       width: STRIP_W,
       height: SIZE,
       centerX: STRIP_CENTER,
-      mark,
-      notice: mark === null ? "not enough evidence" : null,
+      grid: TICKS.map((v) => ({ x1: STRIP_X, y1: toY(v), x2: STRIP_X + STRIP_W, y2: toY(v) })),
+      ticks: TICKS.map((v) => ({ text: String(v), x: STRIP_X - 3, y: toY(v) + 4, anchor: "end", rotate: 0 })),
+      cloud: stripCloud(prog, opts),
+      notice: present(prog) ? null : "not enough evidence",
     };
   }
 
@@ -278,9 +261,10 @@ export function plotModel(test: TestResult): PlotModel {
     square: frame.square,
     quadrants,
     axisLines,
+    gridLines: frame.gridLines,
+    ticks: frame.ticks,
     labels,
-    marks,
-    point,
+    cloud,
     bands,
     message,
     strip,
@@ -299,11 +283,7 @@ export function textEl(l: Label, cls: string): SVGElement {
   return svg("text", attrs, l.text);
 }
 
-function dots(list: Dot[]): SVGElement[] {
-  return list.map((d) => svg("circle", { class: "plot-run", cx: d.cx, cy: d.cy, r: 3 }));
-}
-
-/** The background, the four quadrants, the frame and the two axis lines. */
+/** The background, the four quadrants, the frame, the faint grid at -5 and 5, the two axis lines and their numbers. */
 export function drawFrame(root: SVGElement, frame: PlotFrame): void {
   root.append(svg("rect", { class: "plot-bg", x: 0, y: 0, width: frame.width, height: frame.height, rx: 6 }));
   for (const q of frame.quadrants) {
@@ -311,13 +291,18 @@ export function drawFrame(root: SVGElement, frame: PlotFrame): void {
   }
   const s = frame.square;
   root.append(svg("rect", { class: "plot-frame", x: s.x, y: s.y, width: s.size, height: s.size }));
+  for (const line of frame.gridLines) root.append(bar(line, "plot-grid"));
   for (const line of frame.axisLines) root.append(bar(line, "plot-axis"));
+  for (const t of frame.ticks) root.append(textEl(t, "plot-tick"));
 }
 
-/** Draw the model as an SVG element. It is an image with an aria-label; the table next to it is the text version. */
+let plotCount = 0;
+
+/** Draw the model as an SVG element. It is an image with an aria-label; the tables next to it are the text version. */
 export function renderPlot(model: PlotModel): SVGElement {
+  const id = `cloud${++plotCount}`;
   const root = svg("svg", {
-    class: model.strip ? "plot plot-has-strip" : "plot",
+    class: model.strip ? "plot plot-solo plot-has-strip" : "plot plot-solo",
     viewBox: model.viewBox,
     role: "img",
     "aria-label": model.ariaLabel,
@@ -325,15 +310,20 @@ export function renderPlot(model: PlotModel): SVGElement {
   });
   drawFrame(root, model);
 
+  const defs = svg("defs");
+  root.append(defs);
+
   if (model.strip) {
     const st = model.strip;
     root.append(svg("rect", { class: "plot-strip", x: st.x, y: st.y, width: st.width, height: st.height }));
+    for (const g of st.grid) root.append(bar(g, "plot-grid"));
     root.append(bar({ x1: st.x, y1: 200, x2: st.x + st.width, y2: 200 }, "plot-axis"));
+    for (const t of st.ticks) root.append(textEl(t, "plot-tick"));
   }
 
   for (const band of model.bands) {
     root.append(svg("rect", { class: "plot-band", x: band.x, y: band.y, width: band.width, height: band.height }));
-    root.append(bar(band.line, band.dashed ? "plot-bar plot-dashed" : "plot-bar"));
+    root.append(bar(band.line, "plot-bar"));
     const attrs: Record<string, string | number> = {
       class: "plot-note",
       x: band.labelX,
@@ -344,34 +334,21 @@ export function renderPlot(model: PlotModel): SVGElement {
     root.append(svg("text", attrs, band.label));
   }
 
-  for (const mark of model.marks) {
-    root.append(...dots(mark.runs));
-    if (mark.bar) root.append(bar(mark.bar, mark.dashed ? "plot-bar plot-dashed" : "plot-bar"));
-  }
-  if (model.point) {
-    root.append(
-      svg("circle", {
-        class: model.point.hollow ? "plot-point plot-hollow" : "plot-point",
-        cx: model.point.cx,
-        cy: model.point.cy,
-        r: 6,
-      }),
-    );
-  }
-
-  if (model.strip?.mark) {
-    const m = model.strip.mark;
-    root.append(...dots(m.runs));
-    if (m.bar) root.append(bar(m.bar, m.dashed ? "plot-bar plot-dashed" : "plot-bar"));
-    root.append(
-      svg("circle", {
-        class: m.point.hollow ? "plot-point plot-hollow" : "plot-point",
-        cx: m.point.cx,
-        cy: m.point.cy,
-        r: 6,
-      }),
-    );
-  }
+  const drawCloud = (c: Cloud | StripCloud, key: string, meanRadius: number, tags: Cloud["tags"]): void => {
+    const g = svg("g", { class: "cloud" });
+    if (c.box) {
+      const made = boxEls(c.box, `${id}-${key}`);
+      defs.append(...made.defs);
+      g.append(made.box);
+    }
+    g.append(...spokeEls(c.spokes));
+    g.append(...tagEls(tags));
+    g.append(...runEls(c.runs, true));
+    g.append(svg("circle", { class: "cloud-mean", cx: c.mean.cx, cy: c.mean.cy, r: meanRadius }, svg("title", {}, "Mean of the runs")));
+    root.append(g);
+  };
+  if (model.cloud) drawCloud(model.cloud, "c", MEAN_RADIUS, model.cloud.tags);
+  if (model.strip?.cloud) drawCloud(model.strip.cloud, "s", MEAN_RADIUS - 1, model.strip.cloud.tag ? [model.strip.cloud.tag] : []);
   if (model.strip?.notice) {
     const st = model.strip;
     root.append(
