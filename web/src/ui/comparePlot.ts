@@ -293,7 +293,7 @@ const QUIET_TEXT = " With more than three sets, press or hover a set, in the plo
 const STRIP_TEXT = " The strip under the square shows the progressive axis, from conservative on the left to progressive on the right.";
 /** Up to this many sets show every run and box at once. */
 export const DETAIL_SETS = 3;
-const DETAIL_RADIUS = 8;
+const DETAIL_RADIUS = 9;
 const QUIET_RADIUS = 6;
 const STRIP_RUN_RADIUS = 3.5;
 
@@ -476,8 +476,8 @@ export function compareModel(inputs: SeriesInput[], testKey: string): CompareMod
 // ------------------------------------------------------------------ drawing
 
 /** A marker element. Class names carry every colour. */
-export function markerEl(shape: Shape, cx: number, cy: number, r: number, hollow: boolean): SVGElement {
-  const cls = hollow ? "cmp-mark cmp-hollow" : "cmp-mark";
+export function markerEl(shape: Shape, cx: number, cy: number, r: number): SVGElement {
+  const cls = "cmp-mark";
   const g = markerGeometry(shape, cx, cy, r);
   return g.kind === "circle" ? svg("circle", { class: cls, cx: g.cx, cy: g.cy, r: g.r }) : svg("polygon", { class: cls, points: g.points });
 }
@@ -558,8 +558,8 @@ export function renderCompare(model: CompareModel, options: RenderOptions = {}):
   for (const s of model.series) {
     const g = at(s);
     if (s.cloud) g.append(...tagEls(s.cloud.tags));
-    if (s.point) g.append(markerEl(s.shape, s.point.cx, s.point.cy, R, false));
-    if (s.strip) g.append(markerEl(s.shape, s.strip.cx, s.strip.cy, R - 1, false));
+    if (s.point) g.append(markerEl(s.shape, s.point.cx, s.point.cy, R));
+    if (s.strip) g.append(markerEl(s.shape, s.strip.cx, s.strip.cy, R - 1));
     root.append(g);
   }
   for (const s of model.series) {
@@ -574,7 +574,7 @@ export function renderCompare(model: CompareModel, options: RenderOptions = {}):
   if (model.strip) {
     for (const row of model.strip.missing) {
       const g = group(row.slot, row.id, quiet);
-      g.append(markerEl(row.shape, row.glyph.cx, row.glyph.cy, R - 2, false));
+      g.append(markerEl(row.shape, row.glyph.cx, row.glyph.cy, R - 2));
       g.append(svg("text", { class: "cmp-label", x: row.x, y: row.y, "text-anchor": "start" }, row.text));
       root.append(g);
     }
@@ -602,7 +602,7 @@ export function exportCss(): string {
     `.plot-frame{fill:none;stroke:${INK};stroke-opacity:0.55;stroke-width:1}`,
     `.plot-grid{stroke:${INK};stroke-opacity:0.18;stroke-width:1}`,
     `.plot-axis{stroke:${INK};stroke-opacity:0.7;stroke-width:1.5}`,
-    `.plot-tick{fill:${INK};fill-opacity:0.75;font:500 11px ${FONT_STACK}}`,
+    `.plot-tick{fill:${INK};fill-opacity:0.75;font:500 12.5px ${FONT_STACK}}`,
     `.plot-label{fill:${INK};font:600 ${FONT}px ${FONT_STACK}}`,
     `.cmp-strip{fill:${INK};fill-opacity:0.07;stroke:${INK};stroke-opacity:0.55;stroke-width:1}`,
     `.cmp-band{fill-opacity:0.14}`,
@@ -616,10 +616,10 @@ export function exportCss(): string {
     `.is-quiet .cloud-edge{stroke-opacity:0.7;stroke-width:1.5}`,
     `.cloud-spoke{stroke-width:1.2;stroke-opacity:0.55}`,
     `.cloud-dot{stroke:${WHITE};stroke-width:1.5}`,
-    `.cloud-num{fill:${WHITE};font:700 10.5px ${FONT_STACK};text-anchor:middle;dominant-baseline:central}`,
+    `.cloud-num{fill:${WHITE};font:700 12px ${FONT_STACK};text-anchor:middle;dominant-baseline:central}`,
     `.cloud-hit{fill:none}`,
     `.cloud-box,.cloud-run,.cloud-rs{pointer-events:none}`,
-    `.cloud-tag{fill:${INK};font:600 12px ${FONT_STACK};paint-order:stroke;stroke:${WHITE};stroke-width:3;stroke-linejoin:round}`,
+    `.cloud-tag{fill:${INK};font:600 13.5px ${FONT_STACK};paint-order:stroke;stroke:${WHITE};stroke-width:3;stroke-linejoin:round}`,
     `.cmp-leader{stroke:${INK};stroke-opacity:0.6;stroke-width:1}`,
     `.cmp-label{fill:${INK};font:600 ${FONT}px ${FONT_STACK};paint-order:stroke;stroke:${WHITE};stroke-width:4;stroke-linejoin:round}`,
     `.cmp-export-bg{fill:${WHITE}}`,
@@ -702,7 +702,7 @@ export function exportCompareSvg(model: CompareModel, testName: string): string 
   shown.forEach((l, i) => {
     const y = top + 24 + i * 22;
     const g = group(l.slot);
-    g.append(markerEl(l.shape, PAD + 8, y - 5, 6, false));
+    g.append(markerEl(l.shape, PAD + 8, y - 5, 6));
     root.append(g);
     root.append(svg("text", { class: "cmp-export-name", x: PAD + 24, y }, l.name));
     if (l.note) root.append(svg("text", { class: "cmp-export-note", x: PAD + 24 + codePoints(l.name).length * 7.6 + 8, y }, l.note));

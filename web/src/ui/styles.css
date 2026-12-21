@@ -28,6 +28,7 @@
   --qf-green: var(--hue-green);
   --qf-yellow: var(--hue-yellow);
   --plot-ink: #101216;
+  --on-series: #ffffff;
   --radius: 8px;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -298,7 +299,7 @@ table.props .quote { min-width: 12rem; font-style: italic; }
 .plot-band { fill: var(--plot-ink); fill-opacity: 0.14; }
 .plot-bar { stroke: var(--plot-ink); stroke-width: 2.5; stroke-linecap: butt; }
 .plot-grid { stroke: var(--plot-ink); stroke-opacity: 0.18; stroke-width: 1; }
-.plot-tick { fill: var(--plot-ink); fill-opacity: 0.75; font: 500 11px var(--font); }
+.plot-tick { fill: var(--plot-ink); fill-opacity: 0.75; font: 500 12.5px var(--font); }
 .plot-solo { --series: var(--series-1); }
 
 /* The run cloud: one numbered dot per run, a spoke to the mean, a range box with
@@ -308,16 +309,17 @@ table.props .quote { min-width: 12rem; font-style: italic; }
 .cloud-spoke { stroke: var(--series); stroke-width: 1.2; stroke-opacity: 0.55; }
 .cloud-dot { fill: var(--series); stroke: var(--plot-bg); stroke-width: 1.5; }
 .cloud-rs { transform-box: fill-box; transform-origin: center; }
-.cloud-num { fill: var(--on-series); font: 700 10.5px var(--font); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.cloud-num { fill: var(--on-series); font: 700 12px var(--font); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.cloud-strip .cloud-num { font-size: 9px; }
 .cloud-hit { fill: transparent; }
 .cloud-run { cursor: default; }
 .cloud-run:hover .cloud-dot, .cloud-run:focus .cloud-dot { stroke: var(--plot-ink); stroke-width: 2; }
 .cloud-mean { fill: var(--series); stroke: var(--plot-ink); stroke-width: 2.5; }
 .cloud-tag {
-  fill: var(--plot-ink); font: 600 12px var(--font);
+  fill: var(--plot-ink); font: 600 13.5px var(--font);
   paint-order: stroke; stroke: var(--plot-bg); stroke-width: 3; stroke-linejoin: round;
 }
-.plot-has-strip .cloud-tag { font-size: 12px; }
+.plot-has-strip .cloud-tag { font-size: 13.5px; }
 /* Sizes are in viewBox units: 15 renders at 12.75px in a 340px square plot, and the
    wider SapplyValues viewBox gets 17 so it still reads at 12px or more. */
 .plot-label { fill: var(--plot-ink); font: 600 15px var(--font); }
@@ -380,6 +382,7 @@ table.cmp-table td.range { white-space: nowrap; }
 
 .cmp-mark { fill: var(--series); stroke: var(--plot-ink); stroke-width: 1.6; }
 .cmp-swatch .cmp-mark { stroke-width: 1.5; }
+.cmp-swatch.is-off { opacity: 0.35; }
 .cmp-bar { stroke: var(--series); stroke-width: 2.5; stroke-linecap: butt; }
 .cmp-bar-halo { stroke: var(--plot-bg); stroke-width: 5; stroke-linecap: butt; }
 .cmp-band { fill: var(--series); fill-opacity: 0.14; }
@@ -397,7 +400,7 @@ table.cmp-table td.range { white-space: nowrap; }
 .cmp-quiet .cmp-series.is-focus .cloud-edge { stroke-opacity: 1; stroke-width: 2; }
 .cmp-quiet .cmp-series.is-focus .cloud-spoke { stroke-opacity: 0.55; }
 .cmp-quiet .cmp-series.is-focus .cloud-rs { transform: scale(1.15); }
-.cmp-quiet .cmp-series.is-focus .cloud-num { display: inline; font-size: 8px; }
+.cmp-quiet .cmp-series.is-focus .cloud-num { display: inline; font-size: 9px; }
 .cmp-plot[data-focus] .cmp-series:not(.is-focus) { opacity: 0.25; }
 .cmp-legend-btn.is-focus { background: var(--surface-2); outline: 2px solid var(--series-1); outline-offset: 1px; }
 .cmp-series { transition: opacity 0.12s; }
@@ -411,9 +414,19 @@ table.cmp-table td.runs-cell { min-width: 9rem; }
   .cmp-set { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; padding: 6px 10px; }
   .cmp-set > .cmp-swatch { margin-top: 0; }
   .cmp-set-body .muted { display: none; }
-  table.cmp-table td.status-cell { min-width: 0; }
+  /* Each set becomes a stacked block, as the single view's axis table does. */
+  .table-wrap:has(table.cmp-table) { border: 0; overflow: visible; }
+  table.cmp-table, table.cmp-table tbody { display: block; }
+  table.cmp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  table.cmp-table caption { display: block; padding: 0 0 8px; }
+  table.cmp-table tr { display: block; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 10px; background: var(--surface); }
+  table.cmp-table tbody th { display: block; padding: 10px 12px; background: var(--surface-2); border-top: 0; border-radius: var(--radius) var(--radius) 0 0; }
+  table.cmp-table td { display: grid; grid-template-columns: minmax(7rem, 9rem) 1fr; gap: 8px; padding: 6px 12px; text-align: left; border-top: 1px solid var(--border); }
+  table.cmp-table td::before { content: attr(data-label); color: var(--muted); font-weight: 600; }
+  table.cmp-table td[colspan]::before { content: none; }
+  table.cmp-table td[colspan] { display: block; }
+  table.cmp-table td.status-cell, table.cmp-table td.runs-cell { min-width: 0; }
   table.cmp-table td.range { white-space: normal; }
-  table.cmp-table th, table.cmp-table td { padding-inline: 6px; }
 }
 
 /* On a phone the results belong above the inputs once there is one. */

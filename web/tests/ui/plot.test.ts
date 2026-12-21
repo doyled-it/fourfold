@@ -239,7 +239,7 @@ describe("third axis", () => {
   it("a thin third axis fades its box and tags the share, with no dash and no hollow marker", () => {
     const m = plotModel(sapply(axis({ mean: 3, range: [1, 5], thin: true, evidence_share: 0.33 })));
     expect(m.strip!.cloud!.box!.fadeY).toBe(true);
-    expect(m.strip!.cloud!.tag?.lines).toEqual(["thin evidence 33%"]);
+    expect(m.strip!.cloud!.tag?.lines).toEqual(["thin 33%"]);
     expect(m.legend).toContain("progressive");
     const html = renderPlot(m).outerHTML;
     expect(html).not.toMatch(/hollow|dash/);

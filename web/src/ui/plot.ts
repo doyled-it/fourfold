@@ -33,7 +33,7 @@ export { CENTER, LIMIT, PAD, SIZE, toX, toY };
 export type { Bar };
 
 const MIN_BAND = 10;
-const RUN_RADIUS = 8;
+const RUN_RADIUS = 9;
 const MEAN_RADIUS = 10;
 const TICKS = [-5, 5] as const;
 
@@ -335,7 +335,7 @@ export function renderPlot(model: PlotModel): SVGElement {
   }
 
   const drawCloud = (c: Cloud | StripCloud, key: string, meanRadius: number, tags: Cloud["tags"]): void => {
-    const g = svg("g", { class: "cloud" });
+    const g = svg("g", { class: key === "s" ? "cloud cloud-strip" : "cloud" });
     if (c.box) {
       const made = boxEls(c.box, `${id}-${key}`);
       defs.append(...made.defs);

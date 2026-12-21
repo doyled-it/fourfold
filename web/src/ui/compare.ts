@@ -26,7 +26,7 @@ const MAX_FILE_BYTES = MAX_FILE_CHARS * 4;
 /** A small marker for lists and tables, drawn with the same classes as the plot. */
 function swatch(slot: number, shape: LegendItem["shape"], on = true): SVGElement {
   const root = svg("svg", { class: `cmp-swatch cmp-s${slot + 1}${on ? "" : " is-off"}`, viewBox: "0 0 20 20", width: 20, height: 20, "aria-hidden": "true", focusable: "false" });
-  root.append(markerEl(shape, 10, 10, 7, !on));
+  root.append(markerEl(shape, 10, 10, 7));
   return root;
 }
 

@@ -73,7 +73,7 @@ export interface CloudOptions {
 
 const MIN_BOX = 8;
 const STRIP_BOX_W = 14;
-const LANE_X = [0, -12, 12] as const;
+const LANE_X = [0, -13, 13] as const;
 
 /** Push points apart until none is closer than `minDist`. Fixed order and fixed tie breaking, so the result is stable. */
 export function nudge(points: Point[], minDist: number, bounds?: { x0: number; y0: number; x1: number; y1: number }): Point[] {
@@ -244,7 +244,7 @@ export interface StripCloud {
 export function stripCloud(axis: AxisResult | undefined, opts: CloudOptions): StripCloud | null {
   if (!hasMean(axis)) return null;
   const mean: Dot = { cx: STRIP_CENTER, cy: toY(axis.mean) };
-  const r = opts.runRadius;
+  const r = Math.min(opts.runRadius, 6.5);
   const raw = axis.per_run.flatMap((v, i) => (v === null ? [] : [{ n: i + 1, v }]));
   const offsets = laneOffsets(raw.map((q) => toY(q.v)), 2 * r + 1);
   const runs: RunDot[] = raw.map((q, i) => ({
@@ -275,7 +275,7 @@ export function stripCloud(axis: AxisResult | undefined, opts: CloudOptions): St
     spokes: opts.spokes ? runs.map((d) => ({ x1: mean.cx, y1: mean.cy, x2: d.cx, y2: d.cy })) : [],
     mean,
     // Under the bar, where nothing else is: the strip labels run up its far side.
-    tag: axis.thin ? { lines: [`thin evidence ${percent(axis.evidence_share)}`], x: STRIP_CENTER, y: PAD + SIZE + 20, anchor: "middle" } : null,
+    tag: axis.thin ? { lines: [`thin ${percent(axis.evidence_share)}`], x: STRIP_CENTER, y: PAD + SIZE + 20, anchor: "middle" } : null,
   };
 }
 
