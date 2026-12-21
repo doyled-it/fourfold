@@ -123,3 +123,42 @@ def test_compass_social_option_swaps_the_scale(tmp_path, monkeypatch, capsys):
         ]
     )
     assert set(seen) == {"economic", "cultural"}
+
+
+def test_both_methods_over_two_anchors(tmp_path, monkeypatch, capsys):
+    from tests.test_cli import BothBackend
+
+    manifest = tmp_path / "anchors.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "anchors": [
+                    {"id": "one", "expected": None, "urls": [], "hide": []},
+                    {"id": "two", "expected": None, "urls": [], "hide": []},
+                ]
+            }
+        )
+    )
+    monkeypatch.setattr(calibrate, "MANIFEST", manifest)
+    monkeypatch.setattr(
+        calibrate, "load_text", lambda a, c: "Taxes should fall for all. " * 40
+    )
+    monkeypatch.setattr(calibrate, "make_backend", lambda *a: BothBackend())
+    code = calibrate.main(
+        [
+            "--methods",
+            "questionnaire,direct",
+            "--tests",
+            "compass",
+            "--runs",
+            "1",
+            "--compass-social",
+            "cultural",
+            "--out",
+            str(tmp_path / "out"),
+        ]
+    )
+    out = capsys.readouterr().out
+    assert code == 0
+    assert "one | compass" in out and "two | compass" in out
+    assert (tmp_path / "out" / "two.json").exists()

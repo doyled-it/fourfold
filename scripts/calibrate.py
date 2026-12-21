@@ -158,10 +158,12 @@ def main(argv: list[str] | None = None) -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     tests = tuple(args.tests.split(","))
     methods = tuple(args.methods.split(","))
-    axes = None
+    axis_override = None
     if args.compass_social != "authority":
-        axes = {k: dict(v) for k, v in load_data().direct.axes.items()}
-        axes["compass"]["social"] = DirectAxis(prompt=args.compass_social, sign=1)
+        axis_override = {k: dict(v) for k, v in load_data().direct.axes.items()}
+        axis_override["compass"]["social"] = DirectAxis(
+            prompt=args.compass_social, sign=1
+        )
     rows = []
     direct_table = []
     for anchor in anchors:
@@ -176,7 +178,7 @@ def main(argv: list[str] | None = None) -> int:
                 seed=args.seed,
                 hide=anchor.get("hide", []),
                 progress=lambda message: print("  " + message, flush=True),
-                axes=axes,
+                axes=axis_override,
             )
             direct_dict = direct.to_dict()
         if "questionnaire" not in methods:
