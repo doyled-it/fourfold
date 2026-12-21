@@ -493,8 +493,8 @@ function labelEl(l: PlacedLabel): SVGElement {
   return svg("text", attrs, l.text);
 }
 
-const group = (slot: number, id?: number): SVGElement => {
-  const attrs: Record<string, string | number> = { class: `cmp-series cmp-s${slot + 1}` };
+const group = (slot: number, id?: number, dim = false): SVGElement => {
+  const attrs: Record<string, string | number> = { class: `cmp-series cmp-s${slot + 1}${dim ? " is-dim" : ""}` };
   if (id !== undefined) attrs["data-set"] = id;
   return svg("g", attrs);
 };
@@ -507,6 +507,9 @@ export interface RenderOptions {
 }
 
 let compareCount = 0;
+
+/** How much of a faded set shows. Enough to find it and press it, little enough that the open set stands out. */
+const DIM_OPACITY = 0.35;
 
 /** What an open set draws. Pressing any of it keeps the set open; the rest of the plot closes it. */
 const DETAIL = ".cloud-run, .cloud-box, .cloud-spoke, .cloud-tag";
@@ -559,8 +562,12 @@ export function renderCompare(model: CompareModel, options: RenderOptions = {}):
   }
   const defs = svg("defs");
   root.append(defs);
-  const at = (s: SeriesMarks): SVGElement => group(s.slot, s.id);
   const isOpen = (s: SeriesMarks): boolean => s.id === openId;
+  // While a set is open every other set fades, so the open one stands out. They stay pressable.
+  const faded = (id: number): boolean => openId !== null && id !== openId;
+  const at = (s: SeriesMarks): SVGElement => group(s.slot, s.id, faded(s.id));
+  // Names are not focusable, so the open set's name can go last. Markers stay in model order for the keyboard; a copy of the open marker is drawn on top instead.
+  const openLast = [...model.series].sort((a, b) => Number(isOpen(a)) - Number(isOpen(b)));
   // Under layer: bands and the open set's range boxes. Then its spokes and run dots, then markers and tags, then leaders and labels, so a marker never hides a name.
   for (const s of model.series) {
     const g = at(s);
@@ -605,7 +612,7 @@ export function renderCompare(model: CompareModel, options: RenderOptions = {}):
     }
     root.append(g);
   }
-  for (const s of model.series) {
+  for (const s of openLast) {
     const g = at(s);
     for (const l of [s.label, s.strip?.label, ...s.bands.map((b) => b.label)]) {
       if (!l) continue;
@@ -614,9 +621,17 @@ export function renderCompare(model: CompareModel, options: RenderOptions = {}):
     }
     root.append(g);
   }
+  // The open set's mean on top of every faded name and marker. It is a picture only: presses go to the real marker below.
+  const open = model.series.find((s) => isOpen(s));
+  if (open) {
+    const g = svg("g", { class: `cmp-series cmp-s${open.slot + 1} cmp-top`, "data-set": open.id, "aria-hidden": "true" });
+    if (open.point) g.append(markerEl(open.shape, open.point.cx, open.point.cy, R));
+    if (open.strip) g.append(markerEl(open.shape, open.strip.cx, open.strip.cy, R - 1));
+    root.append(g);
+  }
   if (model.strip) {
     for (const row of model.strip.missing) {
-      const g = group(row.slot, row.id);
+      const g = group(row.slot, row.id, faded(row.id));
       g.append(markerEl(row.shape, row.glyph.cx, row.glyph.cy, R - 2));
       g.append(svg("text", { class: "cmp-label", x: row.x, y: row.y, "text-anchor": "start" }, row.text));
       root.append(g);
@@ -710,6 +725,8 @@ export function exportCss(): string {
     `.cloud-hit{fill:none}`,
     `.cloud-box,.cloud-run,.cloud-rs{pointer-events:none}`,
     `.cloud-tag{fill:${INK};font:600 13.5px ${FONT_STACK};paint-order:stroke;stroke:${WHITE};stroke-width:3;stroke-linejoin:round}`,
+    `.cmp-series.is-dim{opacity:${DIM_OPACITY}}`,
+    `.cmp-top{pointer-events:none}`,
     `.cmp-leader{stroke:${INK};stroke-opacity:0.6;stroke-width:1}`,
     `.cmp-label{fill:${INK};font:600 ${FONT}px ${FONT_STACK};paint-order:stroke;stroke:${WHITE};stroke-width:4;stroke-linejoin:round}`,
     `.cmp-export-bg{fill:${WHITE}}`,
@@ -796,11 +813,11 @@ export function exportCompareSvg(model: CompareModel, testName: string, openId: 
   root.append(svg("text", { class: "cmp-export-title", x: PAD, y: top + 4 }, "Sets"));
   shown.forEach((l, i) => {
     const y = top + 24 + i * 22;
-    const g = group(l.slot);
+    const g = group(l.slot, undefined, open !== undefined && l.hasData && l.id !== open.id);
     g.append(markerEl(l.shape, PAD + 8, y - 5, 6));
+    g.append(svg("text", { class: "cmp-export-name", x: PAD + 24, y }, l.name));
+    if (l.note) g.append(svg("text", { class: "cmp-export-note", x: PAD + 24 + codePoints(l.name).length * 7.6 + 8, y }, l.note));
     root.append(g);
-    root.append(svg("text", { class: "cmp-export-name", x: PAD + 24, y }, l.name));
-    if (l.note) root.append(svg("text", { class: "cmp-export-note", x: PAD + 24 + codePoints(l.name).length * 7.6 + 8, y }, l.note));
   });
   const notesTop = top + 24 + rows * 22 + 6;
   note.forEach((line, i) => root.append(svg("text", { class: "cmp-export-note", x: PAD, y: notesTop + i * 16 }, line)));

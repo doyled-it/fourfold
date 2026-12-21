@@ -290,6 +290,56 @@ describe("opening a set", () => {
     expect(markerOf(3).getAttribute("aria-pressed")).toBe("false");
     expect(markerOf(4).getAttribute("aria-pressed")).toBe("true");
   });
+  const chips = () => qa(".cmp-legend-btn");
+  const dimmedChips = () => chips().filter((b) => b.classList.contains("is-dim")).map((b) => b.textContent?.trim());
+  const dimmedSets = () => [...new Set(qa(".cmp-series.is-dim").map((g) => g.getAttribute("data-set")))].sort();
+  it("fades every other set and its legend chip while one is open, and restores them on close", () => {
+    expect(dimmedSets()).toEqual([]);
+    expect(dimmedChips()).toEqual([]);
+    bubble(markerOf(3), "click");
+    expect(dimmedSets()).toEqual(["1", "2", "4", "5"]);
+    expect(dimmedChips().map((t) => t?.slice(0, 5))).toEqual(["Set 1", "Set 2", "Set 4", "Set 5"]);
+    bubble(markerOf(3), "click");
+    expect(dimmedSets()).toEqual([]);
+    expect(dimmedChips()).toEqual([]);
+  });
+  it("moves the fade when another marker is pressed, and a faded marker still opens its set", () => {
+    bubble(markerOf(3), "click");
+    bubble(markerOf(1), "click");
+    expect(markerOf(1).getAttribute("aria-pressed")).toBe("true");
+    expect(dimmedSets()).toEqual(["2", "3", "4", "5"]);
+    expect(dimmedChips().map((t) => t?.slice(0, 5))).toEqual(["Set 2", "Set 3", "Set 4", "Set 5"]);
+  });
+  it("restores everything on Escape and on empty plot space", () => {
+    bubble(markerOf(2), "click");
+    bubble(markerOf(2), "keydown", { key: "Escape" });
+    expect(dimmedSets()).toEqual([]);
+    expect(dimmedChips()).toEqual([]);
+    bubble(markerOf(2), "click");
+    bubble(q(".plot-bg"), "click");
+    expect(dimmedChips()).toEqual([]);
+  });
+  it("keeps a faded legend chip pressable, and does not fade a chip that is hidden", () => {
+    bubble(markerOf(3), "click");
+    const chip = chips().find((b) => b.textContent?.includes("Set 5")) as unknown as HTMLButtonElement;
+    expect(chip.hasAttribute("disabled")).toBe(false);
+    chip.click();
+    expect(chips().find((b) => b.textContent?.includes("Set 5"))?.classList.contains("is-dim")).toBe(false);
+    expect(chips().find((b) => b.textContent?.includes("Set 5"))?.classList.contains("is-off")).toBe(true);
+    expect(markerOf(3).getAttribute("aria-pressed")).toBe("true");
+  });
+  it("fades nothing once the open set is hidden through its own legend chip", () => {
+    bubble(markerOf(3), "click");
+    (chips().find((b) => b.textContent?.includes("Set 3")) as unknown as HTMLElement).click();
+    expect(dimmedSets()).toEqual([]);
+    expect(dimmedChips()).toEqual([]);
+  });
+  it("keeps the markers in the same tab order while a set is open", () => {
+    const order = () => qa("[role='button']").map((b) => b.closest("[data-set]")?.getAttribute("data-set"));
+    const before = order();
+    bubble(markerOf(2), "click");
+    expect(order()).toEqual(before);
+  });
   it("closes when the same marker is pressed again, on Escape, and on empty plot space", () => {
     bubble(markerOf(2), "click");
     bubble(markerOf(2), "click");

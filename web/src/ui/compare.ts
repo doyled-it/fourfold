@@ -175,6 +175,9 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
     );
   }
 
+  /** While a set is open, the chips of the other shown sets fade with their markers. A hidden chip keeps its own look. */
+  const fadedChip = (l: LegendItem): boolean => openId !== null && l.visible && l.hasData && l.id !== openId;
+
   function legendList(items: LegendItem[]): HTMLElement {
     return h(
       "ul",
@@ -187,10 +190,11 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
             "button",
             {
               type: "button",
-              class: `cmp-legend-btn${l.visible ? "" : " is-off"}`,
+              class: `cmp-legend-btn${l.visible ? "" : " is-off"}${fadedChip(l) ? " is-dim" : ""}`,
               "aria-pressed": l.visible ? "true" : "false",
               disabled: !l.hasData,
               "data-fk": `leg-${l.id}`,
+              "data-set": l.id,
               onClick: () => {
                 mine(() => store.setVisible(l.id, !l.visible));
                 pendingFocus = `leg-${l.id}`;
@@ -305,11 +309,24 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
             ),
           )
         : null;
+    let legend: HTMLElement | null = null;
+    const fadeChips = (list: HTMLElement): void => {
+      const byId = new Map(model.legend.map((l) => [String(l.id), l]));
+      for (const b of list.querySelectorAll("button[data-set]")) {
+        const l = byId.get(b.getAttribute("data-set") ?? "");
+        b.classList.toggle("is-dim", l !== undefined && fadedChip(l));
+      }
+    };
+    const plot = model.empty ? null : mountCompare(model, openId, (id) => {
+      openId = id;
+      if (legend) fadeChips(legend);
+    });
+    legend = legendList(model.legend);
     const figure = h(
       "figure",
       { class: "plot-figure" },
-      model.empty ? h("p", { class: "cmp-empty" }, icon("info"), model.empty) : mountCompare(model, openId, (id) => (openId = id)),
-      legendList(model.legend),
+      plot ?? h("p", { class: "cmp-empty" }, icon("info"), model.empty),
+      legend,
       model.notes.length > 0 && h("ul", { class: "cmp-notes" }, model.notes.map((n) => h("li", {}, n))),
       h("figcaption", { class: "legend" }, `${model.legendText} The tables below give the same numbers as text.`),
     );

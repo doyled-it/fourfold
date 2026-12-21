@@ -56,7 +56,7 @@ describe("renderCompare", () => {
     const flat = renderCompare(model, { interactive: false, openId: 1 });
     expect(flat.getAttribute("role")).toBe("img");
     expect(flat.querySelectorAll("[role='button']")).toHaveLength(0);
-    expect(flat.querySelectorAll(".cmp-mark")).toHaveLength(2);
+    expect(flat.querySelectorAll(".cmp-series:not(.cmp-top) .cmp-mark")).toHaveLength(2);
     expect(flat.querySelectorAll(".cloud-run")).toHaveLength(3);
   });
   it("names every drawn set on the plot, and leaves the hidden set out", () => {
@@ -127,6 +127,49 @@ describe("exportCompareSvg", () => {
     const m = text.match(/viewBox="0 0 (\d+) (\d+)"/);
     expect(Number(m?.[2])).toBeGreaterThan(model.height);
     expect(text).toMatch(/\swidth="800"/);
+  });
+});
+
+describe("dimming the sets that are not open", () => {
+  const model = compareModel(sets(), "compass");
+  const dimmed = (openId: number | null) => {
+    const root = renderCompare(model, { openId });
+    return [...root.querySelectorAll(".cmp-series.is-dim")].map((g) => g.getAttribute("data-set"));
+  };
+  it("dims nothing while no set is open", () => {
+    expect(dimmed(null)).toEqual([]);
+  });
+  it("dims every other set's marker, name and side bar entry, and leaves the open set alone", () => {
+    const found = new Set(dimmed(1));
+    expect(found).toEqual(new Set(["2", "3"]));
+    const root = renderCompare(model, { openId: 1 });
+    expect(root.querySelectorAll(".cmp-series[data-set='1'].is-dim")).toHaveLength(0);
+    expect(root.querySelectorAll(".cmp-series[data-set='2'].is-dim .cmp-label").length).toBeGreaterThan(0);
+  });
+  it("keeps the markers in model order for the keyboard, and draws a click-through copy of the open marker on top", () => {
+    const root = renderCompare(model, { openId: 1 });
+    const buttons = [...root.querySelectorAll("[role='button']")].map((m) => m.closest("[data-set]")?.getAttribute("data-set"));
+    expect(buttons).toEqual(["1", "2"]);
+    const kids = [...root.children].filter((c) => c.getAttribute("class")?.startsWith("cmp-series"));
+    const top = kids[kids.length - 1] as Element;
+    expect(top.getAttribute("class")).toContain("cmp-top");
+    expect(top.getAttribute("data-set")).toBe("1");
+    expect(top.getAttribute("aria-hidden")).toBe("true");
+    expect(top.querySelectorAll("[role='button'], [data-mean], .cmp-label")).toHaveLength(0);
+    expect(top.querySelectorAll(".cmp-mark").length).toBeGreaterThan(0);
+    expect(renderCompare(model, { openId: null }).querySelectorAll(".cmp-top")).toHaveLength(0);
+  });
+  it("draws the open set's name after the faded names, so they never cover it", () => {
+    const root = renderCompare(model, { openId: 1 });
+    const names = [...root.querySelectorAll(".cmp-label")].map((m) => m.closest("[data-set]")?.getAttribute("data-set"));
+    expect(names.lastIndexOf("1")).toBeGreaterThan(names.lastIndexOf("2"));
+  });
+  it("the export carries the same dimming, in its legend rows too, with a literal rule", () => {
+    const text = exportCompareSvg(model, "Political Compass", 1);
+    expect(text).toContain(".cmp-series.is-dim{opacity:");
+    expect(text.match(/class="cmp-series cmp-s2 is-dim"/g)?.length).toBeGreaterThan(1);
+    expect(exportCompareSvg(model, "Political Compass")).not.toContain('is-dim"');
+    expect(text).toContain(".cmp-top{pointer-events:none}");
   });
 });
 

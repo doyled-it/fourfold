@@ -22,6 +22,8 @@
   --warn-border: #e0b868;
   --ok-ink: #14532d;
   --plot-bg: var(--plot-bg-light);
+  --dim: 0.35;
+  --dim-chip: 0.5;
   --quad-alpha: var(--quad-alpha-light);
   --qf-red: var(--hue-red);
   --qf-blue: var(--hue-blue);
@@ -55,6 +57,8 @@
     --warn-border: #7b6221;
     --ok-ink: #8fe0ad;
     --plot-bg: #12151a;
+    --dim: 0.45;
+    --dim-chip: 0.6;
     --quad-alpha: 0.45;
     --qf-red: var(--tint-red);
     --qf-blue: var(--tint-blue);
@@ -85,6 +89,8 @@
   --warn-border: #7b6221;
   --ok-ink: #8fe0ad;
   --plot-bg: #12151a;
+  --dim: 0.45;
+  --dim-chip: 0.6;
   --quad-alpha: 0.45;
   --qf-red: var(--tint-red);
   --qf-blue: var(--tint-blue);
@@ -376,6 +382,8 @@ table.props .quote { min-width: 12rem; font-style: italic; }
   border: 2px solid var(--ink); border-radius: var(--radius); text-align: left;
 }
 .cmp-legend-btn:hover { background: var(--surface-2); }
+.cmp-legend-btn.is-dim { opacity: var(--dim-chip); }
+.cmp-legend-btn.is-dim:hover, .cmp-legend-btn.is-dim:focus-visible { opacity: 1; }
 .cmp-legend-btn.is-off { border: 2px dashed var(--control); color: var(--muted); background: var(--surface-2); font-weight: 500; }
 .cmp-legend-btn.is-off .cmp-legend-name { text-decoration: line-through; }
 .cmp-legend-btn:disabled { cursor: not-allowed; opacity: 0.75; border-style: dotted; }
@@ -389,6 +397,9 @@ table.cmp-table td.status-cell { min-width: 8rem; }
 table.cmp-table td.range { white-space: nowrap; }
 .cmp-table caption { font-weight: 600; color: var(--ink); }
 
+.cmp-series.is-dim { opacity: var(--dim); }
+.cmp-top { pointer-events: none; }
+.cmp-series.is-dim:hover, .cmp-series.is-dim:focus-within { opacity: 0.8; }
 .cmp-mark { fill: var(--series); stroke: var(--plot-ink); stroke-width: 1.6; }
 .cmp-swatch .cmp-mark { stroke-width: 1.5; }
 .cmp-swatch.is-off { opacity: 0.35; }
