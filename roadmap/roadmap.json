@@ -499,7 +499,9 @@
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-21"
         },
         {
           "gate": "R",
@@ -521,7 +523,7 @@
       "id": "run-display",
       "title": "Clearer spread and individual runs",
       "epic": "display",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "plot-cli",
         "web-compare"
@@ -531,23 +533,30 @@
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-21"
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/fourfold/pull/45"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/fourfold/pull/45"
         },
         {
           "gate": "M",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/fourfold/releases/tag/v1.1.0"
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-22"
         }
       ],
       "ref": "doyled-it/fourfold#41",
@@ -688,6 +697,24 @@
       "author": "fourfold level 1 (claude-opus-5-5)",
       "title": "Repo public; spread display and methods research started",
       "text": "The owner made doyled-it/fourfold public after a full-history gitleaks scan (only fake test keys). The owner finds the solid and dashed range bars unclear, so a new display epic (run-display) redesigns how runs and spread are shown in the CLI and on the site, with mockups for the owner's D first. A research lead starts alt-methods: research, then a design for the owner's D. Roadmap version 4."
+    },
+    {
+      "date": "2026-12-21",
+      "author": "fourfold level 1 (claude-opus-5-5)",
+      "title": "Run cloud chosen for the spread display",
+      "text": "The owner chose option A (run cloud: numbered run dots in a shaded range box, thin evidence shown by a faded edge and a percentage tag) for the CLI and both site views, plus a faint grid with ticks at -5 and 5. The progressive side bar stays. run-display D passed; build under way."
+    },
+    {
+      "date": "2026-12-21",
+      "author": "fourfold level 1 (claude-opus-5-5)",
+      "title": "Direct placement approved as the second method",
+      "text": "The owner approved the alt-methods design: direct passage placement (Le Mens and Gallego 2025) is built now, on by default in the CLI and opt-in on the site once validated; pairwise comparison follows only if direct placement's validation justifies it; semantic scaling is not built. Agreement is shown as agree, mixed or disagree per axis with a same-model note. Result files move to schema 3 with an additive methods block. Validation spend needs the owner's OK."
+    },
+    {
+      "date": "2026-12-22",
+      "author": "fourfold level 1 (claude-opus-5-5)",
+      "title": "Run cloud display shipped as 1.1.0",
+      "text": "After two rounds of owner changes (select a marker to reveal its runs; fade the other sets while one is open) the owner approved run-display (PR #45). Released as fourfold 1.1.0 on PyPI and redeployed to fourfold.doyled-it.com. alt-methods: direct placement is built in PR #44 and waits on the owner's API key for its validation run."
     }
   ],
   "agreed_by": "the owner",
