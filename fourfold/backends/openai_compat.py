@@ -62,6 +62,8 @@ class OpenAICompatBackend(BackendBase):
         self.model = model
         self.base_url = base_url
         self._json_object_only = False
+        # Running totals for cost accounting (calibration reads them).
+        self.usage = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
         self._api_key = self._resolve_key(api_key, base_url)
         self._client = openai.OpenAI(
             api_key=self._api_key,
@@ -115,6 +117,11 @@ class OpenAICompatBackend(BackendBase):
             messages=[{"role": "user", "content": content}],
             response_format=response_format,  # type: ignore[arg-type]
         )
+        self.usage["calls"] += 1
+        used = getattr(response, "usage", None)
+        if used is not None:
+            self.usage["prompt_tokens"] += getattr(used, "prompt_tokens", 0) or 0
+            self.usage["completion_tokens"] += getattr(used, "completion_tokens", 0) or 0
         if not response.choices:
             raise BackendError("the API returned no choices.")
         return response.choices[0].message.content or ""

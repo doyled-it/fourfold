@@ -91,6 +91,27 @@ def fmt_range(axis: dict) -> str:
     return f"{axis['range'][0]:.1f}..{axis['range'][1]:.1f}"
 
 
+def spent(backend, args) -> float:
+    """Measured USD so far, from the token counts the backend recorded."""
+    usage = getattr(backend, "usage", None)
+    if not usage:
+        return 0.0
+    return (
+        usage["prompt_tokens"] * args.price_in
+        + usage["completion_tokens"] * args.price_out
+    ) / 1_000_000
+
+
+def report_usage(backend, args, label: str) -> None:
+    usage = getattr(backend, "usage", None)
+    if usage:
+        print(
+            f"{label}: {usage['calls']} calls, {usage['prompt_tokens']} in, "
+            f"{usage['completion_tokens']} out tokens, ${spent(backend, args):.4f}",
+            flush=True,
+        )
+
+
 def direct_rows(anchor: dict, direct: dict, tests: tuple[str, ...]) -> list[tuple]:
     """One row per test for the direct-placement table (the same verdict rule)."""
     rows = []
@@ -146,6 +167,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--direct-batch-size", type=int, default=None)
     parser.add_argument("--only", help="comma separated anchor ids")
+    parser.add_argument("--price-in", type=float, default=0.10, help="USD per MTok in")
+    parser.add_argument("--price-out", type=float, default=0.50, help="USD per MTok out")
+    parser.add_argument(
+        "--max-cost",
+        type=float,
+        default=None,
+        help="stop before the next anchor once the measured cost passes this (USD)",
+    )
     parser.add_argument("--out", type=Path, default=Path("calibration-out"))
     args = parser.parse_args(argv)
 
@@ -167,6 +196,9 @@ def main(argv: list[str] | None = None) -> int:
     rows = []
     direct_table = []
     for anchor in anchors:
+        if args.max_cost is not None and spent(backend, args) >= args.max_cost:
+            print(f"stopping: measured cost passed ${args.max_cost:.2f}", flush=True)
+            break
         text = load_text(anchor, args.chars)
         print(f"scoring {anchor['id']} ({len(text)} chars)...", flush=True)
         if "direct" in methods:
@@ -180,6 +212,7 @@ def main(argv: list[str] | None = None) -> int:
                 progress=lambda message: print("  " + message, flush=True),
                 axes=axis_override,
             )
+            report_usage(backend, args, f"  after {anchor['id']}")
             direct_dict = direct.to_dict()
         if "questionnaire" not in methods:
             (args.out / f"{anchor['id']}.direct.json").write_text(
@@ -232,6 +265,7 @@ def main(argv: list[str] | None = None) -> int:
             f"{e['evidence_share']:.0%}/{s['evidence_share']:.0%} | "
             f"{fmt_range(e)}/{fmt_range(s)} | {t['quotes_unverified']} | {result}"
         )
+    report_usage(backend, args, "total")
     failed = [r for r in rows if r[6] == "FAIL"]
     if rows:
         print(f"\n{len(failed)} anchor row(s) missed their expected result.")
