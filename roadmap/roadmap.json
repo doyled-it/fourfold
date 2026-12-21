@@ -1,6 +1,6 @@
 {
   "title": "Fourfold roadmap",
-  "version": "4",
+  "version": "5",
   "date": "2026-12-14",
   "agreed": true,
   "goal": "Revive pfc-llm as fourfold: a modern CLI that scores a document's political position with any OpenAI-compatible model or a coding harness, reporting a point plus spread, then a website at fourfold.doyled-it.com with BYOK and a guarded free mode.",
@@ -65,7 +65,11 @@
       "granted_by": "the owner",
       "granted_on": "2026-12-14",
       "scope": "Merge PRs on this repo once their roadmap gates pass, including the owner's U approval where an issue requires it."
-    }
+    },
+    "token_rules": [
+      "Fresh lead per issue: start a new Sonnet 5.5 lead session for each issue and close it when that issue is done; never re-brief one lead with issue after issue. Durable state lives in roadmap.json and report files so the next lead starts from those.",
+      "Review cap: at most 2 Opus 4.8 review rounds per issue (first review plus one re-review); later rounds go to Sonnet, or Haiku for a one-file fix. Security, credential and privacy issues may take a third Opus 4.8 round."
+    ]
   },
   "releases": [
     {
@@ -715,6 +719,12 @@
       "author": "fourfold level 1 (claude-opus-5-5)",
       "title": "Run cloud display shipped as 1.1.0",
       "text": "After two rounds of owner changes (select a marker to reveal its runs; fade the other sets while one is open) the owner approved run-display (PR #45). Released as fourfold 1.1.0 on PyPI and redeployed to fourfold.doyled-it.com. alt-methods: direct placement is built in PR #44 and waits on the owner's API key for its validation run."
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Token rules adopted",
+      "text": "The owner set two rules effective now: a fresh lead per issue, and at most 2 Opus 4.8 review rounds per issue (3 for security, credential and privacy work). They apply to every lead brief and handoff.",
+      "author": "fourfold level 1 (claude-opus-5-5)"
     }
   ],
   "agreed_by": "the owner",
