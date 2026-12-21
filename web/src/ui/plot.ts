@@ -108,6 +108,9 @@ function legendFor(test: TestResult, thinAxes: string[]): string {
   if (thinAxes.length > 0) {
     text += ` Evidence is thin on the ${thinAxes.join(" and ")} axis, and a tag gives its share.`;
   }
+  if (Object.values(test.axes).every((a) => a.per_run.length <= 1)) {
+    text += " With a single run there is no range, so only the mean is drawn.";
+  }
   if (Object.values(test.axes).some((a) => a.not_enough_evidence)) {
     text += " An axis with no evidence has no marker.";
   }

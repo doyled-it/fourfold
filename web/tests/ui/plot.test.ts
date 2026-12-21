@@ -109,7 +109,7 @@ describe("label placement", () => {
 describe("thin axes", () => {
   const thin = () => {
     const t = both();
-    t.axes["social"] = axis({ mean: 5, range: [3, 7], per_run: [5], thin: true, low_confidence: true, evidence_share: 0.26 });
+    t.axes["social"] = axis({ mean: 5, range: [3, 7], per_run: [4, 6], thin: true, low_confidence: true, evidence_share: 0.26 });
     return t;
   };
   it("fades the box across a thin axis, draws no edge there, and tags the share", () => {
@@ -248,5 +248,15 @@ describe("third axis", () => {
     const m = plotModel(both());
     expect(m.strip).toBeNull();
     expect(m.viewBox).toBe("0 0 400 400");
+  });
+});
+
+describe("a single run", () => {
+  it("says there is no range in the legend, and draws no box", () => {
+    const t = compass({ economic: axis({ mean: 2, range: [1, 3], per_run: [2] }), social: axis({ mean: -1, range: [-2, 0], per_run: [-1] }) });
+    const m = plotModel(t);
+    expect(m.cloud?.box).toBeNull();
+    expect(m.cloud?.runs).toEqual([]);
+    expect(m.legend).toContain("single run");
   });
 });

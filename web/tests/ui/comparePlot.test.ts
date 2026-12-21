@@ -12,7 +12,7 @@ import { toX, toY } from "../../src/ui/plot";
 import { axis, compass, nullAxis } from "./fixtures";
 
 const both = (e: number, s: number, over = {}) =>
-  compass({ economic: axis({ mean: e, range: [e - 1, e + 1], per_run: [e], ...over }), social: axis({ mean: s, range: [s - 1, s + 1], per_run: [s], ...over }) });
+  compass({ economic: axis({ mean: e, range: [e - 1, e + 1], per_run: [e, e], ...over }), social: axis({ mean: s, range: [s - 1, s + 1], per_run: [s, s], ...over }) });
 
 const input = (id: number, name: string, test: SeriesInput["test"], over: Partial<SeriesInput> = {}): SeriesInput => ({
   id,

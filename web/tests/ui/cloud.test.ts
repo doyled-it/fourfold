@@ -1,6 +1,6 @@
 import { parseHTML } from "linkedom";
 import { describe, expect, it } from "vitest";
-import { boxEls, cloudModel, laneOffsets, nudge, runEls, spokeEls, tagEls } from "../../src/ui/cloud";
+import { boxEls, cloudModel, laneOffsets, nudge, runEls, spokeEls, stripCloud, tagEls } from "../../src/ui/cloud";
 import { PAD, SIZE, toX, toY } from "../../src/ui/geometry";
 import { axis, compass, nullAxis } from "./fixtures";
 
@@ -166,5 +166,26 @@ describe("drawing helpers", () => {
     expect(spokeEls(c.spokes)).toHaveLength(3);
     const tag = tagEls(c.tags)[0]!;
     expect(tag.querySelectorAll("tspan")).toHaveLength(2);
+  });
+});
+
+describe("a single run", () => {
+  const one = () =>
+    compass({
+      economic: axis({ mean: -4, range: [-6, -2], per_run: [-4], evidence_share: 0.7 }),
+      social: axis({ mean: 5, range: [3, 7], per_run: [5], evidence_share: 0.6 }),
+    });
+  it("draws only the mean, with no box, run dot or spoke", () => {
+    const c = cloudModel(one(), OPTS)!;
+    expect(c.box).toBeNull();
+    expect(c.runs).toEqual([]);
+    expect(c.spokes).toEqual([]);
+    expect(c.mean.cx).toBe(toX(-4));
+  });
+  it("draws no box or run dot on the side bar either", () => {
+    const s = stripCloud(axis({ mean: 3, range: [1, 5], per_run: [3], evidence_share: 0.8 }), OPTS)!;
+    expect(s.box).toBeNull();
+    expect(s.runs).toEqual([]);
+    expect(s.spokes).toEqual([]);
   });
 });

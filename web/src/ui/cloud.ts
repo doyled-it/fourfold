@@ -202,8 +202,10 @@ export function cloudModel(test: TestResult, opts: CloudOptions): Cloud | null {
   const mean: Dot = { cx: toX(econ.mean), cy: toY(social.mean) };
   const r = opts.runRadius;
   const n = Math.min(econ.per_run.length, social.per_run.length);
+  // One run has no spread to show: draw the mean alone, as the command-line plot does.
+  const single = n <= 1;
   const raw: { n: number; e: number; s: number }[] = [];
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < (single ? 0 : n); i++) {
     const e = econ.per_run[i];
     const s = social.per_run[i];
     if (e !== null && e !== undefined && s !== null && s !== undefined) raw.push({ n: i + 1, e, s });
@@ -222,7 +224,7 @@ export function cloudModel(test: TestResult, opts: CloudOptions): Cloud | null {
     r,
     tip: tipText(opts.name, q.n, `economic ${formatScore(q.e)}, social ${formatScore(q.s)}`),
   }));
-  const box = compassBox(econ, social);
+  const box = single ? null : compassBox(econ, social);
   return {
     box,
     runs,
@@ -245,7 +247,8 @@ export function stripCloud(axis: AxisResult | undefined, opts: CloudOptions): St
   if (!hasMean(axis)) return null;
   const mean: Dot = { cx: STRIP_CENTER, cy: toY(axis.mean) };
   const r = Math.min(opts.runRadius, 6.5);
-  const raw = axis.per_run.flatMap((v, i) => (v === null ? [] : [{ n: i + 1, v }]));
+  const single = axis.per_run.length <= 1;
+  const raw = single ? [] : axis.per_run.flatMap((v, i) => (v === null ? [] : [{ n: i + 1, v }]));
   const offsets = laneOffsets(raw.map((q) => toY(q.v)), 2 * r + 1);
   const runs: RunDot[] = raw.map((q, i) => ({
     n: q.n,
@@ -257,7 +260,7 @@ export function stripCloud(axis: AxisResult | undefined, opts: CloudOptions): St
     tip: tipText(opts.name, q.n, `progressive ${formatScore(q.v)}`),
   }));
   let box: CloudBox | null = null;
-  if (axis.range !== null) {
+  if (axis.range !== null && !single) {
     const [y, height] = span(toY(axis.range[1]), toY(axis.range[0]), PAD, PAD + SIZE);
     const x = STRIP_CENTER - STRIP_BOX_W / 2;
     const edges: Edge[] = [
