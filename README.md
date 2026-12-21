@@ -1,7 +1,7 @@
 # fourfold
 
 <p align="center">
-  <img src="docs/img/sample-plot.png" alt="Sample plot: one result in the Libertarian Right quadrant with a one standard deviation ellipse, and a progressive axis side bar" height="300px">
+  <img src="docs/img/sample-plot.png" alt="Sample plot: one result in the Libertarian Right quadrant, drawn as numbered run dots around a large mean marker inside a range box, with a progressive axis side bar" height="300px">
 </p>
 
 fourfold (formerly pfc-llm) scores a document's political position on the Political Compass and SapplyValues by asking a language model to answer each proposition as the document's author would.
@@ -46,14 +46,15 @@ fourfold score essay.pdf --endpoint http://localhost:11434/v1 --model gemma3 -o 
 fourfold plot essay.json other.json -o both.png
 ```
 
-`plot` draws each result file as one point, labelled by its source. It writes a PNG, or an SVG when the name ends in `.svg`. `--test sapply` plots the SapplyValues economic and social scores on the main square instead. When any result has a SapplyValues score, the SapplyValues progressive axis is drawn as a side bar.
+`plot` draws each result file as a run cloud, labelled by its source. It writes a PNG, or an SVG when the name ends in `.svg`. `--test sapply` plots the SapplyValues economic and social scores on the main square instead. When any result has a SapplyValues progressive score, that axis is drawn as a side bar in the same style.
 
-Reading the plot (the image at the top is a sample): a point is the mean over the runs. The cross and ellipse are one standard deviation either side on each axis, and the faint dots are the individual runs.
+Reading the plot (the image at the top is a sample):
 
-- **Low confidence.** A hollow marker with dashed spread, and "low confidence" in the legend, means the result is flagged (the runs disagree, the text gives thin evidence, or there are fewer than three runs). Read it as a hint, not a measurement.
-- **Thin evidence.** When most propositions on an axis have no stated or implied basis in the text, the standard deviation would understate the doubt. That axis draws its plausible range instead: a dashed bar with end caps, horizontal for the economic axis and vertical for the social axis, through the point. The legend says "range shows the plausible span when evidence is thin". An axis with enough evidence keeps its cross, and the ellipse is drawn only when neither axis is thin.
-- **Not enough evidence.** An axis with no score (`mean` is null in the result file) cannot be placed. The file is named in the legend with "not enough evidence", has no marker, and `fourfold plot` says so on stderr. If no file can be placed at all, `plot` exits with an error and writes no image. On the SapplyValues side bar, a missing score reads "not enough evidence" and a thin one shows its range as a lighter band behind the marker.
-- **One run** has no spread, and is marked "single run".
+- **The large marker** is the mean over the runs. With three or fewer results, each run is a small numbered dot at its own economic and social score, joined to the mean by a thin line, and a run table beside the plot lists every score. With more results the dots stay small and unnumbered so the plot stays readable.
+- **The shaded box** is the plausible range on each axis (the 95% span the result file stores, not the lowest and highest run). Where the evidence on an axis is enough, the box has crisp edges. Where it is thin, the box fades out at both ends on that axis, and a tag such as "Social axis: thin evidence 26%" gives the share of propositions with a stated or implied basis. Nothing is drawn dashed or hollow.
+- **Low confidence.** "low confidence" in the legend means the result is flagged (the runs disagree, the text gives thin evidence, or there are fewer than three runs). Read it as a hint, not a measurement.
+- **Not enough evidence.** An axis with no score (`mean` is null in the result file) cannot be placed. The file is named in the legend with "not enough evidence", has no marker, and `fourfold plot` says so on stderr. If no file can be placed at all, `plot` exits with an error and writes no image. On the SapplyValues side bar, a missing score reads "not enough evidence".
+- **One run** has no range box and no run dot, only the mean marker, and the legend marks it "single run".
 
 `score` also prints a short table on stderr (score, range and evidence share for each axis); `--quiet` skips it. The note that nothing could be plotted is printed even under `--quiet`. The result files use `"schema": 2`; `plot` rejects other schemas and says to re-run `score`. The sample images come from a scripted fake model, not a real one (`scripts/build_samples.py`).
 

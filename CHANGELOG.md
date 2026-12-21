@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Plots show every run. The command line plot and the site draw each run as a numbered dot at its own score, joined to a large mean marker, inside a shaded range box. A box edge is crisp where the evidence is enough and fades out where it is thin, with a tag giving the share. The old dashed bars, hollow markers, spread crosses and ellipses are gone. A faint grid and the numbers -5 and 5 are drawn inside the compass.
+- The site's single view has a table of every run's score. The compare view lists each set's evidence share and run scores in its tables. With more than three sets the compare plot keeps small dots until you hover, focus or press a set. The SVG download follows the same style.
+- Scoring, the data file and the result file format are unchanged.
+
 ## 1.0.0
 
 fourfold is the rebuilt pfc-llm. It scores a document's position on the Political Compass and SapplyValues and plots the result with its uncertainty shown.
