@@ -425,7 +425,7 @@
         {
           "gate": "M",
           "passed": true,
-          "evidence": "https://github.com/doyled-it/fourfold/pull/33"
+          "evidence": "https://fourfold.doyled-it.com/"
         },
         {
           "gate": "U",
@@ -442,7 +442,7 @@
       "title": "Compare several documents on the site",
       "detail": "Named sets in the browser plotted together, like the CLI's multi-file plot.",
       "epic": "web",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "web-single"
       ],
@@ -456,19 +456,24 @@
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/fourfold/pull/38"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/fourfold/pull/38"
         },
         {
           "gate": "M",
-          "passed": false
+          "passed": true,
+          "evidence": "https://fourfold.doyled-it.com/"
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-20"
         }
       ],
       "ref": "doyled-it/fourfold#17",
@@ -629,6 +634,12 @@
       "author": "fourfold level 1 (claude-opus-5-5)",
       "title": "Single-document site merged",
       "text": "The owner approved web-single (PR #33) after two changes: dark mode uses palette A tints at 45% over the dark plot, and the example and result-file buttons share one row on phones. Not deployed: fourfold.doyled-it.com needs the owner's OK with the exact command. Provider calls are verified against documented formats, not live keys, by the owner's choice. web-compare design approved and in progress; it also makes the theme toggle icon-only."
+    },
+    {
+      "date": "2026-12-21",
+      "author": "fourfold level 1 (claude-opus-5-5)",
+      "title": "Site live at fourfold.doyled-it.com",
+      "text": "The owner approved web-compare (PR #38) and the deploy. Worker 'fourfold' (version a3ac6ae5) serves the page with its CSP, the URL proxy and the OpenAI relay on the custom domain. Live checks: the proxy refuses the metadata, loopback and private addresses and foreign origins, and fetches a public page. The web epic is done. Open: alt-methods (needs a design and the owner's D), and whether the repo goes public."
     }
   ],
   "agreed_by": "the owner",
