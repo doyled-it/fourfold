@@ -8,8 +8,11 @@ import pytest
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
 from fakes import DOC, FakeBackend  # noqa: E402
-from matplotlib.patches import Ellipse  # noqa: E402
+from matplotlib.image import AxesImage  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.patches import Rectangle  # noqa: E402
 
 from fourfold.plot.palette import QUADRANTS  # noqa: E402
 from fourfold.plot.plot import build_figure, plot_files  # noqa: E402
@@ -51,66 +54,399 @@ def close_figures():
     plt.close("all")
 
 
-def test_spread_ellipse_present_when_spread_set():
+def edit(result, test="compass", **axes):
+    """Replace fields of axes: edit(r, economic={"mean": None, ...})."""
+    data = copy.deepcopy(result.to_dict())
+    for axis, fields in axes.items():
+        data["tests"][test]["axes"][axis].update(fields)
+    return DocumentResult.from_dict(data)
+
+
+NULL_AXIS = {
+    "mean": None, "spread": None, "min": None, "max": None, "per_run": [None] * 3,
+    "range": None, "thin": True, "low_confidence": True, "not_enough_evidence": True,
+    "evidence_share": 0.0,
+}  # fmt: skip
+
+
+def thin(low, high, mean=None):
+    return {
+        "thin": True,
+        "low_confidence": True,
+        "evidence_share": 0.2,
+        "range": [low, high],
+        **({"mean": mean} if mean is not None else {}),
+    }
+
+
+def legend_text(fig):
+    return [t.get_text() for t in fig.axes[0].get_legend().get_texts()]
+
+
+# the run cloud: range box, run dots, mean marker
+
+
+def per_run(result, econ, soc, test="compass"):
+    return edit(result, test=test, economic={"per_run": econ}, social={"per_run": soc})
+
+
+def plain_box(fig):
+    return [b for b in found(fig, "range-box") if isinstance(b, Rectangle)]
+
+
+def fading_box(fig):
+    return [b for b in found(fig, "range-box") if isinstance(b, AxesImage)]
+
+
+def edges(fig):
+    """Range edge lines as (orientation, position)."""
+    out = []
+    for line in found(fig, "range-edge"):
+        xs, ys = list(line.get_xdata()), list(line.get_ydata())
+        out.append(("v", xs[0]) if xs[0] == xs[1] else ("h", ys[0]))
+    return out
+
+
+def alpha_of(image):
+    return np.asarray(image.get_array())[..., 3]
+
+
+def test_no_dashed_lines_and_no_hollow_markers_anywhere():
+    figures = [
+        build_figure([make(runs=3)]),
+        build_figure([flagged(make(runs=3))]),
+        build_figure([edit(make(), economic=thin(1.0, 6.0, mean=3.0))]),
+        build_figure([make(source=f"s{i}.txt", seed=i) for i in range(6)]),
+    ]
+    for fig in figures:
+        for line in fig.findobj(Line2D):
+            assert line.get_linestyle() != "--"
+            assert line.get_markerfacecolor() != "none"
+        assert found(fig, "spread-ellipse") == []
+        assert found(fig, "spread-bar") == []
+        assert found(fig, "range-bar") == []
+
+
+def test_range_box_spans_both_axis_ranges_with_a_faint_fill():
     result = make(runs=3)
-    fig = build_figure([result])
-    ellipses = found(fig, "spread-ellipse")
-    assert len(ellipses) == 1
-    assert isinstance(ellipses[0], Ellipse)
     axes = result.tests["compass"].axes
-    assert ellipses[0].width == pytest.approx(2 * axes["economic"].spread)
-    assert ellipses[0].height == pytest.approx(2 * axes["social"].spread)
-    assert ellipses[0].center == pytest.approx(
-        (axes["economic"].mean, axes["social"].mean)
-    )
-    assert len(found(fig, "spread-bar")) == 2
-
-
-def test_per_run_points_are_drawn_faintly():
-    fig = build_figure([make(runs=3)])
-    (runs,) = found(fig, "run-points")
-    assert len(runs.get_xdata()) == 3
-    assert runs.get_alpha() < 0.5
-
-
-def test_single_run_has_no_spread_and_is_marked():
-    result = make(runs=1)
-    assert result.tests["compass"].axes["economic"].spread is None
     fig = build_figure([result])
-    assert found(fig, "spread-ellipse") == []
-    assert found(fig, "spread-bar") == []
-    legend_text = [t.get_text() for t in fig.axes[0].get_legend().get_texts()]
-    assert any("single run" in t for t in legend_text)
+    (box,) = plain_box(fig)
+    low_x, high_x = axes["economic"].range
+    low_y, high_y = axes["social"].range
+    assert box.get_x() == pytest.approx(low_x)
+    assert box.get_width() == pytest.approx(high_x - low_x)
+    assert box.get_y() == pytest.approx(low_y)
+    assert box.get_height() == pytest.approx(high_y - low_y)
+    assert box.get_facecolor()[3] == pytest.approx(0.14)
+    assert box.get_edgecolor()[3] == 0
 
 
-def test_confident_result_is_solid():
+def test_enough_evidence_on_both_axes_gives_four_crisp_solid_edges():
+    result = make(runs=3)
+    axes = result.tests["compass"].axes
+    fig = build_figure([result])
+    assert sorted(edges(fig)) == sorted(
+        [
+            ("v", axes["economic"].range[0]),
+            ("v", axes["economic"].range[1]),
+            ("h", axes["social"].range[0]),
+            ("h", axes["social"].range[1]),
+        ]
+    )
+    assert all(e.get_linestyle() == "-" for e in found(fig, "range-edge"))
+
+
+def test_range_box_is_clipped_and_has_a_minimum_visible_size():
+    result = edit(make(), economic={"range": [-14.0, 12.0]}, social={"range": [2.0, 2.0]})
+    (box,) = plain_box(build_figure([result]))
+    assert box.get_x() == -10 and box.get_width() == 20
+    assert box.get_height() == pytest.approx(0.6)
+
+
+def test_no_range_means_no_box():
+    result = edit(make(), economic={"range": None})
+    fig = build_figure([result])
+    assert found(fig, "range-box") == [] and found(fig, "range-edge") == []
+    assert len(found(fig, "mean-point")) == 1
+
+
+def test_a_single_run_draws_no_box_and_no_run_dot():
+    fig = build_figure([make(runs=1)])
+    assert found(fig, "range-box") == []
+    assert found(fig, "run-dot") == []
+    assert len(found(fig, "mean-point")) == 1
+
+
+def test_thin_economic_axis_has_no_side_edges_and_a_fading_fill():
+    result = edit(make(), economic=thin(-4.0, 6.0, mean=1.0))
+    fig = build_figure([result])
+    kinds = {kind for kind, _ in edges(fig)}
+    assert kinds == {"h"}
+    assert len(edges(fig)) == 2
+    assert plain_box(fig) == []
+    (image,) = fading_box(fig)
+    assert tuple(image.get_extent()[:2]) == (-4.0, 6.0)
+    alpha = alpha_of(image)
+    assert alpha[:, 0].max() == 0 and alpha[:, -1].max() == 0
+    middle = alpha[:, alpha.shape[1] // 2]
+    assert middle.max() == pytest.approx(0.14, abs=0.01)
+    assert np.all(np.diff(alpha[alpha.shape[0] // 2, : alpha.shape[1] // 2]) >= -1e-9)
+    ax = fig.axes[0]
+    assert ax.get_xlim() == (-10, 10) and ax.get_ylim() == (-10, 10)
+    assert ax.get_aspect() == 1.0
+
+
+def test_thin_social_axis_has_no_top_or_bottom_edges():
+    result = edit(make(), social=thin(-6.0, -1.0, mean=-3.0))
+    fig = build_figure([result])
+    assert {kind for kind, _ in edges(fig)} == {"v"}
+    (image,) = fading_box(fig)
+    assert tuple(image.get_extent()[2:]) == (-6.0, -1.0)
+    alpha = alpha_of(image)
+    assert alpha[0, :].max() == 0 and alpha[-1, :].max() == 0
+    assert alpha[alpha.shape[0] // 2, :].max() == pytest.approx(0.14, abs=0.01)
+
+
+def test_two_thin_axes_have_no_edges_at_all():
+    result = edit(
+        make(), economic=thin(-4.0, 6.0, mean=1.0), social=thin(-6.0, -1.0, mean=-3.0)
+    )
+    fig = build_figure([result])
+    assert found(fig, "range-edge") == []
+    (image,) = fading_box(fig)
+    alpha = alpha_of(image)
+    assert alpha[0, :].max() == 0 and alpha[:, 0].max() == 0
+    assert alpha[alpha.shape[0] // 2, alpha.shape[1] // 2] > 0.13
+
+
+def test_thin_range_is_clipped_to_the_plot():
+    result = edit(make(), economic=thin(-14.0, 12.0, mean=0.0))
+    (image,) = fading_box(build_figure([result]))
+    assert tuple(image.get_extent()[:2]) == (-10, 10)
+
+
+def test_run_dots_sit_at_the_true_run_scores_and_are_numbered_in_order():
+    result = per_run(make(runs=3), [-6.0, 0.0, 6.0], [4.0, -2.0, 3.0])
+    fig = build_figure([result])
+    dots = found(fig, "run-dot")
+    assert [(d.get_xdata()[0], d.get_ydata()[0]) for d in dots] == [
+        (-6.0, 4.0),
+        (0.0, -2.0),
+        (6.0, 3.0),
+    ]
+    assert all(d.get_markersize() == 12 and d.get_marker() == "o" for d in dots)
+    assert all(d.get_markeredgecolor() == "white" for d in dots)
+    numbers = found(fig, "run-number")
+    assert [t.get_text() for t in numbers] == ["1", "2", "3"]
+    assert all(t.get_fontsize() == 6.5 and t.get_fontweight() == "bold" for t in numbers)
+    (point,) = found(fig, "mean-point")
+    assert all(d.get_markerfacecolor() == point.get_markerfacecolor() for d in dots)
+
+
+def test_run_numbers_stay_the_run_numbers_when_a_run_has_no_score():
+    result = per_run(make(runs=3), [None, 1.0, 2.0], [0.0, 3.0, -4.0])
+    fig = build_figure([result])
+    assert len(found(fig, "run-dot")) == 2
+    assert [t.get_text() for t in found(fig, "run-number")] == ["2", "3"]
+    assert len(found(fig, "run-spoke")) == 2
+
+
+def test_number_text_contrasts_with_the_dot_colour():
+    results = [make(source=f"s{i}.txt", seed=i) for i in range(3)]
+    fig = build_figure(results)
+    colours = {t.get_color() for t in found(fig, "run-number")}
+    assert colours <= {"white", "black"}
+    assert {t.get_color() for t in found(fig, "run-number")} == {"white", "black"}
+
+
+def test_dots_that_would_overlap_are_pushed_apart():
+    result = per_run(make(runs=3), [2.0, 2.0, 2.0], [2.0, 2.0, 2.0])
+    fig = build_figure([result])
+    pts = [(d.get_xdata()[0], d.get_ydata()[0]) for d in found(fig, "run-dot")]
+    assert len(pts) == 3
+    for i in range(3):
+        for j in range(i + 1, 3):
+            gap = np.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1])
+            assert gap >= 0.95
+    again = build_figure([result])
+    assert pts == [(d.get_xdata()[0], d.get_ydata()[0]) for d in found(again, "run-dot")]
+    # the number follows its dot
+    texts = found(fig, "run-number")
+    assert [t.get_position() for t in texts] == pts
+
+
+def test_spokes_join_the_mean_to_each_run_dot():
+    result = per_run(make(runs=3), [-6.0, 0.0, 6.0], [4.0, -2.0, 3.0])
+    fig = build_figure([result])
+    spokes = found(fig, "run-spoke")
+    assert len(spokes) == 3
+    axes = result.tests["compass"].axes
+    for spoke, x, y in zip(spokes, [-6.0, 0.0, 6.0], [4.0, -2.0, 3.0]):
+        assert spoke.get_linestyle() == "-"
+        assert spoke.get_alpha() == pytest.approx(0.5)
+        assert list(spoke.get_xdata()) == [axes["economic"].mean, x]
+        assert list(spoke.get_ydata()) == [axes["social"].mean, y]
+
+
+def test_more_than_three_results_use_small_dots_without_numbers_or_spokes():
+    results = [make(source=f"s{i}.txt", seed=i) for i in range(4)]
+    fig = build_figure(results)
+    dots = found(fig, "run-dot")
+    assert len(dots) == 4 * 3
+    assert all(
+        d.get_markersize() == 4 and d.get_alpha() == pytest.approx(0.8) for d in dots
+    )
+    assert found(fig, "run-number") == []
+    assert found(fig, "run-spoke") == []
+    boxes = plain_box(fig)
+    assert len(boxes) == 4
+    assert all(b.get_facecolor()[3] == pytest.approx(0.08) for b in boxes)
+    assert len(found(fig, "range-edge")) == 16
+
+
+def test_three_results_still_get_numbers_and_spokes():
+    fig = build_figure([make(source=f"s{i}.txt", seed=i) for i in range(3)])
+    assert len(found(fig, "run-number")) == 9
+    assert len(found(fig, "run-spoke")) == 9
+
+
+def test_mean_marker_is_large_filled_and_above_the_dots():
+    fig = build_figure([make()])
+    (point,) = found(fig, "mean-point")
+    assert point.get_markersize() == 11
+    assert point.get_markerfacecolor() == point.get_color()
+    assert point.get_markeredgecolor() == "black"
+    assert point.get_markeredgewidth() == pytest.approx(1.4)
+    assert point.get_zorder() > max(d.get_zorder() for d in found(fig, "run-dot"))
+    many = build_figure([make(source=f"s{i}.txt", seed=i) for i in range(4)])
+    assert {p.get_markersize() for p in found(many, "mean-point")} == {9}
+
+
+def test_low_confidence_mean_marker_is_still_filled():
+    fig = build_figure([flagged(make(runs=3))])
+    (point,) = found(fig, "mean-point")
+    assert point.get_markerfacecolor() == point.get_color()
+
+
+def test_grid_is_faint():
+    fig = build_figure([make()])
+    grid = [g for g in fig.axes[0].get_xgridlines() if g.get_visible()]
+    assert grid and all(g.get_alpha() == pytest.approx(0.35) for g in grid)
+
+
+def tag_texts(fig):
+    return [t.get_text() for t in found(fig, "thin-tag")]
+
+
+def test_thin_axis_is_tagged_next_to_the_box():
+    result = edit(
+        make(), social=thin(-3.0, 3.0, mean=0.0), economic={"range": [-2.0, 2.0]}
+    )
+    fig = build_figure([result])
+    assert tag_texts(fig) == ["Social axis: thin evidence 20%"]
+    fig.canvas.draw()
+    (tag,) = found(fig, "thin-tag")
+    (image,) = fading_box(fig)
+    box_right = fig.axes[0].transData.transform((image.get_extent()[1], 0))[0]
+    assert tag.get_window_extent().x0 >= box_right
+    assert tag.get_fontsize() == 6.5
+
+
+def test_tag_moves_to_the_left_when_it_would_leave_the_plot():
+    result = edit(
+        make(), social=thin(-3.0, 3.0, mean=0.0), economic={"range": [-2.0, 9.8]}
+    )
+    fig = build_figure([result])
+    fig.canvas.draw()
+    (tag,) = found(fig, "thin-tag")
+    inside = fig.axes[0].get_window_extent()
+    assert tag.get_window_extent().x0 >= inside.x0
+    assert tag.get_window_extent().x1 <= inside.x1
+
+
+def test_tag_goes_below_the_box_when_neither_side_has_room():
+    result = edit(
+        make(), social=thin(-3.0, 3.0, mean=0.0), economic={"range": [-9.0, 9.0]}
+    )
+    fig = build_figure([result])
+    fig.canvas.draw()
+    (tag,) = found(fig, "thin-tag")
+    inside = fig.axes[0].get_window_extent()
+    box_bottom = fig.axes[0].transData.transform((0, -3.0))[1]
+    assert tag.get_window_extent().y1 <= box_bottom
+    assert tag.get_window_extent().x0 >= inside.x0
+    assert tag.get_window_extent().x1 <= inside.x1
+
+
+def test_thin_economic_axis_is_tagged_below_or_above_the_box():
+    result = edit(make(), economic=thin(-4.0, 6.0, mean=1.0))
+    fig = build_figure([result])
+    assert tag_texts(fig) == ["Economic axis: thin evidence 20%"]
+    fig.canvas.draw()
+    (tag,) = found(fig, "thin-tag")
+    inside = fig.axes[0].get_window_extent()
+    assert tag.get_window_extent().y0 >= inside.y0
+    assert tag.get_window_extent().y1 <= inside.y1
+    assert tag.get_window_extent().x0 >= inside.x0
+    assert tag.get_window_extent().x1 <= inside.x1
+
+
+def test_no_tags_with_more_than_three_results():
+    results = [make(source=f"s{i}.txt", seed=i) for i in range(4)]
+    results[0] = edit(results[0], economic=thin(-4.0, 6.0, mean=1.0))
+    assert found(build_figure(results), "thin-tag") == []
+
+
+def test_single_run_has_no_range_and_is_marked():
+    result = make(runs=1)
+    fig = build_figure([result])
+    assert found(fig, "range-box") == []
+    assert any("single run" in t for t in legend_text(fig))
+
+
+def test_confident_result_has_no_legend_notes():
     result = make(runs=3, respond=lambda t, p, c: "agree")
     assert not result.tests["compass"].low_confidence
     fig = build_figure([result])
-    (point,) = found(fig, "mean-point")
-    assert point.get_markerfacecolor() != "none"
-    (ellipse,) = found(fig, "spread-ellipse")
-    assert ellipse.get_linestyle() == "-"
-    legend_text = [t.get_text() for t in fig.axes[0].get_legend().get_texts()]
-    assert not any("low confidence" in t for t in legend_text)
+    assert "(" not in " ".join(legend_text(fig))
 
 
-def test_low_confidence_is_hollow_dashed_and_named_in_legend():
+def test_low_confidence_is_named_in_the_legend():
     fig = build_figure([flagged(make(runs=3))])
-    (point,) = found(fig, "mean-point")
-    assert point.get_markerfacecolor() == "none"
-    (ellipse,) = found(fig, "spread-ellipse")
-    assert ellipse.get_linestyle() == "--"
-    assert all(bar.get_linestyle() == "--" for bar in found(fig, "spread-bar"))
-    legend_text = [t.get_text() for t in fig.axes[0].get_legend().get_texts()]
-    assert any("low confidence" in t for t in legend_text)
+    assert any("low confidence" in t for t in legend_text(fig))
 
 
-def test_one_flagged_axis_dashes_only_that_bar():
-    fig = build_figure([flagged(make(runs=3), axes=("social",))])
-    bars = {b.get_label(): b for b in found(fig, "spread-bar")}
-    assert bars["economic"].get_linestyle() == "-"
-    assert bars["social"].get_linestyle() == "--"
+def test_legend_notes_name_the_thin_axes():
+    one = build_figure([edit(make(), social=thin(-3.0, 3.0, mean=0.0))])
+    assert any("thin evidence: social" in " ".join(t.split()) for t in legend_text(one))
+    both = build_figure(
+        [
+            edit(
+                make(),
+                economic=thin(-4.0, 6.0, mean=1.0),
+                social=thin(-3.0, 3.0, mean=0.0),
+            )
+        ]
+    )
+    assert any(
+        "thin evidence: economic and social" in " ".join(t.split())
+        for t in legend_text(both)
+    )
+
+
+def test_legend_notes_share_one_second_line_joined_by_commas():
+    result = edit(
+        make(runs=3),
+        social={**thin(-3.0, 3.0, mean=0.0)},
+    )
+    data = result.to_dict()
+    data["tests"]["compass"]["low_confidence"] = True
+    fig = build_figure([DocumentResult.from_dict(data)])
+    (text,) = legend_text(fig)
+    assert " ".join(text.split()).endswith("(thin evidence: social, low confidence)")
+    assert "\n" in text
+    assert all(len(line) <= 24 for line in text.split("\n")[1:])
 
 
 def test_several_files_get_distinct_colours_and_markers():
@@ -218,35 +554,6 @@ def test_twelve_files_get_twelve_distinct_style_pairs():
 # schema 2: null axes, thin axes, ranges
 
 
-def edit(result, test="compass", **axes):
-    """Replace fields of axes: edit(r, economic={"mean": None, ...})."""
-    data = copy.deepcopy(result.to_dict())
-    for axis, fields in axes.items():
-        data["tests"][test]["axes"][axis].update(fields)
-    return DocumentResult.from_dict(data)
-
-
-NULL_AXIS = {
-    "mean": None, "spread": None, "min": None, "max": None, "per_run": [None] * 3,
-    "range": None, "thin": True, "low_confidence": True, "not_enough_evidence": True,
-    "evidence_share": 0.0,
-}  # fmt: skip
-
-
-def thin(low, high, mean=None):
-    return {
-        "thin": True,
-        "low_confidence": True,
-        "evidence_share": 0.2,
-        "range": [low, high],
-        **({"mean": mean} if mean is not None else {}),
-    }
-
-
-def legend_text(fig):
-    return [t.get_text() for t in fig.axes[0].get_legend().get_texts()]
-
-
 def test_null_axis_is_listed_in_the_legend_without_a_marker():
     good = make(source="good.txt", seed=1)
     empty = edit(make(source="empty.txt", seed=2), social=NULL_AXIS)
@@ -254,8 +561,7 @@ def test_null_axis_is_listed_in_the_legend_without_a_marker():
     assert len(found(fig, "mean-point")) == 1
     text = legend_text(fig)
     assert any("empty.txt" in t and "not enough evidence" in t for t in text)
-    assert found(fig, "spread-ellipse")  # only the plottable file has one
-    assert len(found(fig, "spread-ellipse")) == 1
+    assert len(found(fig, "range-box")) == 1  # only the plottable file has one
 
 
 def test_no_plottable_point_is_an_error():
@@ -264,62 +570,12 @@ def test_no_plottable_point_is_an_error():
         build_figure([empty])
 
 
-def test_per_run_nulls_are_skipped_not_fatal():
-    result = edit(make(), economic={"per_run": [None, 1.0, 2.0]})
-    fig = build_figure([result])
-    (runs,) = found(fig, "run-points")
-    assert len(runs.get_xdata()) == 2
-
-
-def test_thin_axis_draws_its_range_not_the_sd():
-    result = edit(make(), economic=thin(1.0, 6.0, mean=3.0))
-    fig = build_figure([result])
-    (rng,) = found(fig, "range-bar")
-    assert list(rng.get_xdata()) == [1.0, 6.0]
-    assert list(rng.get_ydata())[0] == pytest.approx(
-        result.tests["compass"].axes["social"].mean
-    )
-    assert rng.get_linestyle() == "--"
-    sd_bars = found(fig, "spread-bar")
-    assert [b.get_label() for b in sd_bars] == ["social"]
-    assert found(fig, "spread-ellipse") == []
-    (point,) = found(fig, "mean-point")
-    assert point.get_markerfacecolor() == "none"
-    assert any(
-        "range shows the plausible span when evidence is thin" in " ".join(t.split())
-        for t in legend_text(fig)
-    )
-
-
-def test_vertical_range_for_a_thin_social_axis():
-    result = edit(make(), social=thin(-6.0, -1.0, mean=-3.0))
-    fig = build_figure([result])
-    (rng,) = found(fig, "range-bar")
-    assert list(rng.get_ydata()) == [-6.0, -1.0]
-
-
-def test_no_range_note_when_nothing_is_thin():
-    fig = build_figure([make(respond=lambda t, p, c: "agree")])
-    assert found(fig, "range-bar") == []
-    assert not any("plausible span" in " ".join(t.split()) for t in legend_text(fig))
-
-
 def test_side_bar_says_not_enough_evidence_for_a_null_progressive_axis():
     result = edit(make(), test="sapply", progressive=NULL_AXIS)
     fig = build_figure([result])
     bar = fig.axes[1]
     assert any(t.get_text() == "not enough evidence" for t in bar.texts)
     assert found(fig, "progressive-point") == []
-
-
-def test_side_bar_shows_a_thin_range_as_a_band():
-    result = edit(make(), test="sapply", progressive=thin(-2.0, 6.0, mean=2.0))
-    fig = build_figure([result])
-    (band,) = found(fig, "progressive-range")
-    assert band.get_alpha() < 0.5
-    (point,) = found(fig, "progressive-point")
-    assert point.get_markerfacecolor() == "none"
-    assert found(fig, "progressive-bar") == []
 
 
 def test_plot_files_reports_files_it_could_not_plot(tmp_path):
@@ -336,40 +592,157 @@ def test_plot_files_reports_files_it_could_not_plot(tmp_path):
     assert skipped == ["empty.txt"]
 
 
-def test_range_bar_end_caps_match_the_bar_direction():
-    horizontal = build_figure([edit(make(), economic=thin(1.0, 6.0, mean=3.0))])
-    (bar,) = found(horizontal, "range-bar")
-    assert bar.get_marker() == "|"
-    vertical = build_figure([edit(make(), social=thin(-6.0, -1.0, mean=-3.0))])
-    (bar,) = found(vertical, "range-bar")
-    assert bar.get_marker() == "_"
-
-
-def test_zero_width_range_still_draws_a_visible_bar():
-    result = edit(make(), economic=thin(2.0, 2.0, mean=2.0))
-    (bar,) = found(build_figure([result]), "range-bar")
-    assert list(bar.get_xdata()) == pytest.approx([1.7, 2.3])
-
-
-def test_zero_width_range_on_the_side_bar_draws_a_band():
-    result = edit(make(), test="sapply", progressive=thin(2.0, 2.0, mean=2.0))
-    fig = build_figure([result])
-    (band,) = found(fig, "progressive-range")
-    ys = band.get_paths()[0].vertices[:, 1]
-    assert ys.min() == pytest.approx(1.7)
-    assert ys.max() == pytest.approx(2.3)
-
-
-def test_ranges_are_clipped_to_the_axes():
-    result = edit(make(), economic=thin(-14.0, 12.0, mean=0.0))
-    (bar,) = found(build_figure([result]), "range-bar")
-    assert list(bar.get_xdata()) == [-10, 10]
-    result = edit(make(), test="sapply", progressive=thin(-15.0, 11.0, mean=0.0))
-    (band,) = found(build_figure([result]), "progressive-range")
-    ys = band.get_paths()[0].vertices[:, 1]
-    assert ys.min() == -10 and ys.max() == 10
-
-
 def test_thinness_follows_the_result_flag_alone():
     low_share = edit(make(), economic={"evidence_share": 0.01, "range": [0.0, 4.0]})
-    assert found(build_figure([low_share]), "range-bar") == []
+    assert fading_box(build_figure([low_share])) == []
+    assert len(plain_box(build_figure([low_share]))) == 1
+
+
+# caption
+
+
+def caption_of(fig):
+    (caption,) = found(fig, "caption")
+    return " ".join(caption.get_text().split())
+
+
+def test_caption_describes_the_run_cloud():
+    text = caption_of(build_figure([make(runs=3)]))
+    assert "The large marker is the mean of the runs." in text
+    assert "Each small dot is one run, numbered by run." in text
+    assert "The shaded box is the plausible range." in text
+    assert (
+        "A crisp box edge means the evidence for that axis is enough; "
+        "a faded edge means it is thin." in text
+    )
+    for gone in ("standard deviation", "ellipse", "Hollow", "dashed", "Dashed"):
+        assert gone not in text
+
+
+def test_caption_drops_the_numbering_with_more_than_three_results():
+    text = caption_of(build_figure([make(source=f"s{i}.txt", seed=i) for i in range(4)]))
+    assert "Each small dot is one run." in text
+    assert "numbered" not in text
+
+
+def test_caption_single_run_sentence():
+    assert "A single run has no range." in caption_of(build_figure([make(runs=1)]))
+    assert "single run" not in caption_of(build_figure([make(runs=3)]))
+
+
+def test_caption_keeps_the_side_bar_sentence():
+    text = caption_of(build_figure([make()]))
+    assert "The side bar is the SapplyValues progressive axis." in text
+    assert "side bar" not in caption_of(build_figure([make(tests=("compass",))]))
+
+
+# side bar
+
+
+def bar_dots(fig):
+    return found(fig, "progressive-dot")
+
+
+def test_side_bar_has_a_translucent_range_box_with_crisp_ends():
+    result = make(runs=3)
+    axis = result.tests["sapply"].axes["progressive"]
+    fig = build_figure([result])
+    (box,) = [b for b in found(fig, "progressive-box") if isinstance(b, Rectangle)]
+    assert box.get_y() == pytest.approx(axis.range[0])
+    assert box.get_height() == pytest.approx(axis.range[1] - axis.range[0])
+    assert box.get_facecolor()[3] == pytest.approx(0.14)
+    edge_lines = found(fig, "progressive-edge")
+    assert sorted(line.get_ydata()[0] for line in edge_lines) == pytest.approx(
+        sorted(axis.range)
+    )
+    assert all(line.get_linestyle() == "-" for line in edge_lines)
+
+
+def test_side_bar_thin_axis_fades_with_no_edges():
+    result = edit(make(), test="sapply", progressive=thin(-2.0, 6.0, mean=2.0))
+    fig = build_figure([result])
+    assert found(fig, "progressive-edge") == []
+    (image,) = found(fig, "progressive-box")
+    assert isinstance(image, AxesImage)
+    assert tuple(image.get_extent()[2:]) == (-2.0, 6.0)
+    alpha = alpha_of(image)
+    assert alpha[0, :].max() == 0 and alpha[-1, :].max() == 0
+    assert alpha[alpha.shape[0] // 2, :].max() == pytest.approx(0.14, abs=0.01)
+    (point,) = found(fig, "progressive-point")
+    assert point.get_markerfacecolor() != "none"
+    bar = fig.axes[1]
+    assert bar.get_xlim() == (0, 1) and bar.get_ylim() == (-10, 10)
+    assert any(t.get_text() == "thin 20%" for t in bar.texts)
+
+
+def test_side_bar_dots_are_numbered_with_spokes_for_up_to_three_results():
+    result = edit(make(), test="sapply", progressive={"per_run": [None, -5.0, 3.0]})
+    fig = build_figure([result])
+    dots = bar_dots(fig)
+    assert [d.get_ydata()[0] for d in dots] == [-5.0, 3.0]
+    bar = fig.axes[1]
+    numbers = [t.get_text() for t in bar.texts if t.get_gid() == "progressive-number"]
+    assert numbers == ["2", "3"]
+    assert len(found(fig, "progressive-spoke")) == 2
+    (point,) = found(fig, "progressive-point")
+    assert point.get_markeredgecolor() == "black"
+
+
+def test_side_bar_close_dots_take_different_lanes():
+    result = edit(make(), test="sapply", progressive={"per_run": [1.0, 1.3, 1.5]})
+    dots = bar_dots(build_figure([result]))
+    assert len({d.get_xdata()[0] for d in dots}) == 3
+
+
+def test_side_bar_uses_small_dots_with_more_than_three_results():
+    fig = build_figure([make(source=f"s{i}.txt", seed=i) for i in range(4)])
+    assert len(bar_dots(fig)) == 12
+    assert all(d.get_markersize() == 4 for d in bar_dots(fig))
+    assert found(fig, "progressive-spoke") == []
+    assert [t for t in fig.axes[1].texts if t.get_gid() == "progressive-number"] == []
+    assert not any(t.get_text().startswith("thin") for t in fig.axes[1].texts)
+
+
+# run table
+
+
+def table_of(fig):
+    return found(fig, "run-table")
+
+
+def test_one_result_gets_a_run_table():
+    result = per_run(make(runs=3), [-3.1, None, 2.04], [5.2, 1.0, -0.5])
+    fig = build_figure([result])
+    (table,) = table_of(fig)
+    lines = table.get_text().split("\n")
+    assert lines[0].split() == ["Run", "Economic", "Social", "Progressive"]
+    assert lines[1].split()[:3] == ["1", "-3.1", "5.2"]
+    assert lines[2].split()[:3] == ["2", "none", "1.0"]
+    assert lines[3].split()[:3] == ["3", "2.0", "-0.5"]
+    assert lines[4].startswith("Mean")
+    assert len(lines) == 5
+    assert table.get_fontsize() == 7
+    assert "mono" in table.get_fontfamily()[0].lower()
+
+
+def test_run_table_has_no_progressive_column_without_sapply():
+    fig = build_figure([make(tests=("compass",))])
+    (table,) = table_of(fig)
+    assert table.get_text().split("\n")[0].split() == ["Run", "Economic", "Social"]
+
+
+def test_no_run_table_for_several_results():
+    assert table_of(build_figure([make(), make(source="b", seed=2)])) == []
+
+
+def test_run_table_stays_clear_of_legend_bar_and_caption():
+    fig = build_figure([make(runs=7)])
+    fig.canvas.draw()
+    (table,) = table_of(fig)
+    box = table.get_window_extent()
+    legend = fig.axes[0].get_legend().get_window_extent()
+    assert box.y1 < legend.y0
+    assert box.x0 > fig.axes[1].get_window_extent().x1
+    assert box.x1 <= fig.bbox.x1
+    (caption,) = found(fig, "caption")
+    assert box.y0 > caption.get_window_extent().y1
