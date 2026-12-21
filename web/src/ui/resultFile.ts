@@ -1,7 +1,8 @@
-// Read and write result files. The page reads the CLI's schema 2 object and
-// writes the same shape back, so a download works with the command line tools.
+// Read and write result files. The page reads the CLI's schema 2 and 3 objects (a
+// schema 3 file adds a methods block, which this page ignores for now) and writes
+// the schema 2 shape back, so a download works with the command line tools.
 import type { AxisResult, PropositionResult, ResultDict, TestResult } from "../scoring/aggregate";
-import { SCHEMA_VERSION } from "../scoring/aggregate";
+import { READABLE_SCHEMAS, SCHEMA_VERSION } from "../scoring/aggregate";
 
 export type ParseOutcome = { ok: true; result: ResultDict } | { ok: false; message: string };
 
@@ -124,13 +125,14 @@ export function parseResultFile(text: string): ParseOutcome {
   if (!isObject(first) || !("schema" in first)) {
     return { ok: false, message: "This is not a fourfold result file. It has no schema field." };
   }
-  if (first["schema"] !== SCHEMA_VERSION) {
+  const schema = first["schema"];
+  if (typeof schema !== "number" || !READABLE_SCHEMAS.includes(schema)) {
     return {
       ok: false,
-      message: `This file uses result schema ${String(first["schema"])}. This page reads schema ${SCHEMA_VERSION} only.`,
+      message: `This file uses result schema ${String(schema)}. This page reads schema ${READABLE_SCHEMAS.join(" and ")}.`,
     };
   }
-  const malformed = { ok: false, message: "This file claims schema 2 but its tests are missing or malformed." } as const;
+  const malformed = { ok: false, message: `This file claims schema ${schema} but its tests are missing or malformed.` } as const;
   const rawTests = first["tests"];
   const testKeys = isObject(rawTests) ? keysOf(rawTests, MAX_TESTS) : null;
   if (!isObject(rawTests) || !testKeys || testKeys.length === 0) return malformed;
@@ -142,7 +144,7 @@ export function parseResultFile(text: string): ParseOutcome {
   }
   const { source, model, runs, seed } = first;
   if (!strOrNull(source) || !strOrNull(model) || !isNum(runs) || !Number.isInteger(runs) || runs < 1 || runs > MAX_RUNS || !isNum(seed)) {
-    return { ok: false, message: "This file claims schema 2 but its header (source, model, runs or seed) is malformed." };
+    return { ok: false, message: `This file claims schema ${schema} but its header (source, model, runs or seed) is malformed.` };
   }
   return { ok: true, result: { schema: SCHEMA_VERSION, source, model, runs, seed, tests } };
 }

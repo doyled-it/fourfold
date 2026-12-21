@@ -5,7 +5,8 @@
 import type { Judgement, ScoreResult } from "./core";
 import { answerIds, answerWeights, basisIds, data } from "./data";
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 2; // what the page writes
+export const READABLE_SCHEMAS: readonly number[] = [2, 3]; // what the page reads
 export const MIN_RUNS_FOR_SPREAD = 3;
 
 /** What one run of one test produced. */

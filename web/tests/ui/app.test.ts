@@ -333,7 +333,7 @@ describe("example and result files", () => {
     Object.defineProperty(input, "files", { value: [file], configurable: true });
     input.dispatchEvent(ev("change"));
     await flush();
-    expect(document.body.textContent).toContain("This file uses result schema 9. This page reads schema 2 only.");
+    expect(document.body.textContent).toContain("This file uses result schema 9. This page reads schema 2 and 3.");
   });
   it("downloads the schema 2 object as fourfold-result.json", async () => {
     const saveFile = vi.fn();
