@@ -61,8 +61,11 @@ describe("renderTestPanel", () => {
     const panel = renderTestPanel(t);
     expect(panel.querySelector(".summary")?.textContent).toBe(summarize(t));
     const svg = panel.querySelector("svg");
-    expect(svg?.getAttribute("role")).toBe("img");
+    expect(svg?.getAttribute("role")).toBe("group");
     expect(svg?.getAttribute("aria-label")).toBe(`Political Compass. ${summarize(t)}`);
+    expect(panel.querySelector("[role='button']")?.getAttribute("aria-label")).toContain("Thin evidence on the social axis (20%)");
+    expect(panel.querySelector(".plot-hint")?.textContent).toBe("Select a marker to see its runs");
+    expect(panel.querySelectorAll(".cloud-box, .cloud-run")).toHaveLength(0);
     const rows = panel.querySelectorAll("table.axes tbody tr");
     expect(rows).toHaveLength(2);
     expect(rows[0]?.textContent).toContain("-3.2");
@@ -120,6 +123,32 @@ describe("renderResults", () => {
     const el = renderResults(result(), { tab: "compass", onTab: (k) => (picked = k), onDownload: () => {} });
     (el.querySelectorAll('[role="tab"]')[1] as HTMLElement).click();
     expect(picked).toBe("sapply");
+  });
+});
+
+describe("run table", () => {
+  it("lists every run score, numbered like the dots in the plot, then the mean", () => {
+    const panel = renderTestPanel(thinTest());
+    const table = panel.querySelector("table.runs")!;
+    const heads = [...table.querySelectorAll("thead th")].map((th) => th.textContent);
+    expect(heads).toEqual(["Run", "Economic", "Social"]);
+    const rows = [...table.querySelectorAll("tbody tr")].map((tr) => [...tr.children].map((c) => c.textContent));
+    expect(rows).toEqual([
+      ["Run 1", "-3.0", "4.0"],
+      ["Run 2", "-3.4", "none"],
+      ["Run 3", "-3.2", "none"],
+      ["Mean", "-3.2", "4.1"],
+    ]);
+  });
+  it("has a real table role and a caption that names the dots", () => {
+    const table = renderTestPanel(thinTest()).querySelector("table.runs")!;
+    expect(table.getAttribute("role")).toBe("table");
+    expect(table.querySelector("caption")?.textContent).toContain("dots");
+  });
+  it("shows none for an axis with no evidence", () => {
+    const t = compass({ economic: axis({ per_run: [1, 2] }), social: nullAxis() });
+    const row = renderTestPanel(t).querySelector("table.runs tbody tr")!;
+    expect([...row.children].map((c) => c.textContent)).toEqual(["Run 1", "1.0", "none"]);
   });
 });
 

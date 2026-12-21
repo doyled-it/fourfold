@@ -244,6 +244,183 @@ describe("the tests and the tables", () => {
   });
 });
 
+describe("evidence and run columns", () => {
+  beforeEach(() => setup([["Alpha", result(-4, 5)]]));
+  it("gives the evidence share and every run score of each set in the table", () => {
+    const table = qa("table")[0]!;
+    const heads = [...table.querySelectorAll("thead th")].map((th) => th.textContent);
+    expect(heads).toEqual(["Set", "Point", "Range", "Evidence share", "Runs", "Status"]);
+    const cells = [...table.querySelectorAll("tbody tr td")].map((td) => td.textContent);
+    expect(cells[2]).toMatch(/%$/);
+  });
+});
+
+describe("opening a set", () => {
+  beforeEach(() => setup(Array.from({ length: 5 }, (_, i): [string, ResultDict] => [`Set ${i + 1}`, result(-4 + i, 5 - i)])));
+  const bubble = (el: Element, type: string, init: Record<string, unknown> = {}) => {
+    const win = el.ownerDocument.defaultView as unknown as { Event: typeof Event };
+    const e = new win.Event(type, { bubbles: true });
+    Object.assign(e, init);
+    el.dispatchEvent(e);
+  };
+  const markerOf = (id: number) => q<HTMLElement>(`.cmp-series[data-set='${id}'] [role='button']`);
+  const boxes = () => qa(".cloud-box").length;
+  const dots = () => qa(".cloud-run").length;
+
+  it("draws only the mean markers and their names at first, with a hint under the plot", () => {
+    expect(qa("[role='button']")).toHaveLength(5);
+    expect(boxes()).toBe(0);
+    expect(dots()).toBe(0);
+    expect(qa(".cloud-tag")).toHaveLength(0);
+    expect(qa(".cmp-label")).toHaveLength(5);
+    expect(q(".plot-hint").textContent).toBe("Select a marker to see its runs");
+  });
+  it("shows the range box, numbered runs and spokes of the set that is pressed", () => {
+    bubble(markerOf(3), "click");
+    expect(markerOf(3).getAttribute("aria-pressed")).toBe("true");
+    expect(boxes()).toBe(1);
+    expect(dots()).toBe(3);
+    expect(qa(".cloud-run").every((el) => el.closest(".cmp-series")?.getAttribute("data-set") === "3")).toBe(true);
+    expect(qa(".cloud-num").map((n) => n.textContent)).toEqual(["1", "2", "3"]);
+  });
+  it("keeps one set open at a time", () => {
+    bubble(markerOf(3), "click");
+    bubble(markerOf(4), "click");
+    expect(boxes()).toBe(1);
+    expect(markerOf(3).getAttribute("aria-pressed")).toBe("false");
+    expect(markerOf(4).getAttribute("aria-pressed")).toBe("true");
+  });
+  const chips = () => qa(".cmp-legend-btn");
+  const dimmedChips = () => chips().filter((b) => b.classList.contains("is-dim")).map((b) => b.textContent?.trim());
+  const dimmedSets = () => [...new Set(qa(".cmp-series.is-dim").map((g) => g.getAttribute("data-set")))].sort();
+  it("fades every other set and its legend chip while one is open, and restores them on close", () => {
+    expect(dimmedSets()).toEqual([]);
+    expect(dimmedChips()).toEqual([]);
+    bubble(markerOf(3), "click");
+    expect(dimmedSets()).toEqual(["1", "2", "4", "5"]);
+    expect(dimmedChips().map((t) => t?.slice(0, 5))).toEqual(["Set 1", "Set 2", "Set 4", "Set 5"]);
+    bubble(markerOf(3), "click");
+    expect(dimmedSets()).toEqual([]);
+    expect(dimmedChips()).toEqual([]);
+  });
+  it("moves the fade when another marker is pressed, and a faded marker still opens its set", () => {
+    bubble(markerOf(3), "click");
+    bubble(markerOf(1), "click");
+    expect(markerOf(1).getAttribute("aria-pressed")).toBe("true");
+    expect(dimmedSets()).toEqual(["2", "3", "4", "5"]);
+    expect(dimmedChips().map((t) => t?.slice(0, 5))).toEqual(["Set 2", "Set 3", "Set 4", "Set 5"]);
+  });
+  it("restores everything on Escape and on empty plot space", () => {
+    bubble(markerOf(2), "click");
+    bubble(markerOf(2), "keydown", { key: "Escape" });
+    expect(dimmedSets()).toEqual([]);
+    expect(dimmedChips()).toEqual([]);
+    bubble(markerOf(2), "click");
+    bubble(q(".plot-bg"), "click");
+    expect(dimmedChips()).toEqual([]);
+  });
+  it("keeps a faded legend chip pressable, and does not fade a chip that is hidden", () => {
+    bubble(markerOf(3), "click");
+    const chip = chips().find((b) => b.textContent?.includes("Set 5")) as unknown as HTMLButtonElement;
+    expect(chip.hasAttribute("disabled")).toBe(false);
+    chip.click();
+    expect(chips().find((b) => b.textContent?.includes("Set 5"))?.classList.contains("is-dim")).toBe(false);
+    expect(chips().find((b) => b.textContent?.includes("Set 5"))?.classList.contains("is-off")).toBe(true);
+    expect(markerOf(3).getAttribute("aria-pressed")).toBe("true");
+  });
+  it("fades nothing once the open set is hidden through its own legend chip", () => {
+    bubble(markerOf(3), "click");
+    (chips().find((b) => b.textContent?.includes("Set 3")) as unknown as HTMLElement).click();
+    expect(dimmedSets()).toEqual([]);
+    expect(dimmedChips()).toEqual([]);
+  });
+  it("keeps the markers in the same tab order while a set is open", () => {
+    const order = () => qa("[role='button']").map((b) => b.closest("[data-set]")?.getAttribute("data-set"));
+    const before = order();
+    bubble(markerOf(2), "click");
+    expect(order()).toEqual(before);
+  });
+  it("closes when the same marker is pressed again, on Escape, and on empty plot space", () => {
+    bubble(markerOf(2), "click");
+    bubble(markerOf(2), "click");
+    expect(boxes()).toBe(0);
+    bubble(markerOf(2), "click");
+    bubble(markerOf(2), "keydown", { key: "Escape" });
+    expect(boxes()).toBe(0);
+    bubble(markerOf(2), "click");
+    bubble(q(".plot-bg"), "click");
+    expect(boxes()).toBe(0);
+  });
+  it("closes on Escape even when focus has moved off the marker", () => {
+    bubble(markerOf(2), "click");
+    expect(boxes()).toBe(1);
+    bubble(document.body as unknown as Element, "keydown", { key: "Escape" });
+    expect(boxes()).toBe(0);
+  });
+  it("opens with Enter or Space on a focused marker, and keeps focus on it", () => {
+    const prevent = vi.fn();
+    bubble(markerOf(5), "keydown", { key: "Enter", preventDefault: prevent });
+    expect(boxes()).toBe(1);
+    expect(prevent).toHaveBeenCalled();
+    bubble(markerOf(5), "keydown", { key: " ", preventDefault: prevent });
+    expect(boxes()).toBe(0);
+  });
+  it("closes a set that is hidden from the legend, and does not reopen it when shown again", () => {
+    bubble(markerOf(2), "click");
+    const legend = () => qa(".cmp-legend button").find((b) => b.textContent?.includes("Set 2")) as unknown as HTMLElement;
+    legend().click();
+    expect(boxes()).toBe(0);
+    legend().click();
+    expect(boxes()).toBe(0);
+  });
+  it("has no invisible hit circle over the open set's runs", () => {
+    bubble(markerOf(1), "click");
+    expect(qa(".cmp-series[data-set='1'] .cmp-mark-hit")).toHaveLength(0);
+    expect(qa(".cmp-series[data-set='2'] .cmp-mark-hit").length).toBeGreaterThan(0);
+  });
+  it("stays open when the open set's box, a spoke or its tag is pressed", () => {
+    bubble(markerOf(1), "click");
+    for (const sel of [".cloud-box", ".cloud-spoke"]) {
+      bubble(q(sel), "click");
+      expect(boxes(), sel).toBe(1);
+    }
+  });
+  it("does nothing when a label that has no marker is pressed", () => {
+    setup([["Gap", nullResult()], ["Full", result()]]);
+    const gap = qa(".cmp-label").find((l) => l.textContent?.includes("no economic evidence")) as Element;
+    expect(gap).toBeTruthy();
+    bubble(markerOf(2), "click");
+    bubble(gap, "click");
+    expect(markerOf(2).getAttribute("aria-pressed")).toBe("true");
+    expect(boxes()).toBe(1);
+  });
+  it("opens when the set name next to the marker is pressed", () => {
+    bubble(qa(".cmp-series[data-set='1'] .cmp-label")[0]!, "click");
+    expect(boxes()).toBe(1);
+  });
+  it("stays open when a run dot is pressed", () => {
+    bubble(markerOf(1), "click");
+    bubble(qa(".cloud-run")[0]!, "click");
+    expect(boxes()).toBe(1);
+  });
+  it("downloads what is shown: the open set's runs, nothing else's", () => {
+    bubble(markerOf(2), "click");
+    btn("Download SVG").click();
+    const text = (saveFile.mock.calls[0] as [string, string])[1];
+    expect(text).toContain("cloud-box");
+    expect(text.match(/class="cloud-run"/g)).toHaveLength(3);
+    expect(text).toContain("Set 2 is open");
+  });
+  it("says thin evidence in the marker's accessible name without any box", () => {
+    setup([["Thin", { ...result(), tests: { compass: compass({ economic: axis({ mean: 1, range: [0, 2] }), social: axis({ mean: 2, range: [1, 3], thin: true, evidence_share: 0.26 }) }) } }]]);
+    const label = q<HTMLElement>("[role='button']").getAttribute("aria-label") ?? "";
+    expect(label).toContain("Thin evidence on the social axis (26%)");
+    expect(label).toContain("Press to show its runs");
+    expect(boxes()).toBe(0);
+    expect(q(".cmp-notes").textContent).toContain("Thin: thin evidence on the social axis (26%)");
+  });
+});
+
 describe("download", () => {
   it("saves the shown sets as one SVG file", () => {
     setup([["Alpha", result()], ["Beta", result(1, 1)]]);

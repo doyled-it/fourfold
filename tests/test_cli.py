@@ -523,3 +523,24 @@ def test_nothing_plotted_note_is_printed_even_when_quiet(doc, tmp_path, monkeypa
     assert "not plotted" in result.stderr.lower()
     assert "Reading" not in result.stderr
     assert not png.exists()
+
+
+def test_plot_runs_flag_draws_the_run_cloud_and_default_does_not(result_file, tmp_path):
+    means = tmp_path / "means.svg"
+    cloud = tmp_path / "cloud.svg"
+    assert runner.invoke(cli, ["plot", str(result_file), "-o", str(means)]).exit_code == 0
+    shown = runner.invoke(cli, ["plot", str(result_file), "-o", str(cloud), "--runs"])
+    assert shown.exit_code == 0, shown.output
+    assert 'id="range-box' not in means.read_text()
+    assert 'id="range-box' in cloud.read_text()
+    assert "--runs" in means.read_text()
+
+
+def test_score_plot_runs_flag_is_separate_from_the_run_count(backend, doc, tmp_path):
+    png = tmp_path / "p.png"
+    plain = tmp_path / "plain.png"
+    args = ["score", str(doc), "--model", "m", "--runs", "2", "--tests", "compass"]
+    assert runner.invoke(cli, [*args, "--plot", str(plain)]).exit_code == 0
+    result = runner.invoke(cli, [*args, "--plot", str(png), "--plot-runs"])
+    assert result.exit_code == 0, result.output
+    assert png.read_bytes() != plain.read_bytes()

@@ -1,17 +1,25 @@
-"""Draw fourfold result files on the compass, with the spread of the runs.
+"""Draw fourfold result files on the compass as a run cloud.
 
 Rules the picture follows:
 
-* A point is the mean over runs. The cross and ellipse are one standard
-  deviation either side of it, on each axis.
-* A result flagged low confidence (the test, or any axis of it) is drawn with a
-  hollow marker and dashed spread, and the legend says so. It is never drawn
-  like a measurement.
-* One run has no spread. Nothing is drawn for it and the legend says so.
+* Each result has one large marker, the mean of its runs, and one small dot
+  per run at that run's own scores. With three results or fewer the dots are
+  numbered by run and joined to the mean by a thin spoke. With more results
+  the dots are small and plain.
+* The shaded box is the plausible range on each axis. A crisp solid edge means
+  the evidence for that axis is enough. On an axis with thin evidence there is
+  no edge and the fill fades out toward both ends. Nothing is dashed or
+  hollow, so a reader never has to decode a line style.
+* Thin evidence and low confidence are also said in words, in the legend and
+  (for three results or fewer) in a short tag next to the box.
+* One run has no range. Nothing is drawn for it beyond the mean, and the
+  legend says so.
+* With exactly one result the figure adds a small table of the run scores.
 """
 
 from __future__ import annotations
 
+import math
 import textwrap
 from collections.abc import Sequence
 from pathlib import Path
@@ -21,9 +29,11 @@ import matplotlib
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+from matplotlib.colors import to_rgb, to_rgba  # noqa: E402
 from matplotlib.figure import Figure  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
-from matplotlib.patches import Ellipse, Rectangle  # noqa: E402
+from matplotlib.patches import Rectangle  # noqa: E402
 
 from fourfold.plot.palette import (  # noqa: E402
     POINT_COLOURS,
@@ -39,22 +49,23 @@ AXES_LEFT, AXES_BOTTOM, AXES_SIZE = 0.7, 1.2, 4.2  # inches
 BAR_LEFT, BAR_WIDTH = 5.3, 0.4
 LEGEND_LEFT_WITH_BAR, LEGEND_LEFT = 6.15, 5.45
 LABEL_CHARS = 22
+NOTE_CHARS = 24  # legend notes wrap here so they stay inside the page
 MAIN_TESTS = ("compass", "sapply")
-RANGE_NOTE = "Dashed bar: range shows the plausible span when evidence is thin."
+MAX_NUMBERED = 3  # results; with more, dots are small and plain
+FILL_ALPHA, FILL_ALPHA_MANY = 0.14, 0.08
+FADE = 0.35  # a thin axis reaches full fill this far (of its span) from each end
+DOT_GAP = 1.0  # data units; numbered dots closer than this are pushed apart
+TABLE_BOTTOM = 1.25  # inches
+TABLE_SHIFT = 0.1  # the table sits this far left of the legend, to fit its width
 _BAR_BG = "#f2f2f2"
+_TAG = "#333333"
+
+# Draw order, low to high.
+Z_BOX, Z_EDGE, Z_SPOKE, Z_DOT, Z_NUMBER, Z_MEAN, Z_TAG = 2.2, 2.5, 3, 5, 5.5, 6, 6.5
 
 
 def _frac(left: float, bottom: float, width: float, height: float) -> list[float]:
     return [left / FIG_W, bottom / FIG_H, width / FIG_W, height / FIG_H]
-
-
-def _flagged(test: TestResult, axes: Sequence[AxisResult]) -> bool:
-    return test.low_confidence or any(a.low_confidence for a in axes)
-
-
-def _is_thin(axis: AxisResult) -> bool:
-    """Thin evidence, as scoring flagged it (the stderr table reads the same flag)."""
-    return axis.thin
 
 
 MIN_HALF_RANGE = 0.3
@@ -81,20 +92,40 @@ def _short(label: str) -> str:
     return label if len(label) <= LABEL_CHARS else label[: LABEL_CHARS - 3] + "..."
 
 
-def _legend_text(label: str, runs: int, flagged: bool, no_point: bool = False) -> str:
+def _thin_names(test: TestResult, result: DocumentResult | None = None) -> list[str]:
+    names = [n for n in ("economic", "social") if test.axes[n].thin]
+    if result is not None and "sapply" in result.tests:
+        progressive = result.tests["sapply"].axes.get("progressive")
+        if progressive is not None and progressive.thin and progressive.mean is not None:
+            names.append("progressive")
+    return names
+
+
+def _legend_text(
+    label: str,
+    runs: int,
+    thin_axes: Sequence[str] = (),
+    low_confidence: bool = False,
+    no_point: bool = False,
+) -> str:
     notes = []
     if no_point:
         notes.append("not enough evidence")
-    elif runs == 1:
-        notes.append("single run")
-    if flagged and not no_point:
-        notes.append("low confidence")
+    else:
+        if runs == 1:
+            notes.append("single run")
+        if thin_axes:
+            notes.append("thin evidence: " + " and ".join(thin_axes))
+        if low_confidence:
+            notes.append("low confidence")
     # Notes go on a second line so a long name cannot push them off the page.
-    return _short(label) + (f"\n({', '.join(notes)})" if notes else "")
+    return _short(label) + (
+        "\n" + textwrap.fill(f"({', '.join(notes)})", NOTE_CHARS) if notes else ""
+    )
 
 
 def _caption(
-    results: Sequence[DocumentResult], test: str, flagged: bool, ranged: bool = False
+    results: Sequence[DocumentResult], test: str, numbered: bool, runs_shown: bool
 ) -> str:
     name = results[0].tests[test].name
     models = sorted({r.model or "unknown model" for r in results})
@@ -108,21 +139,28 @@ def _caption(
     seed_text = (
         f"seed {seeds[0]}" if len(seeds) == 1 else "seeds " + ", ".join(map(str, seeds))
     )
+    if runs_shown:
+        reading = (
+            "The large marker is the mean of the runs. Each small dot is one run"
+            + (", numbered by run" if numbered else "")
+            + ". The shaded box is the plausible range. A crisp box edge means the "
+            "evidence for that axis is enough; a faded edge means it is thin."
+        )
+    else:
+        reading = (
+            "Each marker is the mean of the runs. Add --runs to draw every run "
+            "and its range. Thin evidence is noted in the legend."
+        )
     parts = [
         f"fourfold, {name}.",
         f"Model: {'; '.join(models)}.",
         f"{run_text}, {seed_text}.",
-        "Each point is the mean of the runs; the cross and ellipse show one "
-        "standard deviation.",
+        reading,
     ]
     if any("sapply" in r.tests for r in results):
         parts.append("The side bar is the SapplyValues progressive axis.")
-    if any(r.runs == 1 for r in results):
-        parts.append("A single run has no spread.")
-    if ranged:
-        parts.append(RANGE_NOTE)
-    if flagged:
-        parts.append("Hollow markers with dashed spread are low confidence.")
+    if runs_shown and any(r.runs == 1 for r in results):
+        parts.append("A single run has no range.")
     return " ".join(parts)
 
 
@@ -141,7 +179,7 @@ def _draw_quadrants(ax) -> None:
         ax.add_patch(rect)
     ax.axhline(0, color="black", linewidth=1, zorder=2)
     ax.axvline(0, color="black", linewidth=1, zorder=2)
-    ax.grid(True, color="#808080", linewidth=0.4, alpha=0.6, zorder=1)
+    ax.grid(True, color="#808080", linewidth=0.4, alpha=0.35, zorder=1)
     ax.set_axisbelow(True)
     ax.set_xlim(-LIMIT, LIMIT)
     ax.set_ylim(-LIMIT, LIMIT)
@@ -165,7 +203,8 @@ def _style(index: int) -> tuple[str, str]:
     return POINT_COLOURS[index % len(POINT_COLOURS)], POINT_MARKERS[marker]
 
 
-def _point(ax, x, y, colour, marker, flagged, size, gid, zorder, label=None):
+def _point(ax, x, y, colour, marker, size, gid, label=None):
+    """The mean marker: always filled in the result colour, with a black edge."""
     (line,) = ax.plot(
         [x],
         [y],
@@ -173,77 +212,256 @@ def _point(ax, x, y, colour, marker, flagged, size, gid, zorder, label=None):
         marker=marker,
         markersize=size,
         color=colour,
-        markerfacecolor="none" if flagged else colour,
-        markeredgecolor=colour if flagged else "black",
-        markeredgewidth=2.0 if flagged else 0.8,
-        zorder=zorder,
+        markerfacecolor=colour,
+        markeredgecolor="black",
+        markeredgewidth=1.4,
+        zorder=Z_MEAN,
         label=label,
     )
     line.set_gid(gid)
     return line
 
 
-def _draw_uncertainty(ax, test: TestResult, colour: str) -> bool:
-    """Draw spread or range through the point. Returns True if a range was drawn.
+def _text_colour(colour: str) -> str:
+    """Black or white, whichever reads better on ``colour`` (WCAG contrast)."""
+    lin = [
+        c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+        for c in to_rgb(colour)
+    ]
+    lum = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+    return "black" if (lum + 0.05) / 0.05 > 1.05 / (lum + 0.05) else "white"
 
-    A thin axis shows its range (the span the evidence allows); the other axis
-    keeps its standard deviation. The ellipse needs both standard deviations.
+
+def _profile(n: int, thin: bool) -> np.ndarray:
+    """Fill strength along one axis: flat, or fading to zero at both ends."""
+    if not thin:
+        return np.ones(n)
+    t = np.linspace(0, 1, n)
+    return np.minimum(1.0, np.minimum(t, 1 - t) / FADE)
+
+
+def _draw_box(
+    ax,
+    xs: tuple[float, float],
+    ys: tuple[float, float],
+    colour: str,
+    alpha: float,
+    thin_x: bool,
+    thin_y: bool,
+    gid: str,
+    edge_gid: str,
+    edge_x: bool = True,
+) -> None:
+    """A translucent range box. An axis with enough evidence gets crisp solid
+    edges; a thin axis gets none and its fill fades out toward both ends.
+
+    ``edge_x`` False leaves out the side edges (the side bar has no sides).
     """
+    x0, x1 = xs
+    y0, y1 = ys
+    if thin_x or thin_y:
+        n = 96
+        image = np.zeros((n, n, 4))
+        image[..., :3] = to_rgb(colour)
+        image[..., 3] = alpha * np.outer(_profile(n, thin_y), _profile(n, thin_x))
+        artist = ax.imshow(
+            image,
+            extent=(x0, x1, y0, y1),
+            origin="lower",
+            aspect="auto",
+            interpolation="bilinear",
+            zorder=Z_BOX,
+        )
+    else:
+        artist = Rectangle(
+            (x0, y0),
+            x1 - x0,
+            y1 - y0,
+            facecolor=to_rgba(colour, alpha),
+            edgecolor="none",
+            zorder=Z_BOX,
+        )
+        ax.add_patch(artist)
+    artist.set_gid(gid)
+    edges = []
+    if edge_x and not thin_x:
+        edges += [([x, x], [y0, y1]) for x in (x0, x1)]
+    if not thin_y:
+        edges += [([x0, x1], [y, y]) for y in (y0, y1)]
+    for xdata, ydata in edges:
+        (edge,) = ax.plot(
+            xdata, ydata, color=colour, linestyle="-", linewidth=1.4, zorder=Z_EDGE
+        )
+        edge.set_gid(edge_gid)
+
+
+def _repel(points: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    """Push dots closer than DOT_GAP apart. Deterministic: same input, same output."""
+    pts = [list(p) for p in points]
+    keep = LIMIT - 0.5
+    for _ in range(30):
+        moved = False
+        for i in range(len(pts)):
+            for j in range(i + 1, len(pts)):
+                dx, dy = pts[j][0] - pts[i][0], pts[j][1] - pts[i][1]
+                dist = math.hypot(dx, dy)
+                if dist >= DOT_GAP:
+                    continue
+                ux, uy = (dx / dist, dy / dist) if dist > 1e-9 else (1.0, 0.0)
+                push = (DOT_GAP - dist) / 2
+                pts[i][0] -= push * ux
+                pts[i][1] -= push * uy
+                pts[j][0] += push * ux
+                pts[j][1] += push * uy
+                moved = True
+        for p in pts:
+            p[0] = max(-keep, min(keep, p[0]))
+            p[1] = max(-keep, min(keep, p[1]))
+        if not moved:
+            break
+    return [(p[0], p[1]) for p in pts]
+
+
+def _run_pairs(
+    result: DocumentResult, test: TestResult
+) -> list[tuple[int, float, float]]:
+    """(run number, economic, social) for each run with both scores."""
     econ, soc = test.axes["economic"], test.axes["social"]
-    thin = {"economic": _is_thin(econ), "social": _is_thin(soc)}
-    drew_range = False
-    for name, axis, horizontal in (("economic", econ, True), ("social", soc, False)):
-        if horizontal:
-            fixed = soc.mean
-        else:
-            fixed = econ.mean
-        if thin[name]:
-            if axis.range is None:
-                continue
-            low, high = _visible_range(axis)
-            drew_range = True
-            gid, dashed, width = "range-bar", True, 2.4
-        else:
-            if axis.spread is None:
-                continue
-            low, high = axis.mean - axis.spread, axis.mean + axis.spread
-            gid, width = "spread-bar", 1.6
-            # The test flag alone (too few runs) dashes both bars. Otherwise the
-            # axis flag decides, so one shaky axis stands out from a steady one.
-            axis_flags = (econ.low_confidence, soc.low_confidence)
-            dashed = axis.low_confidence or (test.low_confidence and not any(axis_flags))
-        xs, ys = (
-            ([low, high], [fixed, fixed]) if horizontal else ([fixed, fixed], [low, high])
-        )
-        (bar,) = ax.plot(
-            xs,
-            ys,
-            color=colour,
-            linestyle="--" if dashed else "-",
-            linewidth=width,
-            marker=("|" if horizontal else "_") if gid == "range-bar" else None,
-            markersize=7,
-            zorder=3,
-        )
-        bar.set_gid(gid)
-        bar.set_label(name)
-    if econ.spread is not None and soc.spread is not None and not any(thin.values()):
-        ellipse = Ellipse(
-            (econ.mean, soc.mean),
-            2 * econ.spread,
-            2 * soc.spread,
-            fill=False,
-            edgecolor=colour,
-            linestyle="--" if _flagged(test, (econ, soc)) else "-",
-            linewidth=1.6,
-            zorder=3,
-        )
-        ellipse.set_gid("spread-ellipse")
-        ax.add_patch(ellipse)
-    return drew_range
+    if result.runs < 2:
+        return []
+    return [
+        (n, x, y)
+        for n, (x, y) in enumerate(zip(econ.per_run, soc.per_run), start=1)
+        if x is not None and y is not None
+    ]
 
 
-def _draw_progressive(fig, results, styles) -> None:
+def _number_dot(ax, x, y, colour, number, gids, size, fontsize):
+    (dot,) = ax.plot(
+        [x],
+        [y],
+        linestyle="none",
+        marker="o",
+        markersize=size,
+        color=colour,
+        markerfacecolor=colour,
+        markeredgecolor="white",
+        markeredgewidth=0.8,
+        zorder=Z_DOT,
+    )
+    dot.set_gid(gids[0])
+    text = ax.text(
+        x,
+        y,
+        str(number),
+        ha="center",
+        va="center",
+        fontsize=fontsize,
+        fontweight="bold",
+        color=_text_colour(colour),
+        zorder=Z_NUMBER,
+    )
+    text.set_gid(gids[1])
+
+
+def _small_dot(ax, x, y, colour, gid):
+    (dot,) = ax.plot(
+        [x],
+        [y],
+        linestyle="none",
+        marker="o",
+        markersize=4,
+        color=colour,
+        alpha=0.8,
+        zorder=Z_DOT,
+    )
+    dot.set_gid(gid)
+
+
+def _spoke(ax, start, end, colour, gid):
+    (line,) = ax.plot(
+        [start[0], end[0]],
+        [start[1], end[1]],
+        color=colour,
+        linestyle="-",
+        linewidth=0.9,
+        alpha=0.5,
+        zorder=Z_SPOKE,
+    )
+    line.set_gid(gid)
+
+
+def _lock(ax, xlim, ylim, equal: bool) -> None:
+    """Put the limits and aspect back after imshow has had its say."""
+    ax.set_xlim(*xlim)
+    ax.set_ylim(*ylim)
+    if equal:
+        ax.set_aspect("equal", adjustable="box")
+
+
+def _draw_tag(fig, ax, text, box, side) -> None:
+    """A small note next to a result's box, kept inside the plot."""
+    renderer = fig.canvas.get_renderer()
+    x0, x1, y0, y1 = box
+    tag = ax.text(0, 0, text, fontsize=6.5, color=_TAG, zorder=Z_TAG)
+    tag.set_gid("thin-tag")
+    inverse = ax.transData.inverted()
+    (wx0, wy0), (wx1, wy1) = inverse.transform(
+        [(b.x0, b.y0) for b in [tag.get_window_extent(renderer)]]
+        + [(b.x1, b.y1) for b in [tag.get_window_extent(renderer)]]
+    )
+    width, height = wx1 - wx0, wy1 - wy0
+    pad, room = 0.25, LIMIT - 0.1
+    xc = max(-room + width / 2, min(room - width / 2, (x0 + x1) / 2))
+    yc = max(-room + height / 2, min(room - height / 2, (y0 + y1) / 2))
+    # The preferred side first, then the others. Each fits wholly inside the plot.
+    right = (x1 + pad, yc, "left", "center") if x1 + pad + width <= room else None
+    left = (x0 - pad, yc, "right", "center") if x0 - pad - width >= -room else None
+    below = (xc, y0 - pad, "center", "top") if y0 - pad - height >= -room else None
+    above = (xc, y1 + pad, "center", "bottom") if y1 + pad + height <= room else None
+    order = (
+        (right, left, below, above) if side == "right" else (below, above, right, left)
+    )
+    x, y, ha, va = next((o for o in order if o), (xc, yc, "center", "center"))
+    tag.set_position((x, y))
+    tag.set(ha=ha, va=va)
+
+
+def _format(value: float | None) -> str:
+    return "none" if value is None else f"{round(value, 1) + 0.0:.1f}"
+
+
+def _run_table(result: DocumentResult, test: TestResult) -> str | None:
+    """Run scores for the one plotted result, in a fixed-width block."""
+    progressive = test.axes.get("progressive")
+    if progressive is None and "sapply" in result.tests:
+        progressive = result.tests["sapply"].axes.get("progressive")
+    columns = [test.axes["economic"], test.axes["social"]]
+    heads = ["Economic", "Social"]
+    widths = [8, 6]
+    if progressive is not None:
+        columns.append(progressive)
+        heads.append("Progressive")
+        widths.append(11)
+
+    def row(first: str, cells: list[str]) -> str:
+        return f"{first:<4}" + " ".join(c.rjust(w) for c, w in zip(cells, widths))
+
+    lines = [row("Run", heads)]
+    for n in range(result.runs):
+        lines.append(
+            row(
+                str(n + 1),
+                [_format(c.per_run[n] if n < len(c.per_run) else None) for c in columns],
+            )
+        )
+    lines.append(row("Mean", [_format(c.mean) for c in columns]))
+    return "\n".join(lines)
+
+
+def _draw_progressive(
+    fig, results, styles, numbered: bool, runs_shown: bool = True
+) -> None:
     ax = fig.add_axes(_frac(BAR_LEFT, AXES_BOTTOM, BAR_WIDTH, AXES_SIZE))
     ax.set_facecolor(_BAR_BG)
     ax.set_xlim(0, 1)
@@ -261,8 +479,11 @@ def _draw_progressive(fig, results, styles) -> None:
         "Conservative", (0.5, 0), (0, -4), xycoords="axes fraction", va="top", **edge
     )
     drawn = [i for i, r in enumerate(results) if "sapply" in r.tests]
+    spread = 0.25 / len(drawn) if numbered else 0.04
+    lanes = (0.0, -spread, spread)
     for slot, i in enumerate(drawn, start=1):
-        test = results[i].tests["sapply"]
+        result = results[i]
+        test = result.tests["sapply"]
         axis = test.axes.get("progressive")
         if axis is None:
             continue
@@ -281,38 +502,84 @@ def _draw_progressive(fig, results, styles) -> None:
                 color="#777777",
             )
             continue
-        flagged = _flagged(test, [axis])
-        if _is_thin(axis):
-            if axis.range is not None:
-                low, high = _visible_range(axis)
-                band = ax.fill_between(
-                    [x - 0.09, x + 0.09],
-                    low,
-                    high,
-                    color=colour,
-                    alpha=0.25,
-                    linewidth=0,
-                    zorder=1,
-                )
-                band.set_gid("progressive-range")
-        elif axis.spread is not None:
-            (bar,) = ax.plot(
-                [x, x],
-                [axis.mean - axis.spread, axis.mean + axis.spread],
-                color=colour,
-                linestyle="--" if flagged else "-",
-                linewidth=1.6,
+        if runs_shown and result.runs > 1 and axis.range is not None:
+            low, high = _visible_range(axis)
+            _draw_box(
+                ax,
+                (x - 0.09, x + 0.09),
+                (low, high),
+                colour,
+                FILL_ALPHA if numbered else FILL_ALPHA_MANY,
+                False,
+                axis.thin,
+                "progressive-box",
+                "progressive-edge",
+                edge_x=False,
             )
-            bar.set_gid("progressive-bar")
-        _point(ax, x, axis.mean, colour, marker, flagged, 8, "progressive-point", 5)
+            if axis.thin and numbered:
+                tag = ax.text(
+                    -0.06,
+                    (low + high) / 2,
+                    f"thin {round(axis.evidence_share * 100)}%",
+                    transform=ax.get_yaxis_transform(),
+                    rotation=90,
+                    ha="right",
+                    va="center",
+                    fontsize=6.5,
+                    color=_TAG,
+                    zorder=Z_TAG,
+                )
+                tag.set_gid("progressive-tag")
+        runs = (
+            [(n, y) for n, y in enumerate(axis.per_run, start=1) if y is not None]
+            if runs_shown and result.runs > 1
+            else []
+        )
+        lane_of: dict[int, float] = {}
+        previous, lane = None, 0
+        for n, y in sorted(runs, key=lambda r: r[1]):
+            lane = (lane + 1) % 3 if previous is not None and y - previous < 1.0 else 0
+            lane_of[n] = lanes[lane]
+            previous = y
+        for n, y in runs:
+            dx = x + lane_of[n]
+            if numbered:
+                _spoke(ax, (x, axis.mean), (dx, y), colour, "progressive-spoke")
+                _number_dot(
+                    ax,
+                    dx,
+                    y,
+                    colour,
+                    n,
+                    ("progressive-dot", "progressive-number"),
+                    size=8,
+                    fontsize=5,
+                )
+            else:
+                _small_dot(ax, dx, y, colour, "progressive-dot")
+        _point(
+            ax,
+            x,
+            axis.mean,
+            colour,
+            marker,
+            9 if numbered or not runs_shown else 7,
+            "progressive-point",
+        )
+    _lock(ax, (0, 1), (-LIMIT, LIMIT), equal=False)
 
 
 def build_figure(
     results: Sequence[DocumentResult],
     labels: Sequence[str] | None = None,
     test: str = "compass",
+    runs: bool = False,
 ) -> Figure:
-    """Build the figure. ``test`` picks the questionnaire for the main plot."""
+    """Build the figure. ``test`` picks the questionnaire for the main plot.
+
+    By default each result is its mean marker alone. ``runs`` also draws the
+    range box, the numbered run dots and the thin-evidence tags.
+    """
     if test not in MAIN_TESTS:
         raise PlotError(f"--test must be compass or sapply, not {test!r}.")
     if not results:
@@ -338,9 +605,12 @@ def build_figure(
     _draw_quadrants(ax)
 
     styles = [_style(i) for i in range(len(results))]
-    any_flagged = False
-    any_range = False
+    plotted = [i for i, r in enumerate(results) if has_point(r, test)]
+    numbered = runs and len(plotted) <= MAX_NUMBERED
+    alpha = FILL_ALPHA if numbered else FILL_ALPHA_MANY
     handles: list = []
+    marks: list = []  # (colour, mean, [(run number, x, y)]) for the dots
+    tags: list = []
     for i, (result, name) in enumerate(zip(results, names)):
         t = result.tests[test]
         econ, soc = t.axes["economic"], t.axes["social"]
@@ -352,30 +622,26 @@ def build_figure(
                     [],
                     linestyle="none",
                     marker="",
-                    label=_legend_text(name, result.runs, True, no_point=True),
+                    label=_legend_text(name, result.runs, no_point=True),
                 )
             )
             continue
-        flagged = _flagged(t, (econ, soc)) or _is_thin(econ) or _is_thin(soc)
-        any_flagged = any_flagged or flagged
-        pairs = [
-            (x, y)
-            for x, y in zip(econ.per_run, soc.per_run)
-            if x is not None and y is not None
-        ]
-        if result.runs > 1 and pairs:
-            (runs,) = ax.plot(
-                [x for x, _ in pairs],
-                [y for _, y in pairs],
-                linestyle="none",
-                marker=marker,
-                markersize=4,
-                color=colour,
-                alpha=0.35,
-                zorder=3,
+        if runs and result.runs > 1 and econ.range is not None and soc.range is not None:
+            xs, ys = _visible_range(econ), _visible_range(soc)
+            _draw_box(
+                ax, xs, ys, colour, alpha, econ.thin, soc.thin, "range-box", "range-edge"
             )
-            runs.set_gid("run-points")
-        any_range = _draw_uncertainty(ax, t, colour) or any_range
+            for axis, name_, side in (
+                (econ, "Economic", "below"),
+                (soc, "Social", "right"),
+            ):
+                if axis.thin and numbered:
+                    text = (
+                        f"{name_} axis: thin evidence {round(axis.evidence_share * 100)}%"
+                    )
+                    tags.append((text, (*xs, *ys), side))
+        if runs:
+            marks.append((colour, (econ.mean, soc.mean), _run_pairs(result, t)))
         handles.append(
             _point(
                 ax,
@@ -383,25 +649,28 @@ def build_figure(
                 soc.mean,
                 colour,
                 marker,
-                flagged,
-                9,
+                11 if numbered or not runs else 9,
                 "mean-point",
-                5,
-                label=_legend_text(name, result.runs, flagged),
+                label=_legend_text(
+                    name, result.runs, _thin_names(t, result), t.low_confidence
+                ),
             )
         )
-    if any_range:
-        handles.append(
-            Line2D(
-                [],
-                [],
-                color="#555555",
-                linestyle="--",
-                linewidth=2.4,
-                marker="|",
-                label=textwrap.fill(RANGE_NOTE, 24),
+    shown = [(c, mean, p) for c, mean, pairs in marks for p in pairs]
+    if numbered:
+        spots = _repel([(x, y) for _, _, (_, x, y) in shown])
+        for (colour, mean, (n, _, _)), spot in zip(shown, spots):
+            _spoke(ax, mean, spot, colour, "run-spoke")
+            _number_dot(
+                ax, *spot, colour, n, ("run-dot", "run-number"), size=12, fontsize=6.5
             )
-        )
+    else:
+        for colour, _, (_, x, y) in shown:
+            _small_dot(ax, x, y, colour, "run-dot")
+    _lock(ax, (-LIMIT, LIMIT), (-LIMIT, LIMIT), equal=True)
+    for text, box, side in tags:
+        _draw_tag(fig, ax, text, box, side)
+
     has_bar = any("sapply" in r.tests for r in results)
     legend_left = LEGEND_LEFT_WITH_BAR if has_bar else LEGEND_LEFT
     ax.legend(
@@ -416,12 +685,27 @@ def build_figure(
         borderaxespad=0,
     )
     if has_bar:
-        _draw_progressive(fig, list(results), styles)
+        _draw_progressive(fig, list(results), styles, numbered, runs)
+
+    if len(results) == 1 and has_point(results[0], test):
+        table = _run_table(results[0], results[0].tests[test])
+        if table:
+            block = fig.text(
+                (legend_left - TABLE_SHIFT) / FIG_W,
+                TABLE_BOTTOM / FIG_H,
+                table,
+                family="monospace",
+                fontsize=7,
+                va="bottom",
+                ha="left",
+                color="#222222",
+            )
+            block.set_gid("run-table")
 
     caption = fig.text(
         0.02,
         0.02,
-        textwrap.fill(_caption(results, test, any_flagged, any_range), 118),
+        textwrap.fill(_caption(results, test, numbered, runs), 118),
         fontsize=7.5,
         va="bottom",
         ha="left",
@@ -447,13 +731,16 @@ def plot_results(
     labels: Sequence[str],
     output: str | Path,
     test: str = "compass",
+    runs: bool = False,
 ) -> list[str]:
     """Draw ``results`` (one point each) and write the image to ``output``.
+
+    ``runs`` adds each result's range box and numbered run dots.
 
     Returns the labels of results that had no point to draw (an axis with no
     score). They are still listed in the legend.
     """
-    fig = build_figure(results, labels, test)
+    fig = build_figure(results, labels, test, runs)
     try:
         save_figure(fig, output)
     except OSError as exc:
@@ -464,7 +751,10 @@ def plot_results(
 
 
 def plot_files(
-    paths: Sequence[str | Path], output: str | Path, test: str = "compass"
+    paths: Sequence[str | Path],
+    output: str | Path,
+    test: str = "compass",
+    runs: bool = False,
 ) -> list[str]:
     """Read result files and write one plot. Each file is one labelled point.
 
@@ -472,4 +762,4 @@ def plot_files(
     """
     results = [load_result(p) for p in paths]
     labels = [r.source or Path(p).stem for r, p in zip(results, paths)]
-    return plot_results(results, labels, output, test)
+    return plot_results(results, labels, output, test, runs)

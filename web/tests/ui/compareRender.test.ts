@@ -22,19 +22,42 @@ describe("renderCompare", () => {
   const root = renderCompare(model);
   const all = (sel: string) => [...root.querySelectorAll(sel)];
 
-  it("is an image with a label and no inline style", () => {
-    expect(root.getAttribute("role")).toBe("img");
+  it("is a labelled group with no inline style, and each mean marker is a button", () => {
+    expect(root.getAttribute("role")).toBe("group");
+    expect(all("[role='button']")).toHaveLength(2);
+    expect(all("[role='button']").every((b) => b.getAttribute("aria-pressed") === "false" && b.getAttribute("tabindex") === "0")).toBe(true);
     expect(root.getAttribute("aria-label")).toContain("Alpha");
     expect(root.outerHTML).not.toMatch(/\sstyle=/);
   });
-  it("draws a marker per set that has a point, and a hollow one for thin evidence", () => {
+  it("draws one filled marker per set that has a point, and never a hollow or dashed mark", () => {
     expect(all(".cmp-mark")).toHaveLength(2);
-    expect(all(".cmp-hollow")).toHaveLength(1);
+    expect(root.outerHTML).not.toMatch(/hollow|dash/);
   });
-  it("draws a dashed range bar for thin evidence and a labelled band for the null axis", () => {
-    expect(all(".cmp-dashed").length).toBeGreaterThan(0);
+  it("draws only the means and names until a set is open, and keeps the labelled band for the null axis", () => {
+    expect(all(".cloud-run")).toHaveLength(0);
+    expect(all(".cloud-box")).toHaveLength(0);
+    expect(all(".cloud-tag")).toHaveLength(0);
     expect(all(".cmp-band")).toHaveLength(1);
     expect(root.textContent).toContain("Gamma: no economic evidence");
+  });
+  it("draws the numbered runs, spokes, range box and tag of the open set only", () => {
+    const open = renderCompare(model, { openId: 2 });
+    const q = (sel: string) => [...open.querySelectorAll(sel)];
+    expect(q(".cloud-run")).toHaveLength(3);
+    expect(q(".cloud-num").length).toBe(3);
+    expect(q(".cloud-fill")).toHaveLength(1);
+    expect(q(".cloud-spoke")).toHaveLength(3);
+    expect(q(".cloud-tag").length).toBeGreaterThan(0);
+    expect(q(".cloud-run").every((el) => el.closest(".cmp-series")?.getAttribute("data-set") === "2")).toBe(true);
+    expect(q("[aria-pressed='true']")).toHaveLength(1);
+    expect(open.outerHTML).not.toMatch(/dash|hollow/);
+  });
+  it("draws plain shapes in an exported drawing, with no buttons", () => {
+    const flat = renderCompare(model, { interactive: false, openId: 1 });
+    expect(flat.getAttribute("role")).toBe("img");
+    expect(flat.querySelectorAll("[role='button']")).toHaveLength(0);
+    expect(flat.querySelectorAll(".cmp-series:not(.cmp-top) .cmp-mark")).toHaveLength(2);
+    expect(flat.querySelectorAll(".cloud-run")).toHaveLength(3);
   });
   it("names every drawn set on the plot, and leaves the hidden set out", () => {
     expect(root.textContent).toContain("Alpha");
@@ -62,13 +85,23 @@ describe("exportCompareSvg", () => {
   });
   it("has no external references, scripts or inline event handlers", () => {
     const withoutNamespace = text.replace("http://www.w3.org/2000/svg", "");
-    expect(withoutNamespace).not.toMatch(/https?:|\/\/|href|url\(|@import|<image|<script|foreignObject|<use\b|\son[a-z]+=/i);
+    expect(withoutNamespace).not.toMatch(/https?:|\/\/|href|url\((?!#)|@import|<image|<script|foreignObject|<use\b|\son[a-z]+=/i);
   });
   it("bakes the legend into the file with every visible set and a plain explanation", () => {
     expect(text).toContain("Alpha");
     expect(text).toContain("Gamma");
     expect(text).not.toContain("Hidden one");
-    expect(text).toContain("hollow marker");
+    expect(text).toContain("The marker is the mean of the runs");
+    expect(text).not.toContain("Select a marker");
+    expect(text).not.toMatch(/hollow|dashed/);
+  });
+  it("shows only means and names when no set is open, and the open set's runs when one is", () => {
+    expect(text).not.toContain('class="cloud-run"');
+    expect(text).not.toContain('class="cloud-box');
+    const open = exportCompareSvg(model, "Political Compass", 1);
+    expect(open.match(/class="cloud-run"/g)).toHaveLength(3);
+    expect(open).toContain("Alpha is open: The numbered dots are the runs and the shaded box is the range");
+    expect(open).toContain("a faded edge means thin evidence");
   });
   it("escapes set names", () => {
     expect(text).not.toContain("<b>");
@@ -94,6 +127,49 @@ describe("exportCompareSvg", () => {
     const m = text.match(/viewBox="0 0 (\d+) (\d+)"/);
     expect(Number(m?.[2])).toBeGreaterThan(model.height);
     expect(text).toMatch(/\swidth="800"/);
+  });
+});
+
+describe("dimming the sets that are not open", () => {
+  const model = compareModel(sets(), "compass");
+  const dimmed = (openId: number | null) => {
+    const root = renderCompare(model, { openId });
+    return [...root.querySelectorAll(".cmp-series.is-dim")].map((g) => g.getAttribute("data-set"));
+  };
+  it("dims nothing while no set is open", () => {
+    expect(dimmed(null)).toEqual([]);
+  });
+  it("dims every other set's marker, name and side bar entry, and leaves the open set alone", () => {
+    const found = new Set(dimmed(1));
+    expect(found).toEqual(new Set(["2", "3"]));
+    const root = renderCompare(model, { openId: 1 });
+    expect(root.querySelectorAll(".cmp-series[data-set='1'].is-dim")).toHaveLength(0);
+    expect(root.querySelectorAll(".cmp-series[data-set='2'].is-dim .cmp-label").length).toBeGreaterThan(0);
+  });
+  it("keeps the markers in model order for the keyboard, and draws a click-through copy of the open marker on top", () => {
+    const root = renderCompare(model, { openId: 1 });
+    const buttons = [...root.querySelectorAll("[role='button']")].map((m) => m.closest("[data-set]")?.getAttribute("data-set"));
+    expect(buttons).toEqual(["1", "2"]);
+    const kids = [...root.children].filter((c) => c.getAttribute("class")?.startsWith("cmp-series"));
+    const top = kids[kids.length - 1] as Element;
+    expect(top.getAttribute("class")).toContain("cmp-top");
+    expect(top.getAttribute("data-set")).toBe("1");
+    expect(top.getAttribute("aria-hidden")).toBe("true");
+    expect(top.querySelectorAll("[role='button'], [data-mean], .cmp-label")).toHaveLength(0);
+    expect(top.querySelectorAll(".cmp-mark").length).toBeGreaterThan(0);
+    expect(renderCompare(model, { openId: null }).querySelectorAll(".cmp-top")).toHaveLength(0);
+  });
+  it("draws the open set's name after the faded names, so they never cover it", () => {
+    const root = renderCompare(model, { openId: 1 });
+    const names = [...root.querySelectorAll(".cmp-label")].map((m) => m.closest("[data-set]")?.getAttribute("data-set"));
+    expect(names.lastIndexOf("1")).toBeGreaterThan(names.lastIndexOf("2"));
+  });
+  it("the export carries the same dimming, in its legend rows too, with a literal rule", () => {
+    const text = exportCompareSvg(model, "Political Compass", 1);
+    expect(text).toContain(".cmp-series.is-dim{opacity:");
+    expect(text.match(/class="cmp-series cmp-s2 is-dim"/g)?.length).toBeGreaterThan(1);
+    expect(exportCompareSvg(model, "Political Compass")).not.toContain('is-dim"');
+    expect(text).toContain(".cmp-top{pointer-events:none}");
   });
 });
 

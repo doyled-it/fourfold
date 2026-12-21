@@ -3,12 +3,12 @@
 // store or the chosen test changes, and puts focus back on the control that
 // had it (found by its data-fk key), so keyboard use is never interrupted.
 import type { AxisResult, TestResult } from "../scoring/aggregate";
-import { SHAPES, compareModel, exportCompareSvg, markerEl, renderCompare, type LegendItem, type SeriesInput } from "./comparePlot";
+import { SHAPES, compareModel, exportCompareSvg, markerEl, mountCompare, type LegendItem, type SeriesInput } from "./comparePlot";
 import { MAX_NAME, MAX_SETS, defaultSetName, type CompareSet, type CompareStore } from "./compareStore";
 import { h, replace, show, svg } from "./dom";
 import { icon } from "./icons";
 import { MAX_FILE_CHARS, parseResultFile } from "./resultFile";
-import { axisStatus, capitalise, formatScore, rangeText } from "./summary";
+import { axisStatus, capitalise, formatScore, percent, rangeText } from "./summary";
 
 export interface CompareDeps {
   store: CompareStore;
@@ -26,7 +26,7 @@ const MAX_FILE_BYTES = MAX_FILE_CHARS * 4;
 /** A small marker for lists and tables, drawn with the same classes as the plot. */
 function swatch(slot: number, shape: LegendItem["shape"], on = true): SVGElement {
   const root = svg("svg", { class: `cmp-swatch cmp-s${slot + 1}${on ? "" : " is-off"}`, viewBox: "0 0 20 20", width: 20, height: 20, "aria-hidden": "true", focusable: "false" });
-  root.append(markerEl(shape, 10, 10, 7, !on));
+  root.append(markerEl(shape, 10, 10, 7));
   return root;
 }
 
@@ -175,6 +175,9 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
     );
   }
 
+  /** While a set is open, the chips of the other shown sets fade with their markers. A hidden chip keeps its own look. */
+  const fadedChip = (l: LegendItem): boolean => openId !== null && l.visible && l.hasData && l.id !== openId;
+
   function legendList(items: LegendItem[]): HTMLElement {
     return h(
       "ul",
@@ -187,10 +190,11 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
             "button",
             {
               type: "button",
-              class: `cmp-legend-btn${l.visible ? "" : " is-off"}`,
+              class: `cmp-legend-btn${l.visible ? "" : " is-off"}${fadedChip(l) ? " is-dim" : ""}`,
               "aria-pressed": l.visible ? "true" : "false",
               disabled: !l.hasData,
               "data-fk": `leg-${l.id}`,
+              "data-set": l.id,
               onClick: () => {
                 mine(() => store.setVisible(l.id, !l.visible));
                 pendingFocus = `leg-${l.id}`;
@@ -212,6 +216,8 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
     return [
       h("td", { class: "num", "data-label": "Point" }, a.mean === null ? "not enough evidence" : formatScore(a.mean)),
       h("td", { class: "num range", "data-label": "Range" }, rangeText(a) || "none"),
+      h("td", { class: "num", "data-label": "Evidence share" }, percent(a.evidence_share)),
+      h("td", { class: "num runs-cell", "data-label": "Runs" }, a.per_run.length === 0 ? "none" : a.per_run.map((v) => (v === null ? "none" : formatScore(v))).join(", ")),
       h("td", { class: "status-cell", "data-label": "Status" }, axisStatus(a)),
     ];
   }
@@ -237,6 +243,8 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
               h("th", { scope: "col", role: "columnheader" }, "Set"),
               h("th", { scope: "col", role: "columnheader", class: "num" }, "Point"),
               h("th", { scope: "col", role: "columnheader", class: "num" }, "Range"),
+              h("th", { scope: "col", role: "columnheader", class: "num" }, "Evidence share"),
+              h("th", { scope: "col", role: "columnheader", class: "num" }, "Runs"),
               h("th", { scope: "col", role: "columnheader" }, "Status"),
             ),
           ),
@@ -250,7 +258,7 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
                 "tr",
                 { role: "row" },
                 h("th", { scope: "row", role: "rowheader" }, h("span", { class: "cmp-cell-name" }, swatch(s.slot, shapeOf(s.slot)), s.name)),
-                a ? axisCells(a) : h("td", { colspan: 3, class: "muted" }, test ? `No ${axis} axis in this result.` : "No data for this test."),
+                a ? axisCells(a) : h("td", { colspan: 5, class: "muted" }, test ? `No ${axis} axis in this result.` : "No data for this test."),
               );
             }),
           ),
@@ -258,6 +266,9 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
       ),
     );
   }
+
+  /** The set whose range box and runs are shown, or null. Kept across redraws while that set is still plotted. */
+  let openId: number | null = null;
 
   function plotSection(key: string, keys: string[]): HTMLElement {
     const model = compareModel(inputs(key), key);
@@ -298,6 +309,27 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
             ),
           )
         : null;
+    let legend: HTMLElement | null = null;
+    const fadeChips = (list: HTMLElement): void => {
+      const byId = new Map(model.legend.map((l) => [String(l.id), l]));
+      for (const b of list.querySelectorAll("button[data-set]")) {
+        const l = byId.get(b.getAttribute("data-set") ?? "");
+        b.classList.toggle("is-dim", l !== undefined && fadedChip(l));
+      }
+    };
+    const plot = model.empty ? null : mountCompare(model, openId, (id) => {
+      openId = id;
+      if (legend) fadeChips(legend);
+    });
+    legend = legendList(model.legend);
+    const figure = h(
+      "figure",
+      { class: "plot-figure" },
+      plot ?? h("p", { class: "cmp-empty" }, icon("info"), model.empty),
+      legend,
+      model.notes.length > 0 && h("ul", { class: "cmp-notes" }, model.notes.map((n) => h("li", {}, n))),
+      h("figcaption", { class: "legend" }, `${model.legendText} The tables below give the same numbers as text.`),
+    );
     return h(
       "div",
       { class: "cmp-plot-section" },
@@ -306,14 +338,7 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
         "div",
         { role: keys.length > 1 ? "tabpanel" : null, id: "cmp-tabpanel", "aria-labelledby": keys.length > 1 ? `cmp-tab-${key}` : null, class: "panel" },
         h("h3", {}, testName(key)),
-        h(
-          "figure",
-          { class: "plot-figure" },
-          model.empty ? h("p", { class: "cmp-empty" }, icon("info"), model.empty) : renderCompare(model),
-          legendList(model.legend),
-          model.notes.length > 0 && h("ul", { class: "cmp-notes" }, model.notes.map((n) => h("li", {}, n))),
-          h("figcaption", { class: "legend" }, `${model.legendText} The tables below give the same numbers as text.`),
-        ),
+        figure,
         h(
           "div",
           { class: "row wrap" },
@@ -324,12 +349,12 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
               class: "btn",
               disabled: model.series.length === 0,
               "data-fk": "download",
-              onClick: () => deps.saveFile(`fourfold-comparison-${key}.svg`, exportCompareSvg(model, testName(key)), "image/svg+xml"),
+              onClick: () => deps.saveFile(`fourfold-comparison-${key}.svg`, exportCompareSvg(model, testName(key), model.series.some((x) => x.id === openId) ? openId : null), "image/svg+xml"),
             },
             icon("download"),
             "Download SVG",
           ),
-          h("span", { class: "muted" }, "Saves the sets shown in the plot, with the legend, as one image."),
+          h("span", { class: "muted" }, "Saves the plot as it is now, with the legend, as one image."),
         ),
         axisTables(key),
       ),

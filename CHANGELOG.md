@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Plots can show every run. The site draws each result as its mean marker. Select a marker (click, tap, or Enter or Space when focused) and it opens that result's shaded range box and each run as a numbered dot at its own score, joined to the mean, with a tag giving the share where the evidence is thin. Select it again, press Escape or select empty plot space to close it. One result is open at a time in the compare view, and while one is open the other sets and their legend chips fade so it stands out. The command line plot draws means only unless you pass `--runs` (`--plot-runs` on `fourfold score`). A box edge is crisp where the evidence is enough and fades out where it is thin. The old dashed bars, hollow markers, spread crosses and ellipses are gone. A faint grid and the numbers -5 and 5 are drawn inside the compass.
+- Thin evidence is stated without the box: in the marker's accessible name, in the notice under the plot, and in the CLI legend.
+- The site's single view has a table of every run's score. The compare view lists each set's evidence share and run scores in its tables. The SVG download shows what is on screen: the open result's runs and range, or only the means.
+- Scoring, the data file and the result file format are unchanged.
+
 ## 1.0.0
 
 fourfold is the rebuilt pfc-llm. It scores a document's position on the Political Compass and SapplyValues and plots the result with its uncertainty shown.

@@ -1,26 +1,18 @@
 // The comparison plot. `compareModel` is pure: it turns the sets that have the
 // chosen test into marker geometry and label positions, reusing `plotModel` for
-// the single-set rules (thin axes hollow and dashed, null axes with no point).
-// `renderCompare` draws that model; `exportCompareSvg` builds the standalone
-// file. Sets are told apart by colour, marker shape and a direct text label.
+// the single-set rules (null axes with no point). Each set is a run cloud, as
+// in the single plot (see cloud.ts), but only the mean marker and its label are
+// drawn until a marker is selected; then that one set shows its range box,
+// numbered run dots and thin-evidence tag. `renderCompare` draws the model for
+// the chosen open set; `exportCompareSvg` builds the standalone file of what is
+// shown. Sets are told apart by colour, marker shape and a direct text label.
 import palette from "../../../assets/brand/palette.json";
 import type { TestResult } from "../scoring/aggregate";
-import { svg } from "./dom";
-import {
-  PAD,
-  SIZE,
-  bar,
-  drawFrame,
-  plotFrame,
-  plotModel,
-  textEl,
-  toX,
-  toY,
-  type Bar,
-  type PlotFrame,
-} from "./plot";
+import { boxEls, cloudModel, runEls, spokeEls, tagEls, type Bar, type Cloud, type CloudBox, type RunDot } from "./cloud";
+import { h, svg } from "./dom";
+import { PAD, SIZE, bar, drawFrame, plotFrame, plotModel, textEl, toX, toY, watchEscape, type PlotFrame } from "./plot";
 import series from "./series.json";
-import { summarize } from "./summary";
+import { formatScore, summarize, thinSentence } from "./summary";
 
 export type Shape = "circle" | "square" | "diamond" | "triangle" | "triangle-down" | "plus" | "pentagon" | "hexagon";
 export const SHAPES: readonly Shape[] = ["circle", "square", "diamond", "triangle", "triangle-down", "plus", "pentagon", "hexagon"];
@@ -38,7 +30,7 @@ const LABEL_H = 18;
 const BAND_LABEL_NAME = 12;
 const POINT_LABEL_NAME = 16;
 const STRIP_Y = 424;
-const STRIP_H = 30;
+const STRIP_H = 44;
 const ROW_PITCH = 20;
 const STRIP_ROWS_Y = STRIP_Y + STRIP_H + 10;
 const BOUNDS: Rect = { x: PAD + 2, y: PAD + 2, w: SIZE - 4, h: SIZE - 4 };
@@ -65,22 +57,17 @@ export interface PlacedLabel {
   leader: Bar | null;
   box: Rect;
 }
-export interface BarMark {
-  bar: Bar;
-  dashed: boolean;
-}
 export interface BandMark {
   rect: Rect;
   line: Bar;
-  dashed: boolean;
   label: PlacedLabel;
 }
 export interface StripEntry {
   cx: number;
   cy: number;
-  hollow: boolean;
-  bar: Bar | null;
-  dashed: boolean;
+  /** The range along the strip, faded at both ends when the evidence is thin. */
+  box: CloudBox | null;
+  runs: RunDot[];
   label: PlacedLabel;
 }
 export interface SeriesMarks {
@@ -88,13 +75,17 @@ export interface SeriesMarks {
   slot: number;
   name: string;
   shape: Shape;
-  point: { cx: number; cy: number; hollow: boolean } | null;
-  bars: BarMark[];
+  point: { cx: number; cy: number } | null;
+  /** The runs, spokes, range box and thin-evidence tags of the set. */
+  cloud: Cloud | null;
   bands: BandMark[];
   label: PlacedLabel | null;
   strip: StripEntry | null;
   /** True when neither compass axis has a value. */
   noEvidence: boolean;
+  /** The scores in words, and the thin-evidence sentence, for the marker's accessible name. */
+  summary: string;
+  thin: string | null;
 }
 export interface MissingRow {
   id: number;
@@ -298,9 +289,16 @@ const placed = (text: string, c: Candidate): PlacedLabel => ({ text, x: c.tx, y:
 
 // --------------------------------------------------------------------- model
 
-const LEGEND_TEXT =
-  "Each set has its own colour, marker shape and name. The marker is the mean of the runs and the bars are its range. A hollow marker with a dashed bar means thin evidence. A set with no evidence on an axis has no marker for it.";
+const BASE_TEXT = "Each set has its own colour, marker shape and name. The marker is the mean of the runs.";
+const SELECT_TEXT =
+  " Select a marker to see its runs as numbered dots and its range as a shaded box: a crisp box edge means enough evidence on that axis; a faded edge means thin evidence.";
+const OPEN_TEXT = " The numbered dots are the runs and the shaded box is the range: a crisp box edge means enough evidence on that axis; a faded edge means thin evidence.";
+const NO_EVIDENCE_TEXT = " A set with no evidence on an axis has no marker for it.";
 const STRIP_TEXT = " The strip under the square shows the progressive axis, from conservative on the left to progressive on the right.";
+/** The line under the plot that tells people the markers can be selected. */
+export const COMPARE_HINT = "Select a marker to see its runs";
+const RUN_RADIUS = 9;
+const STRIP_RUN_RADIUS = 3.5;
 
 export function compareModel(inputs: SeriesInput[], testKey: string): CompareModel {
   const withData = inputs.filter((i): i is SeriesInput & { test: TestResult } => i.test !== undefined);
@@ -310,18 +308,20 @@ export function compareModel(inputs: SeriesInput[], testKey: string): CompareMod
 
   const marks: SeriesMarks[] = drawn.map((i) => {
     const m = plotModel(i.test);
-    const bars: BarMark[] = m.marks.flatMap((mk) => (mk.bar ? [{ bar: mk.bar, dashed: mk.dashed }] : []));
+    const cloud = cloudModel(i.test, { runRadius: RUN_RADIUS, spokes: true, tags: true, name: i.name });
     return {
       id: i.id,
       slot: i.slot,
       name: i.name,
       shape: shapeFor(i.slot),
-      point: m.point,
-      bars,
+      point: cloud ? cloud.mean : null,
+      cloud,
       bands: [],
       label: null,
       strip: null,
       noEvidence: m.message !== null,
+      summary: summarize(i.test),
+      thin: thinSentence(i.test),
     };
   });
 
@@ -348,7 +348,7 @@ export function compareModel(inputs: SeriesInput[], testKey: string): CompareMod
       const text = `${shorten(s.name, BAND_LABEL_NAME)}: no ${b.axis} evidence`;
       const c = pick(bandCandidates(b.orientation, rect, text), taken, BOUNDS);
       taken.push(c.box);
-      s.bands.push({ rect, line: b.line, dashed: b.dashed, label: placed(text, c) });
+      s.bands.push({ rect, line: b.line, label: placed(text, c) });
     }
   }
 
@@ -357,7 +357,7 @@ export function compareModel(inputs: SeriesInput[], testKey: string): CompareMod
   let height = baseFrame.height;
   if (hasStrip) {
     const midY = STRIP_Y + STRIP_H / 2;
-    type Entry = { s: SeriesMarks; mean: number; range: [number, number] | null; thin: boolean };
+    type Entry = { s: SeriesMarks; mean: number; range: [number, number] | null; thin: boolean; per_run: (number | null)[]; share: number };
     const entries: Entry[] = [];
     const missing: MissingRow[] = [];
     for (const s of marks) {
@@ -367,7 +367,7 @@ export function compareModel(inputs: SeriesInput[], testKey: string): CompareMod
         s.strip = null;
         missing.push({ id: s.id, slot: s.slot, shape: s.shape, text: "", glyph: { cx: 0, cy: 0 }, x: 0, y: 0 });
       } else {
-        entries.push({ s, mean: prog.mean, range: prog.range, thin: prog.thin });
+        entries.push({ s, mean: prog.mean, range: prog.range, thin: prog.thin, per_run: prog.per_run, share: prog.evidence_share });
       }
     }
     entries.sort((a, b) => a.mean - b.mean || a.s.id - b.s.id);
@@ -396,14 +396,27 @@ export function compareModel(inputs: SeriesInput[], testKey: string): CompareMod
       (rows[r] ??= []).push(box);
       const leader = leaderTo(cx, cy, box);
       const label: PlacedLabel = { text, x: box.x + 2, y: box.y + 14, anchor: "start", rotate: 0, leader, box };
-      e.s.strip = {
-        cx,
-        cy,
-        hollow: e.thin,
-        bar: e.range ? { x1: toX(e.range[0]), y1: cy, x2: toX(e.range[1]), y2: cy } : null,
-        dashed: e.thin,
-        label,
-      };
+      const barH = 10;
+      let rangeBox: CloudBox | null = null;
+      if (e.range) {
+        const x0 = toX(Math.min(e.range[0], e.range[1]));
+        const x1 = toX(Math.max(e.range[0], e.range[1]));
+        const w = Math.max(x1 - x0, 8);
+        const x = Math.min(x0, PAD + SIZE - w);
+        const y = cy - barH / 2;
+        const edges: CloudBox["edges"] = [
+          { side: "top", x1: x, y1: y, x2: x + w, y2: y },
+          { side: "bottom", x1: x, y1: y + barH, x2: x + w, y2: y + barH },
+        ];
+        if (!e.thin) edges.push({ side: "left", x1: x, y1: y, x2: x, y2: y + barH }, { side: "right", x1: x + w, y1: y, x2: x + w, y2: y + barH });
+        rangeBox = { x, y, width: w, height: barH, fadeX: e.thin, fadeY: false, edges };
+      }
+      const runs: RunDot[] = e.per_run.flatMap((v, k) =>
+        v === null
+          ? []
+          : [{ n: k + 1, cx: toX(v), cy, tx: toX(v), ty: cy, r: STRIP_RUN_RADIUS, tip: `${e.s.name}, run ${k + 1}: progressive ${formatScore(v)}` }],
+      );
+      e.s.strip = { cx, cy, box: rangeBox, runs, label };
     }
     let rowY = STRIP_ROWS_Y + rows.length * ROW_PITCH + (rows.length > 0 && missing.length > 0 ? 6 : 0);
     for (const row of missing) {
@@ -427,7 +440,10 @@ export function compareModel(inputs: SeriesInput[], testKey: string): CompareMod
     };
   }
 
-  const notes = marks.filter((s) => s.noEvidence).map((s) => `${s.name}: not enough evidence on either axis`);
+  const notes = [
+    ...marks.filter((s) => s.noEvidence).map((s) => `${s.name}: not enough evidence on either axis`),
+    ...marks.filter((s) => s.thin !== null).map((s) => `${s.name}: ${(s.thin as string).replace(/^Thin/, "thin")}`),
+  ];
   const legend: LegendItem[] = inputs.map((i) => ({
     id: i.id,
     slot: i.slot,
@@ -455,7 +471,7 @@ export function compareModel(inputs: SeriesInput[], testKey: string): CompareMod
     series: marks,
     strip,
     legend,
-    legendText: LEGEND_TEXT + (hasStrip ? STRIP_TEXT : ""),
+    legendText: BASE_TEXT + SELECT_TEXT + NO_EVIDENCE_TEXT + (hasStrip ? STRIP_TEXT : ""),
     notes,
     ariaLabel: `${testName}, comparison of ${sets}.${body === "" ? "" : ` ${body}.`}`,
     empty,
@@ -465,8 +481,8 @@ export function compareModel(inputs: SeriesInput[], testKey: string): CompareMod
 // ------------------------------------------------------------------ drawing
 
 /** A marker element. Class names carry every colour. */
-export function markerEl(shape: Shape, cx: number, cy: number, r: number, hollow: boolean): SVGElement {
-  const cls = hollow ? "cmp-mark cmp-hollow" : "cmp-mark";
+export function markerEl(shape: Shape, cx: number, cy: number, r: number): SVGElement {
+  const cls = "cmp-mark";
   const g = markerGeometry(shape, cx, cy, r);
   return g.kind === "circle" ? svg("circle", { class: cls, cx: g.cx, cy: g.cy, r: g.r }) : svg("polygon", { class: cls, points: g.points });
 }
@@ -477,18 +493,62 @@ function labelEl(l: PlacedLabel): SVGElement {
   return svg("text", attrs, l.text);
 }
 
-const group = (slot: number): SVGElement => svg("g", { class: `cmp-series cmp-s${slot + 1}` });
-const barPair = (b: Bar, dashed: boolean): SVGElement[] => [
-  bar(b, "cmp-bar-halo"),
-  bar(b, dashed ? "cmp-bar cmp-dashed" : "cmp-bar"),
-];
+const group = (slot: number, id?: number, dim = false): SVGElement => {
+  const attrs: Record<string, string | number> = { class: `cmp-series cmp-s${slot + 1}${dim ? " is-dim" : ""}` };
+  if (id !== undefined) attrs["data-set"] = id;
+  return svg("g", attrs);
+};
+
+export interface RenderOptions {
+  /** On screen (the default) the markers are buttons. In an exported file they are plain shapes. */
+  interactive?: boolean;
+  /** The set whose range box, run dots and tags are drawn. Every other set shows only its mean and label. */
+  openId?: number | null;
+}
+
+let compareCount = 0;
+
+/** How much of a faded set shows. Enough to find it and press it, little enough that the open set stands out. */
+const DIM_OPACITY = 0.35;
+
+/** What an open set draws. Pressing any of it keeps the set open; the rest of the plot closes it. */
+const DETAIL = ".cloud-run, .cloud-box, .cloud-spoke, .cloud-tag";
+
+/** The accessible name of a set's mean marker. */
+export const markName = (s: SeriesMarks, open: boolean): string =>
+  `${s.name}: ${s.summary}.${s.thin === null ? "" : ` ${s.thin}`} Press to ${open ? "hide" : "show"} its runs.`;
+
+/** A mean marker that can be pressed: a large hit area, a ring for keyboard focus, then the shape. */
+function pressable(s: SeriesMarks, cx: number, cy: number, r: number, stop: boolean, open: boolean): SVGElement {
+  const attrs: Record<string, string | number> = { class: "cmp-mark-g", "data-mean": "" };
+  if (stop) {
+    attrs["role"] = "button";
+    attrs["tabindex"] = 0;
+    attrs["aria-pressed"] = open ? "true" : "false";
+    attrs["aria-label"] = markName(s, open);
+  } else {
+    attrs["aria-hidden"] = "true";
+  }
+  // The wide hit circle is only for finding a small marker. Open, it would sit over the run dots next to the mean.
+  const hit = open ? [] : [svg("circle", { class: "cmp-mark-hit", cx, cy, r: 18 })];
+  return svg(
+    "g",
+    attrs,
+    ...hit,
+    svg("circle", { class: "cmp-ring", cx, cy, r: r + 5 }),
+    markerEl(s.shape, cx, cy, r),
+  );
+}
 
 /** Draw the model. The result is an image; the legend and tables next to it are the text version. */
-export function renderCompare(model: CompareModel): SVGElement {
+export function renderCompare(model: CompareModel, options: RenderOptions = {}): SVGElement {
+  const interactive = options.interactive ?? true;
+  const openId = options.openId ?? null;
+  const uid = `cmpx${++compareCount}`;
   const root = svg("svg", {
     class: model.strip ? "plot cmp-plot cmp-has-strip" : "plot cmp-plot",
     viewBox: model.viewBox,
-    role: "img",
+    role: interactive ? "group" : "img",
     "aria-label": model.ariaLabel,
     focusable: "false",
   });
@@ -500,24 +560,60 @@ export function renderCompare(model: CompareModel): SVGElement {
     root.append(bar({ x1: st.zeroX, y1: st.rect.y, x2: st.zeroX, y2: st.rect.y + st.rect.h }, "plot-axis"));
     for (const e of st.ends) root.append(svg("text", { class: "plot-label", x: e.x, y: e.y, "text-anchor": e.anchor }, e.text));
   }
-  // Under layer: bands and range bars. Then markers. Then leaders and labels, so a marker never hides a name.
+  const defs = svg("defs");
+  root.append(defs);
+  const isOpen = (s: SeriesMarks): boolean => s.id === openId;
+  // While a set is open every other set fades, so the open one stands out. They stay pressable.
+  const faded = (id: number): boolean => openId !== null && id !== openId;
+  const at = (s: SeriesMarks): SVGElement => group(s.slot, s.id, faded(s.id));
+  // Names are not focusable, so the open set's name can go last. Markers stay in model order for the keyboard; a copy of the open marker is drawn on top instead.
+  const openLast = [...model.series].sort((a, b) => Number(isOpen(a)) - Number(isOpen(b)));
+  // Under layer: bands and the open set's range boxes. Then its spokes and run dots, then markers and tags, then leaders and labels, so a marker never hides a name.
   for (const s of model.series) {
-    const g = group(s.slot);
+    const g = at(s);
     for (const b of s.bands) {
-      g.append(svg("rect", { class: "cmp-band", x: b.rect.x, y: b.rect.y, width: b.rect.w, height: b.rect.h }), ...barPair(b.line, b.dashed));
+      g.append(svg("rect", { class: "cmp-band", x: b.rect.x, y: b.rect.y, width: b.rect.w, height: b.rect.h }), bar(b.line, "cmp-bar-halo"), bar(b.line, "cmp-bar"));
     }
-    for (const b of s.bars) g.append(...barPair(b.bar, b.dashed));
-    if (s.strip?.bar) g.append(...barPair(s.strip.bar, s.strip.dashed));
+    if (isOpen(s) && s.cloud?.box) {
+      const made = boxEls(s.cloud.box, `${uid}-${s.id}c`);
+      defs.append(...made.defs);
+      g.append(made.box);
+    }
+    if (isOpen(s) && s.strip?.box) {
+      const made = boxEls(s.strip.box, `${uid}-${s.id}s`);
+      defs.append(...made.defs);
+      g.append(made.box);
+    }
     root.append(g);
   }
   for (const s of model.series) {
-    const g = group(s.slot);
-    if (s.point) g.append(markerEl(s.shape, s.point.cx, s.point.cy, R, s.point.hollow));
-    if (s.strip) g.append(markerEl(s.shape, s.strip.cx, s.strip.cy, R - 1, s.strip.hollow));
+    if (!isOpen(s)) continue;
+    const g = at(s);
+    if (s.cloud) g.append(...spokeEls(s.cloud.spokes));
     root.append(g);
   }
   for (const s of model.series) {
-    const g = group(s.slot);
+    if (!isOpen(s)) continue;
+    const g = at(s);
+    if (s.cloud) g.append(...runEls(s.cloud.runs, true));
+    if (s.strip) g.append(...runEls(s.strip.runs, false));
+    root.append(g);
+  }
+  for (const s of model.series) {
+    const g = at(s);
+    if (isOpen(s) && s.cloud) g.append(...tagEls(s.cloud.tags));
+    const open = isOpen(s);
+    if (interactive) {
+      if (s.point) g.append(pressable(s, s.point.cx, s.point.cy, R, true, open));
+      if (s.strip) g.append(pressable(s, s.strip.cx, s.strip.cy, R - 1, !s.point, open));
+    } else {
+      if (s.point) g.append(markerEl(s.shape, s.point.cx, s.point.cy, R));
+      if (s.strip) g.append(markerEl(s.shape, s.strip.cx, s.strip.cy, R - 1));
+    }
+    root.append(g);
+  }
+  for (const s of openLast) {
+    const g = at(s);
     for (const l of [s.label, s.strip?.label, ...s.bands.map((b) => b.label)]) {
       if (!l) continue;
       if (l.leader) g.append(bar(l.leader, "cmp-leader"));
@@ -525,15 +621,73 @@ export function renderCompare(model: CompareModel): SVGElement {
     }
     root.append(g);
   }
+  // The open set's mean on top of every faded name and marker. It is a picture only: presses go to the real marker below.
+  const open = model.series.find((s) => isOpen(s));
+  if (open) {
+    const g = svg("g", { class: `cmp-series cmp-s${open.slot + 1} cmp-top`, "data-set": open.id, "aria-hidden": "true" });
+    if (open.point) g.append(markerEl(open.shape, open.point.cx, open.point.cy, R));
+    if (open.strip) g.append(markerEl(open.shape, open.strip.cx, open.strip.cy, R - 1));
+    root.append(g);
+  }
   if (model.strip) {
     for (const row of model.strip.missing) {
-      const g = group(row.slot);
-      g.append(markerEl(row.shape, row.glyph.cx, row.glyph.cy, R - 2, true));
+      const g = group(row.slot, row.id, faded(row.id));
+      g.append(markerEl(row.shape, row.glyph.cx, row.glyph.cy, R - 2));
       g.append(svg("text", { class: "cmp-label", x: row.x, y: row.y, "text-anchor": "start" }, row.text));
       root.append(g);
     }
   }
   return root;
+}
+
+/**
+ * The comparison plot on the page: the drawing and the hint under it. Only one set is open at a time. Pressing a
+ * marker (or its name) opens that set and closes any other; pressing it again, pressing Escape, or pressing empty
+ * plot space closes it. `onChange` is told the open set so the page can keep it across redraws.
+ */
+export function mountCompare(model: CompareModel, initial: number | null, onChange: (id: number | null) => void): HTMLElement {
+  let openId = initial !== null && model.series.some((s) => s.id === initial) ? initial : null;
+  if (openId !== initial) onChange(openId);
+  let current = renderCompare(model, { openId });
+  const holder = h("div", { class: "plot-holder" }, current, h("p", { class: "plot-hint" }, COMPARE_HINT));
+  if (openId !== null) watchEscape(holder, true, () => set(null));
+  const set = (next: number | null, focus = false): void => {
+    if (next === openId) return;
+    const hadFocus = focus || (typeof document !== "undefined" && current.contains(document.activeElement));
+    const active = typeof document !== "undefined" ? (document.activeElement as Element | null) : null;
+    const focusedSet = focus ? (next === null ? null : String(next)) : hadFocus ? (active?.closest?.("[data-set]")?.getAttribute("data-set") ?? null) : null;
+    openId = next;
+    watchEscape(holder, openId !== null, () => set(null));
+    onChange(next);
+    const fresh = renderCompare(model, { openId });
+    current.replaceWith(fresh);
+    current = fresh;
+    if (hadFocus) {
+      const target = focusedSet === null ? null : (fresh.querySelector(`[data-set="${focusedSet}"] [role="button"]`) as SVGElement | null);
+      (target ?? (fresh.querySelector('[role="button"]') as SVGElement | null))?.focus();
+    }
+  };
+  holder.addEventListener("click", (e) => {
+    const t = e.target as Element | null;
+    if (!t || !current.contains(t)) return;
+    const hit = t.closest("[data-mean], .cmp-label");
+    const id = hit?.closest("[data-set]")?.getAttribute("data-set");
+    const has = id !== null && id !== undefined && model.series.some((s) => s.id === Number(id) && (s.point || s.strip));
+    if (hit && has) set(openId === Number(id) ? null : Number(id), true);
+    else if (!hit && !t.closest(DETAIL)) set(null);
+  });
+  holder.addEventListener("keydown", (e) => {
+    const k = e as KeyboardEvent;
+    const t = k.target as Element | null;
+    if ((k.key === "Enter" || k.key === " ") && t?.closest?.("[data-mean]")) {
+      k.preventDefault();
+      const id = Number(t.closest("[data-set]")?.getAttribute("data-set"));
+      set(openId === id ? null : id);
+    } else if (k.key === "Escape" && openId !== null) {
+      set(null);
+    }
+  });
+  return holder;
 }
 
 // -------------------------------------------------------------------- export
@@ -554,15 +708,25 @@ export function exportCss(): string {
     `.plot-green{fill:${hue.green}}`,
     `.plot-yellow{fill:${hue.yellow}}`,
     `.plot-frame{fill:none;stroke:${INK};stroke-opacity:0.55;stroke-width:1}`,
+    `.plot-grid{stroke:${INK};stroke-opacity:0.18;stroke-width:1}`,
     `.plot-axis{stroke:${INK};stroke-opacity:0.7;stroke-width:1.5}`,
+    `.plot-tick{fill:${INK};fill-opacity:0.75;font:500 12.5px ${FONT_STACK}}`,
     `.plot-label{fill:${INK};font:600 ${FONT}px ${FONT_STACK}}`,
     `.cmp-strip{fill:${INK};fill-opacity:0.07;stroke:${INK};stroke-opacity:0.55;stroke-width:1}`,
     `.cmp-band{fill-opacity:0.14}`,
     `.cmp-bar-halo{stroke:${WHITE};stroke-width:5;stroke-linecap:butt}`,
     `.cmp-bar{stroke-width:2.5;stroke-linecap:butt}`,
-    `.cmp-dashed{stroke-dasharray:7 5}`,
-    `.cmp-mark{stroke:${WHITE};stroke-width:2}`,
-    `.cmp-hollow{fill:${WHITE};stroke-width:2.5}`,
+    `.cmp-mark{stroke:${INK};stroke-width:1.6}`,
+    `.cloud-fill{fill-opacity:0.16}`,
+    `.cloud-edge{stroke-width:2;stroke-linecap:butt}`,
+    `.cloud-spoke{stroke-width:1.2;stroke-opacity:0.55}`,
+    `.cloud-dot{stroke:${WHITE};stroke-width:1.5}`,
+    `.cloud-num{fill:${WHITE};font:700 12px ${FONT_STACK};text-anchor:middle;dominant-baseline:central}`,
+    `.cloud-hit{fill:none}`,
+    `.cloud-box,.cloud-run,.cloud-rs{pointer-events:none}`,
+    `.cloud-tag{fill:${INK};font:600 13.5px ${FONT_STACK};paint-order:stroke;stroke:${WHITE};stroke-width:3;stroke-linejoin:round}`,
+    `.cmp-series.is-dim{opacity:${DIM_OPACITY}}`,
+    `.cmp-top{pointer-events:none}`,
     `.cmp-leader{stroke:${INK};stroke-opacity:0.6;stroke-width:1}`,
     `.cmp-label{fill:${INK};font:600 ${FONT}px ${FONT_STACK};paint-order:stroke;stroke:${WHITE};stroke-width:4;stroke-linejoin:round}`,
     `.cmp-export-bg{fill:${WHITE}}`,
@@ -576,7 +740,9 @@ export function exportCss(): string {
       `.cmp-s${n} .cmp-bar{stroke:${c}}`,
       `.cmp-s${n} .cmp-band{fill:${c}}`,
       `.cmp-s${n} .cmp-mark{fill:${c}}`,
-      `.cmp-s${n} .cmp-hollow{fill:${WHITE};stroke:${c}}`,
+      `.cmp-s${n} .cloud-fill{fill:${c}}`,
+      `.cmp-s${n} .cloud-edge,.cmp-s${n} .cloud-spoke{stroke:${c}}`,
+      `.cmp-s${n} .cloud-dot{fill:${c}}`,
     );
   });
   return rules.join("\n");
@@ -617,15 +783,21 @@ function wrap(text: string, max: number): string[] {
   return lines;
 }
 
-/** One standalone SVG: the plot with the legend baked in under it, on a light background. */
-export function exportCompareSvg(model: CompareModel, testName: string): string {
+/** One standalone SVG: the plot as it is shown (the open set with its runs and range, if there is one), with the legend baked in under it, on a light background. */
+export function exportCompareSvg(model: CompareModel, testName: string, openId: number | null = null): string {
   const shown = model.legend.filter((l) => l.visible);
-  const note = wrap(model.legendText, 62);
+  const open = openId === null ? undefined : model.series.find((s) => s.id === openId);
+  const legendText =
+    BASE_TEXT +
+    (open ? ` ${open.name} is open: ${OPEN_TEXT.trim()}` : "") +
+    NO_EVIDENCE_TEXT +
+    (model.strip ? STRIP_TEXT : "");
+  const note = wrap(legendText, 62);
   const top = model.height + 18;
   const rows = shown.length;
   const legendH = 22 + rows * 22 + 8 + note.length * 16 + 12;
   const total = model.height + legendH + 6;
-  const root = renderCompare(model);
+  const root = renderCompare(model, { interactive: false, openId: open ? open.id : null });
   root.setAttribute("xmlns", "http://www.w3.org/2000/svg");
   root.setAttribute("viewBox", `0 0 ${model.width} ${total}`);
   root.setAttribute("width", String(model.width * 2));
@@ -634,18 +806,18 @@ export function exportCompareSvg(model: CompareModel, testName: string): string 
   root.removeAttribute("focusable");
   root.setAttribute("aria-label", model.ariaLabel);
   root.insertBefore(svg("rect", { class: "cmp-export-bg", x: 0, y: 0, width: model.width, height: total }), root.firstChild);
-  root.insertBefore(svg("desc", {}, `${model.ariaLabel} ${model.legendText}`), root.firstChild);
+  root.insertBefore(svg("desc", {}, `${model.ariaLabel} ${legendText}`), root.firstChild);
   root.insertBefore(svg("title", {}, `fourfold comparison: ${testName}`), root.firstChild);
   root.insertBefore(svg("style", {}, exportCss()), root.firstChild);
 
   root.append(svg("text", { class: "cmp-export-title", x: PAD, y: top + 4 }, "Sets"));
   shown.forEach((l, i) => {
     const y = top + 24 + i * 22;
-    const g = group(l.slot);
-    g.append(markerEl(l.shape, PAD + 8, y - 5, 6, false));
+    const g = group(l.slot, undefined, open !== undefined && l.hasData && l.id !== open.id);
+    g.append(markerEl(l.shape, PAD + 8, y - 5, 6));
+    g.append(svg("text", { class: "cmp-export-name", x: PAD + 24, y }, l.name));
+    if (l.note) g.append(svg("text", { class: "cmp-export-note", x: PAD + 24 + codePoints(l.name).length * 7.6 + 8, y }, l.note));
     root.append(g);
-    root.append(svg("text", { class: "cmp-export-name", x: PAD + 24, y }, l.name));
-    if (l.note) root.append(svg("text", { class: "cmp-export-note", x: PAD + 24 + codePoints(l.name).length * 7.6 + 8, y }, l.note));
   });
   const notesTop = top + 24 + rows * 22 + 6;
   note.forEach((line, i) => root.append(svg("text", { class: "cmp-export-note", x: PAD, y: notesTop + i * 16 }, line)));

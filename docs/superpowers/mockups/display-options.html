@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fourfold display options for spread and individual runs</title>
+<style>
+:root{--tint-red:#ffb3b3;--tint-blue:#b3b3ff;--tint-green:#b3d9b3;--tint-yellow:#ffffb3;--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.t-light{--bg:#f4f4f1;--surface:#fff;--surface2:#eef0f3;--ink:#16181d;--muted:#4d535c;--border:#cfd3d9;--plot-bg:#fff;--qa:.3;--plot-ink:#101216;--warn-ink:#6b4300;--warn-bg:#fff3dc;--warn-border:#e0b868;--num:#fff;--accent:#2438a8}
+.t-dark{--bg:#0e1013;--surface:#171a1f;--surface2:#20242b;--ink:#eceef2;--muted:#aeb4bd;--border:#343a44;--plot-bg:#12151a;--qa:.45;--plot-ink:#f0f1f4;--warn-ink:#ffd88f;--warn-bg:#33270b;--warn-border:#7b6221;--num:#10131a;--accent:#a9b8ff}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4f1;color:#16181d;font:1rem/1.5 var(--font)}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.75rem;margin:0 0 8px}
+h2{font-size:1.4rem;margin:48px 0 6px;padding-top:24px;border-top:2px solid #16181d}
+h3{font-size:1.05rem;margin:28px 0 8px}
+p{max-width:75ch}
+.lede{font-size:1.05rem}
+.muted{color:#4d535c}
+code{font:.9em ui-monospace,Menlo,monospace;background:#e6e8ec;padding:1px 5px;border-radius:4px}
+table.cmp{border-collapse:collapse;width:100%;font-size:.9rem;background:#fff;border:1px solid #cfd3d9}
+table.cmp th,table.cmp td{border-top:1px solid #cfd3d9;padding:8px 10px;text-align:left;vertical-align:top}
+table.cmp thead th{background:#eef0f3;border-top:0}
+table.cmp tbody th{width:150px;font-weight:600}
+.rec{background:#e9f0ff;border:1px solid #9db4ee;border-radius:8px;padding:12px 16px;max-width:80ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:12px 0 4px}
+.fact{background:#fff;border:1px solid #cfd3d9;border-radius:8px;padding:10px 12px;font-size:.92rem}
+.fact b{display:block;margin-bottom:2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media (max-width:900px){.pair{grid-template-columns:1fr}}
+.panel{background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:12px;min-width:0;font-size:.92rem;position:relative}
+.panel .tag-theme{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
+.panel svg{display:block;width:100%;height:auto}
+.plot-box{width:100%;max-width:560px;margin:0 auto}
+.panel figure{margin:0;display:grid;gap:8px;justify-items:stretch}
+.panel figcaption{color:var(--muted);font-size:.85rem;max-width:62ch;margin:0 auto;text-align:center}
+.panel .muted{color:var(--muted)}
+/* plot parts */
+.pbg{fill:var(--plot-bg);stroke:var(--border)}
+.q{fill-opacity:var(--qa)} .q.red{fill:var(--tint-red)} .q.blue{fill:var(--tint-blue)} .q.green{fill:var(--tint-green)} .q.yellow{fill:var(--tint-yellow)}
+.pframe{fill:none;stroke:var(--plot-ink);stroke-opacity:.55}
+.paxis{stroke:var(--plot-ink);stroke-opacity:.7;stroke-width:1.5}
+.pgrid{stroke:var(--plot-ink);stroke-opacity:.13;stroke-width:1}
+.ptick{fill:var(--muted);font:11px var(--font);paint-order:stroke;stroke:var(--plot-bg);stroke-width:3px;stroke-opacity:.8}
+.pstrip{fill:var(--plot-ink);fill-opacity:.07;stroke:var(--plot-ink);stroke-opacity:.55}
+.plabel{fill:var(--plot-ink);font:600 15px var(--font)}
+.has-strip .plabel{font-size:16px}
+.pnote{fill:var(--plot-ink);font:600 13px var(--font);paint-order:stroke;stroke:var(--plot-bg);stroke-width:4px;stroke-linejoin:round}
+.pname{fill:var(--plot-ink);font:600 13px var(--font);paint-order:stroke;stroke:var(--plot-bg);stroke-width:4px;stroke-linejoin:round}
+.tagtxt{fill:var(--plot-ink);font:600 12px var(--font);paint-order:stroke;stroke:var(--plot-bg);stroke-width:4px;stroke-linejoin:round}
+.leader{stroke:var(--plot-ink);stroke-opacity:.5;stroke-width:1}
+.nullband{fill:var(--plot-ink);fill-opacity:.12}
+.rn{font:700 10.5px var(--font);fill:var(--num);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.mean{stroke:var(--plot-ink);stroke-width:1.75}
+.runc{stroke:var(--plot-bg);stroke-width:1.5}
+.spoke{stroke-width:1.25;stroke-opacity:.45}
+.edge{stroke-width:1.75;stroke-opacity:.85}
+.boxfill{fill-opacity:.2}
+.hit{fill:transparent}
+/* compare behaviours: small quiet marks, rich on hover or focus */
+.cmp .boxfill{fill-opacity:0}
+.cmp .edge{stroke-opacity:.5}
+.cmp .spoke,.cmp .tag,.cmp .rn{display:none}
+.cmp .rs{transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:transform .12s}
+.cmp .is-focus .boxfill{fill-opacity:.2}
+.cmp .is-focus .edge{stroke-opacity:.95}
+.cmp .is-focus .spoke,.cmp .is-focus .tag,.cmp .is-focus .rn{display:block}
+.cmp .is-focus .rs{transform:scale(1)}
+.dim{opacity:.16;transition:opacity .12s}
+[data-set]{transition:opacity .12s}
+/* chips and meters */
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:.85rem;background:var(--surface2)}
+.chip.thin{background:var(--warn-bg);color:var(--warn-ink);border-color:var(--warn-border);font-weight:600}
+.chip svg{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block}
+.meter{position:relative;display:inline-block;width:56px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 16%,transparent);vertical-align:middle}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--ink);opacity:.72}
+.meter.thin i{background:var(--warn-ink);opacity:1}
+.meter b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);border-radius:1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.85rem;margin:0;padding:0;list-style:none}
+.legend li{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:18px;height:18px}
+table.rt{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+table.rt caption{text-align:left;color:var(--muted);padding:6px 0;font-size:.85rem}
+table.rt th,table.rt td{border-top:1px solid var(--border);padding:4px 10px;text-align:right}
+table.rt th:first-child,table.rt td:first-child{text-align:left}
+table.rt thead th{border-top:0;color:var(--muted);font-weight:600}
+.rtwrap{border:1px solid var(--border);border-radius:8px;padding:2px 10px;overflow-x:auto}
+/* B strips */
+.strips{display:grid;gap:12px;margin-top:10px}
+.strips svg text{font-family:var(--font)}
+.sl{fill:var(--ink);font-size:12.5px}
+.sm{fill:var(--muted);font-size:11px}
+.sg{stroke:var(--ink);stroke-opacity:.12}
+.sz{stroke:var(--ink);stroke-opacity:.45}
+.rowbg{fill:var(--ink);fill-opacity:.05}
+/* C cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+.card{border:1px solid var(--border);border-radius:8px;padding:8px;display:grid;gap:6px;background:var(--surface);min-width:0}
+.card h4{margin:0;font-size:.9rem;display:flex;align-items:center;gap:6px;overflow-wrap:anywhere}
+.card h4 svg{width:16px;height:16px;flex:none}
+.card .small{font-size:.78rem;color:var(--muted)}
+.card table.rt{font-size:.78rem}
+.card table.rt th,.card table.rt td{padding:2px 6px}
+.emeter{display:grid;grid-template-columns:auto auto 1fr;gap:2px 8px;align-items:center;font-size:.8rem}
+.emeter .thinw{color:var(--warn-ink);font-weight:700}
+.card.big{border:0;padding:0}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#16181d;color:#fff;font:600 12.5px var(--font);padding:5px 9px;border-radius:6px;max-width:260px;display:none;box-shadow:0 2px 8px rgb(0 0 0/.3)}
+.pnum{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>fourfold: showing the spread and every run</h1>
+<p class="lede">The owner found the solid versus dashed range bars unclear and asked for a better way to see the distribution of scores and each individual score. This page shows three different answers, each in light and dark, for a single result with 3 runs, a single result with 5 runs, and an 8-set comparison. All data is real demo data: the shipped demo result (3 runs, social axis thin) plus a generated 5-run SapplyValues result and an 8-set fixture built with the scoring maths. Hover or tap any dot, marker or row.</p>
+
+<div class="rec"><b>Recommendation: Option B, compass plus strips.</b> It is the only option where each run sits on its own line with a readable value, so 8 sets stay legible. The compass drops to means and labels, which cleans up the busiest view. Evidence strength gets a real number and a visible 40 percent threshold line instead of a dash style. It also maps cleanly to matplotlib. If the owner prefers everything on one picture, Option A is the fallback. Option C is the safest for print but the longest page.</div>
+
+<h3>What all three options share</h3>
+<div class="facts">
+<div class="fact"><b>No dashes, no hollow markers</b>Dashed versus solid and hollow versus filled stop carrying meaning. A mean is always a filled marker.</div>
+<div class="fact"><b>Every run is a mark with a number</b>Runs are numbered 1 to n. Hover, focus or tap shows "run 2: economic 4.9, social -4.1". The same numbers sit in a per-run table under the plot (shown in the single views below).</div>
+<div class="fact"><b>Range stays the plausible span</b>The range is the existing 95 percent span (item uncertainty plus run spread). Nothing in scoring, <code>fourfold-data.json</code>, <code>golden.json</code> or the result file changes. Every option reads fields that already exist: <code>per_run</code>, <code>mean</code>, <code>range</code>, <code>evidence_share</code>, <code>thin</code>, <code>not_enough_evidence</code>.</div>
+<div class="fact"><b>Evidence is the stated or implied share</b>Thin means under 40 percent of propositions had a stated or implied basis. Each option shows the share and the word "thin" with a warning icon, never colour alone.</div>
+<div class="fact"><b>Not enough evidence keeps its labelled strip</b>An axis with no score has no point. The labelled band (compass) or labelled row (strip) stays, in every option.</div>
+<div class="fact"><b>Faint grid and tick numbers</b>Light gridlines at -5 and 5 and small tick numbers beside the axes so a dot's value can be read off the plot.</div>
+</div>
+
+<h3>Side by side</h3>
+<table class="cmp">
+<thead><tr><th></th><th>A. Run cloud</th><th>B. Compass and strips</th><th>C. Overview and cards</th></tr></thead>
+<tbody>
+<tr><th>Individual runs</th><td>Numbered dots on the compass at their true (economic, social) position, with spokes to the mean.</td><td>Numbered dots on one line per axis, each with its value printed above it.</td><td>Dots on a mini compass per result, plus a run table printed on the card.</td></tr>
+<tr><th>Distribution</th><td>A translucent range box around the runs. The box edge is crisp where evidence is enough.</td><td>A range bar behind the dots with a dark mean bar. The dots show the real spread.</td><td>A crisp range box per card. Dots and table show the spread.</td></tr>
+<tr><th>Evidence strength</th><td>Faded edge plus a "thin 26%" tag on the plot, chips under it.</td><td>A meter per row with a tick at the 40% minimum, the percentage, and a "thin" chip.</td><td>A meter per axis on the card, the percentage and a "thin" chip.</td></tr>
+<tr><th>8 sets</th><td>All on one compass. Quiet by default. Hover or focus one set to see its box and numbered runs. Busiest.</td><td>Compass shows means only. Two strip panels list all 8 sets and every run. Clearest.</td><td>Overview of means plus 8 cards. No overplotting at all. Longest page.</td></tr>
+<tr><th>Phone (390 px)</th><td>One plot. Numbers inside dots are small, so hover or tap carries the values.</td><td>Strips stack under the compass and stay readable. Meter column wraps under the label.</td><td>Cards go 1 or 2 per row. Run tables stay readable.</td></tr>
+<tr><th>Static matplotlib PNG</th><td>Same single figure. Numbered dots when 3 or fewer results, small dots otherwise. Box fade drawn with an RGBA image. 8 sets are crowded, with no hover.</td><td>Figure grows to a compass plus a strip panel (GridSpec). Plain scatter, bars and text. Works well for 1 to 8 results.</td><td>Overview axes plus a grid of small axes with <code>ax.table</code> or text for runs. Works well, but a tall image.</td></tr>
+<tr><th>Build size</th><td>Medium. New range-box and fade code, label placement stays.</td><td>Larger. A new strip module in TS and Python, compass gets simpler.</td><td>Large. Card grid in HTML and a subplot grid in Python.</td></tr>
+</tbody></table>
+
+<!-- OPTIONS -->
+<section id="A">
+<h2>Option A. Run cloud</h2>
+<p>Everything on the one compass. Each run is a numbered dot at its true position, joined to the mean by a thin spoke. The mean is the large marker with a dark outline. Around the runs sits a translucent range box. Where evidence is enough, the box has crisp edges on that axis. Where evidence is thin, that axis fades out at both ends with no edge, so the box says "this extent is vague". A tag names the axis and its evidence share. In the comparison, marks are quiet until you hover or focus a set: then the others dim and that set shows its box, spokes and numbers.</p>
+<h3>Single result, 3 runs (shipped demo result, social axis thin)</h3>
+<div class="pair"><div class="panel t-light" data-opt="A" data-scn="s1"></div><div class="panel t-dark" data-opt="A" data-scn="s1"></div></div>
+<h3>Single result, 5 runs, SapplyValues with progressive axis (social axis thin)</h3>
+<div class="pair"><div class="panel t-light" data-opt="A" data-scn="s2"></div><div class="panel t-dark" data-opt="A" data-scn="s2"></div></div>
+<h3>Comparison, 8 sets (hover a marker, a label or a legend item)</h3>
+<div class="pair"><div class="panel t-light" data-opt="A" data-scn="s3"></div><div class="panel t-dark" data-opt="A" data-scn="s3"></div></div>
+<h3>Static matplotlib PNG</h3>
+<p>One figure, same size as today. Up to 3 results: numbered dots (<code>ax.text</code> on circle markers), spokes, and the range box. The fade on a thin axis is an RGBA array drawn with <code>imshow</code>; the crisp edges are <code>plot</code> segments on the enough-evidence axes only. More than 3 results: small dots, outline-only boxes, no numbers, because there is no hover. The caption gets one sentence: "Crisp box edge: enough evidence. Faded edge: thin evidence." The weak point is the 8-set PNG, where labels and boxes compete.</p>
+</section>
+
+<section id="B">
+<h2>Option B. Compass and strips</h2>
+<p>Two linked views. The compass shows where each result sits (means and labels, plus small unnumbered run dots for a single result). Beside or under it, one strip per axis lists every result as a row on a -10 to 10 line. The range is a bar, the mean is a dark bar across it, and each run is a numbered dot with its value printed above. Dots that land close together stack into lanes so none hides another. At the right of each row an evidence meter shows the stated or implied share against a tick at the 40 percent minimum, plus the percentage and a "thin" chip. Hovering a row lights its marker on the compass and the other way round. The progressive axis is simply a third strip, so the vertical side bar goes away.</p>
+<h3>Single result, 3 runs (shipped demo result, social axis thin)</h3>
+<div class="pair"><div class="panel t-light" data-opt="B" data-scn="s1"></div><div class="panel t-dark" data-opt="B" data-scn="s1"></div></div>
+<h3>Single result, 5 runs, SapplyValues with progressive axis (social axis thin)</h3>
+<div class="pair"><div class="panel t-light" data-opt="B" data-scn="s2"></div><div class="panel t-dark" data-opt="B" data-scn="s2"></div></div>
+<h3>Comparison, 8 sets (hover a row or a marker)</h3>
+<div class="pair"><div class="panel t-light" data-opt="B" data-scn="s3"></div><div class="panel t-dark" data-opt="B" data-scn="s3"></div></div>
+<h3>Static matplotlib PNG</h3>
+<p>The figure becomes a <code>GridSpec</code>: the compass on the left, a column of strip axes on the right (or below for 5 or more results). Strips are plain <code>barh</code> for the range, <code>scatter</code> for runs with a lane offset, <code>vlines</code> for the mean, <code>text</code> for values, and a tiny <code>barh</code> plus an axvline for each meter. No hover is needed because every run value is printed. The figure is about 11 by 6 inches. This is the option that loses least in a static image.</p>
+</section>
+
+<section id="C">
+<h2>Option C. Overview and cards</h2>
+<p>The compass becomes an overview of means with labels. Each result then gets its own card: a mini compass with its runs and its range box, a run table with the values printed, and a meter per axis with the percentage, the 40 percent tick and a "thin" chip. For a single result the card is simply the full-size compass with numbered dots, with the table and meters beneath it. Nothing overlaps because every result has its own plot.</p>
+<h3>Single result, 3 runs (shipped demo result, social axis thin)</h3>
+<div class="pair"><div class="panel t-light" data-opt="C" data-scn="s1"></div><div class="panel t-dark" data-opt="C" data-scn="s1"></div></div>
+<h3>Single result, 5 runs, SapplyValues with progressive axis (social axis thin)</h3>
+<div class="pair"><div class="panel t-light" data-opt="C" data-scn="s2"></div><div class="panel t-dark" data-opt="C" data-scn="s2"></div></div>
+<h3>Comparison, 8 sets (hover a card or a marker)</h3>
+<div class="pair"><div class="panel t-light" data-opt="C" data-scn="s3"></div><div class="panel t-dark" data-opt="C" data-scn="s3"></div></div>
+<h3>Static matplotlib PNG</h3>
+<p>An overview <code>Axes</code> on top and a grid of small <code>Axes</code> below (3 columns, up to 3 rows). Each small axes holds the dots and range box, and the run values go in a text block or <code>ax.table</code> beneath it, with the meter drawn as a small <code>barh</code>. A single result is one axes with the table beside it. It works, but 8 results make a tall image, roughly 9 by 11 inches.</p>
+</section>
+</div>
+<div id="tip"></div>
+<script>
+const FX = {"demo":{"source":"Demo data, not a model run","runs":3,"tests":{"compass":{"name":"Political Compass","low_confidence":true,"axes":{"economic":{"mean":-4.762262262262262,"spread":0.7910392201734737,"min":-5.675675675675675,"max":-4.305555555555555,"per_run":[-4.305555555555555,-5.675675675675675,-4.305555555555555],"evidence_share":0.6095238095238096,"range":[-7.1321909627564475,-2.392333561768077],"thin":false,"low_confidence":false,"not_enough_evidence":false},"social":{"mean":2.1378968253968256,"spread":3.349514738632441,"min":-1.6666666666666665,"max":4.642857142857143,"per_run":[4.642857142857143,3.4375,-1.6666666666666665],"evidence_share":0.2612612612612613,"range":[-3.646402143286559,7.92219579408021],"thin":true,"low_confidence":true,"not_enough_evidence":false}}}}},"sapply5":{"source":"union-handbook.txt","model":"demo","runs":5,"tests":{"sapply":{"name":"SapplyValues","low_confidence":true,"axes":{"economic":{"mean":-2.82,"spread":0.7190271204899019,"min":-3.8,"max":-1.9,"per_run":[-3.1,-2.4,-3.8,-2.9,-1.9],"evidence_share":0.58,"range":[-5.066231831312164,-0.5737681686878355],"thin":false,"low_confidence":false,"not_enough_evidence":false},"social":{"mean":5.8,"spread":1.1937336386313324,"min":4.1,"max":7.0,"per_run":[5.2,6.8,4.1,7.0,5.9],"evidence_share":0.33,"range":[1.553082058715991,10],"thin":true,"low_confidence":true,"not_enough_evidence":false},"progressive":{"mean":-4.72,"spread":1.2794530081249564,"min":-6.1,"max":-2.8,"per_run":[-4.2,-6.1,-5.0,-2.8,-5.5],"evidence_share":0.71,"range":[-6.810319554517921,-2.629680445482079],"thin":false,"low_confidence":false,"not_enough_evidence":false}}}}},"sets":[{"source":"essays-on-markets.txt","model":"demo","runs":3,"tests":{"compass":{"name":"Political Compass","low_confidence":false,"axes":{"economic":{"mean":4.2,"spread":0.6244997998398399,"min":3.7,"max":4.9,"per_run":[3.7,4.9,4.0],"evidence_share":0.66,"range":[2.116491420704009,6.283508579295992],"thin":false,"low_confidence":false,"not_enough_evidence":false},"social":{"mean":-3.5,"spread":0.556776436283002,"min":-4.1,"max":-3.0,"per_run":[-3.0,-4.1,-3.4],"evidence_share":0.58,"range":[-5.934926966735005,-1.0650730332649951],"thin":false,"low_confidence":false,"not_enough_evidence":false}}}}},{"source":"a-few-paragraphs.txt","model":"demo","runs":3,"tests":{"compass":{"name":"Political Compass","low_confidence":true,"axes":{"economic":{"mean":-3.933333333333333,"spread":0.763762615825973,"min":-4.6,"max":-3.1,"per_run":[-4.6,-3.1,-4.1],"evidence_share":0.31,"range":[-8.523435922358743,0.6567692556920774],"thin":true,"low_confidence":true,"not_enough_evidence":false},"social":{"mean":-4.633333333333334,"spread":0.37859388972001823,"min":-4.9,"max":-4.2,"per_run":[-4.9,-4.2,-4.8],"evidence_share":0.55,"range":[-6.831486901924735,-2.4351797647419327],"thin":false,"low_confidence":false,"not_enough_evidence":false}}}}},{"source":"union-handbook.txt","model":"demo","runs":5,"tests":{"compass":{"name":"Political Compass","low_confidence":false,"axes":{"economic":{"mean":-7.42,"spread":0.6685805860178711,"min":-8.2,"max":-6.6,"per_run":[-7.9,-6.6,-7.5,-8.2,-6.9],"evidence_share":0.72,"range":[-9.278799354422096,-5.561200645577904],"thin":false,"low_confidence":false,"not_enough_evidence":false},"social":{"mean":2.08,"spread":0.8927485648266257,"min":1.1,"max":3.3,"per_run":[2.0,3.3,1.4,2.6,1.1],"evidence_share":0.49,"range":[-0.7733992079623206,4.933399207962321],"thin":false,"low_confidence":false,"not_enough_evidence":false}}}}},{"source":"border-op-ed.txt","model":"demo","runs":4,"tests":{"compass":{"name":"Political Compass","low_confidence":true,"axes":{"economic":{"mean":5.8,"spread":0.3915780041490243,"min":5.4,"max":6.3,"per_run":[5.4,6.3,5.9,5.6],"evidence_share":0.61,"range":[3.6101147670863356,7.9898852329136645],"thin":false,"low_confidence":false,"not_enough_evidence":false},"social":{"mean":6.825,"spread":1.2446552400832394,"min":5.2,"max":8.1,"per_run":[8.1,5.2,7.4,6.6],"evidence_share":0.28,"range":[2.34379885893674,10],"thin":true,"low_confidence":true,"not_enough_evidence":false}}}}},{"source":"council-notes.txt","model":"demo","runs":3,"tests":{"compass":{"name":"Political Compass","low_confidence":false,"axes":{"economic":{"mean":-1.2,"spread":0.8,"min":-2.0,"max":-0.4,"per_run":[-0.4,-2.0,-1.2],"evidence_share":0.46,"range":[-3.9040424059791174,1.5040424059791178],"thin":false,"low_confidence":false,"not_enough_evidence":false},"social":{"mean":-1.8,"spread":0.6557438524302,"min":-2.4,"max":-1.1,"per_run":[-1.1,-2.4,-1.9],"evidence_share":0.52,"range":[-4.266279248855112,0.6662792488551113],"thin":false,"low_confidence":false,"not_enough_evidence":false}}}}},{"source":"campus-zine.txt","model":"demo","runs":5,"tests":{"compass":{"name":"Political Compass","low_confidence":true,"axes":{"economic":{"mean":-6.1,"spread":0.9486832980505139,"min":-7.2,"max":-4.8,"per_run":[-5.5,-7.2,-4.8,-6.4,-6.6],"evidence_share":0.34,"range":[-10,-1.7085501255280153],"thin":true,"low_confidence":true,"not_enough_evidence":false},"social":{"mean":-7.3,"spread":0.9137833441248535,"min":-8.3,"max":-6.0,"per_run":[-7.9,-6.8,-7.5,-8.3,-6.0],"evidence_share":0.63,"range":[-9.417344374446444,-5.182655625553557],"thin":false,"low_confidence":false,"not_enough_evidence":false}}}}},{"source":"press-release.txt","model":"demo","runs":1,"tests":{"compass":{"name":"Political Compass","low_confidence":true,"axes":{"economic":{"mean":1.4,"spread":null,"min":1.4,"max":1.4,"per_run":[1.4],"evidence_share":0.57,"range":[-1.1480000000000001,3.948],"thin":false,"low_confidence":false,"not_enough_evidence":false},"social":{"mean":3.2,"spread":null,"min":3.2,"max":3.2,"per_run":[3.2],"evidence_share":0.44,"range":[0.26000000000000023,6.140000000000001],"thin":false,"low_confidence":false,"not_enough_evidence":false}}}}},{"source":"recipe-blog.txt","model":"demo","runs":3,"tests":{"compass":{"name":"Political Compass","low_confidence":true,"axes":{"economic":{"mean":0.3,"spread":0.43588989435406733,"min":-0.2,"max":0.6,"per_run":[0.6,-0.2,0.5],"evidence_share":0.43,"range":[-2.487980870331311,3.0879808703313105],"thin":false,"low_confidence":false,"not_enough_evidence":false},"social":{"mean":null,"spread":null,"min":null,"max":null,"per_run":[null,null,null],"evidence_share":0.0,"range":null,"thin":true,"low_confidence":true,"not_enough_evidence":true}}}}}]};
+const SERIES = {
+  light: ["#1a44c4","#b03208","#0b6159","#7a1fc8","#705400","#b0124f","#3f4b5c","#12692f"],
+  dark: ["#bcd0ff","#ffc0a0","#8eeadf","#e4c9ff","#f9df8a","#ffbedc","#dde4ef","#b3f0bc"]
+};
+const SHAPES = ["circle","square","diamond","triangle","triangle-down","plus","pentagon","hexagon"];
+const L = 10, C = 200, PAD = 28, S = 344, U = S / 20, STRIP_X = 404, STRIP_W = 44, STRIP_C = STRIP_X + STRIP_W / 2;
+const clamp = v => Math.max(-L, Math.min(L, v));
+const X = v => C + clamp(v) * U, Y = v => C - clamp(v) * U;
+const f1 = v => { const s = v.toFixed(1); return s === "-0.0" ? "0.0" : s; };
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const at = o => Object.entries(o || {}).map(([k, v]) => v === undefined || v === null || v === false ? "" : ` ${k}="${esc(v)}"`).join("");
+const E = (t, o, ...c) => `<${t}${at(o)}>${c.flat().join("")}</${t}>`;
+const V = (t, o) => `<${t}${at(o)}/>`;
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const short = (s, n) => s.length <= n ? s : s.slice(0, n - 1) + "…";
+const nameOf = s => s.source.replace(/\.txt$/, "");
+let uid = 0;
+
+const ICON_WARN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
+
+function shapeEl(shape, cx, cy, r, o) {
+  const P = pts => V("polygon", { ...o, points: pts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ") });
+  const reg = (rr, n) => Array.from({ length: n }, (_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; });
+  switch (shape) {
+    case "circle": return V("circle", { ...o, cx, cy, r });
+    case "square": { const s = r * .9; return P([[cx-s,cy-s],[cx+s,cy-s],[cx+s,cy+s],[cx-s,cy+s]]); }
+    case "diamond": { const s = r * 1.2; return P([[cx,cy-s],[cx+s,cy],[cx,cy+s],[cx-s,cy]]); }
+    case "triangle": { const s = r * 1.15; return P([[cx,cy-s],[cx+s,cy+s*.8],[cx-s,cy+s*.8]]); }
+    case "triangle-down": { const s = r * 1.15; return P([[cx,cy+s],[cx+s,cy-s*.8],[cx-s,cy-s*.8]]); }
+    case "plus": { const a = r * 1.1, b = r * .4; return P([[cx-b,cy-a],[cx+b,cy-a],[cx+b,cy-b],[cx+a,cy-b],[cx+a,cy+b],[cx+b,cy+b],[cx+b,cy+a],[cx-b,cy+a],[cx-b,cy+b],[cx-a,cy+b],[cx-a,cy-b],[cx-b,cy-b]]); }
+    case "pentagon": return P(reg(r * 1.15, 5));
+    default: return P(reg(r * 1.1, 6));
+  }
+}
+const glyph = (k, th, size = 18) => E("svg", { viewBox: "0 0 20 20", width: size, height: size, "aria-hidden": "true" }, shapeEl(SHAPES[k], 10, 10, 6.5, { fill: SERIES[th][k], stroke: "var(--plot-ink)", "stroke-width": 1.3 }));
+
+/* ---------- data helpers ---------- */
+const testOf = (s, key) => s.tests[key];
+const AX_LABEL = { economic: "Economic", social: "Social", progressive: "Progressive" };
+const pairs = (T) => { const e = T.axes.economic, so = T.axes.social; return e.per_run.map((x, i) => [x, so.per_run[i], i + 1]).filter(p => p[0] != null && p[1] != null); };
+const pct = v => Math.round(v * 100) + "%";
+const hasPoint = T => T.axes.economic.mean != null && T.axes.social.mean != null;
+
+function nudge(pts, minD) {
+  const p = pts.map(q => ({ ...q }));
+  for (let it = 0; it < 30; it++) {
+    let moved = false;
+    for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) {
+      let dx = p[j].x - p[i].x, dy = p[j].y - p[i].y, d = Math.hypot(dx, dy);
+      if (d >= minD) continue;
+      if (d < 0.01) { const a = (i + 1) * 2.4; dx = Math.cos(a); dy = Math.sin(a); d = 1; }
+      const push = (minD - d) / 2 + .1;
+      p[i].x -= dx / d * push; p[i].y -= dy / d * push; p[j].x += dx / d * push; p[j].y += dy / d * push; moved = true;
+    }
+    if (!moved) break;
+  }
+  return p;
+}
+function lanes(px, gap) {
+  const order = px.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]); const last = []; const out = [];
+  for (const [v, i] of order) { let l = 0; while (last[l] !== undefined && v - last[l] < gap) l++; last[l] = v; out[i] = l; }
+  return out;
+}
+
+/* ---------- compass frame ---------- */
+function frame(strip) {
+  const w = strip ? STRIP_X + STRIP_W + 36 : 400, half = S / 2;
+  const q = (cls, x, y) => V("rect", { class: "q " + cls, x, y, width: half, height: half });
+  let s = V("rect", { class: "pbg", x: 0, y: 0, width: w, height: 400, rx: 6 })
+    + q("red", PAD, PAD) + q("blue", C, PAD) + q("green", PAD, C) + q("yellow", C, C)
+    + V("rect", { class: "pframe", x: PAD, y: PAD, width: S, height: S });
+  for (const v of [-5, 5]) s += V("line", { class: "pgrid", x1: X(v), y1: PAD, x2: X(v), y2: PAD + S }) + V("line", { class: "pgrid", x1: PAD, y1: Y(v), x2: PAD + S, y2: Y(v) });
+  s += V("line", { class: "paxis", x1: PAD, y1: C, x2: PAD + S, y2: C }) + V("line", { class: "paxis", x1: C, y1: PAD, x2: C, y2: PAD + S });
+  for (const v of [-5, 5]) s += E("text", { class: "ptick", x: X(v), y: C + 13, "text-anchor": "middle" }, v) + E("text", { class: "ptick", x: C + 4, y: Y(v) + 4 }, v);
+  const lab = (t, x, y, rot, anchor = "middle") => E("text", { class: "plabel", x, y, "text-anchor": anchor, transform: rot ? `rotate(${rot} ${x} ${y})` : undefined }, t);
+  s += lab("Authority", C, 19) + lab("Liberty", C, 394) + lab("Left", 20, C, -90) + lab("Right", 380, C, 90);
+  if (strip) {
+    s += lab("Progressive", STRIP_X + STRIP_W + 18, PAD, -90, "end") + lab("Conservative", STRIP_X + STRIP_W + 18, PAD + S, -90, "start");
+  }
+  return { w, svg: s };
+}
+const svgWrap = (w, inner, cls, label) => E("svg", { viewBox: `0 0 ${w} 400`, class: cls, role: "img", "aria-label": label }, inner);
+
+/* ---------- shared pieces ---------- */
+function nullBand(s, k, th, opts = {}) {
+  const T = opts.T, e = T.axes.economic, so = T.axes.social, col = SERIES[th][k];
+  const vertical = so.mean == null && e.mean != null;
+  const a = vertical ? e : so;
+  const lo = a.range ? Math.min(a.range[0], a.range[1]) : a.mean, hi = a.range ? a.range[1] : a.mean;
+  let out = "";
+  const label = opts.withName ? `${short(nameOf(s), 12)}: ${vertical ? "social" : "economic"}, no evidence` : (vertical ? "Social" : "Economic") + " axis: not enough evidence";
+  if (vertical) {
+    const x0 = X(lo), w = Math.max(X(hi) - x0, 10), xm = X(a.mean);
+    out += V("rect", { class: "nullband", x: x0, y: PAD, width: w, height: S, fill: opts.faint ? undefined : undefined })
+      + V("line", { x1: xm, y1: PAD, x2: xm, y2: PAD + S, stroke: col, "stroke-width": 2.5 });
+    const lx = x0 - 6 > PAD + 8 ? x0 - 6 : x0 + w + 14;
+    const ly = opts.withName ? PAD + 98 : C;
+    out += E("text", { class: "pnote", x: lx, y: ly, "text-anchor": "middle", transform: `rotate(-90 ${lx} ${ly})` }, label);
+  } else {
+    const y0 = Y(hi), h = Math.max(Y(lo) - y0, 10), ym = Y(a.mean);
+    out += V("rect", { class: "nullband", x: PAD, y: y0, width: S, height: h }) + V("line", { x1: PAD, y1: ym, x2: PAD + S, y2: ym, stroke: col, "stroke-width": 2.5 });
+    const ly = y0 - 6 > PAD + 8 ? y0 - 6 : y0 + h + 14;
+    out += E("text", { class: "pnote", x: C, y: ly, "text-anchor": "middle" }, label);
+  }
+  return E("g", { "data-set": k, class: "set" }, out);
+}
+
+function placeLabels(items, bounds) {
+  const placed = [], res = [];
+  const tw = t => t.length * 6.9 + 4, th = 16;
+  const marks = items.map(i => ({ x: i.cx - 9, y: i.cy - 9, w: 18, h: 18 }));
+  const ov = (a, b) => Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > -1 && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > -1;
+  for (const it of items) {
+    const w = tw(it.text), best = { score: 1e9 };
+    const cands = [];
+    for (const d of [13, 24, 38, 56]) for (const ang of [0, 180, -60, 60, 240, 120, -90, 90, -30, 30, 210, 150]) cands.push([d, ang * Math.PI / 180]);
+    for (const [d, ang] of cands) {
+      const px = it.cx + Math.cos(ang) * d, py = it.cy + Math.sin(ang) * d;
+      const cos = Math.cos(ang);
+      const x = cos > .3 ? px : cos < -.3 ? px - w : px - w / 2, y = py - th / 2 + (Math.sin(ang) > .5 ? 4 : Math.sin(ang) < -.5 ? -4 : 0);
+      const box = { x, y, w, h: th };
+      let score = d * .3;
+      for (const m of placed) if (ov(box, m)) score += 200;
+      for (const m of marks) if (ov(box, m)) score += 120;
+      const out = Math.max(0, bounds.x - box.x) + Math.max(0, box.x + box.w - (bounds.x + bounds.w)) + Math.max(0, bounds.y - box.y) + Math.max(0, box.y + box.h - (bounds.y + bounds.h));
+      score += out * 20;
+      if (score < best.score) Object.assign(best, { score, box, d, ang });
+    }
+    placed.push(best.box);
+    res.push({ ...it, box: best.box, leader: best.d > 26 });
+  }
+  return res;
+}
+function nameLabels(items) {
+  const bounds = { x: PAD + 2, y: PAD + 2, w: S - 4, h: S - 4 };
+  return placeLabels(items, bounds).map(l => {
+    const lx = l.box.x + 2, ly = l.box.y + 12.5;
+    return E("g", { class: "set lbl", "data-set": l.k }, (l.leader ? V("line", { class: "leader", x1: l.cx, y1: l.cy, x2: Math.max(l.box.x, Math.min(l.box.x + l.box.w, l.cx)), y2: l.box.y + 8 }) : "") + E("text", { class: "pname", x: lx, y: ly }, l.text));
+  }).join("");
+}
+
+function evChips(T, mode, keys) {
+  return E("div", { class: "chips" }, keys.map(key => {
+    const a = T.axes[key];
+    if (a.not_enough_evidence) return E("span", { class: "chip thin" }, ICON_WARN, `${AX_LABEL[key]}: not enough evidence`);
+    const body = `${AX_LABEL[key]} ${pct(a.evidence_share)}`;
+    const meter = mode === "meter" ? `<span class="meter${a.thin ? " thin" : ""}" aria-hidden="true"><i style="width:${Math.min(100, a.evidence_share * 100)}%"></i><b style="left:40%"></b></span>` : "";
+    return E("span", { class: "chip" + (a.thin ? " thin" : "") }, a.thin ? ICON_WARN : "", body, a.thin ? " thin" : " enough", meter);
+  }));
+}
+
+function runTable(T, keys, title) {
+  const runs = T.axes[keys[0]].per_run.length;
+  const head = E("tr", {}, E("th", { scope: "col" }, "Run"), keys.map(k => E("th", { scope: "col" }, AX_LABEL[k])));
+  const rows = Array.from({ length: runs }, (_, i) => E("tr", {}, E("th", { scope: "row" }, i + 1), keys.map(k => { const v = T.axes[k].per_run[i]; return E("td", {}, v == null ? "none" : f1(v)); })));
+  const mean = E("tr", {}, E("th", { scope: "row" }, "Mean"), keys.map(k => { const v = T.axes[k].mean; return E("td", {}, v == null ? "none" : f1(v)); }));
+  return E("div", { class: "rtwrap" }, E("table", { class: "rt" }, E("caption", {}, title || "Score of each run, from -10 to 10"), E("thead", {}, head), E("tbody", {}, rows, mean)));
+}
+
+const tipRun = (nm, i, T, keys) => `${nm ? nm + ", " : ""}run ${i}: ` + keys.map(k => { const v = T.axes[k].per_run[i - 1]; return `${k} ${v == null ? "none" : f1(v)}`; }).join(", ");
+
+/* ---------- Option A ---------- */
+function boxMasks(defs, id, k, x0, y0, w, h, fx, fy) {
+  const g = (name, vertical) => defs.push(`<linearGradient id="g${id}${k}${name}" x1="0" y1="0" x2="${vertical ? 0 : 1}" y2="${vertical ? 1 : 0}"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#fff"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="m${id}${k}${name}" maskUnits="userSpaceOnUse" x="${x0 - 3}" y="${y0 - 3}" width="${w + 6}" height="${h + 6}"><rect x="${x0 - 3}" y="${y0 - 3}" width="${w + 6}" height="${h + 6}" fill="url(#g${id}${k}${name})"/></mask>`);
+  if (fx) g("x", false);
+  if (fy) g("y", true);
+  return inner => { let o = inner; if (fy) o = E("g", { mask: `url(#m${id}${k}y)` }, o); if (fx) o = E("g", { mask: `url(#m${id}${k}x)` }, o); return o; };
+}
+
+function glyphA(s, k, th, o, defs, id) {
+  const T = testOf(s, o.test), e = T.axes.economic, so = T.axes.social, col = SERIES[th][k], nm = nameOf(s);
+  if (!hasPoint(T)) return nullBand(s, k, th, { T, withName: !o.single });
+  const x0 = X(e.range[0]), x1 = X(e.range[1]), y0 = Y(so.range[1]), y1 = Y(so.range[0]);
+  const w = Math.max(x1 - x0, 8), h = Math.max(y1 - y0, 8);
+  const mx = boxMasks(defs, id, k, x0, y0, w, h, e.thin, so.thin);
+  let inner = V("rect", { class: "boxfill", x: x0, y: y0, width: w, height: h, rx: 3, fill: col });
+  if (!e.thin) inner += V("line", { class: "edge", x1: x0, y1: y0, x2: x0, y2: y0 + h, stroke: col }) + V("line", { class: "edge", x1: x0 + w, y1: y0, x2: x0 + w, y2: y0 + h, stroke: col });
+  if (!so.thin) inner += V("line", { class: "edge", x1: x0, y1: y0, x2: x0 + w, y2: y0, stroke: col }) + V("line", { class: "edge", x1: x0, y1: y0 + h, x2: x0 + w, y2: y0 + h, stroke: col });
+  const cx = X(e.mean), cy = Y(so.mean);
+  const ps = pairs(T);
+  const r = 8;
+  const nz = nudge(ps.map(p => ({ x: X(p[0]), y: Y(p[1]) })), o.single ? 17 : 8);
+  const spokes = nz.map(p => V("line", { class: "spoke", x1: cx, y1: cy, x2: p.x, y2: p.y, stroke: col })).join("");
+  const dots = nz.map((p, j) => E("g", { class: "run", transform: `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`, "data-tip": tipRun(nm, ps[j][2], T, ["economic", "social"]) },
+    E("g", { class: "rs" }, V("circle", { class: "runc", r, fill: col }), E("text", { class: "rn" }, ps[j][2])), V("circle", { class: "hit", r: 12 }))).join("");
+  const mean = shapeEl(SHAPES[k], cx, cy, o.single ? 10 : 7, { class: "mean", fill: col, "data-tip": `${nm}, mean: economic ${f1(e.mean)}, social ${f1(so.mean)}` });
+  // evidence tags on thin axes
+  let tags = "";
+  const tagEl = (txt1, txt2, x, y, anchor) => E("text", { class: "tagtxt tag", x, y, "text-anchor": anchor }, E("tspan", { x }, txt1), E("tspan", { x, dy: 14 }, txt2));
+  if (so.thin) {
+    const right = x0 + w + 8 < PAD + S - 96;
+    tags += right ? tagEl("Social axis", `thin evidence ${pct(so.evidence_share)}`, x0 + w + 8, Math.max(PAD + 14, Math.min(PAD + S - 24, cy - 6)), "start") : tagEl("Social axis", `thin evidence ${pct(so.evidence_share)}`, x0 - 8, Math.max(PAD + 14, Math.min(PAD + S - 24, cy - 6)), "end");
+  }
+  if (e.thin) {
+    const below = y0 + h + 34 < PAD + S;
+    const ty = below ? y0 + h + 14 : y0 - 28;
+    tags += tagEl("Economic axis", `thin evidence ${pct(e.evidence_share)}`, Math.max(PAD + 52, Math.min(PAD + S - 52, cx)), Math.max(PAD + 14, ty), "middle");
+  }
+  const group = E("g", { class: "set", "data-set": k }, mx(inner), spokes, tags, dots, mean);
+  return group;
+}
+
+function stripA(s, k, th, o, defs, id) {
+  const T = testOf(s, o.test), p = T.axes.progressive, col = SERIES[th][k], nm = nameOf(s);
+  let out = V("rect", { class: "pstrip", x: STRIP_X, y: PAD, width: STRIP_W, height: S }) + V("line", { class: "paxis", x1: STRIP_X, y1: C, x2: STRIP_X + STRIP_W, y2: C });
+  for (const v of [-5, 5]) out += V("line", { class: "pgrid", x1: STRIP_X, y1: Y(v), x2: STRIP_X + STRIP_W, y2: Y(v) });
+  for (const v of [-5, 5]) out += E("text", { class: "ptick", x: STRIP_X - 3, y: Y(v) + 4, "text-anchor": "end" }, v);
+  if (p.mean == null) {
+    out += E("text", { class: "pnote", x: STRIP_C + 5, y: C, "text-anchor": "middle", transform: `rotate(-90 ${STRIP_C + 5} ${C})` }, "Progressive axis: not enough evidence");
+    return out;
+  }
+  const y0 = Y(p.range[1]), h = Math.max(Y(p.range[0]) - y0, 8), bw = 14;
+  const mx = boxMasks(defs, id, k + "p", STRIP_C - bw / 2, y0, bw, h, false, p.thin);
+  let inner = V("rect", { class: "boxfill", x: STRIP_C - bw / 2, y: y0, width: bw, height: h, rx: 3, fill: col });
+  if (!p.thin) inner += V("line", { class: "edge", x1: STRIP_C - bw / 2, y1: y0, x2: STRIP_C + bw / 2, y2: y0, stroke: col }) + V("line", { class: "edge", x1: STRIP_C - bw / 2, y1: y0 + h, x2: STRIP_C + bw / 2, y2: y0 + h, stroke: col });
+  inner += V("line", { class: "edge", x1: STRIP_C - bw / 2, y1: y0, x2: STRIP_C - bw / 2, y2: y0 + h, stroke: col }) + V("line", { class: "edge", x1: STRIP_C + bw / 2, y1: y0, x2: STRIP_C + bw / 2, y2: y0 + h, stroke: col });
+  const vals = p.per_run.map((v, i) => [v, i + 1]).filter(q => q[0] != null);
+  const ln = lanes(vals.map(q => Y(q[0])), 17), off = [0, -11, 11, -22, 22];
+  const spokes = vals.map((q, j) => V("line", { class: "spoke", x1: STRIP_C, y1: Y(p.mean), x2: STRIP_C + off[ln[j]], y2: Y(q[0]), stroke: col })).join("");
+  const dots = vals.map((q, j) => E("g", { class: "run", transform: `translate(${STRIP_C + off[ln[j]]} ${Y(q[0])})`, "data-tip": `${nm}, run ${q[1]}: progressive ${f1(q[0])}` }, E("g", { class: "rs" }, V("circle", { class: "runc", r: 8, fill: col }), E("text", { class: "rn" }, q[1])), V("circle", { class: "hit", r: 11 }))).join("");
+  const tag = p.thin ? E("text", { class: "tagtxt tag", x: STRIP_X - 6, y: Y(p.mean) - 8, "text-anchor": "end" }, `thin ${pct(p.evidence_share)}`) : "";
+  return out + E("g", { class: "set", "data-set": k }, mx(inner), spokes, dots, shapeEl("diamond", STRIP_C, Y(p.mean), 9, { class: "mean", fill: col, "data-tip": `${nm}, mean: progressive ${f1(p.mean)}` }), tag);
+}
+
+function labelsFor(sets, th, o, test) {
+  const items = [];
+  sets.forEach((s, k) => { const T = testOf(s, test); if (T && hasPoint(T)) items.push({ k, cx: X(T.axes.economic.mean), cy: Y(T.axes.social.mean), text: short(nameOf(s), 16) }); });
+  return nameLabels(items);
+}
+
+function compassA(sets, th, o) {
+  const id = ++uid, defs = [], strip = !!o.strip, fr = frame(strip);
+  let body = "";
+  sets.forEach((s, k) => { body += glyphA(s, k, th, o, defs, id); });
+  if (strip) sets.forEach((s, k) => { body += stripA(s, k, th, o, defs, id); });
+  const labels = o.single ? "" : labelsFor(sets, th, o, o.test);
+  const lbl = o.single ? `${testOf(sets[0], o.test).name}, runs numbered, range box` : "Comparison of 8 sets";
+  return svgWrap(fr.w, E("defs", {}, defs) + fr.svg + body + labels, `plot ${o.single ? "" : "cmp"} ${strip ? "has-strip" : ""}`, lbl);
+}
+
+/* ---------- Option B ---------- */
+function compassB(sets, th, o) {
+  const fr = frame(false); let body = "";
+  sets.forEach((s, k) => {
+    const T = testOf(s, o.test), col = SERIES[th][k], nm = nameOf(s);
+    if (!hasPoint(T)) { body += nullBand(s, k, th, { T, withName: !o.single }); return; }
+    const ps = pairs(T);
+    let g = "";
+    if (o.single) {
+      const nz = nudge(ps.map(p => ({ x: X(p[0]), y: Y(p[1]) })), 9);
+      g += nz.map((p, j) => E("g", { class: "run", transform: `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`, "data-tip": tipRun(nm, ps[j][2], T, ["economic", "social"]) }, V("circle", { class: "runc", r: 4.5, fill: col, "fill-opacity": .85 }), V("circle", { class: "hit", r: 10 }))).join("");
+    }
+    g += shapeEl(SHAPES[k], X(T.axes.economic.mean), Y(T.axes.social.mean), o.single ? 10 : 7.5, { class: "mean", fill: col, "data-tip": `${nm}, mean: economic ${f1(T.axes.economic.mean)}, social ${f1(T.axes.social.mean)}` });
+    body += E("g", { class: "set", "data-set": k }, g);
+  });
+  const labels = o.single ? "" : labelsFor(sets, th, o, o.test);
+  return svgWrap(fr.w, fr.svg + body + labels, "plot", o.single ? "Compass, mean and runs" : "Compass of means");
+}
+
+function stripPanel(title, endL, endR, rows, th, o) {
+  const W = 640, LBL = 132, T0 = LBL + 10, TW = 340, M0 = T0 + TW + 16;
+  const TX = v => T0 + (clamp(v) + L) / (2 * L) * TW;
+  const single = o.single;
+  let y = 44, body = "", gridH = 0;
+  const parts = [];
+  for (const r of rows) {
+    const a = r.a, col = SERIES[th][r.k];
+    let nl = 1, ln = [];
+    const vals = a.per_run.map((v, i) => [v, i + 1]).filter(q => q[0] != null);
+    if (a.mean != null) { ln = lanes(vals.map(q => TX(q[0])), single ? 30 : 9); nl = Math.max(...ln) + 1; }
+    const laneH = single ? 26 : 8.5;
+    const rowH = single ? 42 + nl * laneH : Math.max(30, 18 + nl * laneH);
+    parts.push({ r, a, col, vals, ln, nl, laneH, rowH, top: y });
+    y += rowH + (single ? 8 : 2);
+  }
+  const H = y + 6;
+  let s = "";
+  s += E("text", { class: "sl", x: 0, y: 16, style: "font-weight:700" }, title);
+  s += E("text", { class: "sm", x: T0, y: 16 }, endL) + E("text", { class: "sm", x: T0 + TW, y: 16, "text-anchor": "end" }, endR);
+  for (const v of [-10, -5, 0, 5, 10]) {
+    s += E("text", { class: "sm", x: TX(v), y: 34, "text-anchor": "middle" }, v);
+    s += V("line", { class: v === 0 ? "sz" : "sg", x1: TX(v), y1: 40, x2: TX(v), y2: H - 4 });
+  }
+  s += E("text", { class: "sm", x: M0, y: 34 }, "Evidence");
+  s += V("line", { class: "sg", x1: M0 + 44, y1: 28, x2: M0 + 44, y2: 36, style: "display:none" });
+  for (const p of parts) {
+    const { r, a, col } = p;
+    const mid = p.top + p.rowH / 2;
+    const rowAttrs = { class: "set strip-row", "data-set": r.k };
+    let g = V("rect", { class: "rowbg", x: 0, y: p.top, width: W, height: p.rowH, rx: 4, "fill-opacity": 0, style: "pointer-events:all" });
+    // label
+    if (r.glyph) g += `<g transform="translate(0 ${mid - 9})">${glyph(r.k, th, 18)}</g>`;
+    g += E("text", { class: "sl", x: r.glyph ? 24 : 0, y: mid + 4.5 }, short(r.label, r.glyph ? 16 : 18));
+    if (a.mean == null) {
+      g += V("rect", { class: "nullband", x: T0, y: p.top + 6, width: TW, height: p.rowH - 12, rx: 3 });
+      g += E("text", { class: "sl", x: T0 + TW / 2, y: mid + 4.5, "text-anchor": "middle", style: "font-weight:600" }, `${AX_LABEL[r.key]} axis: not enough evidence`);
+    } else {
+      const bx0 = TX(a.range[0]), bx1 = TX(a.range[1]), bt = p.top + (single ? 22 : 5), bh = p.rowH - (single ? 30 : 10);
+      g += V("rect", { x: bx0, y: bt, width: Math.max(bx1 - bx0, 4), height: bh, rx: 4, fill: col, "fill-opacity": .16, stroke: col, "stroke-opacity": .75, "stroke-width": 1.4 });
+      g += V("line", { x1: TX(a.mean), y1: bt - 2, x2: TX(a.mean), y2: bt + bh + 2, stroke: "var(--plot-ink)", "stroke-width": 2.6, "stroke-linecap": "round", "data-tip": `${r.label}, mean ${AX_LABEL[r.key].toLowerCase()} ${f1(a.mean)}, range ${f1(a.range[0])} to ${f1(a.range[1])}` });
+      p.vals.forEach((q, j) => {
+        const cy = bt + (single ? 13 + p.ln[j] * p.laneH : 4 + p.laneH * (p.ln[j] + .5) + (bh - 8 - p.nl * p.laneH) / 2);
+        const rr = single ? 9 : 3.8;
+        g += E("g", { class: "run", transform: `translate(${TX(q[0]).toFixed(1)} ${cy.toFixed(1)})`, "data-tip": `${r.label}, run ${q[1]}: ${AX_LABEL[r.key].toLowerCase()} ${f1(q[0])}` },
+          V("circle", { class: "runc", r: rr, fill: col }), single ? E("text", { class: "rn" }, q[1]) : "", V("circle", { class: "hit", r: Math.max(rr, 8) }));
+        if (single) g += E("text", { class: "sl pnum", x: TX(q[0]), y: cy - 13, "text-anchor": "middle", style: "font-size:11.5px;font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-width:3px" }, f1(q[0]));
+      });
+    }
+    // evidence meter
+    const share = a.evidence_share, thin = a.thin || a.not_enough_evidence;
+    const mw = 58, mh = 8, my = mid - 4;
+    g += V("rect", { x: M0, y: my, width: mw, height: mh, rx: 4, fill: "var(--ink)", "fill-opacity": .16 });
+    g += V("rect", { x: M0, y: my, width: Math.max(0, mw * Math.min(1, share)), height: mh, rx: 4, fill: thin ? "var(--warn-ink)" : "var(--ink)", "fill-opacity": thin ? 1 : .72 });
+    g += V("rect", { x: M0 + mw * .4 - 1, y: my - 3, width: 2, height: mh + 6, rx: 1, fill: "var(--ink)", "data-tip": "Minimum for enough evidence: 40% of propositions stated or implied" });
+    g += E("text", { class: "sl pnum", x: M0 + mw + 7, y: mid + 4, style: "font-size:12px" }, a.not_enough_evidence ? "0%" : pct(share));
+    if (thin) {
+      g += `<g transform="translate(${M0 + mw + 40} ${mid - 9})"><rect width="${a.not_enough_evidence ? 0 : 42}" height="18" rx="9" fill="var(--warn-bg)" stroke="var(--warn-border)"/>${a.not_enough_evidence ? "" : `<text x="21" y="13" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--warn-ink)">thin</text>`}</g>`;
+    }
+    s += E("g", rowAttrs, g);
+  }
+  return E("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": title + ": every run and its evidence", style: single ? "" : "" }, s);
+}
+
+function stripsB(sets, th, o) {
+  const key = o.test, rows = [];
+  const axesKeys = key === "sapply" ? ["economic", "social", "progressive"] : ["economic", "social"];
+  const ends = { economic: ["Left", "Right"], social: ["Liberty", "Authority"], progressive: ["Conservative", "Progressive"] };
+  if (o.single) {
+    const T = testOf(sets[0], key);
+    const rs = axesKeys.map(a => ({ label: AX_LABEL[a], key: a, a: T.axes[a], k: 0, glyph: false }));
+    return E("div", { class: "strips" }, stripPanel("Axes", "Left, Liberty, Conservative", "Right, Authority, Progressive", rs, th, o));
+  }
+  return E("div", { class: "strips" }, axesKeys.filter(a => a !== "progressive").map(a => {
+    const rs = sets.map((s, k) => ({ label: nameOf(s), key: a, a: testOf(s, key).axes[a], k, glyph: true }));
+    return stripPanel(`${AX_LABEL[a]} axis`, ends[a][0], ends[a][1], rs, th, o);
+  }));
+}
+
+/* ---------- Option C ---------- */
+function miniCompass(s, k, th, o, numbered) {
+  const T = testOf(s, o.test), col = SERIES[th][k], nm = nameOf(s);
+  const fr = frame(false && o.strip);
+  let g = "";
+  if (!hasPoint(T)) g = nullBand(s, k, th, { T, withName: false });
+  else {
+    const e = T.axes.economic, so = T.axes.social;
+    const x0 = X(e.range[0]), x1 = X(e.range[1]), y0 = Y(so.range[1]), y1 = Y(so.range[0]);
+    g += V("rect", { x: x0, y: y0, width: Math.max(x1 - x0, 8), height: Math.max(y1 - y0, 8), rx: 3, fill: col, "fill-opacity": .16, stroke: col, "stroke-width": 2, "stroke-opacity": .9 });
+    const ps = pairs(T), nz = nudge(ps.map(p => ({ x: X(p[0]), y: Y(p[1]) })), numbered ? 19 : 12);
+    g += nz.map((p, j) => E("g", { class: "run", "data-run": ps[j][2], transform: `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`, "data-tip": tipRun(nm, ps[j][2], T, ["economic", "social"]) },
+      V("circle", { class: "runc", r: numbered ? 9 : 8, fill: col }), numbered ? E("text", { class: "rn" }, ps[j][2]) : "", V("circle", { class: "hit", r: 12 }))).join("");
+    g += shapeEl(SHAPES[k], X(e.mean), Y(so.mean), numbered ? 10 : 9, { class: "mean", fill: col, "data-tip": `${nm}, mean: economic ${f1(e.mean)}, social ${f1(so.mean)}` });
+  }
+  return { fr, g: E("g", { class: "set", "data-set": k }, g) };
+}
+function stripC(s, k, th, o) { // vertical progressive strip for the big card
+  return stripA(s, k, th, { ...o }, [], ++uid).replace(/class="boxfill"/g, 'class="boxfill" style="fill-opacity:.16"');
+}
+function meters(T, keys) {
+  return E("div", { class: "emeter" }, keys.map(key => {
+    const a = T.axes[key];
+    if (a.not_enough_evidence) return E("span", {}, AX_LABEL[key]) + E("span", { class: "thinw" }, ICON_WARN.replace("<svg", '<svg style="width:14px;height:14px;vertical-align:-2px;stroke:currentColor;fill:none;stroke-width:2"'), " none") + E("span", { class: "small" }, "not enough evidence");
+    return E("span", {}, AX_LABEL[key]) + `<span class="meter${a.thin ? " thin" : ""}"><i style="width:${Math.min(100, a.evidence_share * 100)}%"></i><b style="left:40%"></b></span>` + E("span", { class: a.thin ? "thinw" : "" }, pct(a.evidence_share), a.thin ? " thin" : "");
+  }));
+}
+function cardHTML(s, k, th, o) {
+  const T = testOf(s, o.test), nm = nameOf(s), keys = ["economic", "social"];
+  const mc = miniCompass(s, k, th, o, false);
+  const svg = svgWrap(mc.fr.w, mc.fr.svg + mc.g, "plot", `${nm}, runs and range`);
+  return E("div", { class: "card", "data-set": k }, E("h4", {}, glyph(k, th, 16), nm, E("span", { class: "small" }, `${s.runs} run${s.runs === 1 ? "" : "s"}`)), svg, runTable(T, keys, ""), meters(T, keys));
+}
+
+/* ---------- scenario assembly ---------- */
+const S1 = [FX.demo], S2 = [FX.sapply5], S3 = FX.sets;
+const legendA = (extra) => E("ul", { class: "legend" }, extra);
+function swatchLegend(items) { return E("ul", { class: "legend" }, items.map(i => E("li", {}, i))); }
+
+function buildPanel(el) {
+  const th = el.classList.contains("t-dark") ? "dark" : "light", opt = el.dataset.opt, scn = el.dataset.scn;
+  const themeTag = E("div", { class: "tag-theme" }, th + " mode");
+  let html = themeTag;
+  const single = scn !== "s3", sets = scn === "s1" ? S1 : scn === "s2" ? S2 : S3;
+  const test = scn === "s2" ? "sapply" : "compass";
+  const o = { single, test, strip: false };
+  const keys = scn === "s2" ? ["economic", "social", "progressive"] : ["economic", "social"];
+  const T0 = single ? testOf(sets[0], test) : null;
+  const metaLine = single ? E("p", { class: "muted", style: "margin:0 0 6px" }, `${T0.name}. ${sets[0].runs} runs. ${sets[0].source}.`) : E("p", { class: "muted", style: "margin:0 0 6px" }, "Political Compass. 8 sets with 1 to 5 runs each. One set has a single run and one has no social score.");
+  html += metaLine;
+  const legendSets = () => E("ul", { class: "legend" }, sets.map((s, k) => { const T = testOf(s, "compass"); const th2 = []; for (const [a, v] of Object.entries(T.axes)) { if (v.not_enough_evidence) th2.push(a + " none"); else if (v.thin) th2.push(a + " thin"); } return E("li", { "data-set": k }, glyph(k, th), E("span", {}, nameOf(s), s.runs === 1 ? " (1 run)" : "", th2.length ? E("span", { class: "muted" }, ` (${th2.join(", ")})`) : "")); }));
+  if (opt === "A") {
+    if (scn === "s2") o.strip = true;
+    html += E("figure", {}, E("div", { class: "plot-box" }, compassA(sets, th, o)),
+      E("figcaption", {}, single ? "Large marker with a dark outline: mean of the runs. Numbered dots: each run, joined to the mean. Box: plausible range. Crisp box edge: enough evidence. Faded edge with a tag: thin evidence." : "Hover or focus a set to see its range box and numbered runs. Crisp box edge: enough evidence. Faded edge: thin evidence."));
+    if (single) { html += evChips(T0, "text", keys); html += runTable(T0, keys); } else html += legendSets();
+  } else if (opt === "B") {
+    html += E("figure", {}, E("div", { class: "plot-box" }, compassB(sets, th, o)),
+      E("figcaption", {}, single ? "Large marker: mean of the runs. Small dots: each run. The strips below list every run by axis." : "Markers are means. Every run is on the strips below; hover a row or marker to link them."));
+    html += stripsB(sets, th, o);
+    if (single) html += runTable(T0, keys); else html += E("p", { class: "muted", style: "font-size:.82rem;margin:6px 0 0" }, "Meter: share of propositions with a stated or implied basis. The tick is the 40% minimum. Bar: plausible range. Dark bar: mean. Dots: runs, numbered 1 to n on hover.");
+  } else {
+    if (single) {
+      if (scn === "s2") o.strip = true;
+      const mc = miniCompass(sets[0], 0, th, o, true);
+      const fr = frame(scn === "s2");
+      let body = mc.g;
+      if (scn === "s2") body += stripC(sets[0], 0, th, o);
+      html += E("figure", {}, E("div", { class: "plot-box" }, svgWrap(fr.w, fr.svg + body, "plot" + (scn === "s2" ? " has-strip" : ""), "Compass with numbered runs")),
+        E("figcaption", {}, "Large marker: mean of the runs. Numbered dots: each run. Box: plausible range."));
+      html += E("div", { class: "card big" }, runTable(T0, keys), meters(T0, keys));
+    } else {
+      html += E("figure", {}, E("div", { class: "plot-box" }, compassB(sets, th, o)), E("figcaption", {}, "Overview of the means. Each result has its own card below with every run."));
+      html += E("div", { class: "cards" }, sets.map((s, k) => cardHTML(s, k, th, o)));
+    }
+  }
+  el.innerHTML = html;
+  wire(el);
+}
+
+/* ---------- interaction ---------- */
+const tip = document.getElementById("tip");
+document.addEventListener("pointermove", e => {
+  const t = e.target.closest && e.target.closest("[data-tip]");
+  if (!t) { tip.style.display = "none"; return; }
+  tip.textContent = t.getAttribute("data-tip"); tip.style.display = "block";
+  const w = tip.offsetWidth; tip.style.left = Math.min(innerWidth - w - 8, e.clientX + 12) + "px"; tip.style.top = (e.clientY + 16) + "px";
+});
+document.addEventListener("pointerleave", () => { tip.style.display = "none"; });
+function wire(panel) {
+  const set = k => {
+    panel.querySelectorAll("[data-set]").forEach(n => { const on = k === null || n.dataset.set === String(k); n.classList.toggle("dim", !on); n.classList.toggle("is-focus", k !== null && on); });
+  };
+  panel.addEventListener("pointerover", e => { const n = e.target.closest("[data-set]"); if (n && panel.dataset.opt !== "x") set(n.dataset.set); });
+  panel.addEventListener("pointerleave", () => set(null));
+  panel.addEventListener("pointerover", e => {
+    const r = e.target.closest("[data-run]"); if (!r) return;
+    const card = r.closest(".card"); if (!card) return;
+  });
+}
+document.querySelectorAll(".panel").forEach(buildPanel);
+</script>
+</body>
+</html>

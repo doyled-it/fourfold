@@ -91,19 +91,28 @@ def main() -> None:
     img = ROOT / "docs" / "img"
     (img / "review").mkdir(parents=True, exist_ok=True)
     pick = lambda *names: [out / f"{n}.json" for n in names]  # noqa: E731
-    plot_files(pick("sample-confident"), img / "sample-plot.png")
+    plot_files(pick("sample-confident"), img / "sample-plot.png", runs=True)
+    plot_files(pick("sample-confident"), img / "sample-plot-means.png")
     review = img / "review"
-    plot_files(pick("sample-confident"), review / "confident.png")
-    plot_files(pick("sample-low-confidence"), review / "low-confidence.png")
+    plot_files(pick("sample-confident"), review / "confident.png", runs=True)
+    plot_files(pick("sample-low-confidence"), review / "low-confidence.png", runs=True)
     plot_files(
         pick("sample-confident", "sample-auth-left", "sample-low-confidence"),
         review / "three-with-sapply.png",
+        runs=True,
+    )
+    plot_files(
+        pick("sample-confident", "sample-auth-left", "sample-low-confidence"),
+        review / "three-means-only.png",
     )
     plot_files(
         pick("sample-confident", "sample-thin", "sample-no-evidence"),
         review / "thin-range.png",
+        runs=True,
     )
-    plot_files(pick("sample-auth-left"), review / "sapply-main.png", test="sapply")
+    plot_files(
+        pick("sample-auth-left"), review / "sapply-main.png", test="sapply", runs=True
+    )
 
 
 if __name__ == "__main__":
