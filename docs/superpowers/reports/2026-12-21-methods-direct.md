@@ -54,3 +54,25 @@ The bar was under 1 point on every axis. It fails: 3.41 on Bakunin progressive, 
 3. Not run: paraphrase and scale-reversal tests, and the Sonnet model check.
 
 Notes: Anthropic's endpoint rejects `minimum` and `maximum` in a response schema, so the 0 to 100 bound moved from the schema into a validator (commit "fix(scoring): keep score bounds out of the response schema"). Anchor texts were cached so the three repeats read the same text.
+
+## Round 2: per-sentence default (owner decision 2026-12-21), stopped at the API limit
+
+The owner chose one sentence per request. The default batch size is now 1, `calibrate.py` has `--variant paraphrase|flipped`, and `score_direct` accepts replacement prompts. The per-sentence rerun of gate G started with 6 parallel jobs and **stopped when Anthropic returned "You have reached your specified workspace API usage limits"** (the key's $2 monthly limit, not yet raised). No retries were made after it. Measured spend this round is $0.72, on top of $1.04 earlier.
+
+Finished (1 repeat, per sentence, authority wording, Haiku 5.5):
+
+| Anchor | Expected | Economic | Social (authority) | Progressive | Quadrant | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| mussolini-doctrine | auth-right | 1.09 | 4.72 | -3.20 | auth-right | PASS |
+| mao-peoples-democratic-dictatorship | auth-left | -7.18 | 3.06 | 4.65 | auth-left | PASS |
+| bakunin-god-and-the-state | lib-left | -5.15 | -2.55 | 3.39 | lib-left | PASS |
+| lenin-state-and-revolution | observed | -8.58 | 0.89 | 7.60 | auth-left | n/a |
+| lenin-what-is-to-be-done | observed | -6.93 | 0.98 | 6.60 | auth-left | n/a |
+| lenin-left-wing-communism | observed | -8.14 | 2.85 | 7.00 | auth-left | n/a |
+| stalin-foundations-of-leninism | observed | -8.94 | 4.28 | 8.44 | auth-left | n/a |
+
+The four party-authority texts are all on the authoritarian side (4 of 4, the bar is 3 of 4), two only just (0.89 and 0.98). Per-sentence scores differ from the batched means as the batching check predicted (for example Mussolini economic 1.09 against 2.26).
+
+Not finished: Kropotkin, Sumner, Bastiat and the control, repeats 2 and 3, the paraphrase and flipped-scale runs, and the Sonnet repeat. The gate G verdict for the per-sentence protocol is therefore **not yet decided**, and the CLI default has not been flipped.
+
+Two backend findings from this run: the first 400 on a json_schema request used to switch the backend permanently to json_object, which Anthropic's endpoint rejects, so a limit error looked like a schema error. A 400 after a success is now retried once and the first error text is kept in the message.
