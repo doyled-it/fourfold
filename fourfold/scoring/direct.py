@@ -19,7 +19,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, field_validator, model_validator
 
 from fourfold.backends.base import Backend
 from fourfold.extract.length import _neutralize as neutralize_document
@@ -57,8 +57,19 @@ Reply with JSON only, in this shape, with exactly one entry for each of the \
 
 
 class PassageScore(BaseModel):
+    """One passage's score. The 0 to 100 bound is checked in code, not in the
+    schema, because some structured-output APIs (Anthropic's) reject minimum and
+    maximum in a response schema."""
+
     id: int
-    score: float | None = Field(ge=0, le=100)
+    score: float | None
+
+    @field_validator("score")
+    @classmethod
+    def _in_range(cls, value: float | None) -> float | None:
+        if value is not None and not 0 <= value <= 100:
+            raise ValueError("score must be between 0 and 100, or null")
+        return value
 
 
 def scores_model(ids: list[int]) -> type[BaseModel]:
