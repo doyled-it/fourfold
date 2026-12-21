@@ -49,10 +49,25 @@ def resolve(url: str) -> str:
     return str(MANIFEST.parent / url)
 
 
+TEXT_CACHE: Path | None = None
+
+
+def fetch(url: str, anchor_id: str, index: int) -> str:
+    """The text of one URL, read from the cache directory when there is one."""
+    cached = TEXT_CACHE / f"{anchor_id}.{index}.txt" if TEXT_CACHE else None
+    if cached is not None and cached.exists():
+        return cached.read_text()
+    text = extract(resolve(url)).text
+    if cached is not None:
+        cached.parent.mkdir(parents=True, exist_ok=True)
+        cached.write_text(text)
+    return text
+
+
 def load_text(anchor: dict, chars: int) -> str:
     parts = []
-    for url in anchor["urls"]:
-        text = extract(resolve(url)).text
+    for index, url in enumerate(anchor["urls"]):
+        text = fetch(url, anchor["id"], index)
         start = text.find("*** START")
         if start >= 0:
             text = text[text.find("\n", start) + 1 :]
@@ -167,6 +182,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--direct-batch-size", type=int, default=None)
     parser.add_argument("--only", help="comma separated anchor ids")
+    parser.add_argument(
+        "--text-cache",
+        type=Path,
+        help="folder for fetched anchor texts, so repeat runs read the same text",
+    )
     parser.add_argument("--price-in", type=float, default=0.10, help="USD per MTok in")
     parser.add_argument("--price-out", type=float, default=0.50, help="USD per MTok out")
     parser.add_argument(
@@ -177,6 +197,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--out", type=Path, default=Path("calibration-out"))
     args = parser.parse_args(argv)
+    global TEXT_CACHE
+    TEXT_CACHE = args.text_cache
 
     print(f"HOME={os.environ.get('HOME')}", flush=True)
     anchors = json.loads(MANIFEST.read_text())["anchors"]
