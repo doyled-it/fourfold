@@ -6,7 +6,6 @@
     "build": "node build.mjs",
     "dev": "node build.mjs --watch",
     "serve": "node build.mjs && wrangler dev --local --port 8787",
-    "example": "esbuild scripts/make-example.ts --bundle --platform=node --format=esm --outfile=node_modules/.fourfold/make-example.mjs --log-level=warning && node node_modules/.fourfold/make-example.mjs",
     "test": "vitest run",
     "test:live": "vitest run --config vitest.live.config.ts",
     "typecheck": "tsc --noEmit && tsc --noEmit -p worker/tsconfig.json"

@@ -23,6 +23,7 @@ import { scoreDocument as realScoreDocument } from "../scoring/run";
 import { defaultSetName, type CompareStore } from "./compareStore";
 import { h, replace, show } from "./dom";
 import { describeFailure } from "./errors";
+import { byline, createGallery, formatDate, PickError, type GalleryEntry } from "./gallery";
 import { icon } from "./icons";
 import { parseResultFile, resultFileName, serialiseResult } from "./resultFile";
 import { renderResults } from "./results";
@@ -53,7 +54,8 @@ export interface Deps {
   scoreDirect: typeof realScoreDirect;
   createAsk: typeof realCreateAsk;
   checkKey: typeof realCheckKey;
-  loadExample: () => Promise<string>;
+  /** Fetch a text file relative to the page, such as examples/index.json. Rejects on a failed request. */
+  fetchText: (path: string) => Promise<string>;
   saveFile: (name: string, text: string, type?: string) => void;
   /** The comparison sets, when the page has a Compare tab. */
   compare?: CompareStore;
@@ -358,7 +360,7 @@ export function createApp(root: HTMLElement, deps: Deps): App {
   );
 
   // --------------------------------------------------------------- results
-  const exampleButton = h("button", { type: "button", class: "btn", onClick: () => void doExample() }, icon("example"), "See an example") as HTMLButtonElement;
+  const gallery = createGallery({ fetchText: deps.fetchText, pick: (entry) => pickExample(entry) });
   const resultInput = h("input", { type: "file", id: "result-file", accept: ".json,application/json", hidden: true }) as HTMLInputElement;
   const loadButton = h("button", { type: "button", class: "btn", onClick: () => resultInput.click() }, icon("file"), "Load a result file");
   resultInput.addEventListener("change", () => {
@@ -367,12 +369,15 @@ export function createApp(root: HTMLElement, deps: Deps): App {
     resultInput.value = "";
   });
   const loadError = h("div", { class: "error", role: "alert" });
+  const exampleBanner = h("div", { class: "example-slot" });
   const resultsBox = h("div", { class: "results-box" });
   const resultsCol = h(
     "div",
     { class: "col-results" },
-    h("div", { class: "row wrap tools pair" }, exampleButton, loadButton, resultInput),
+    h("div", { class: "row wrap tools pair" }, gallery.details, loadButton, resultInput),
+    gallery.panel,
     loadError,
+    exampleBanner,
     resultsBox,
   );
 
@@ -506,8 +511,9 @@ export function createApp(root: HTMLElement, deps: Deps): App {
     }
   }
 
-  function showResult(result: ResultDict, fileName: string | null = null): void {
+  function showResult(result: ResultDict, fileName: string | null = null, example: GalleryEntry | null = null): void {
     resultFile = fileName;
+    renderExampleBanner(example);
     state.result = result;
     state.tab = Object.keys(result.tests).includes("compass") ? "compass" : (Object.keys(result.tests)[0] ?? "");
     state.loadError = null;
@@ -569,7 +575,7 @@ export function createApp(root: HTMLElement, deps: Deps): App {
   }
 
   /** Validate, then render. A render failure becomes a message, never a half drawn page. */
-  function openResult(text: string, failure: string, fileName: string | null = null): void {
+  function openResult(text: string, failure: string, fileName: string | null = null, example: GalleryEntry | null = null): void {
     const outcome = parseResultFile(text);
     if (!outcome.ok) {
       state.loadError = outcome.message;
@@ -577,7 +583,7 @@ export function createApp(root: HTMLElement, deps: Deps): App {
       return;
     }
     try {
-      showResult(outcome.result, fileName);
+      showResult(outcome.result, fileName, example);
     } catch {
       state.result = null;
       renderResultsBlock();
@@ -586,12 +592,41 @@ export function createApp(root: HTMLElement, deps: Deps): App {
     }
   }
 
-  async function doExample(): Promise<void> {
-    try {
-      openResult(await deps.loadExample(), "The example could not be shown.");
-    } catch {
-      state.loadError = "The example could not be loaded. Check your connection and try again.";
+  function renderExampleBanner(entry: GalleryEntry | null): void {
+    if (entry === null) {
+      replace(exampleBanner);
+      return;
+    }
+    const where = [entry.author, entry.outlet].filter((p) => p !== "").join(", ");
+    const scored = [entry.model && `Scored with ${entry.model}`, entry.scoredOn && `on ${formatDate(entry.scoredOn)}`].filter(Boolean).join(" ");
+    replace(
+      exampleBanner,
+      h(
+        "div",
+        { class: "example-banner", role: "status" },
+        h("span", { class: "example-kicker" }, "Stored example"),
+        h(
+          "span",
+          {},
+          h("strong", {}, entry.title),
+          `, ${byline(entry) === where ? where : `${where}, ${formatDate(entry.date)}`}. ${scored}. `,
+          entry.link && h("a", { href: entry.link, target: "_blank", rel: "noopener noreferrer" }, "Read the text"),
+        ),
+      ),
+      entry.license === "copyright" &&
+        h("p", { class: "example-copy" }, "The full text is not stored here. This result keeps the scores and the short quotes the model cited, so you can check them against the original at the link."),
+    );
+  }
+
+  /** Fetch the entry's result file and open it. Rejects when it cannot be loaded or shown. */
+  async function pickExample(entry: GalleryEntry): Promise<void> {
+    const text = await deps.fetchText(`examples/${entry.file}`);
+    openResult(text, "This example could not be shown.", null, entry);
+    if (state.loadError !== null) {
+      const message = state.loadError;
+      state.loadError = null;
       refresh();
+      throw new PickError(message);
     }
   }
 
