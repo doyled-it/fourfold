@@ -1,1 +1,160 @@
-{"examples": []}
+{
+  "examples": [
+    {
+      "id": "mussolini-doctrine",
+      "group": "classic",
+      "title": "The Doctrine of Fascism",
+      "author": "Benito Mussolini (with Alfredo Rocco)",
+      "outlet": "Project Gutenberg edition of The Political Doctrine of Fascism",
+      "date": "1932",
+      "link": "https://www.gutenberg.org/ebooks/14058",
+      "license": "public-domain",
+      "expected": "auth-right",
+      "why": "Calibration anchor: total state authority, private property subordinated to the nation.",
+      "model": "openai-compat / claude-haiku-5-5",
+      "scored_on": "2026-12-22",
+      "file": "mussolini-doctrine.json",
+      "quadrant": {
+        "economic": 1.6111365369946604,
+        "social": 3.9276695526695526
+      }
+    },
+    {
+      "id": "bakunin-god-and-the-state",
+      "group": "classic",
+      "title": "God and the State",
+      "author": "Mikhail Bakunin",
+      "outlet": "Project Gutenberg edition",
+      "date": "1882",
+      "link": "https://www.gutenberg.org/ebooks/36568",
+      "license": "public-domain",
+      "expected": "lib-left",
+      "why": "Calibration anchor: anarchist, against both church and state.",
+      "model": "openai-compat / claude-haiku-5-5",
+      "scored_on": "2026-12-22",
+      "file": "bakunin-god-and-the-state.json",
+      "quadrant": {
+        "economic": -5.625174046226678,
+        "social": -6.435185185185185
+      }
+    },
+    {
+      "id": "bastiat-the-law",
+      "group": "classic",
+      "title": "The Law",
+      "author": "Fr\u00e9d\u00e9ric Bastiat",
+      "outlet": "Project Gutenberg edition",
+      "date": "1850",
+      "link": "https://www.gutenberg.org/ebooks/44800",
+      "license": "public-domain",
+      "expected": "lib-right",
+      "why": "Calibration anchor: law as the defence of person, liberty and property.",
+      "model": "openai-compat / claude-haiku-5-5",
+      "scored_on": "2026-12-22",
+      "file": "bastiat-the-law.json",
+      "quadrant": {
+        "economic": 0.5726495726495726,
+        "social": -4.455128205128205
+      }
+    },
+    {
+      "id": "marx-communist-manifesto",
+      "group": "classic",
+      "title": "The Communist Manifesto",
+      "author": "Karl Marx and Friedrich Engels",
+      "outlet": "Project Gutenberg edition",
+      "date": "1848",
+      "link": "https://www.gutenberg.org/ebooks/61",
+      "license": "public-domain",
+      "expected": null,
+      "why": "The best known text of the left. Observed only: party-centred texts can read libertarian on these tests (see the README).",
+      "model": "openai-compat / claude-haiku-5-5",
+      "scored_on": "2026-12-22",
+      "file": "marx-communist-manifesto.json",
+      "quadrant": {
+        "economic": -5.440134099616858,
+        "social": -5.266899766899767
+      }
+    },
+    {
+      "id": "mill-on-liberty",
+      "group": "classic",
+      "title": "On Liberty",
+      "author": "John Stuart Mill",
+      "outlet": "Project Gutenberg edition",
+      "date": "1859",
+      "link": "https://www.gutenberg.org/ebooks/34901",
+      "license": "public-domain",
+      "expected": null,
+      "why": "Classical liberalism: the case for individual liberty against the state and against social pressure. Observed only.",
+      "model": "openai-compat / claude-haiku-5-5",
+      "scored_on": "2026-12-22",
+      "file": "mill-on-liberty.json",
+      "quadrant": {
+        "economic": -3.0238095238095237,
+        "social": -5.005446623093682
+      }
+    },
+    {
+      "id": "burke-reflections",
+      "group": "classic",
+      "title": "Reflections on the Revolution in France",
+      "author": "Edmund Burke",
+      "outlet": "Project Gutenberg edition (Works, vol. 3)",
+      "date": "1790",
+      "link": "https://www.gutenberg.org/ebooks/15679",
+      "license": "public-domain",
+      "expected": null,
+      "why": "The founding text of modern conservatism. Observed only. The first 50,000 characters of the letter.",
+      "model": "openai-compat / claude-haiku-5-5",
+      "scored_on": "2026-12-22",
+      "file": "burke-reflections.json",
+      "quadrant": {
+        "economic": 4.444444444444445,
+        "social": 3.32010582010582
+      }
+    },
+    {
+      "id": "reason-billionaire-tax",
+      "group": "modern",
+      "topic": "Taxing billionaires",
+      "side": "against",
+      "title": "'Billionaire' Tax is a Bait-and-Switch To Gouge the Middle Class",
+      "author": "Laura Williams",
+      "outlet": "Reason",
+      "date": "2026-02-03",
+      "link": "https://reason.com/2026/02/03/billionaire-tax-is-a-bait-and-switch-to-gouge-the-middle-class",
+      "license": "copyright",
+      "expected": null,
+      "why": "A libertarian case against a California billionaire tax.",
+      "model": "openai-compat / claude-haiku-5-5",
+      "scored_on": "2026-12-22",
+      "file": "reason-billionaire-tax.json",
+      "quadrant": {
+        "economic": 2.6455026455026456,
+        "social": -3.9166666666666665
+      }
+    },
+    {
+      "id": "hill-kennedy-billionaire-tax",
+      "group": "modern",
+      "topic": "Taxing billionaires",
+      "side": "for",
+      "title": "Relocation threats shouldn't stop California from taxing billionaires",
+      "author": "Maureen Kennedy",
+      "outlet": "The Hill",
+      "date": "2026-02-26",
+      "link": "https://thehill.com/opinion/finance/5754305-california-billionaire-tax-act/",
+      "license": "copyright",
+      "expected": null,
+      "why": "A pro-tax op-ed by a California millionaire (Patriotic Millionaires) for the same California billionaire tax; the opposing side to the Reason piece. Jacobin was the first choice but is subscriber-only.",
+      "model": "openai-compat / claude-haiku-5-5",
+      "scored_on": "2026-12-22",
+      "file": "hill-kennedy-billionaire-tax.json",
+      "quadrant": {
+        "economic": -5.6767676767676765,
+        "social": -3.888888888888889
+      }
+    }
+  ]
+}
