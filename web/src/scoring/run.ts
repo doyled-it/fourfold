@@ -20,12 +20,16 @@ const DEFAULT_RUNS = 3;
 const DEFAULT_BATCH_SIZE = 12;
 const DEFAULT_CONCURRENCY = 3;
 
+/** What a model call is asked for: the questionnaire's `answers` or direct placement's `scores`. */
+export type ReplyKind = "answers" | "scores";
+
 /**
  * One model call. `prompt` is the full batch prompt, `ids` the proposition ids
- * it asks about. Resolve with the parsed JSON reply. `signal` is the caller's
- * abort signal, for cancelling the underlying request.
+ * (or passage ids) it asks about. Resolve with the parsed JSON reply. `signal` is
+ * the caller's abort signal, for cancelling the underlying request. `kind`
+ * defaults to "answers".
  */
-export type Ask = (prompt: string, ids: number[], signal?: AbortSignal) => Promise<unknown>;
+export type Ask = (prompt: string, ids: number[], signal?: AbortSignal, kind?: ReplyKind) => Promise<unknown>;
 
 export interface ScoreOptions {
   /** Test keys to score. Default: every test. */
@@ -154,7 +158,7 @@ interface Task {
 }
 
 /** Run `work` over `tasks` with at most `limit` in flight; stop starting new ones after a failure or abort. */
-async function runPool<T, R>(
+export async function runPool<T, R>(
   tasks: readonly T[],
   limit: number,
   signal: AbortSignal | undefined,
