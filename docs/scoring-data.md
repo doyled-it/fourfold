@@ -221,6 +221,25 @@ or below zero), and has no name when either score is `null` or exactly zero.
 Agreement is not accuracy: both methods use the same model, and the CLI and the
 site say so next to any agreement result.
 
+### The site's direct scorer
+
+`web/src/scoring/directRun.ts` is the TypeScript twin of `score_direct`. The
+splitter, the aggregation and the agreement rule are pinned by
+`golden-direct.json`. The prompt text is pinned by a separate fixture,
+`web/tests/fixtures/direct_prompt_fixture.json`, which
+`scripts/make_direct_prompt_fixture.py` writes from the Python code (it also holds
+two whole Python runs against a scripted backend, and the web scorer must match
+their call counts, passage counts, axes and reason text). The fixture is not part
+of the data contract and does not change `golden-direct.json`.
+
+One thing differs between the languages on purpose. The `samples` list (the
+extreme and random sentences kept for display) uses the seeded random pick, and
+the two languages do not share a random generator, so the same seed can keep
+different random sentences. The extreme sentences, the means and the ranges are
+identical. The web scorer sends tiny requests and runs six at a time by default.
+Its request count for a text is `directRequestCount`: passages times the distinct
+scales the chosen tests need. The page uses it for the cost note on the Score tab.
+
 ## golden-direct.json
 
 Pins the splitter, the aggregation and the agreement rule. It holds

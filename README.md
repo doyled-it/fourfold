@@ -82,7 +82,9 @@ The two tests ask about the state, not about parties. Party-centred authoritaria
 
 ## Website
 
-The `web/` folder holds a single page version of fourfold. You paste a text, upload a file or give a web address, add your own API key, and the page scores the text in your browser with the same questionnaires and formula as the command line. It shows the point on the Political Compass or SapplyValues plot, how far the runs and the evidence let you trust it, and the answer to each proposition. A result can be downloaded as the same `schema: 2` JSON file the command line writes.
+The `web/` folder holds a single page version of fourfold. You paste a text, upload a file or give a web address, add your own API key, and the page scores the text in your browser with the same questionnaires and formula as the command line. It shows the point on the Political Compass or SapplyValues plot, how far the runs and the evidence let you trust it, and the answer to each proposition. A result can be downloaded as the same JSON file the command line writes (`schema: 2`, or `schema: 3` when it carries a direct placement block).
+
+Direct placement is an option on the Score tab, off by default: tick "Also place with direct placement" and the page runs it after the questionnaire with the same provider, key and model. It makes one request per sentence and scale, so a 50,000 character text is about 1,000 requests, each billed to your key by your provider; the page shows the count before you start and warns above 500. It is not available in relay mode, which allows 30 requests a minute. When a result has both methods the plot shows two markers per result (solid for the questionnaire, a cut-out centre for direct placement, joined by a thin line), a Methods control picks Both, Questionnaire or Direct, and a panel under the plot says for each axis whether the methods agree, are mixed or disagree. Both methods use the same model, so agreement is not proof that the placement is right. The compare view shows the same pair for every set.
 
 To run it locally:
 
