@@ -324,6 +324,13 @@ function bandCandidates(orientation: "horizontal" | "vertical", rect: Rect, text
   return out;
 }
 
+/** The room a tag takes, by the same width estimate as the labels, so a label is never placed under it. */
+const tagRect = (t: Tag): Rect => {
+  const w = Math.max(...t.lines.map(textWidth));
+  const x = t.anchor === "start" ? t.x : t.anchor === "end" ? t.x - w : t.x - w / 2;
+  return { x, y: t.y - FONT + 1, w, h: LABEL_H * t.lines.length };
+};
+
 const placed = (text: string, c: Candidate): PlacedLabel => ({ text, x: c.tx, y: c.ty, anchor: c.anchor, rotate: c.rotate, leader: c.leader, box: c.box });
 
 // --------------------------------------------------------------------- model
@@ -337,6 +344,8 @@ const STRIP_TEXT = " The strip under the square shows the progressive axis, from
 /** The line under the plot that tells people the markers can be selected. */
 export const COMPARE_HINT = "Select a marker to see its runs";
 export const COMPARE_HINT_METHODS = "Select a marker to see its range";
+/** The line under the plot while a set is open. */
+export const COMPARE_HINT_OPEN = "Select it again, press Escape or select empty space to close.";
 const RUN_RADIUS = 9;
 const STRIP_RUN_RADIUS = 3.5;
 
@@ -443,6 +452,7 @@ export function compareModel(inputs: SeriesInput[], testKey: string, view: Compa
     if (s.point) taken.push(marker(s.point));
     if (s.direct?.draw) taken.push(marker(s.direct.draw));
     if (s.point && s.direct?.draw && s.direct.connector) taken.push(...lineRects(s.point, s.direct.draw));
+    for (const t of [...(s.cloud?.tags ?? []), ...(s.direct?.tags ?? [])]) taken.push(tagRect(t));
   }
   const byPosition = marks.filter((s) => anchorOf(s)).sort((a, b) => (anchorOf(a)?.cy ?? 0) - (anchorOf(b)?.cy ?? 0) || (anchorOf(a)?.cx ?? 0) - (anchorOf(b)?.cx ?? 0) || a.id - b.id);
   for (const s of byPosition) {
@@ -835,7 +845,9 @@ export function mountCompare(
   }
   if (openId !== initial || openMethod !== initialMethod) onChange(openId, openMethod);
   let current = renderCompare(model, { openId, openMethod });
-  const holder = h("div", { class: "plot-holder" }, current, h("p", { class: "plot-hint" }, model.hasDirect ? COMPARE_HINT_METHODS : COMPARE_HINT));
+  const idle = model.hasDirect ? COMPARE_HINT_METHODS : COMPARE_HINT;
+  const hint = h("p", { class: "plot-hint" }, openId !== null ? COMPARE_HINT_OPEN : idle);
+  const holder = h("div", { class: "plot-holder" }, current, hint);
   if (openId !== null) watchEscape(holder, true, () => set(null));
   const set = (next: number | null, method: CompareMethod = "questionnaire", focus = false): void => {
     if (next === openId && (next === null || method === openMethod)) return;
@@ -847,6 +859,7 @@ export function mountCompare(
     openMethod = next === null ? "questionnaire" : method;
     watchEscape(holder, openId !== null, () => set(null));
     onChange(next, openMethod);
+    hint.textContent = openId !== null ? COMPARE_HINT_OPEN : idle;
     const fresh = renderCompare(model, { openId, openMethod });
     current.replaceWith(fresh);
     current = fresh;

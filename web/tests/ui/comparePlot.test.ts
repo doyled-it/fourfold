@@ -250,3 +250,22 @@ describe("series colours", () => {
     }
   });
 });
+
+describe("compareModel label and tag room", () => {
+  it("keeps a set's name label clear of its thin-evidence tags", () => {
+    const test = compass({
+      economic: axis({ mean: 1, range: [0, 2], per_run: [1, 1] }),
+      social: axis({ mean: -3, range: [-5, -1], per_run: [-3, -3], thin: true, evidence_share: 0.26 }),
+    });
+    const m = compareModel([input(1, "Demo data, not a model run", test)], "compass");
+    const s = m.series[0]!;
+    expect(s.cloud?.tags.length).toBeGreaterThan(0);
+    const label = s.label!.box;
+    for (const t of s.cloud!.tags) {
+      const w = Math.max(...t.lines.map((l) => Array.from(l).length)) * 15 * 0.58 + 4;
+      const x = t.anchor === "start" ? t.x : t.anchor === "end" ? t.x - w : t.x - w / 2;
+      const tagBox = { x, y: t.y - 14, w, h: 14 * t.lines.length + 4 };
+      expect(hits(label, tagBox), `label ${JSON.stringify(label)} vs tag ${JSON.stringify(tagBox)}`).toBe(false);
+    }
+  });
+});

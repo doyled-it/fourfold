@@ -275,6 +275,12 @@ describe("opening a set", () => {
     expect(qa(".cmp-label")).toHaveLength(5);
     expect(q(".plot-hint").textContent).toBe("Select a marker to see its runs");
   });
+  it("tells people how to close an open set, then returns to the normal hint", () => {
+    bubble(markerOf(3), "click");
+    expect(q(".plot-hint").textContent).toBe("Select it again, press Escape or select empty space to close.");
+    bubble(markerOf(3), "click");
+    expect(q(".plot-hint").textContent).toBe("Select a marker to see its runs");
+  });
   it("shows the range box, numbered runs and spokes of the set that is pressed", () => {
     bubble(markerOf(3), "click");
     expect(markerOf(3).getAttribute("aria-pressed")).toBe("true");
