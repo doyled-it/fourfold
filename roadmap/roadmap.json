@@ -1,6 +1,6 @@
 {
   "title": "Fourfold roadmap",
-  "version": "7",
+  "version": "8",
   "date": "2026-12-14",
   "agreed": true,
   "goal": "Revive pfc-llm as fourfold: a modern CLI that scores a document's political position with any OpenAI-compatible model or a coding harness, reporting a point plus spread, then a website at fourfold.doyled-it.com with BYOK and a guarded free mode.",
@@ -569,6 +569,37 @@
       ],
       "ref": "doyled-it/fourfold#41",
       "url": "https://github.com/doyled-it/fourfold/issues/41"
+    },
+    {
+      "id": "example-gallery",
+      "title": "Example gallery of known texts",
+      "detail": "Replace the single fake demo with real results for about 10 to 12 known texts, scored once on Haiku 5.5 with both methods and shipped as result files: public-domain classics from each quadrant plus modern op-ed pairs from opposing sides on the same topics (owner asked for a pro-Zionist New York Times op-ed and an anti-woke article from an Atlanta college paper among them). Copyrighted texts ship as scores, title, outlet, date, link and short evidence quotes, never full text. Picking an example opens it in the Score view; Add to comparison works. Also recheck the compare view after opening the demo at every width and theme (owner saw it break). Scoring budget: stop at $8 so the key stays under its $20 monthly limit.",
+      "epic": "web",
+      "status": "in_progress",
+      "depends_on": [
+        "alt-methods",
+        "web-compare"
+      ],
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "S",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ],
+      "ref": "doyled-it/fourfold#52",
+      "url": "https://github.com/doyled-it/fourfold/issues/52"
     }
   ],
   "timeline": [
@@ -740,6 +771,12 @@
       "date": "2026-12-22",
       "title": "Direct placement on the site; release 1.2.0",
       "text": "PR #49 put direct placement in the plot, site and compare view (owner approved U). A live check on Haiku found that the site's Anthropic calls failed because they sent temperature; PR #50 fixed it and the check then passed (score schema accepted). Release 1.2.0 and redeploy follow.",
+      "author": "fourfold level 1 (claude-opus-5-5)"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Example gallery added to the roadmap",
+      "text": "The owner asked for real examples of famous and modern political texts instead of the fake demo, as a balanced set with copyrighted op-eds shown as scores, link and short quotes. A fresh lead proposes the list for gate D.",
       "author": "fourfold level 1 (claude-opus-5-5)"
     }
   ],
