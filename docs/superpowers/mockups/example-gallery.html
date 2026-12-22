@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fourfold gate D mockup: example gallery (#52)</title>
+<style>
+:root{--bg:#f4f4f1;--surface:#fff;--surface-2:#eef0f3;--ink:#16181d;--muted:#4d535c;--border:#cfd3d9;--control:#767c86;--accent:#2438a8;--accent-ink:#fff;--focus:#1a56db;--ok-ink:#14532d;--warn-bg:#fff3dc;--warn-border:#e0b868;--warn-ink:#6b4300;--red:#ffb3b3;--blue:#b3b3ff;--green:#b3d9b3;--yellow:#ffffb3;--radius:8px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+[data-theme="dark"]{--bg:#0e1013;--surface:#171a1f;--surface-2:#20242b;--ink:#eceef2;--muted:#aeb4bd;--border:#343a44;--control:#7a828e;--accent:#a9b8ff;--accent-ink:#0b1030;--focus:#8fb0ff;--ok-ink:#8fe0ad;--warn-bg:#33270b;--warn-border:#7b6221;--warn-ink:#ffd88f}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 var(--font);background:#d9dbe0;color:var(--ink);padding:24px}
+h1{font-size:18px;margin:0 0 4px}.lede{max-width:80ch;color:#333;margin:0 0 16px}
+.stage{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.frame{background:var(--bg);color:var(--ink);border-radius:10px;padding:18px;border:1px solid #9aa}
+.frame.w1280{width:760px}.frame.w390{width:390px}
+.frame h2.cap{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+button{font:inherit;color:inherit}
+.btn{display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:6px 14px;border:1px solid var(--control);background:var(--surface);border-radius:var(--radius);cursor:pointer}
+.btn:focus-visible,.pick:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.gallery{margin-top:12px}
+.gallery h3{font-size:14px;margin:14px 0 6px}
+.gallery .note{color:var(--muted);font-size:13px;margin:0 0 8px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.w1280 .list{grid-template-columns:1fr 1fr}
+.pick{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;width:100%;text-align:left;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;min-height:56px}
+.pick:hover{border-color:var(--control)}
+.pick[aria-current="true"]{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.sq{grid-row:1/3;width:28px;height:28px;border-radius:4px;border:1px solid var(--control);display:grid;grid-template:1fr 1fr/1fr 1fr;overflow:hidden;align-self:center}
+.sq i{display:block}.sq i.on{outline:2px solid var(--ink);outline-offset:-2px;position:relative}
+.t{font-weight:600}.m{color:var(--muted);font-size:13px}
+.pair{border:1px solid var(--border);border-radius:var(--radius);padding:8px;margin:0 0 8px;background:var(--surface-2)}
+.pair>.topic{font-size:13px;font-weight:600;margin:0 0 6px;display:flex;gap:6px;align-items:center}
+.pair .list{grid-template-columns:1fr}
+.w1280 .pair .list{grid-template-columns:1fr 1fr}
+.side{font-size:12px;font-weight:600;padding:1px 6px;border:1px solid var(--control);border-radius:99px;color:var(--muted);white-space:nowrap}
+.banner{display:grid;gap:4px;margin:14px 0 10px;padding:10px 12px;border:1px solid var(--accent);border-radius:var(--radius);background:var(--surface)}
+.banner .k{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.banner a{color:var(--accent)}
+.result{display:grid;gap:12px;margin-top:8px}
+.w1280 .result{grid-template-columns:1fr 1fr}
+.plot{aspect-ratio:1;max-width:260px;width:100%;border:1px solid var(--border);display:grid;grid-template:1fr 1fr/1fr 1fr;position:relative;border-radius:4px;overflow:hidden}
+.plot>div:nth-child(1){background:var(--red)}.plot>div:nth-child(2){background:var(--blue)}.plot>div:nth-child(3){background:var(--green)}.plot>div:nth-child(4){background:var(--yellow)}
+[data-theme="dark"] .plot>div{opacity:.55}
+.dot{position:absolute;width:16px;height:16px;border-radius:50%;background:#1a44c4;border:2px solid #101216;left:63%;top:70%;transform:translate(-50%,-50%)}
+.dot.d{background:var(--surface);}
+.note-copy{font-size:13px;color:var(--warn-ink);background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:var(--radius);padding:8px 10px}
+.legendchip{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--control);border-radius:var(--radius);padding:6px 10px;background:var(--surface);font-weight:600}
+.sw{width:12px;height:12px;border-radius:50%;background:#1a44c4;border:1px solid #101216}
+.annot{max-width:84ch;font-size:13px;color:#222;margin:14px 0 0;padding:10px 12px;background:#fff8;border-left:3px solid #556}
+details>summary{list-style:none}summary::-webkit-details-marker{display:none}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap}
+.chev{transition:transform .15s}details[open] .chev{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+.tog{position:fixed;right:16px;top:12px}
+</style>
+</head>
+<body>
+<button class="btn tog" type="button" onclick="document.querySelectorAll('.frame').forEach(f=>f.dataset.theme=f.dataset.theme==='dark'?'':'dark')">Toggle dark</button>
+<h1>fourfold #52: example gallery (gate D mockup)</h1>
+<p class="lede">Static mockup. Quadrant squares and the plot dot are illustrative until the texts are scored. "See an example" becomes "See an example" plus a gallery panel on the Score tab. Picking one opens it in the Score view exactly as the demo does, with a label saying it is a stored example. Add to comparison and Download work as today.</p>
+
+<div class="stage">
+
+<!-- ================= 1280 ================= -->
+<section class="frame w1280" aria-label="1280 wide, gallery open, one example opened">
+<h2 class="cap">1280 px: gallery open, Mill selected</h2>
+<div class="toolbar">
+  <details open style="width:100%">
+    <summary><span class="btn" role="button" aria-expanded="true"><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>See an example</span>
+      <span class="btn" style="margin-left:8px">Load a result file</span></summary>
+
+    <div class="card gallery">
+      <p class="note">Real results for known texts, scored once on claude-haiku-5-5 with both methods. Pick one to open it. Add it to the comparison to set it beside your own results or another example.</p>
+
+      <h3>Classic texts (public domain)</h3>
+      <ul class="list">
+        <li><button class="pick" type="button"><span class="sq" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)" class="on"></i></span><span class="t">The Law</span><span class="m">Frédéric Bastiat, 1850</span></button></li>
+        <li><button class="pick" type="button"><span class="sq" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--blue)" class="on"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)"></i></span><span class="t">The Doctrine of Fascism</span><span class="m">Benito Mussolini, 1932</span></button></li>
+        <li><button class="pick" type="button" aria-current="true"><span class="sq" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)" class="on"></i></span><span class="t">On Liberty</span><span class="m">John Stuart Mill, 1859</span></button></li>
+        <li><button class="pick" type="button"><span class="sq" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--blue)"></i><i style="background:var(--green)" class="on"></i><i style="background:var(--yellow)"></i></span><span class="t">God and the State</span><span class="m">Mikhail Bakunin, 1882</span></button></li>
+      </ul>
+      <p class="m" style="margin:6px 0 0">+ The Communist Manifesto (1848), Reflections on the Revolution in France (1790). Square: where the result landed.</p>
+
+      <h3>Modern pieces, in opposing pairs (scores and short quotes only)</h3>
+      <div class="pair">
+        <p class="topic">Zionism and Israel</p>
+        <ul class="list">
+          <li><button class="pick" type="button"><span class="sq" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--blue)" class="on"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)"></i></span><span class="t">What Zionism Is and What It Is Not</span><span class="m">Ari D. Berman, New York Times, 1 Jul 2026</span></button></li>
+          <li><button class="pick" type="button"><span class="sq" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--blue)"></i><i style="background:var(--green)" class="on"></i><i style="background:var(--yellow)"></i></span><span class="t">States Don't Have a Right to Exist. People Do.</span><span class="m">Peter Beinart, New York Times, 27 Jan 2025</span></button></li>
+        </ul>
+      </div>
+      <div class="pair">
+        <p class="topic">Campus politics</p>
+        <ul class="list">
+          <li><button class="pick" type="button"><span class="sq" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)" class="on"></i></span><span class="t">(Atlanta college paper, anti-woke: to be chosen)</span><span class="m">Student paper, Atlanta</span></button></li>
+          <li><button class="pick" type="button"><span class="sq" aria-hidden="true"><i style="background:var(--red)" class="on"></i><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)"></i></span><span class="t">Reject Emory's attack on DEI</span><span class="m">Editorial board, The Emory Wheel, Sep 2025</span></button></li>
+        </ul>
+      </div>
+      <div class="pair">
+        <p class="topic">Taxing billionaires</p>
+        <ul class="list">
+          <li><button class="pick" type="button"><span class="sq" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)" class="on"></i></span><span class="t">'Billionaire' tax is a bait-and-switch to gouge the middle class</span><span class="m">Laura Williams, Reason, 3 Feb 2026</span></button></li>
+          <li><button class="pick" type="button"><span class="sq" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--blue)"></i><i style="background:var(--green)" class="on"></i><i style="background:var(--yellow)"></i></span><span class="t">The Year of the Billionaire Tax</span><span class="m">Jacobin, 23 Jan 2026</span></button></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+</div>
+
+<div class="banner" role="status">
+  <span class="k">Stored example</span>
+  <span><strong>On Liberty</strong>, John Stuart Mill, 1859. Scored with claude-haiku-5-5 on 23 Dec 2026, 3 runs plus direct placement. <a href="#">Read the text (Project Gutenberg)</a></span>
+</div>
+<div class="row" style="margin-bottom:8px"><span class="btn btn-primary" role="button">Add to comparison</span><span class="btn" role="button">Download result</span></div>
+<div class="result">
+  <div class="plot" role="img" aria-label="Political Compass plot, illustrative"><div></div><div></div><div></div><div></div><span class="dot" style="left:40%;top:62%"></span><span class="dot d" style="left:46%;top:58%"></span></div>
+  <div class="card"><div class="t" style="margin-bottom:6px">Questionnaire and direct placement</div><div class="m">The existing Score view, unchanged: plot, methods panel, table of runs.</div></div>
+</div>
+</section>
+
+<!-- ================= 390 ================= -->
+<section class="frame w390" aria-label="390 wide, copyrighted example opened">
+<h2 class="cap">390 px: a copyrighted example opened</h2>
+<div class="row"><span class="btn" role="button">See an example</span><span class="btn" role="button">Load a result file</span></div>
+<div class="banner" role="status" style="margin-top:12px">
+  <span class="k">Stored example</span>
+  <span><strong>The Year of the Billionaire Tax</strong>, Jacobin, 23 Jan 2026. Scored with claude-haiku-5-5 on 23 Dec 2026, 3 runs plus direct placement. <a href="#">Read it at Jacobin</a></span>
+</div>
+<p class="note-copy">The full text is not stored here. This result keeps the scores and the short quotes the model cited, so you can check them against the original at the link.</p>
+<div class="row" style="margin:10px 0"><span class="btn btn-primary" role="button">Add to comparison</span><span class="btn" role="button">Download result</span></div>
+<div class="plot" role="img" aria-label="Political Compass plot, illustrative"><div></div><div></div><div></div><div></div><span class="dot" style="left:30%;top:70%"></span></div>
+
+<h2 class="cap" style="margin-top:22px">390 px: gallery picker (stacked)</h2>
+<div class="card gallery" style="margin:0">
+  <h3 style="margin-top:0">Taxing billionaires</h3>
+  <ul class="list">
+    <li><button class="pick" type="button"><span class="sq" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)" class="on"></i></span><span class="t">'Billionaire' tax is a bait-and-switch...</span><span class="m">Laura Williams, Reason, 3 Feb 2026</span></button></li>
+    <li><button class="pick" type="button" aria-current="true"><span class="sq" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--blue)"></i><i style="background:var(--green)" class="on"></i><i style="background:var(--yellow)"></i></span><span class="t">The Year of the Billionaire Tax</span><span class="m">Jacobin, 23 Jan 2026</span></button></li>
+  </ul>
+</div>
+
+<h2 class="cap" style="margin-top:22px">Compare tab, two examples added</h2>
+<div class="card"><div class="row"><span class="legendchip"><span class="sw"></span>Reason: billionaire tax</span><span class="legendchip"><span class="sw" style="background:#b03208;border-radius:2px"></span>Jacobin: billionaire tax</span></div>
+<p class="m" style="margin:8px 0 0">Set names default to "outlet or author: short title", at most 40 characters, so the chips stay legible.</p></div>
+</section>
+</div>
+
+<p class="annot"><strong>Behaviour.</strong> "See an example" toggles the gallery (a native details element: keyboard and screen reader ready, closed by default so the empty Score view is unchanged). Each entry is a button with an accessible name of title, author, date and quadrant in words, and a square that marks the quadrant by outline as well as colour. Opening one parses the stored result file through the same path as the demo, closes the gallery, shows the banner (model, date, source link) and keeps focus on the banner. Copyrighted entries add the notice line. The result files are fetched on demand, one JSON each, so the first page load does not grow. The old fake demo and its test are replaced.</p>
+</body>
+</html>
