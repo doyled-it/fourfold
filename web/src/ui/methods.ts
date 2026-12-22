@@ -5,8 +5,9 @@ import { SAME_MODEL_NOTE, axisAgreement, quadrantName, quadrantSentence, type Ag
 import { data } from "../scoring/data";
 import type { DirectAxis, DirectSample } from "../scoring/direct";
 import { passages } from "./directPlot";
-import { h } from "./dom";
+import { h, svg } from "./dom";
 import { icon, type IconName } from "./icons";
+import { methodMarker } from "./methodMarker";
 import { capitalise, formatScore, percent, rangeText } from "./summary";
 
 export type MethodView = "both" | "questionnaire" | "direct";
@@ -226,5 +227,20 @@ export function renderMethodToggle(view: MethodView, onChange: (view: MethodView
     "div",
     { class: "methods-ctl" },
     h("fieldset", { class: "seg methods-seg" }, h("legend", { class: "methods-legend" }, "Methods"), radios),
+  );
+}
+
+function glyph(...parts: SVGElement[]): SVGElement {
+  return svg("svg", { class: "glyph plot-solo", width: 24, height: 20, viewBox: "0 0 24 20", "aria-hidden": "true", focusable: "false" }, ...parts);
+}
+
+/** The key under the plot: a glyph and a phrase for the solid marker, the cut-out marker and the connector. */
+export function renderMethodsLegend(): HTMLElement {
+  return h(
+    "ul",
+    { class: "legend-methods" },
+    h("li", {}, glyph(methodMarker("circle", 12, 10, 7, "questionnaire")), h("span", {}, "Questionnaire: solid marker")),
+    h("li", {}, glyph(methodMarker("circle", 12, 10, 7, "direct")), h("span", {}, "Direct placement: marker with a cut-out centre")),
+    h("li", {}, glyph(svg("line", { class: "method-connector", x1: 1, y1: 10, x2: 23, y2: 10 })), h("span", {}, "A line joins the two results for one text")),
   );
 }
