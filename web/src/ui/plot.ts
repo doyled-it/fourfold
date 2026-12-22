@@ -3,6 +3,7 @@
 // from a CSS class, so the page needs no inline styles. Each run is a numbered
 // dot (see cloud.ts); the table next to the plot lists the same scores.
 import type { AxisResult, TestResult } from "../scoring/aggregate";
+import type { DirectTestResult } from "../scoring/direct";
 import {
   boxEls,
   cloudModel,
@@ -14,6 +15,7 @@ import {
   type Cloud,
   type StripCloud,
 } from "./cloud";
+import { directPlotModel, type DirectPlotModel } from "./directPlot";
 import { h, svg } from "./dom";
 import {
   CENTER,
@@ -27,6 +29,7 @@ import {
   toX,
   toY,
 } from "./geometry";
+import { methodMarker } from "./methodMarker";
 import { capitalise, summarize, thinSentence } from "./summary";
 
 export { CENTER, LIMIT, PAD, SIZE, toX, toY };
@@ -100,7 +103,13 @@ export interface PlotModel {
   /** The test name and the thin-evidence sentence, for the accessible name of the mean marker. */
   name: string;
   thin: string | null;
+  /** Direct placement, when the result has it. Null draws the plot exactly as before. */
+  direct: DirectPlotModel | null;
 }
+
+/** Which method's marker is pressed, or none. */
+export type MethodSelection = "questionnaire" | "direct" | null;
+export type PlotView = "both" | "questionnaire" | "direct";
 
 const present = (axis: AxisResult | undefined): axis is AxisResult & { mean: number } =>
   axis !== undefined && axis.mean !== null;
@@ -180,7 +189,11 @@ export function plotFrame(hasStrip: boolean): PlotFrame {
   };
 }
 
-export function plotModel(test: TestResult): PlotModel {
+/** The legend when the plot has both methods. */
+export const METHODS_LEGEND =
+  "Solid marker: questionnaire. Marker with a cut-out centre: direct placement. A line joins the two results for one text, and its length is the gap between the methods. Select a marker to see its range: for the questionnaire also each run as a numbered dot, for direct placement the number of passages scored. A crisp box edge means enough evidence, a faded edge means thin evidence.";
+
+export function plotModel(test: TestResult, directTest: DirectTestResult | null = null): PlotModel {
   const econ = test.axes["economic"];
   const social = test.axes["social"];
   const prog = test.axes["progressive"];
@@ -260,6 +273,9 @@ export function plotModel(test: TestResult): PlotModel {
   }
 
   const summary = summarize(test);
+  const direct = directTest
+    ? directPlotModel(directTest, test.name, Object.keys(test.axes), cloud?.mean ?? null, strip?.cloud?.mean ?? null, hasStrip)
+    : null;
   return {
     viewBox: frame.viewBox,
     width: frame.width,
@@ -274,11 +290,12 @@ export function plotModel(test: TestResult): PlotModel {
     bands,
     message,
     strip,
-    legend: legendFor(test, thinAxes),
+    legend: direct ? METHODS_LEGEND : legendFor(test, thinAxes),
     summary,
     ariaLabel: `${test.name}. ${summary}`,
     name: test.name,
     thin: thinSentence(test),
+    direct,
   };
 }
 
@@ -308,10 +325,15 @@ let plotCount = 0;
 
 /** The line under the plot that tells people the markers can be selected. */
 export const PLOT_HINT = "Select a marker to see its runs";
+export const PLOT_HINT_METHODS = "Select a marker to see its range";
 
 export interface PlotOptions {
   /** Show the range box, the numbered run dots and the thin-evidence tag. Off by default: only the mean is drawn. */
   open?: boolean;
+  /** Which method's marker is pressed. Takes the place of `open` when given. */
+  selected?: MethodSelection;
+  /** Which markers to draw when the plot has both methods. Ignored without a direct result. */
+  view?: PlotView;
 }
 
 /**
@@ -319,8 +341,12 @@ export interface PlotOptions {
  * keyboard focus. The first one on the plot is the keyboard stop and carries the accessible name; the others
  * (the progressive side bar) do the same thing for a pointer.
  */
-function meanButton(c: { cx: number; cy: number }, r: number, extra: { label: string; open: boolean; stop: boolean }): SVGElement {
-  const attrs: Record<string, string | number> = { class: "cloud-mean-g", "data-mean": "" };
+function meanButton(
+  c: { cx: number; cy: number },
+  r: number,
+  extra: { label: string; open: boolean; stop: boolean; method: "questionnaire" | "direct"; marked: boolean },
+): SVGElement {
+  const attrs: Record<string, string | number> = { class: "cloud-mean-g", "data-mean": "", "data-method": extra.method };
   if (extra.stop) {
     attrs["role"] = "button";
     attrs["tabindex"] = 0;
@@ -331,21 +357,23 @@ function meanButton(c: { cx: number; cy: number }, r: number, extra: { label: st
   }
   // The wide hit circle is only for finding a small marker. Open, it would sit over the run dots next to the mean.
   const hit = extra.open ? [] : [svg("circle", { class: "cloud-mean-hit", cx: c.cx, cy: c.cy, r: Math.max(r + 8, 18) })];
-  return svg(
-    "g",
-    attrs,
-    ...hit,
-    svg("circle", { class: "cloud-ring", cx: c.cx, cy: c.cy, r: r + 5 }),
-    svg("circle", { class: "cloud-mean", cx: c.cx, cy: c.cy, r }, svg("title", {}, "Mean of the runs")),
-  );
+  const mark = extra.marked
+    ? methodMarker("circle", c.cx, c.cy, r, extra.method)
+    : svg("circle", { class: "cloud-mean", cx: c.cx, cy: c.cy, r }, svg("title", {}, "Mean of the runs"));
+  if (extra.marked) mark.append(svg("title", {}, extra.method === "direct" ? "Direct placement" : "Questionnaire, mean of the runs"));
+  return svg("g", attrs, ...hit, svg("circle", { class: "cloud-ring", cx: c.cx, cy: c.cy, r: r + 5 }), mark);
 }
 
 /** Draw the model as an SVG element. The mean markers can be pressed; the tables next to the plot are the text version. */
 export function renderPlot(model: PlotModel, options: PlotOptions = {}): SVGElement {
-  const open = options.open ?? false;
+  const dm = model.direct;
+  const selected: MethodSelection = options.selected !== undefined ? options.selected : options.open ? "questionnaire" : null;
+  const view: PlotView = dm ? (options.view ?? "both") : "both";
+  const showQ = view !== "direct";
+  const showD = dm !== null && view !== "questionnaire";
   const id = `cloud${++plotCount}`;
   const root = svg("svg", {
-    class: `${model.strip ? "plot plot-solo plot-has-strip" : "plot plot-solo"}${open ? " is-open" : ""}`,
+    class: `${model.strip ? "plot plot-solo plot-has-strip" : "plot plot-solo"}${selected !== null ? " is-open" : ""}`,
     viewBox: model.viewBox,
     role: "group",
     "aria-label": model.ariaLabel,
@@ -377,11 +405,24 @@ export function renderPlot(model: PlotModel, options: PlotOptions = {}): SVGElem
     root.append(svg("text", attrs, band.label));
   }
 
-  const label = `${model.name}: ${model.summary}.${model.thin === null ? "" : ` ${model.thin}`} Press to ${open ? "hide" : "show"} its runs.`;
+  if (dm && showQ && showD) {
+    const gap = "Questionnaire and direct placement for this text: the length of this line is the gap between the methods.";
+    for (const c of [dm.connector, dm.stripConnector]) {
+      if (c) root.append(svg("line", { class: "method-connector", x1: c.x1, y1: c.y1, x2: c.x2, y2: c.y2 }, svg("title", {}, gap)));
+    }
+  }
+
+  const qOpen = selected === "questionnaire";
+  const dOpen = selected === "direct";
+  const qLabel = dm
+    ? `${model.name}, questionnaire: ${model.summary}.${model.thin === null ? "" : ` ${model.thin}`} Marker is solid. Press to ${qOpen ? "hide" : "show"} its range and each run.`
+    : `${model.name}: ${model.summary}.${model.thin === null ? "" : ` ${model.thin}`} Press to ${qOpen ? "hide" : "show"} its runs.`;
+  const dLabel = dm ? `${dm.name} Press to ${dOpen ? "hide" : "show"} its range.` : "";
+
   let stop = true;
   const drawCloud = (c: Cloud | StripCloud, key: string, meanRadius: number, tags: Cloud["tags"]): void => {
     const g = svg("g", { class: key === "s" ? "cloud cloud-strip" : "cloud" });
-    if (open) {
+    if (qOpen) {
       if (c.box) {
         const made = boxEls(c.box, `${id}-${key}`);
         defs.append(...made.defs);
@@ -391,13 +432,40 @@ export function renderPlot(model: PlotModel, options: PlotOptions = {}): SVGElem
       g.append(...tagEls(tags));
       g.append(...runEls(c.runs, true));
     }
-    g.append(meanButton(c.mean, meanRadius, { label, open, stop }));
+    g.append(meanButton(c.mean, meanRadius, { label: qLabel, open: qOpen, stop, method: "questionnaire", marked: dm !== null }));
     stop = false;
     root.append(g);
   };
-  if (model.cloud) drawCloud(model.cloud, "c", MEAN_RADIUS, model.cloud.tags);
-  if (model.strip?.cloud) drawCloud(model.strip.cloud, "s", MEAN_RADIUS - 1, model.strip.cloud.tag ? [model.strip.cloud.tag] : []);
-  if (model.strip?.notice) {
+  if (showQ) {
+    if (model.cloud) drawCloud(model.cloud, "c", MEAN_RADIUS, model.cloud.tags);
+    if (model.strip?.cloud) drawCloud(model.strip.cloud, "s", MEAN_RADIUS - 1, model.strip.cloud.tag ? [model.strip.cloud.tag] : []);
+  }
+
+  if (dm && showD) {
+    let dStop = true;
+    const drawDirect = (m: NonNullable<DirectPlotModel["compass"]>, key: string, radius: number): void => {
+      const g = svg("g", { class: key === "s" ? "cloud cloud-strip cloud-direct" : "cloud cloud-direct" });
+      if (dOpen) {
+        if (m.box) {
+          const made = boxEls(m.box, `${id}-d${key}`);
+          defs.append(...made.defs);
+          g.append(made.box);
+        }
+        g.append(...tagEls(m.tags));
+      }
+      g.append(meanButton(m.mean, radius, { label: dLabel, open: dOpen, stop: dStop, method: "direct", marked: true }));
+      dStop = false;
+      root.append(g);
+    };
+    if (dm.compass) drawDirect(dm.compass, "c", MEAN_RADIUS);
+    if (dm.strip) drawDirect(dm.strip, "s", MEAN_RADIUS - 1);
+  }
+
+  if (dm && showQ && showD) {
+    for (const l of dm.labels) root.append(textEl({ ...l, rotate: 0 }, "plot-method-label"));
+  }
+
+  if (model.strip?.notice && showQ) {
     const st = model.strip;
     root.append(
       textEl({ text: capitalise(st.notice ?? ""), x: st.centerX + 4, y: 200, anchor: "middle", rotate: -90 }, "plot-note"),
@@ -443,34 +511,44 @@ export function watchEscape(holder: Element, active: boolean, close: () => void)
 /** What an open result draws. Pressing any of it keeps the result open; the rest of the plot closes it. */
 const DETAIL = ".cloud-run, .cloud-box, .cloud-spoke, .cloud-tag";
 
-export function mountPlot(model: PlotModel): HTMLElement {
-  let open = false;
-  let current = renderPlot(model, { open });
-  const holder = h("div", { class: "plot-holder" }, current, h("p", { class: "plot-hint" }, PLOT_HINT));
-  const set = (next: boolean, focus = false): void => {
-    if (next === open) return;
+export function mountPlot(model: PlotModel, options: { view?: PlotView } = {}): HTMLElement {
+  const view = options.view ?? "both";
+  let selected: MethodSelection = null;
+  let current = renderPlot(model, { selected, view });
+  const holder = h("div", { class: "plot-holder" }, current, h("p", { class: "plot-hint" }, model.direct ? PLOT_HINT_METHODS : PLOT_HINT));
+  const set = (next: MethodSelection, focus = false): void => {
+    if (next === selected) return;
     const hadFocus = focus || (typeof document !== "undefined" && current.contains(document.activeElement));
-    open = next;
-    watchEscape(holder, open, () => set(false));
-    const fresh = renderPlot(model, { open });
+    selected = next;
+    watchEscape(holder, selected !== null, () => set(null));
+    const fresh = renderPlot(model, { selected, view });
     current.replaceWith(fresh);
     current = fresh;
-    if (hadFocus) (fresh.querySelector('[role="button"]') as SVGElement | null)?.focus();
+    if (hadFocus) {
+      const want = next ?? "questionnaire";
+      const target = fresh.querySelector(`[role="button"][data-method="${want}"]`) ?? fresh.querySelector('[role="button"]');
+      (target as SVGElement | null)?.focus();
+    }
   };
+  const methodOf = (el: Element): "questionnaire" | "direct" =>
+    el.closest("[data-mean]")?.getAttribute("data-method") === "direct" ? "direct" : "questionnaire";
   holder.addEventListener("click", (e) => {
     const t = e.target as Element | null;
     if (!t || !current.contains(t)) return;
-    if (t.closest("[data-mean]")) set(!open, true);
-    else if (!t.closest(DETAIL)) set(false);
+    if (t.closest("[data-mean]")) {
+      const m = methodOf(t);
+      set(selected === m ? null : m, true);
+    } else if (!t.closest(DETAIL)) set(null);
   });
   holder.addEventListener("keydown", (e) => {
     const k = e as KeyboardEvent;
     const t = k.target as Element | null;
     if ((k.key === "Enter" || k.key === " ") && t?.closest?.("[data-mean]")) {
       k.preventDefault();
-      set(!open);
-    } else if (k.key === "Escape" && open) {
-      set(false);
+      const m = methodOf(t);
+      set(selected === m ? null : m);
+    } else if (k.key === "Escape" && selected !== null) {
+      set(null);
     }
   });
   return holder;

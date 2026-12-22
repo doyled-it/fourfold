@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createKeyStore, KEY_STORAGE_KEY } from "../../src/providers/storage";
 import { RELAY_ENABLED } from "../../src/providers/config";
-import { createState, forgetKey, optInRelay, resolveProvider, scoreReadiness, setProvider, syncKey } from "../../src/ui/state";
+import { createState, DIRECT_WARN_REQUESTS, directAvailability, forgetKey, optInRelay, resolveProvider, scoreReadiness, setProvider, syncKey } from "../../src/ui/state";
 import { KEY } from "./fixtures";
 
 function memoryStorage(): Storage {
@@ -121,5 +121,28 @@ describe("scoreReadiness", () => {
     expect(scoreReadiness({ ...ok, provider: null }).reason).toMatch(/provider/i);
     expect(scoreReadiness({ ...ok, model: " " }).reason).toMatch(/model/i);
     expect(scoreReadiness({ ...ok, running: true }).ok).toBe(false);
+  });
+});
+
+describe("direct placement opt-in", () => {
+  it("starts unchecked", () => {
+    expect(createState().direct).toBe(false);
+  });
+  it("is available when there is text and relay is off", () => {
+    expect(directAvailability({ chars: 100, relay: false })).toEqual({ enabled: true, reason: "" });
+  });
+  it("is disabled with a reason when there is no text", () => {
+    const a = directAvailability({ chars: 0, relay: false });
+    expect(a.enabled).toBe(false);
+    expect(a.reason).toMatch(/Add a text in step 1/);
+  });
+  it("is disabled with a reason in relay mode, naming the rate limit", () => {
+    const a = directAvailability({ chars: 100, relay: true });
+    expect(a.enabled).toBe(false);
+    expect(a.reason).toMatch(/relay/i);
+    expect(a.reason).toMatch(/30 requests a minute/);
+  });
+  it("warns above 500 requests", () => {
+    expect(DIRECT_WARN_REQUESTS).toBe(500);
   });
 });

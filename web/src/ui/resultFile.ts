@@ -1,8 +1,11 @@
-// Read and write result files. The page reads the CLI's schema 2 and 3 objects (a
-// schema 3 file adds a methods block, which this page ignores for now) and writes
-// the schema 2 shape back, so a download works with the command line tools.
+// Read and write result files. The page reads the CLI's schema 2 and 3 objects. A
+// schema 3 file adds a methods block; its `methods.direct` block (direct passage
+// placement) is read, and other methods are ignored. The page writes schema 2
+// when there is no direct block and schema 3 when there is, exactly as the CLI
+// does, so a download works with the command line tools.
 import type { AxisResult, PropositionResult, ResultDict, TestResult } from "../scoring/aggregate";
-import { READABLE_SCHEMAS, SCHEMA_VERSION } from "../scoring/aggregate";
+import { DIRECT_SCHEMA_VERSION, READABLE_SCHEMAS, SCHEMA_VERSION } from "../scoring/aggregate";
+import type { DirectAxis, DirectBlock, DirectSample, DirectTestResult } from "../scoring/direct";
 
 export type ParseOutcome = { ok: true; result: ResultDict } | { ok: false; message: string };
 
@@ -18,6 +21,10 @@ const MAX_REASONS = 100;
 const MAX_KEYS = 50;
 const MAX_TEXT = 20_000;
 const MAX_RUNS = 100;
+const MAX_SAMPLES = 500;
+const MAX_SAMPLE_TEXT = 2_000;
+const MAX_PROMPT_ID = 40;
+const MAX_COUNT = 10_000_000;
 const RESERVED = new Set(["__proto__", "constructor", "prototype"]);
 
 const isObject = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === "object" && !Array.isArray(v);
@@ -111,6 +118,67 @@ function cleanTest(t: unknown): TestResult | null {
   };
 }
 
+const isInt = (v: unknown, max = MAX_COUNT): v is number => isNum(v) && Number.isInteger(v) && v >= 0 && v <= max;
+
+function cleanDirectAxis(a: unknown): DirectAxis | null {
+  if (!isObject(a)) return null;
+  const base = cleanAxis(a);
+  if (!base) return null;
+  const { n_scored, n_passages, passage_sd } = a;
+  if (!isInt(n_scored) || !isInt(n_passages) || n_scored > n_passages || !numOrNull(passage_sd)) return null;
+  return { ...base, n_scored, n_passages, passage_sd };
+}
+
+function cleanDirectTest(t: unknown): DirectTestResult | null {
+  if (!isObject(t) || !isStr(t["name"]) || !isBool(t["low_confidence"])) return null;
+  const rawAxes = t["axes"];
+  const reasons = t["reasons"];
+  if (!isObject(rawAxes) || !Array.isArray(reasons) || reasons.length > MAX_REASONS || !reasons.every(isStr)) return null;
+  const axisKeys = keysOf(rawAxes, MAX_AXES);
+  if (!axisKeys || axisKeys.length === 0) return null;
+  const axes: Record<string, DirectAxis> = {};
+  for (const k of axisKeys) {
+    const a = cleanDirectAxis(rawAxes[k]);
+    if (!a) return null;
+    axes[k] = a;
+  }
+  return { name: t["name"], low_confidence: t["low_confidence"], reasons: [...(reasons as string[])], axes };
+}
+
+function cleanSample(s: unknown): DirectSample | null {
+  if (!isObject(s)) return null;
+  const { prompt, id, text, score } = s;
+  if (typeof prompt !== "string" || prompt === "" || prompt.length > MAX_PROMPT_ID || RESERVED.has(prompt)) return null;
+  if (!isInt(id) || !isStr(text) || !isNum(score) || score < 0 || score > 100) return null;
+  return { prompt, id, text: text.length > MAX_SAMPLE_TEXT ? text.slice(0, MAX_SAMPLE_TEXT) : text, score };
+}
+
+/** The `methods.direct` block, rebuilt from known keys, or null when anything in it is off. */
+function cleanDirect(d: unknown): DirectBlock | null {
+  if (!isObject(d)) return null;
+  const { model, prompt_version, batch_size, calls, seed, passages } = d;
+  if (!strOrNull(model) || !isInt(prompt_version, 1_000_000) || !isInt(batch_size, 1_000) || batch_size < 1) return null;
+  if (!isInt(calls) || !isNum(seed) || !isInt(passages)) return null;
+  const rawTests = d["tests"];
+  const rawSamples = d["samples"];
+  const testKeys = isObject(rawTests) ? keysOf(rawTests, MAX_TESTS) : null;
+  if (!isObject(rawTests) || !testKeys || testKeys.length === 0) return null;
+  if (!Array.isArray(rawSamples) || rawSamples.length > MAX_SAMPLES) return null;
+  const tests: Record<string, DirectTestResult> = {};
+  for (const k of testKeys) {
+    const t = cleanDirectTest(rawTests[k]);
+    if (!t) return null;
+    tests[k] = t;
+  }
+  const samples: DirectSample[] = [];
+  for (const s of rawSamples) {
+    const clean = cleanSample(s);
+    if (!clean) return null;
+    samples.push(clean);
+  }
+  return { model, prompt_version, batch_size, calls, seed, passages, tests, samples };
+}
+
 export function parseResultFile(text: string): ParseOutcome {
   if (text.length > MAX_FILE_CHARS) {
     return { ok: false, message: "This file is too large to be a fourfold result." };
@@ -146,13 +214,31 @@ export function parseResultFile(text: string): ParseOutcome {
   if (!strOrNull(source) || !strOrNull(model) || !isNum(runs) || !Number.isInteger(runs) || runs < 1 || runs > MAX_RUNS || !isNum(seed)) {
     return { ok: false, message: `This file claims schema ${schema} but its header (source, model, runs or seed) is malformed.` };
   }
-  return { ok: true, result: { schema: SCHEMA_VERSION, source, model, runs, seed, tests } };
+  const base = { schema: SCHEMA_VERSION, source, model, runs, seed, tests };
+  if (schema !== DIRECT_SCHEMA_VERSION || !("methods" in first)) return { ok: true, result: base };
+  const methods = first["methods"];
+  if (!isObject(methods)) {
+    return { ok: false, message: "This file claims schema 3 but its methods block is malformed." };
+  }
+  if (!Object.hasOwn(methods, "direct")) return { ok: true, result: base };
+  const direct = cleanDirect(methods["direct"]);
+  if (!direct) {
+    return {
+      ok: false,
+      message: "This file claims schema 3 but its direct placement block (methods.direct) is malformed, too large or has unexpected values.",
+    };
+  }
+  return { ok: true, result: { ...base, schema: DIRECT_SCHEMA_VERSION, methods: { direct } } };
 }
 
 export function resultFileName(): string {
   return "fourfold-result.json";
 }
 
+/** Schema 3 with the methods block when there is a direct block, schema 2 without one. */
 export function serialiseResult(result: ResultDict): string {
-  return `${JSON.stringify(result, null, 2)}\n`;
+  const { methods, ...rest } = result;
+  const direct = methods?.direct;
+  const out = direct === undefined ? { ...rest, schema: SCHEMA_VERSION } : { ...rest, schema: DIRECT_SCHEMA_VERSION, methods: { direct } };
+  return `${JSON.stringify(out, null, 2)}\n`;
 }

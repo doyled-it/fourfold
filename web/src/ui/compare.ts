@@ -3,11 +3,15 @@
 // store or the chosen test changes, and puts focus back on the control that
 // had it (found by its data-fk key), so keyboard use is never interrupted.
 import type { AxisResult, TestResult } from "../scoring/aggregate";
-import { SHAPES, compareModel, exportCompareSvg, markerEl, mountCompare, type LegendItem, type SeriesInput } from "./comparePlot";
+import { SHAPES, compareModel, exportCompareSvg, markerEl, mountCompare, type CompareMethod, type CompareView, type LegendItem, type SeriesInput } from "./comparePlot";
 import { MAX_NAME, MAX_SETS, defaultSetName, type CompareSet, type CompareStore } from "./compareStore";
 import { h, replace, show, svg } from "./dom";
 import { icon } from "./icons";
 import { MAX_FILE_CHARS, parseResultFile } from "./resultFile";
+import { SAME_MODEL_NOTE } from "../scoring/agreement";
+import type { DirectAxis } from "../scoring/direct";
+import { passages } from "./directPlot";
+import { agreementFor, renderAgreementLine, renderMethodToggle, renderMethodsLegend } from "./methods";
 import { axisStatus, capitalise, formatScore, percent, rangeText } from "./summary";
 
 export interface CompareDeps {
@@ -93,7 +97,15 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
 
   // ------------------------------------------------------------------ helpers
   function inputs(testKey: string): SeriesInput[] {
-    return store.sets().map((s) => ({ id: s.id, slot: s.slot, name: s.name, test: s.result.tests[testKey], visible: s.visible }));
+    return store.sets().map((s) => ({
+      id: s.id,
+      slot: s.slot,
+      name: s.name,
+      test: s.result.tests[testKey],
+      visible: s.visible,
+      direct: s.result.methods?.direct?.tests[testKey],
+      directBlock: s.result.methods?.direct !== undefined,
+    }));
   }
 
   /** Test keys across the sets, the Political Compass first, then in the order first seen. */
@@ -164,11 +176,12 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
           "Remove",
         );
         const tests = Object.values(s.result.tests).map((t) => t.name).join(", ");
+        const both = s.result.methods?.direct !== undefined ? " Direct placement included." : "";
         return h(
           "li",
           { class: "cmp-set" },
           swatch(s.slot, shapeOf(s.slot)),
-          h("div", { class: "cmp-set-body" }, input, h("p", { class: "muted" }, `${s.result.runs} run${s.result.runs === 1 ? "" : "s"}. ${tests}.`)),
+          h("div", { class: "cmp-set-body" }, input, h("p", { class: "muted" }, `${s.result.runs} run${s.result.runs === 1 ? "" : "s"}. ${tests}.${both}`)),
           remove,
         );
       }),
@@ -222,17 +235,33 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
     ];
   }
 
-  /** One table per axis, a row per set. This is the text version of the plot. */
+  function directCells(a: DirectAxis): HTMLElement[] {
+    const status = a.mean === null ? "Not enough evidence" : a.thin ? "Thin evidence" : "Enough passages";
+    return [
+      h("td", { class: "num", "data-label": "Point" }, a.mean === null ? "not enough evidence" : formatScore(a.mean)),
+      h("td", { class: "num range", "data-label": "Range" }, rangeText(a) || "none"),
+      h("td", { class: "num", "data-label": "Evidence share" }, passages(a)),
+      h("td", { class: "num runs-cell", "data-label": "Runs" }, a.mean === null ? "none" : "one pooled score"),
+      h("td", { class: "status-cell", "data-label": "Status" }, status),
+    ];
+  }
+
+  /** One table per axis, a row per set (and a direct row under it when the set has one). This is the text version of the plot. */
   function axisTables(key: string): HTMLElement[] {
     const axes: string[] = [];
-    for (const s of store.sets()) for (const a of Object.keys(s.result.tests[key]?.axes ?? {})) if (!axes.includes(a)) axes.push(a);
+    for (const s of store.sets()) {
+      for (const a of Object.keys(s.result.tests[key]?.axes ?? {})) if (!axes.includes(a)) axes.push(a);
+      for (const a of Object.keys(s.result.methods?.direct?.tests[key]?.axes ?? {})) if (!axes.includes(a)) axes.push(a);
+    }
+    const anyDirect = store.sets().some((s) => s.result.methods?.direct?.tests[key] !== undefined);
+    const th = (text: string, cls?: string): HTMLElement => h("th", { scope: "col", role: "columnheader", class: cls ?? null }, text);
     return axes.map((axis) =>
       h(
         "div",
         { class: "table-wrap" },
         h(
           "table",
-          { class: "cmp-table", role: "table" },
+          { class: "cmp-table", role: "table", "data-methods": view },
           h("caption", {}, `${capitalise(axis)} axis, scores from -10 to 10`),
           h(
             "thead",
@@ -240,26 +269,45 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
             h(
               "tr",
               { role: "row" },
-              h("th", { scope: "col", role: "columnheader" }, "Set"),
-              h("th", { scope: "col", role: "columnheader", class: "num" }, "Point"),
-              h("th", { scope: "col", role: "columnheader", class: "num" }, "Range"),
-              h("th", { scope: "col", role: "columnheader", class: "num" }, "Evidence share"),
-              h("th", { scope: "col", role: "columnheader", class: "num" }, "Runs"),
-              h("th", { scope: "col", role: "columnheader" }, "Status"),
+              th("Set"),
+              anyDirect && th("Method"),
+              th("Point", "num"),
+              th("Range", "num"),
+              th("Evidence share", "num"),
+              th("Runs", "num"),
+              th("Status"),
             ),
           ),
           h(
             "tbody",
             { role: "rowgroup" },
-            store.sets().map((s) => {
+            store.sets().flatMap((s) => {
               const test: TestResult | undefined = s.result.tests[key];
               const a = test?.axes[axis];
-              return h(
-                "tr",
-                { role: "row" },
-                h("th", { scope: "row", role: "rowheader" }, h("span", { class: "cmp-cell-name" }, swatch(s.slot, shapeOf(s.slot)), s.name)),
-                a ? axisCells(a) : h("td", { colspan: 5, class: "muted" }, test ? `No ${axis} axis in this result.` : "No data for this test."),
-              );
+              const dTest = s.result.methods?.direct?.tests[key];
+              const name = h("th", { scope: "row", role: "rowheader" }, h("span", { class: "cmp-cell-name" }, swatch(s.slot, shapeOf(s.slot)), s.name));
+              const rows: HTMLElement[] = [
+                h(
+                  "tr",
+                  { role: "row", "data-method": "questionnaire", "data-paired": dTest ? "" : null },
+                  name,
+                  anyDirect && h("td", { "data-label": "Method" }, "Questionnaire"),
+                  a ? axisCells(a) : h("td", { colspan: 5, class: "muted" }, test ? `No ${axis} axis in this result.` : "No data for this test."),
+                ),
+              ];
+              if (dTest) {
+                const d = dTest.axes[axis];
+                rows.push(
+                  h(
+                    "tr",
+                    { role: "row", "data-method": "direct" },
+                    h("th", { scope: "row", role: "rowheader" }, h("span", { class: "cmp-cell-name" }, swatch(s.slot, shapeOf(s.slot)), s.name)),
+                    h("td", { "data-label": "Method" }, "Direct placement"),
+                    d && d.mean !== null ? directCells(d) : h("td", { colspan: 5, class: "muted" }, d ? `No direct score on this axis (${passages(d)}).` : "No direct score on this axis."),
+                  ),
+                );
+              }
+              return rows;
             }),
           ),
         ),
@@ -267,11 +315,30 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
     );
   }
 
+  /** A verdict per axis for each set that has both methods, the quadrant sentence for each, and the same-model note once. */
+  function agreementSection(key: string): HTMLElement | null {
+    const lines = store.sets().flatMap((s) => {
+      const a = agreementFor(s.result, key);
+      return a ? [renderAgreementLine(h("span", { class: "cmp-cell-name" }, swatch(s.slot, shapeOf(s.slot)), s.name), a)] : [];
+    });
+    if (lines.length === 0) return null;
+    return h(
+      "section",
+      { class: "methods-panel agreement-section", "aria-labelledby": "cmp-agreement-h" },
+      h("h3", { id: "cmp-agreement-h" }, "Agreement by text"),
+      h("ul", { class: "agreement-list" }, lines),
+      h("p", { class: "methods-note methods-aside" }, icon("info"), h("span", {}, SAME_MODEL_NOTE)),
+    );
+  }
+
   /** The set whose range box and runs are shown, or null. Kept across redraws while that set is still plotted. */
   let openId: number | null = null;
+  let openMethod: CompareMethod = "questionnaire";
+  /** Which methods the plot and tables show. Both unless the person picks one. */
+  let view: CompareView = "both";
 
   function plotSection(key: string, keys: string[]): HTMLElement {
-    const model = compareModel(inputs(key), key);
+    const model = compareModel(inputs(key), key, view);
     const tabs =
       keys.length > 1
         ? h(
@@ -317,15 +384,28 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
         b.classList.toggle("is-dim", l !== undefined && fadedChip(l));
       }
     };
-    const plot = model.empty ? null : mountCompare(model, openId, (id) => {
+    const plot = model.empty ? null : mountCompare(model, openId, (id, method) => {
       openId = id;
+      openMethod = method ?? "questionnaire";
       if (legend) fadeChips(legend);
-    });
+    }, openMethod);
+    const toggle = model.hasDirect
+      ? renderMethodToggle(view, (next) => {
+          view = next;
+          pendingFocus = `view-${next}`;
+          // An open marker that the new view hides is closed.
+          if (next !== "both" && next !== openMethod) openId = null;
+          render();
+        })
+      : null;
+    if (toggle) for (const input of toggle.querySelectorAll("input")) input.setAttribute("data-fk", `view-${input.getAttribute("value")}`);
     legend = legendList(model.legend);
     const figure = h(
       "figure",
       { class: "plot-figure" },
+      toggle,
       plot ?? h("p", { class: "cmp-empty" }, icon("info"), model.empty),
+      model.hasDirect && renderMethodsLegend(),
       legend,
       model.notes.length > 0 && h("ul", { class: "cmp-notes" }, model.notes.map((n) => h("li", {}, n))),
       h("figcaption", { class: "legend" }, `${model.legendText} The tables below give the same numbers as text.`),
@@ -349,7 +429,12 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
               class: "btn",
               disabled: model.series.length === 0,
               "data-fk": "download",
-              onClick: () => deps.saveFile(`fourfold-comparison-${key}.svg`, exportCompareSvg(model, testName(key), model.series.some((x) => x.id === openId) ? openId : null), "image/svg+xml"),
+              onClick: () =>
+                deps.saveFile(
+                  `fourfold-comparison-${key}.svg`,
+                  exportCompareSvg(model, testName(key), model.series.some((x) => x.id === openId) ? openId : null, openMethod),
+                  "image/svg+xml",
+                ),
             },
             icon("download"),
             "Download SVG",
@@ -357,6 +442,7 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
           h("span", { class: "muted" }, "Saves the plot as it is now, with the legend, as one image."),
         ),
         axisTables(key),
+        agreementSection(key),
       ),
     );
   }

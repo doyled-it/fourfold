@@ -1,9 +1,13 @@
 import { parseHTML } from "linkedom";
+import { data, testKeys } from "../../src/scoring/data";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ProviderError } from "../../src/providers/errors";
 import { createKeyStore, KEY_STORAGE_KEY } from "../../src/providers/storage";
 import type { ResultDict } from "../../src/scoring/aggregate";
+import { directRequestCount } from "../../src/scoring/directRun";
+import type { DirectBlock } from "../../src/scoring/direct";
 import { createApp, type Deps } from "../../src/ui/app";
+import { DIRECT_COUNT_DEBOUNCE_MS } from "../../src/ui/state";
 import { axis, compass, KEY } from "./fixtures";
 
 const OPENAI_KEY = "sk-proj-FAKEOPENAIKEY0123456789";
@@ -32,16 +36,27 @@ const sample: ResultDict = {
   tests: { compass: compass({ economic: axis(), social: axis() }) },
 };
 
+const fakeBlock = {
+  model: "anthropic / claude-sonnet-5-5",
+  prompt_version: 1,
+  batch_size: 1,
+  calls: 3,
+  seed: 1,
+  passages: 1,
+  tests: {},
+  samples: [],
+} as unknown as DirectBlock;
+
 let ev: (type: string) => Event;
 let storage: Storage;
-let calls: { createAsk: unknown[]; score: unknown[] };
+let calls: { createAsk: unknown[]; score: unknown[]; direct: { ask: unknown; opts: Record<string, unknown> }[] };
 
 function setup(over: Partial<Deps> = {}) {
   const { document, window } = parseHTML('<!doctype html><html><body><main id="app"></main></body></html>');
   ev = (type) => new (window as unknown as { Event: typeof Event }).Event(type);
   (globalThis as unknown as { document: Document }).document = document as unknown as Document;
   storage = memoryStorage();
-  calls = { createAsk: [], score: [] };
+  calls = { createAsk: [], score: [], direct: [] };
   const deps: Deps = {
     store: createKeyStore(storage),
     extractFile: vi.fn(),
@@ -51,6 +66,11 @@ function setup(over: Partial<Deps> = {}) {
       opts?.onProgress?.(1, 2, "run 1 of 3");
       return sample;
     }) as Deps["scoreDocument"],
+    scoreDirect: (async (_text, ask, opts) => {
+      calls.direct.push({ ask, opts: (opts ?? {}) as Record<string, unknown> });
+      opts?.onProgress?.(1, 3, "economic");
+      return fakeBlock;
+    }) as Deps["scoreDirect"],
     createAsk: ((o: unknown) => {
       calls.createAsk.push(o);
       return async () => ({});
@@ -138,7 +158,8 @@ describe("score button", () => {
     const { app } = setup();
     app.setText("A short text about nothing in particular.");
     expect(q(".estimate").hasAttribute("hidden")).toBe(false);
-    expect(q(".estimate").textContent).toMatch(/calls/);
+    expect(q(".estimate").textContent).toMatch(/requests/);
+    expect(q(".estimate").textContent).not.toMatch(/calls/);
     expect(q(".estimate").textContent).toContain("your own API credits");
     expect(q(".estimate").textContent).not.toMatch(/roughly 0 input tokens/);
   });
@@ -394,5 +415,227 @@ describe("add to comparison", () => {
     button("See an example").click();
     await flush();
     expect(button("Add to comparison")).toBeUndefined();
+  });
+});
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const settle = () => sleep(DIRECT_COUNT_DEBOUNCE_MS + 60);
+const SENTENCES = Array.from({ length: 12 }, (_, i) => `Sentence number ${i} says that taxes and borders and schools matter to everyone.`).join(" ");
+const LONG = Array.from({ length: 400 }, (_, i) => `Sentence number ${i} says that taxes and borders and schools matter to everyone.`).join(" ");
+const box = () => q<HTMLInputElement>("#direct");
+const directNote = () => q(".direct-cost").textContent ?? "";
+
+describe("direct placement opt-in", () => {
+  it("is an unchecked checkbox with its description, never remembered", () => {
+    expect(box().checked).toBe(false);
+    expect(q("label[for=direct]").textContent).toBe("Also place with direct placement");
+    expect(q(".direct-sub").textContent).toMatch(/rates each sentence of your text on its own/);
+    expect(box().getAttribute("aria-describedby")).toContain("direct-cost");
+  });
+  it("is disabled with a reason when no text is loaded", () => {
+    expect(box().disabled).toBe(true);
+    expect(directNote()).toMatch(/Add a text in step 1/);
+  });
+  it("shows the request count from the text, as passages x scales, with no dollar figure", async () => {
+    const { app } = setup();
+    typeKey(KEY);
+    app.setText(SENTENCES);
+    await settle();
+    const c = directRequestCount(SENTENCES);
+    expect(box().disabled).toBe(false);
+    expect(directNote()).toContain(`About ${c.requests.toLocaleString("en-US")} extra requests for this text (${c.passages} passages x ${c.scales} scales)`);
+    expect(directNote()).toContain("billed to your key by your provider");
+    expect(document.body.textContent).not.toMatch(/\$\d/);
+    expect(q(".direct-warn").hasAttribute("hidden")).toBe(true);
+  });
+  it("recomputes when the text changes", async () => {
+    const { app } = setup();
+    app.setText(SENTENCES);
+    await settle();
+    const first = directNote();
+    app.setText(LONG);
+    await settle();
+    expect(directNote()).not.toBe(first);
+  });
+  it("shows the stronger note above 500 requests", async () => {
+    const { app } = setup();
+    app.setText(LONG);
+    await settle();
+    expect(q(".direct-warn").hasAttribute("hidden")).toBe(true);
+    box().checked = true;
+    box().dispatchEvent(ev("change"));
+    expect(directRequestCount(LONG).requests).toBeGreaterThan(500);
+    expect(q(".direct-warn").hasAttribute("hidden")).toBe(false);
+    expect(q(".direct-warn").textContent).toContain("A lot of requests");
+    expect(q(".direct-warn").textContent).toMatch(/rate limit/);
+  });
+  it("is disabled with a reason in relay mode and unchecks itself", async () => {
+    const { app } = setup({ checkKey: async () => ({ ok: false, kind: "network", message: "x", suggestRelay: true }) });
+    app.setText(SENTENCES);
+    typeKey(OPENAI_KEY);
+    await settle();
+    box().checked = true;
+    box().dispatchEvent(ev("change"));
+    expect(app.state.direct).toBe(true);
+    button("Check key").click();
+    await flush();
+    button("Use relay for this session").click();
+    expect(box().disabled).toBe(true);
+    expect(box().checked).toBe(false);
+    expect(app.state.direct).toBe(false);
+    expect(directNote()).toMatch(/relay/i);
+  });
+  it("renames calls to requests in the estimate", async () => {
+    const { app } = setup();
+    app.setText(SENTENCES);
+    await settle();
+    expect(q(".estimate").textContent).toMatch(/Questionnaire: about \d+ requests/);
+  });
+});
+
+describe("a run with direct placement", () => {
+  async function ready(text = SENTENCES, over: Partial<Deps> = {}) {
+    const s = setup(over);
+    s.app.setText(text);
+    typeKey(KEY);
+    await settle();
+    return s;
+  }
+  function tick() {
+    box().checked = true;
+    box().dispatchEvent(ev("change"));
+  }
+  it("with the box off makes no direct requests and writes schema 2", async () => {
+    const saveFile = vi.fn();
+    await ready(SENTENCES, { saveFile });
+    button("Score").click();
+    await flush();
+    expect(calls.direct.length).toBe(0);
+    button("Download result")?.click();
+    expect(JSON.parse((saveFile.mock.calls[0] as [string, string])[1]).schema).toBe(2);
+  });
+  it("with the box on runs both stages on one ask and writes schema 3", async () => {
+    const saveFile = vi.fn();
+    const { app } = await ready(SENTENCES, { saveFile });
+    tick();
+    button("Score").click();
+    await flush();
+    expect(calls.createAsk.length).toBe(1);
+    expect(calls.direct.length).toBe(1);
+    expect(calls.direct[0]!.opts["hide"]).toEqual([]);
+    expect(app.state.result?.methods?.direct).toBe(fakeBlock);
+    button("Download result")?.click();
+    expect(JSON.parse((saveFile.mock.calls[0] as [string, string])[1]).schema).toBe(3);
+  });
+  it("shows one shared progress line in requests across both stages", async () => {
+    const labels: string[] = [];
+    const { app } = await ready(SENTENCES, {
+      scoreDocument: (async (_t: string, _a: unknown, opts: { onProgress?: (d: number, t: number, l: string) => void }) => {
+        opts.onProgress?.(2, 10, "run 1 of 3");
+        labels.push(q("#progress-label").textContent ?? "");
+        opts.onProgress?.(10, 10, "run 3 of 3");
+        return sample;
+      }) as unknown as Deps["scoreDocument"],
+      scoreDirect: (async (_t: string, _a: unknown, opts: { onProgress?: (d: number, t: number, l: string) => void }) => {
+        opts.onProgress?.(4, 36, "economic");
+        labels.push(q("#progress-label").textContent ?? "");
+        return fakeBlock;
+      }) as unknown as Deps["scoreDirect"],
+    });
+    tick();
+    const d = directRequestCount(SENTENCES).requests;
+    button("Score").click();
+    await flush();
+    expect(labels[0]).toBe(`Scoring 2 of ${10 + d} requests`);
+    expect(labels[1]).toBe(`Scoring ${10 + 4} of ${10 + 36} requests`);
+    expect(app.state.result).not.toBeNull();
+  });
+  it("counts both stages in the total before the first questionnaire reply", async () => {
+    const labels: string[] = [];
+    const { app } = await ready(SENTENCES, {
+      scoreDocument: (async () => {
+        labels.push(q("#progress-label").textContent ?? "");
+        return sample;
+      }) as unknown as Deps["scoreDocument"],
+      scoreDirect: (async () => fakeBlock) as unknown as Deps["scoreDirect"],
+    });
+    tick();
+    const d = directRequestCount(SENTENCES).requests;
+    const batches = testKeys.reduce((n, t) => n + Math.ceil(data.tests[t]!.propositions.length / 12), 0);
+    button("Score").click();
+    await flush();
+    expect(labels[0]).toBe(`Scoring 0 of ${batches * app.state.runs + d} requests`);
+  });
+  it("turns the opt-in off and disables it when the text has no passages to place", async () => {
+    const SHORT = "Yes. No. Maybe. I see. Go now.";
+    expect(directRequestCount(SHORT).requests).toBe(0);
+    const { app } = await ready();
+    tick();
+    expect(app.state.direct).toBe(true);
+    app.setText(SHORT);
+    await settle();
+    expect(app.state.direct).toBe(false);
+    expect(box().checked).toBe(false);
+    expect(box().disabled).toBe(true);
+    expect(q("#direct-cost").textContent).toContain("no passages");
+  });
+  it("locks the checkbox while running", async () => {
+    await ready(SENTENCES, {
+      scoreDocument: (() => new Promise(() => {})) as unknown as Deps["scoreDocument"],
+    });
+    tick();
+    button("Score").click();
+    await flush();
+    expect(box().disabled).toBe(true);
+  });
+  it("cancel during the direct stage aborts both and keeps nothing", async () => {
+    let seen: AbortSignal | undefined;
+    const { app } = await ready(SENTENCES, {
+      scoreDirect: ((_t: string, _a: unknown, opts: { signal?: AbortSignal }) => {
+        seen = opts.signal;
+        return new Promise((_res, rej) => opts.signal?.addEventListener("abort", () => rej(opts.signal?.reason)));
+      }) as unknown as Deps["scoreDirect"],
+    });
+    tick();
+    button("Score").click();
+    await flush();
+    button("Cancel").click();
+    await flush();
+    expect(seen?.aborted).toBe(true);
+    expect(app.state.result).toBeNull();
+    expect(document.body.textContent).toContain("Cancelled. Nothing was kept.");
+  });
+  it("a direct failure after the questionnaire succeeded adds nothing, says which stage failed and hides the key", async () => {
+    const { app } = await ready(SENTENCES, {
+      scoreDirect: (async () => {
+        throw new ProviderError("server", `upstream said ${KEY} is bad`);
+      }) as unknown as Deps["scoreDirect"],
+    });
+    tick();
+    button("Score").click();
+    await flush();
+    expect(app.state.result).toBeNull();
+    expect(q(".failure").textContent).toContain("The provider had an error");
+    expect(q(".failure").textContent).toMatch(/direct placement stage/i);
+    expect(pageTextWithoutKeyInput()).not.toContain(KEY);
+    expect(pageTextWithoutKeyInput()).not.toContain("FAKEKEY0123");
+  });
+  it("a questionnaire failure never reaches the direct stage", async () => {
+    await ready(SENTENCES, {
+      scoreDocument: (async () => {
+        throw new ProviderError("server", "boom");
+      }) as unknown as Deps["scoreDocument"],
+    });
+    tick();
+    button("Score").click();
+    await flush();
+    expect(calls.direct.length).toBe(0);
+    expect(q(".failure").textContent).not.toMatch(/direct placement stage/i);
+  });
+  it("is not remembered: a fresh page starts unchecked", async () => {
+    await ready();
+    tick();
+    setup();
+    expect(box().checked).toBe(false);
   });
 });

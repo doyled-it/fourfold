@@ -14,10 +14,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tests"))
 
-from fakes import DOC, FakeBackend  # noqa: E402
+from dataclasses import replace  # noqa: E402
+
+from fakes import DOC, FakeBackend, FakeDirectBackend  # noqa: E402
 
 from fourfold.plot import plot_files  # noqa: E402
 from fourfold.scoring import load_data, score_document  # noqa: E402
+from fourfold.scoring.direct import score_direct  # noqa: E402
 
 DATA = load_data()
 WEIGHTS = {
@@ -67,6 +70,25 @@ SAMPLES = {
 }  # fmt: skip
 
 
+DIRECT_TEXT = " ".join(
+    f"Sentence {i} argues for a position on markets, authority or tradition."
+    for i in range(1, 41)
+)
+
+
+def direct_sample(lean: dict[str, float], seed: int):
+    """A direct placement block from a scripted fake model (no network)."""
+
+    def respond(prompt: str, pid: int, text: str):
+        rng = random.Random(f"{prompt}:{pid}:{seed}")
+        base = 50 + 22 * lean.get(prompt, 0)
+        return max(0, min(100, round(base + rng.uniform(-18, 18))))
+
+    return score_direct(
+        DIRECT_TEXT, FakeDirectBackend(respond, model="sample-model"), seed=seed
+    )
+
+
 def summary(name, result):
     for key, t in result.tests.items():
         axes = {
@@ -88,12 +110,29 @@ def main() -> None:
         result = score_document(DOC, backend, runs=3, seed=seed, source=source)
         (out / f"{name}.json").write_text(json.dumps(result.to_dict(), indent=1) + "\n")
         summary(name, result)
+    both = score_document(
+        DOC,
+        FakeBackend(
+            responder(SAMPLES["sample-confident"][1], flip=0.12), model="sample-model"
+        ),
+        runs=3,
+        seed=1,
+        source="essays-on-markets.txt",
+    )
+    prompts = list(DATA.direct.prompts)
+    direct = direct_sample({prompts[0]: -0.8, prompts[1]: 0.4}, seed=1)
+    both = replace(both, methods={"direct": direct})
+    (out / "sample-both-methods.json").write_text(
+        json.dumps(both.to_dict(), indent=1) + "\n"
+    )
     img = ROOT / "docs" / "img"
     (img / "review").mkdir(parents=True, exist_ok=True)
     pick = lambda *names: [out / f"{n}.json" for n in names]  # noqa: E731
     plot_files(pick("sample-confident"), img / "sample-plot.png", runs=True)
     plot_files(pick("sample-confident"), img / "sample-plot-means.png")
     review = img / "review"
+    shots = ROOT / "docs" / "superpowers" / "reports" / "screens" / "alt-methods"
+    shots.mkdir(parents=True, exist_ok=True)
     plot_files(pick("sample-confident"), review / "confident.png", runs=True)
     plot_files(pick("sample-low-confidence"), review / "low-confidence.png", runs=True)
     plot_files(
@@ -109,6 +148,14 @@ def main() -> None:
         pick("sample-confident", "sample-thin", "sample-no-evidence"),
         review / "thin-range.png",
         runs=True,
+    )
+    plot_files(pick("sample-both-methods"), shots / "cli-both-methods.png")
+    plot_files(
+        pick("sample-both-methods"), shots / "cli-both-methods-runs.png", runs=True
+    )
+    plot_files(
+        pick("sample-both-methods", "sample-auth-left", "sample-low-confidence"),
+        shots / "cli-both-methods-three.png",
     )
     plot_files(
         pick("sample-auth-left"), review / "sapply-main.png", test="sapply", runs=True

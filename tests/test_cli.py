@@ -2,6 +2,7 @@
 
 import json
 import re
+from pathlib import Path
 
 import pytest
 from fakes import DOC, FakeBackend
@@ -675,3 +676,59 @@ def test_score_plot_runs_flag_is_separate_from_the_run_count(backend, doc, tmp_p
     result = runner.invoke(cli, [*args, "--plot", str(png), "--plot-runs"])
     assert result.exit_code == 0, result.output
     assert png.read_bytes() != plain.read_bytes()
+
+
+@pytest.mark.parametrize("harness", ["claude", "codex"])
+def test_harness_defaults_to_questionnaire_and_says_so(both, prose, harness):
+    result = runner.invoke(
+        cli, ["score", str(prose), "--harness", harness, "--runs", "1"]
+    )
+    assert result.exit_code == 0, result.output
+    assert both.direct_prompts == []
+    data = json.loads(result.stdout)
+    assert data["schema"] == 2 and "methods" not in data
+    lines = [ln for ln in result.stderr.splitlines() if "Direct placement" in ln]
+    assert len(lines) == 1
+    assert "--methods questionnaire,direct" in lines[0]
+    assert "skipped" in lines[0]
+
+
+def test_harness_with_explicit_methods_runs_direct_and_prints_no_skip_line(both, prose):
+    result = runner.invoke(
+        cli,
+        ["score", str(prose), "--harness", "claude", "--runs", "1"]
+        + ["--methods", "questionnaire,direct"],
+    )
+    assert result.exit_code == 0, result.output
+    assert len(both.direct_prompts) == 90
+    assert "skipped" not in result.stderr
+    assert json.loads(result.stdout)["schema"] == 3
+
+
+def test_harness_with_explicit_questionnaire_prints_no_skip_line(both, prose):
+    result = runner.invoke(
+        cli,
+        ["score", str(prose), "--harness", "claude", "--runs", "1"]
+        + ["--methods", "questionnaire"],
+    )
+    assert result.exit_code == 0, result.output
+    assert "skipped" not in result.stderr
+
+
+def test_api_backend_keeps_both_methods_by_default_without_skip_line(both, prose):
+    result = runner.invoke(cli, ["score", str(prose), "--model", "m", "--runs", "1"])
+    assert result.exit_code == 0, result.output
+    assert len(both.direct_prompts) == 90
+    assert "skipped" not in result.stderr
+
+
+def test_plot_mixed_schema_2_and_3_files_draws_both_methods(result_file, tmp_path):
+    sample = Path(__file__).parent / "data" / "sample-both-methods.json"
+    out = tmp_path / "mixed.svg"
+    result = runner.invoke(
+        cli, ["plot", str(result_file), str(sample), "-o", str(out), "--runs"]
+    )
+    assert result.exit_code == 0, result.output
+    svg = out.read_text()
+    assert "direct-point" in svg
+    assert svg.count('id="direct-point') == 1  # only the schema 3 file has one

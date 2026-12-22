@@ -4,6 +4,7 @@ import type { AxisResult, PropositionResult, ResultDict, TestResult } from "../s
 import { data } from "../scoring/data";
 import { h, replace } from "./dom";
 import { icon } from "./icons";
+import { renderMethodToggle, renderMethodsLegend, renderMethodsPanel, type MethodView } from "./methods";
 import { mountPlot, plotModel } from "./plot";
 import { axisStatus, capitalise, formatScore, percent, rangeText, summarize } from "./summary";
 
@@ -183,15 +184,51 @@ function notice(test: TestResult): HTMLElement | null {
   );
 }
 
-/** Everything for one test. */
-export function renderTestPanel(test: TestResult): HTMLElement {
-  const model = plotModel(test);
+const lowerFirst = (text: string): string => text.charAt(0).toLowerCase() + text.slice(1);
+
+/**
+ * Everything for one test. With `ctx`, and a direct result for that test in the file, the plot shows both
+ * methods, a toggle picks which, and a methods panel compares them. Without it the panel is as it always was.
+ */
+export function renderTestPanel(test: TestResult, ctx?: { result: ResultDict; key: string }): HTMLElement {
+  const direct = ctx?.result.methods?.direct?.tests[ctx.key];
+  if (!ctx || !direct) {
+    const model = plotModel(test);
+    return h(
+      "div",
+      { class: "panel" },
+      h("h3", {}, test.name),
+      h("p", { class: "summary" }, summarize(test)),
+      h("figure", { class: "plot-figure" }, mountPlot(model), h("figcaption", { class: "legend" }, model.legend)),
+      notice(test),
+      runTable(test),
+      axisTable(test),
+      propositions(test),
+    );
+  }
+  const model = plotModel(test, direct);
+  const plotSlot = h("div", { class: "plot-slot" }, mountPlot(model));
+  const methods = renderMethodsPanel(ctx.result, ctx.key);
+  const toggle = renderMethodToggle("both", (view: MethodView) => {
+    replace(plotSlot, mountPlot(model, { view }));
+    methods.setAttribute("data-methods", view);
+  });
+  const notes = model.direct?.notes ?? [];
   return h(
     "div",
-    { class: "panel" },
+    { class: "panel has-methods" },
     h("h3", {}, test.name),
-    h("p", { class: "summary" }, summarize(test)),
-    h("figure", { class: "plot-figure" }, mountPlot(model), h("figcaption", { class: "legend" }, model.legend)),
+    h("p", { class: "summary" }, `Questionnaire: ${lowerFirst(summarize(test))}. Direct placement: ${lowerFirst(summarize(direct))}.`),
+    toggle,
+    h(
+      "figure",
+      { class: "plot-figure" },
+      plotSlot,
+      renderMethodsLegend(),
+      h("figcaption", { class: "legend" }, model.legend),
+      notes.map((n) => h("p", { class: "plot-method-note" }, n)),
+    ),
+    methods,
     notice(test),
     runTable(test),
     axisTable(test),
@@ -283,6 +320,6 @@ export function renderResults(result: ResultDict, opts: ResultsOptions): HTMLEle
     h("p", { class: "muted" }, meta(result)),
     cmp && note,
     h("div", { class: "tabs", role: "tablist", "aria-label": "Questionnaire" }, tabs),
-    h("div", { role: "tabpanel", id: "tabpanel", "aria-labelledby": `tab-${tab}`, tabindex: "-1" }, current && renderTestPanel(current)),
+    h("div", { role: "tabpanel", id: "tabpanel", "aria-labelledby": `tab-${tab}`, tabindex: "-1" }, current && renderTestPanel(current, { result, key: tab })),
   );
 }

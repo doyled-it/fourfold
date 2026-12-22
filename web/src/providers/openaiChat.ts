@@ -3,7 +3,7 @@ import { assertAllowedUrl } from "./endpoints";
 import { errorFromResponse, ProviderError, saysKeyInvalid } from "./errors";
 import { postJson, type PostResult } from "./http";
 import { safeDetail } from "./redact";
-import { batchSchema } from "./schema";
+import { batchSchema, scoresSchema } from "./schema";
 
 export interface OpenAIChatOptions {
   baseUrl: string;
@@ -118,13 +118,13 @@ export function createOpenAIChatAsk(opts: OpenAIChatOptions): Ask {
       fetchImpl: opts.fetchImpl,
     });
 
-  return async (prompt, ids, signal) => {
-    const schema = batchSchema(ids);
+  return async (prompt, ids, signal, kind = "answers") => {
+    const schema = kind === "scores" ? scoresSchema(ids) : batchSchema(ids);
     let response: PostResult | undefined;
     if (!jsonObjectOnly) {
       response = await call(
         prompt,
-        { type: "json_schema", json_schema: { name: "answers", schema, strict: true } },
+        { type: "json_schema", json_schema: { name: kind, schema, strict: true } },
         signal,
       );
       if (

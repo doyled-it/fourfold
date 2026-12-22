@@ -4,8 +4,10 @@
 // types use snake_case.
 import type { Judgement, ScoreResult } from "./core";
 import { answerIds, answerWeights, basisIds, data } from "./data";
+import type { DirectBlock } from "./direct";
 
-export const SCHEMA_VERSION = 2; // what the page writes
+export const SCHEMA_VERSION = 2; // what the page writes when there is no methods block
+export const DIRECT_SCHEMA_VERSION = 3; // what it writes when there is one
 export const READABLE_SCHEMAS: readonly number[] = [2, 3]; // what the page reads
 export const MIN_RUNS_FOR_SPREAD = 3;
 
@@ -58,6 +60,8 @@ export interface ResultDict {
   runs: number;
   seed: number;
   tests: Record<string, TestResult>;
+  /** Schema 3 only: the other methods' results. */
+  methods?: { direct?: DirectBlock };
 }
 
 function mean(values: readonly number[]): number {
