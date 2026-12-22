@@ -28,8 +28,10 @@ from fourfold.extract.length import _neutralize as neutralize_document
 from fourfold.scoring.anonymise import anonymise
 from fourfold.scoring.core import Judgement, ScoreResult, score_answers
 from fourfold.scoring.data import ScoringData, load_data
+from fourfold.scoring.direct import DirectResult, model_label
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3  # the newest result schema this version reads and can write
+SUPPORTED_SCHEMAS = (2, 3)  # 3 adds the optional ``methods`` block
 MAX_RUNS = 7
 MIN_RUNS_FOR_SPREAD = 3
 MAX_BATCH = 30
@@ -214,6 +216,7 @@ class DocumentResult:
     runs: int
     seed: int
     tests: dict[str, TestResult]
+    methods: dict[str, DirectResult] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         tests: dict[str, Any] = {}
@@ -251,19 +254,30 @@ class DocumentResult:
                     for p in t.propositions
                 ],
             }
-        return {
-            "schema": SCHEMA_VERSION,
+        body: dict[str, Any] = {
+            # Schema 3 only when there is a methods block, so a questionnaire-only
+            # file stays a schema 2 file that older readers still open.
+            "schema": SCHEMA_VERSION if self.methods else 2,
             "source": self.source,
             "model": self.model,
             "runs": self.runs,
             "seed": self.seed,
             "tests": tests,
         }
+        if self.methods:
+            body["methods"] = {k: m.to_dict() for k, m in self.methods.items()}
+        return body
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> DocumentResult:
-        if data.get("schema") != SCHEMA_VERSION:
+        if data.get("schema") not in SUPPORTED_SCHEMAS:
             raise ValueError(f"unsupported result schema {data.get('schema')!r}")
+        methods = {}
+        if data["schema"] == 3:
+            methods = {
+                key: DirectResult.from_dict(m)
+                for key, m in data.get("methods", {}).items()
+            }
         tests = {
             key: TestResult(
                 name=t["name"],
@@ -281,15 +295,11 @@ class DocumentResult:
             runs=data["runs"],
             seed=data["seed"],
             tests=tests,
+            methods=methods,
         )
 
 
-def _model_label(backend: Backend) -> str | None:
-    name = getattr(backend, "name", None)
-    model = getattr(backend, "model", None)
-    if not name:
-        return None
-    return f"{name} / {model}" if model else str(name)
+_model_label = model_label
 
 
 @dataclass

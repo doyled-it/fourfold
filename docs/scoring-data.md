@@ -17,7 +17,7 @@ can be written in another language without reading Python.
 
 | Field | Meaning |
 |---|---|
-| `version` | Integer, currently 1. |
+| `version` | Integer, currently 2. Version 2 added the `direct` section. |
 | `scale.answers` | The four scored answers, in scale order: `id`, `label`, `weight`. Weights: `strongly_agree` 1.0, `agree` 0.5, `disagree` -0.5, `strongly_disagree` -1.0. |
 | `scale.basis` | `stated` 1.0, `implied` 0.5, `not_addressed` 0.0: `id`, `label`, `weight`. |
 | `formula.axis_scale` | Multiplier applied to an axis score, currently 10. |
@@ -29,6 +29,7 @@ can be written in another language without reading Python.
 | `tests.<key>.name` | Display name. |
 | `tests.<key>.axes` | Axis names in display order, `compass` has `economic` and `social`; `sapply` has three, `economic`, `social` and `progressive`. |
 | `tests.<key>.propositions` | List of `{id, text, weights}`. `id` runs 0 to n-1 and equals the list position. `weights` has one number per axis. |
+| `direct` | Method 1, direct passage placement. See "Direct placement" below. |
 
 The file has no display order. Shuffling happens in code, never in data.
 
@@ -135,6 +136,103 @@ guessed-only axis, one axis with evidence and one without, and an axis with no
 answered proposition. `scripts/build_golden.py` regenerates the file with a
 reference scorer that does not share code with the package.
 
+## Direct placement (method 1)
+
+A second method places a document without the questionnaire. The text is cut
+into passages, a model rates each passage on one scale at a time, and the mean
+of the scored passages is the axis score. It follows Le Mens and Gallego (2025,
+<https://arxiv.org/abs/2311.16639>) and its protocol: one sentence
+per request. A larger `batch_size` is allowed but shifts the scores (see the
+calibration report). The design and the evidence are in
+`docs/superpowers/reports/2026-12-20-alt-methods-research.md`. Direct placement
+is added to the questionnaire, not a replacement for it.
+
+The `direct` section of the data file:
+
+| Field | Meaning |
+|---|---|
+| `prompt_version` | Integer, 1. Bump it when a prompt's wording changes. |
+| `batch_size` | Passages per request, 1 (the paper's protocol; a batch of 25 was tested and moved some axis means by more than 3 points). |
+| `scale` | `min` 0, `max` 100, `centre` 50, `divisor` 5. A passage score maps to the questionnaire scale as `(score - centre) / divisor`, so 0 to 100 becomes -10 to +10. `(max - centre) / divisor` must equal `formula.axis_scale`. |
+| `min_scored` | An axis is thin when fewer passages than this were scored on it (20, provisional). |
+| `samples` | `extreme` (3): how many of the lowest and of the highest scored passages are kept; `random` (10): how many more, drawn with a seed. |
+| `splitter` | `min_words` (4), `max_chars` (600) and the `abbreviations` list. See "The splitter". |
+| `agreement.min_gap` | The score gap (3.0, provisional) at which two methods on opposite sides of zero disagree even when their ranges overlap. |
+| `prompts.<id>` | One scale: `question`, `low` (the label for 0), `high` (the label for 100) and `topic` (what a passage must refer to, or the model answers null). Three scales: `economic` (left to right), `authority` (libertarian to authoritarian) and `cultural` (liberal to conservative). `economic` and `cultural` use the wording validated by Le Mens and Gallego. `authority` is new and unvalidated. |
+| `axes.<test>.<axis>` | `{prompt, sign}`: which scale feeds the axis, and `1` or `-1`. Compass economic and Sapply economic use `economic`. Compass social and Sapply social use `authority`. Sapply progressive uses `cultural` with sign -1, because 100 is conservative and a positive progressive score is liberal. Which scale feeds compass social is to be settled by the calibration run (the rule is in the research report); a change is a data `version` bump. |
+
+### The splitter
+
+`fourfold/scoring/sentences.py` and `web/src/scoring/sentences.ts` must cut a
+text at the same places. Rules, in order:
+
+1. Replace CRLF and CR with LF. A blank line ends a paragraph. Inside a
+   paragraph every run of whitespace (the explicit class in the code, not the
+   runtime's `\s`) becomes one space, and the ends are trimmed.
+2. A sentence ends at a run of `.`, `!` or `?`, followed by any closing quotes or
+   brackets (`"`, `'`, the curly closing quotes, `)`, `]`), then one space, then a
+   character that starts a sentence: a digit, an opening quote or bracket
+   (`"`, `'`, the curly opening quotes, `(`, `[`), or any character that
+   changes when lower-cased (a capital letter).
+3. If the run starts with `.`, and the word before it (without leading opening
+   quotes or brackets, lower-cased) is in `splitter.abbreviations` or is a single
+   letter a to z, there is no break.
+4. A sentence of fewer than `min_words` space-separated words is dropped.
+5. A sentence longer than `max_chars` is cut greedily at spaces so every piece
+   fits. A single word longer than `max_chars` stays whole.
+
+Passages are numbered 0 to n-1 in text order. Do not use a library splitter.
+
+### Scoring
+
+Each request sends one scale's prompt and a batch of numbered passages, and the
+model returns `{"scores": [{"id": <passage id>, "score": <number 0 to 100 or null>}]}`
+with exactly one entry per id. `null` means the passage does not refer to the
+scale's topic. The same scale is asked once even when two tests use it. For one
+axis, with the scored (non-null) passage scores `s_1 .. s_n` and the axis sign:
+
+- `mean = sign * (mean(s) - centre) / divisor`. No scored passage: `mean` is
+  `null` (not enough evidence).
+- `passage_sd = stdev(s) / divisor` (sample standard deviation), `null` with
+  fewer than two scored passages.
+- `range = [mean - h, mean + h]` clipped to `[-axis_scale, axis_scale]`, with
+  `h = confidence.range_z * passage_sd / sqrt(n)`. With one scored passage the
+  range is the whole scale. Passages are not independent, so this range
+  understates the real uncertainty.
+- `evidence_share = n / (number of passages)` (the coverage). `thin` is
+  `n < min_scored`. `low_confidence` is `thin`, or no score.
+- `spread` is `null`, and `min`, `max` and `per_run` hold the single `mean`,
+  because there is one pass. (A repeat run is a second result file.)
+
+### Agreement
+
+Per axis, `axis_agreement(a, a_range, b, b_range, min_gap)` returns one of three
+states and never a number:
+
+- `mixed` when either mean or range is `null`, or either mean is exactly zero.
+- Same side of zero: `agree` when the ranges overlap (touching counts),
+  otherwise `mixed`.
+- Opposite sides: `disagree` when the ranges do not overlap or
+  `|a - b| >= min_gap`, otherwise `mixed`.
+
+The quadrant for a test with economic and social axes is `authoritarian` or
+`libertarian` (social above or below zero) with `right` or `left` (economic above
+or below zero), and has no name when either score is `null` or exactly zero.
+Agreement is not accuracy: both methods use the same model, and the CLI and the
+site say so next to any agreement result.
+
+## golden-direct.json
+
+Pins the splitter, the aggregation and the agreement rule. It holds
+`data_version` (equal to the data file's `version`) and three lists:
+`splitter` (`{name, text, passages}`), `aggregate` (`{name, sign, scores,
+expected}`, scores a list of numbers or null, expected as the fields above) and
+`agreement` (`{name, a, a_range, b, b_range, min_gap, expected}`). A
+scorer passes when every number matches within an absolute tolerance of 1e-9 and
+every string, count and flag is equal. `scripts/build_golden_direct.py`
+regenerates the file with reference code that does not share code with the
+package. `golden.json` (the questionnaire cases) is unchanged.
+
 ## Anonymisation
 
 Anonymisation and the quote check below are behaviour of the Python runtime.
@@ -177,17 +275,20 @@ as a guess) and counted in `quotes_unverified`.
 ## Result file
 
 `fourfold score` writes one JSON object per document
-(`DocumentResult.to_dict()`). It carries `"schema": 2`. Readers must reject a
-schema they do not know.
+(`DocumentResult.to_dict()`). It carries `"schema": 2`, or `"schema": 3` when it
+also has a `methods` block (direct placement was run). A file without a
+`methods` block is always written as schema 2, so older readers still open it.
+Readers accept 2 and 3 and must reject any other schema.
 
 | Field | Meaning |
 |---|---|
-| `schema` | 2 |
+| `schema` | 2, or 3 when `methods` is present. |
 | `source` | The file name or URL the text came from, or `null`. |
 | `model` | `"backend / model"`, or just the backend name when it exposes no model, or `null`. |
 | `runs` | Number of runs, 1 to 7. |
 | `seed` | Seed that fixed every shuffle. Reusing it reproduces the prompts. |
 | `tests` | Object keyed by test key, compass first, then sapply. |
+| `methods` | Schema 3 only. Object keyed by method; today the one key `direct`. See "The methods block". |
 
 Each test entry:
 
@@ -225,6 +326,20 @@ Each proposition entry:
 | `modal` | The most frequent answer in `counts`, ties going to the earlier answer in scale order, `null` when `counts` is all zero. |
 | `quote` | The first verbatim quote seen (in run order) for the modal answer, or `null`. |
 
+### The methods block
+
+`methods.direct` holds:
+
+| Field | Meaning |
+|---|---|
+| `model` | `"backend / model"`, as at the top level. |
+| `prompt_version`, `batch_size` | What the run used. |
+| `calls` | Requests made. |
+| `seed` | The questionnaire's seed (it fixes the random samples). |
+| `passages` | How many passages the text was cut into. |
+| `tests` | Keyed like the top-level `tests`, each with `name`, `low_confidence`, `reasons` and `axes`. An axis has every field of an axis entry above (`mean`, `spread`, `min`, `max`, `per_run`, `evidence_share`, `range`, `thin`, `low_confidence`, `not_enough_evidence`) so a reader that knows `tests` can read it unchanged, plus `n_scored`, `n_passages` and `passage_sd`. `evidence_share` is the coverage. An axis shared by two tests (economic) appears under both, with the same numbers. |
+| `samples` | The kept passages: `{prompt, id, text, score}`, `prompt` the scale id, `score` the raw 0 to 100 value, in text order within each scale. They are a few of the lowest, the highest and some random scored passages, so a reader can see what drove the score. They are sentences from the document, as the questionnaire's quotes are. |
+
 ## Versioning
 
 Any change to either file bumps `version`. After the first release, changes
@@ -232,4 +347,4 @@ must be backward compatible: add fields or propositions at the end, never
 renumber, reorder or reword a proposition id, and never change the meaning of
 an existing field. A change to a weight, a proposition or the formula that
 alters scores is a new version, and the golden file is regenerated in the same
-change. A change to the result file bumps `schema`.
+change. A change to the result file bumps `schema`. Adding the `direct` section was a data `version` bump to 2 with no change to any score, and adding the `methods` block to the result file is schema 3.

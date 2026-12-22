@@ -21,12 +21,33 @@ export interface TestSpec {
   propositions: Proposition[];
 }
 
+export interface DirectPrompt {
+  question: string;
+  low: string;
+  high: string;
+  topic: string;
+}
+
+/** Method 1, direct passage placement. See docs/scoring-data.md. */
+export interface DirectSpec {
+  prompt_version: number;
+  batch_size: number;
+  scale: { min: number; max: number; centre: number; divisor: number };
+  min_scored: number;
+  samples: { extreme: number; random: number };
+  splitter: { min_words: number; max_chars: number; abbreviations: string[] };
+  agreement: { min_gap: number };
+  prompts: Record<string, DirectPrompt>;
+  axes: Record<string, Record<string, { prompt: string; sign: number }>>;
+}
+
 export interface ScoringData {
   version: number;
   scale: { answers: ScaleEntry[]; basis: ScaleEntry[] };
   formula: { axis_scale: number; rule: string };
   confidence: { min_evidence_share: number; max_spread: number; range_z: number };
   tests: Record<string, TestSpec>;
+  direct: DirectSpec;
 }
 
 export const data = raw as unknown as ScoringData;

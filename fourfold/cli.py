@@ -1,6 +1,7 @@
 import json
 import os
 import sys
+from dataclasses import replace
 from pathlib import Path
 from typing import Annotated
 from urllib.parse import urlparse
@@ -15,7 +16,11 @@ from fourfold.extract import ExtractionError, extract
 from fourfold.extract.length import max_chars_for, needs_summary, summarize_to_digest
 from fourfold.plot import PlotError, has_point, plot_files, plot_results
 from fourfold.scoring import load_data, score_document
+from fourfold.scoring.agreement import SAME_MODEL_NOTE, compare_direct
+from fourfold.scoring.direct import MAX_DIRECT_BATCH, score_direct
 from fourfold.scoring.run import MAX_BATCH, MAX_RUNS
+
+METHODS = ("questionnaire", "direct")
 
 _err = Console(stderr=True, highlight=False)
 
@@ -43,6 +48,33 @@ def _summary(result) -> Table:
             evidence = f"{a.evidence_share:.0%}" + (" thin" if a.thin else "")
             table.add_row(key, axis, score, span, evidence)
     return table
+
+
+def _direct_summary(result) -> Table:
+    """Direct placement: the mean, the plausible range and how many passages were scored."""
+    table = Table(box=box.SIMPLE, pad_edge=False, title="Direct placement")
+    for column in ("Test", "Axis", "Score", "Range", "Passages scored"):
+        table.add_column(column, no_wrap=True)
+    for key, test in result.methods["direct"].tests.items():
+        for axis, a in test.axes.items():
+            score = "not enough evidence" if a.mean is None else f"{a.mean:+.1f}"
+            span = "-" if a.range is None else f"{a.range[0]:+.1f} to {a.range[1]:+.1f}"
+            passages = f"{a.n_scored} of {a.n_passages}" + (" thin" if a.thin else "")
+            table.add_row(key, axis, score, span, passages)
+    return table
+
+
+def _agreement_lines(result) -> list[str]:
+    min_gap = load_data().direct.agreement.min_gap
+    lines: list[str] = []
+    for key, agreement in compare_direct(result, min_gap).items():
+        states = ", ".join(f"{axis} {state}" for axis, state in agreement.axes.items())
+        lines.append(f"Agreement, {key}: {states}.")
+        if agreement.quadrant:
+            lines.append(agreement.quadrant)
+    if lines:
+        lines.append(SAME_MODEL_NOTE)
+    return lines
 
 
 def _default_name(source: str) -> str:
@@ -152,6 +184,23 @@ def score(
         int,
         typer.Option("--batch-size", help=f"Propositions per request, 1 to {MAX_BATCH}."),
     ] = 12,
+    methods: Annotated[
+        str,
+        typer.Option(
+            "--methods",
+            help="Comma-separated: questionnaire, direct. Direct placement rates "
+            "each passage on its own and is added to the questionnaire. Pass "
+            "'questionnaire' alone to skip it.",
+        ),
+    ] = "questionnaire,direct",
+    direct_batch_size: Annotated[
+        int | None,
+        typer.Option(
+            "--direct-batch-size",
+            help=f"Passages per request for direct placement, 1 to {MAX_DIRECT_BATCH}. "
+            "Default: the data file's value.",
+        ),
+    ] = None,
     seed: Annotated[
         int | None,
         typer.Option(
@@ -197,6 +246,7 @@ def score(
         _run_score(
             source, endpoint, model, harness, api_key_env, runs, tests, batch_size,
             seed, max_chars, extractor, output, plot_path, plot_runs, quiet,
+            methods, direct_batch_size,
         )  # fmt: skip
     except (ExtractionError, BackendError, PlotError, ValueError, OSError) as exc:
         raise _fail(str(exc), (secret,)) from None
@@ -205,7 +255,25 @@ def score(
 def _run_score(
     source, endpoint, model, harness, api_key_env, runs, tests, batch_size,
     seed, max_chars, extractor, output, plot_path, plot_runs, quiet,
+    methods="questionnaire,direct", direct_batch_size=None,
 ) -> None:  # fmt: skip
+    chosen_methods = tuple(m.strip() for m in methods.split(",") if m.strip())
+    bad = [m for m in chosen_methods if m not in METHODS]
+    if not chosen_methods or bad:
+        raise ValueError(
+            f"--methods must name {' and/or '.join(METHODS)}, got "
+            f"{bad[0] if bad else methods!r}."
+        )
+    if "questionnaire" not in chosen_methods:
+        raise ValueError(
+            "--methods must include questionnaire: direct placement is added to it, "
+            "not a replacement."
+        )
+    if direct_batch_size is not None and not 1 <= direct_batch_size <= MAX_DIRECT_BATCH:
+        raise ValueError(
+            f"--direct-batch-size must be between 1 and {MAX_DIRECT_BATCH}, "
+            f"got {direct_batch_size}."
+        )
     if not 1 <= runs <= MAX_RUNS:
         raise ValueError(f"--runs must be between 1 and {MAX_RUNS}, got {runs}.")
     if not 1 <= batch_size <= MAX_BATCH:
@@ -228,6 +296,7 @@ def _run_score(
     document = extract(source, extractor=extractor)
     backend = make_backend(endpoint, model, harness, api_key_env)
     text = document.text
+    full_text = text  # direct placement reads passages, so it never needs a digest
     limit = max_chars_for(model, max_chars)
     if needs_summary(text, limit):
         say(f"The document has {len(text):,} characters; summarising to fit {limit:,}.")
@@ -255,6 +324,16 @@ def _run_score(
             source=None if source == "-" else source,
             progress=None if quiet else progress,
         )
+        if "direct" in chosen_methods:
+            direct = score_direct(
+                full_text,
+                backend,
+                tests=chosen,
+                batch_size=direct_batch_size,
+                seed=result.seed,
+                progress=None if quiet else progress,
+            )
+            result = replace(result, methods={"direct": direct})
     finally:
         if status is not None:
             status.stop()
@@ -268,6 +347,10 @@ def _run_score(
         say(f"Wrote {target}")
     if not quiet:
         _err.print(_summary(result))
+        if "direct" in result.methods:
+            _err.print(_direct_summary(result))
+            for line in _agreement_lines(result):
+                say(line)
     if plot_path is not None:
         label = result.source or "stdin"
         main_test = "compass" if "compass" in result.tests else next(iter(result.tests))

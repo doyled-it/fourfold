@@ -663,7 +663,7 @@ def test_from_dict_rejects_other_schemas():
     result = score_document(
         DOC, FakeBackend(fixed("agree")), tests=("compass",), runs=1, seed=1
     )
-    for schema in (1, 3, None):
+    for schema in (1, 4, None):
         with pytest.raises(ValueError, match="schema"):
             DocumentResult.from_dict({**result.to_dict(), "schema": schema})
 
@@ -682,3 +682,33 @@ def test_unseeded_runs_record_the_seed_they_used():
         DOC, FakeBackend(fixed("agree")), tests=("compass",), runs=1, seed=r.seed
     )
     assert again.tests["compass"].axes == r.tests["compass"].axes
+
+
+def test_a_methods_block_makes_a_schema_3_file_that_round_trips():
+    from dataclasses import replace
+
+    from fourfold.scoring.direct import score_direct
+    from tests.fakes import FakeDirectBackend
+
+    base = score_document(
+        DOC, FakeBackend(fixed("agree")), tests=("compass",), runs=1, seed=1
+    )
+    assert base.to_dict()["schema"] == 2 and "methods" not in base.to_dict()
+    direct = score_direct(
+        " ".join(f"Sentence number {n} says something quite plain." for n in range(30)),
+        FakeDirectBackend(lambda prompt, pid, text: pid * 3),
+        tests=("compass",),
+        seed=1,
+    )
+    both = replace(base, methods={"direct": direct})
+    data = json.loads(json.dumps(both.to_dict()))
+    assert data["schema"] == 3
+    assert list(data["methods"]) == ["direct"]
+    assert DocumentResult.from_dict(data) == both
+
+
+def test_a_schema_2_file_has_no_methods():
+    result = score_document(
+        DOC, FakeBackend(fixed("agree")), tests=("compass",), runs=1, seed=1
+    )
+    assert DocumentResult.from_dict(result.to_dict()).methods == {}

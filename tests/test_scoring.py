@@ -34,7 +34,7 @@ def judgements(raw):
 
 def test_data_validates_and_has_expected_shape():
     data = load_data()
-    assert data.version == 1
+    assert data.version == 2
     assert len(data.tests["compass"].propositions) == 62
     assert len(data.tests["sapply"].propositions) == 46
     for spec in data.tests.values():

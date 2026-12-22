@@ -17,6 +17,14 @@ describe("parseResultFile", () => {
     expect(r.ok).toBe(true);
     if (r.ok) expect(r.result.tests["compass"]?.name).toBe("Political Compass");
   });
+  it("accepts a schema 3 object and drops the methods block", () => {
+    const r = parseResultFile(JSON.stringify({ ...valid(), schema: 3, methods: { direct: { tests: {} } } }));
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(r.result.schema).toBe(2);
+      expect("methods" in r.result).toBe(false);
+    }
+  });
   it("accepts a list and uses the first result", () => {
     const r = parseResultFile(JSON.stringify([valid(), valid()]));
     expect(r.ok).toBe(true);
@@ -25,7 +33,7 @@ describe("parseResultFile", () => {
     const r = parseResultFile(JSON.stringify({ ...valid(), schema: 1 }));
     expect(r).toEqual({
       ok: false,
-      message: "This file uses result schema 1. This page reads schema 2 only.",
+      message: "This file uses result schema 1. This page reads schema 2 and 3.",
     });
   });
   it("rejects a file without a schema", () => {

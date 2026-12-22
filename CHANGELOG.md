@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `fourfold score --methods questionnaire,direct`: direct passage placement (after Le Mens and Gallego, 2025) rates each sentence on an economic, an authority and a cultural scale and averages the scores. The CLI prints a second table and whether the two methods agree, disagree or are mixed. It runs by default (pass `--methods questionnaire` to skip it) and scores one sentence per request, as the paper does; it passed the calibration anchors in [the calibration report](docs/superpowers/reports/2026-12-21-methods-direct.md).
+- Result `schema` 3: an additive `methods` block. Schema 2 files still load, and a file without `methods` is still written as schema 2. `plot` and the web page read both.
+- A shared passage splitter, aggregation and agreement rule, with `golden-direct.json` fixtures that the Python and TypeScript sides both check.
+
+### Changed
+
+- The scoring data file is `version` 2 (the new `direct` section). No questionnaire score changes.
+
 ## 1.1.0
 
 ### Changed

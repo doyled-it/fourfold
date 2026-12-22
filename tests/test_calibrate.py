@@ -65,3 +65,115 @@ def test_formatting_handles_null_means_and_ranges():
     assert calibrate.fmt({"mean": 1.234, "spread": 0.5}) == "1.23 (0.50)"
     assert calibrate.fmt_range({"range": None}) == "none"
     assert calibrate.fmt_range({"range": [-1.04, 3.0]}) == "-1.0..3.0"
+
+
+def test_direct_mode_prints_a_table_and_writes_the_result(tmp_path, monkeypatch, capsys):
+    from tests.fakes import FakeDirectBackend
+
+    text = (
+        "Taxes should fall for everyone. " * 30
+        + "The state must command the press. " * 30
+    )
+    anchors = {
+        "anchors": [
+            {"id": "toy", "expected": "auth-right", "urls": [], "hide": []},
+        ]
+    }
+    manifest = tmp_path / "anchors.json"
+    manifest.write_text(json.dumps(anchors))
+    monkeypatch.setattr(calibrate, "MANIFEST", manifest)
+    monkeypatch.setattr(calibrate, "load_text", lambda anchor, chars: text)
+    backend = FakeDirectBackend(lambda prompt, pid, t: 90)
+    monkeypatch.setattr(calibrate, "make_backend", lambda *a: backend)
+
+    code = calibrate.main(
+        ["--methods", "direct", "--tests", "compass", "--out", str(tmp_path / "out")]
+    )
+    out = capsys.readouterr().out
+    assert code == 0
+    assert "direct placement (compass social scale: authority)" in out
+    assert "toy | compass | auth-right | auth-right" in out
+    assert (tmp_path / "out" / "toy.direct.json").exists()
+
+
+def test_compass_social_option_swaps_the_scale(tmp_path, monkeypatch, capsys):
+    from tests.fakes import FakeDirectBackend
+
+    manifest = tmp_path / "anchors.json"
+    manifest.write_text(
+        json.dumps({"anchors": [{"id": "toy", "expected": None, "urls": [], "hide": []}]})
+    )
+    monkeypatch.setattr(calibrate, "MANIFEST", manifest)
+    monkeypatch.setattr(
+        calibrate, "load_text", lambda a, c: "Taxes should fall for all. " * 40
+    )
+    seen = []
+    backend = FakeDirectBackend(lambda prompt, pid, t: seen.append(prompt) or 50)
+    monkeypatch.setattr(calibrate, "make_backend", lambda *a: backend)
+    calibrate.main(
+        [
+            "--methods",
+            "direct",
+            "--tests",
+            "compass",
+            "--compass-social",
+            "cultural",
+            "--out",
+            str(tmp_path / "out"),
+        ]
+    )
+    assert set(seen) == {"economic", "cultural"}
+
+
+def test_both_methods_over_two_anchors(tmp_path, monkeypatch, capsys):
+    from tests.test_cli import BothBackend
+
+    manifest = tmp_path / "anchors.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "anchors": [
+                    {"id": "one", "expected": None, "urls": [], "hide": []},
+                    {"id": "two", "expected": None, "urls": [], "hide": []},
+                ]
+            }
+        )
+    )
+    monkeypatch.setattr(calibrate, "MANIFEST", manifest)
+    monkeypatch.setattr(
+        calibrate, "load_text", lambda a, c: "Taxes should fall for all. " * 40
+    )
+    monkeypatch.setattr(calibrate, "make_backend", lambda *a: BothBackend())
+    code = calibrate.main(
+        [
+            "--methods",
+            "questionnaire,direct",
+            "--tests",
+            "compass",
+            "--runs",
+            "1",
+            "--compass-social",
+            "cultural",
+            "--out",
+            str(tmp_path / "out"),
+        ]
+    )
+    out = capsys.readouterr().out
+    assert code == 0
+    assert "one | compass" in out and "two | compass" in out
+    assert (tmp_path / "out" / "two.json").exists()
+
+
+def test_variants_reword_or_reverse_the_scales():
+    from fourfold.scoring import load_data
+
+    data = load_data()
+    prompts, axes = calibrate.variant_overrides("paraphrase", data)
+    assert prompts["economic"].question != data.direct.prompts["economic"].question
+    assert prompts["economic"].low == "Far left"
+    assert axes["sapply"]["progressive"].sign == -1
+    prompts, axes = calibrate.variant_overrides("flipped", data)
+    assert prompts["economic"].low == "Extremely right"
+    assert axes["compass"]["economic"].sign == -1
+    assert axes["sapply"]["progressive"].sign == 1
+    assert set(prompts) == set(data.direct.prompts)

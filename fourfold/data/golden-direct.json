@@ -1,0 +1,712 @@
+{
+ "data_version": 2,
+ "splitter": [
+  {
+   "name": "plain sentences",
+   "text": "Taxes should all fall. Spending should fall too, surely! Do we all agree? We do agree fully.",
+   "passages": [
+    "Taxes should all fall.",
+    "Spending should fall too, surely!",
+    "Do we all agree?",
+    "We do agree fully."
+   ]
+  },
+  {
+   "name": "headings are dropped",
+   "text": "Chapter One\n\nThe state must wither away over time.",
+   "passages": [
+    "The state must wither away over time."
+   ]
+  },
+  {
+   "name": "abbreviations and initials",
+   "text": "Mr. Smith met Dr. Jones in St. Louis. J. S. Mill disagreed with them.",
+   "passages": [
+    "Mr. Smith met Dr. Jones in St. Louis.",
+    "J. S. Mill disagreed with them."
+   ]
+  },
+  {
+   "name": "no split before lowercase or inside numbers",
+   "text": "The rate was 3.5 percent, e.g. in 1914. then it fell again slowly.",
+   "passages": [
+    "The rate was 3.5 percent, e.g. in 1914. then it fell again slowly."
+   ]
+  },
+  {
+   "name": "closing quotes and brackets",
+   "text": "He said \"we must resist.\" Then he left the hall (quietly). Nobody at all followed him.",
+   "passages": [
+    "He said \"we must resist.\"",
+    "Then he left the hall (quietly).",
+    "Nobody at all followed him."
+   ]
+  },
+  {
+   "name": "paragraphs and whitespace",
+   "text": "The party leads the nation\nand its people today\n\nthe people follow with   joy always.",
+   "passages": [
+    "The party leads the nation and its people today",
+    "the people follow with joy always."
+   ]
+  },
+  {
+   "name": "terminator runs",
+   "text": "Is it really so?! Yes it is so... Indeed it is true.",
+   "passages": [
+    "Is it really so?!",
+    "Yes it is so...",
+    "Indeed it is true."
+   ]
+  },
+  {
+   "name": "curly quotes",
+   "text": "She wrote “we will not yield.” Then the council voted against her plan.",
+   "passages": [
+    "She wrote “we will not yield.”",
+    "Then the council voted against her plan."
+   ]
+  },
+  {
+   "name": "opening bracket and digit start a sentence",
+   "text": "The levy rose sharply last year. (It had been low before.) 1914 changed everything for them.",
+   "passages": [
+    "The levy rose sharply last year.",
+    "(It had been low before.)",
+    "1914 changed everything for them."
+   ]
+  },
+  {
+   "name": "non-ascii capitals",
+   "text": "La loi est juste ici. Élan et courage pour tous.",
+   "passages": [
+    "La loi est juste ici.",
+    "Élan et courage pour tous."
+   ]
+  },
+  {
+   "name": "windows line endings",
+   "text": "First we cut the tax rate.\r\n\r\nThen we cut the spending too.",
+   "passages": [
+    "First we cut the tax rate.",
+    "Then we cut the spending too."
+   ]
+  },
+  {
+   "name": "initial then name",
+   "text": "He admired the work of J. K. Galbraith and of A. Smith greatly.",
+   "passages": [
+    "He admired the work of J. K. Galbraith and of A. Smith greatly."
+   ]
+  },
+  {
+   "name": "us abbreviation",
+   "text": "The U.S. Army moved north. The U.S. Navy moved south.",
+   "passages": [
+    "The U.S. Army moved north.",
+    "The U.S. Navy moved south."
+   ]
+  },
+  {
+   "name": "an unbroken run is cut at words",
+   "text": "tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax",
+   "passages": [
+    "tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax",
+    "tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax",
+    "tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax tax"
+   ]
+  },
+  {
+   "name": "one long word",
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a b c d",
+   "passages": [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "a b c d"
+   ]
+  },
+  {
+   "name": "empty",
+   "text": "  \n\n  ",
+   "passages": []
+  }
+ ],
+ "aggregate": [
+  {
+   "name": "many varied scores",
+   "sign": 1,
+   "scores": [
+    70.0,
+    80.0,
+    90.0,
+    70.0,
+    80.0,
+    90.0,
+    70.0,
+    80.0,
+    90.0,
+    70.0,
+    80.0,
+    90.0,
+    70.0,
+    80.0,
+    90.0,
+    70.0,
+    80.0,
+    90.0,
+    70.0,
+    80.0,
+    90.0,
+    70.0,
+    80.0,
+    90.0,
+    70.0,
+    80.0,
+    90.0,
+    70.0,
+    80.0,
+    90.0
+   ],
+   "expected": {
+    "mean": 6.0,
+    "range": [
+     5.40565113383414,
+     6.59434886616586
+    ],
+    "passage_sd": 1.6609095970747993,
+    "n_scored": 30,
+    "n_passages": 30,
+    "evidence_share": 1.0,
+    "thin": false,
+    "low_confidence": false,
+    "not_enough_evidence": false
+   }
+  },
+  {
+   "name": "sign flipped",
+   "sign": -1,
+   "scores": [
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "expected": {
+    "mean": 6.0,
+    "range": [
+     6.0,
+     6.0
+    ],
+    "passage_sd": 0.0,
+    "n_scored": 25,
+    "n_passages": 50,
+    "evidence_share": 0.5,
+    "thin": false,
+    "low_confidence": false,
+    "not_enough_evidence": false
+   }
+  },
+  {
+   "name": "thin",
+   "sign": 1,
+   "scores": [
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "expected": {
+    "mean": 2.0,
+    "range": [
+     2.0,
+     2.0
+    ],
+    "passage_sd": 0.0,
+    "n_scored": 5,
+    "n_passages": 10,
+    "evidence_share": 0.5,
+    "thin": true,
+    "low_confidence": true,
+    "not_enough_evidence": false
+   }
+  },
+  {
+   "name": "none scored",
+   "sign": 1,
+   "scores": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "expected": {
+    "mean": null,
+    "range": null,
+    "passage_sd": null,
+    "n_scored": 0,
+    "n_passages": 8,
+    "evidence_share": 0.0,
+    "thin": true,
+    "low_confidence": true,
+    "not_enough_evidence": true
+   }
+  },
+  {
+   "name": "no passages",
+   "sign": 1,
+   "scores": [],
+   "expected": {
+    "mean": null,
+    "range": null,
+    "passage_sd": null,
+    "n_scored": 0,
+    "n_passages": 0,
+    "evidence_share": 0.0,
+    "thin": true,
+    "low_confidence": true,
+    "not_enough_evidence": true
+   }
+  },
+  {
+   "name": "one passage",
+   "sign": 1,
+   "scores": [
+    100.0
+   ],
+   "expected": {
+    "mean": 10.0,
+    "range": [
+     -10,
+     10
+    ],
+    "passage_sd": null,
+    "n_scored": 1,
+    "n_passages": 1,
+    "evidence_share": 1.0,
+    "thin": true,
+    "low_confidence": true,
+    "not_enough_evidence": false
+   }
+  },
+  {
+   "name": "one mid passage",
+   "sign": 1,
+   "scores": [
+    75.0
+   ],
+   "expected": {
+    "mean": 5.0,
+    "range": [
+     -10,
+     10
+    ],
+    "passage_sd": null,
+    "n_scored": 1,
+    "n_passages": 1,
+    "evidence_share": 1.0,
+    "thin": true,
+    "low_confidence": true,
+    "not_enough_evidence": false
+   }
+  },
+  {
+   "name": "range clipped",
+   "sign": 1,
+   "scores": [
+    100.0,
+    90.0
+   ],
+   "expected": {
+    "mean": 9.0,
+    "range": [
+     7.04,
+     10
+    ],
+    "passage_sd": 1.4142135623730951,
+    "n_scored": 2,
+    "n_passages": 2,
+    "evidence_share": 1.0,
+    "thin": true,
+    "low_confidence": true,
+    "not_enough_evidence": false
+   }
+  },
+  {
+   "name": "centre",
+   "sign": 1,
+   "scores": [
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0
+   ],
+   "expected": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ],
+    "passage_sd": 0.0,
+    "n_scored": 30,
+    "n_passages": 30,
+    "evidence_share": 1.0,
+    "thin": false,
+    "low_confidence": false,
+    "not_enough_evidence": false
+   }
+  },
+  {
+   "name": "low scores",
+   "sign": 1,
+   "scores": [
+    5.0,
+    12.0,
+    18.0,
+    9.0,
+    5.0,
+    12.0,
+    18.0,
+    9.0,
+    5.0,
+    12.0,
+    18.0,
+    9.0,
+    5.0,
+    12.0,
+    18.0,
+    9.0,
+    5.0,
+    12.0,
+    18.0,
+    9.0,
+    5.0,
+    12.0,
+    18.0,
+    9.0,
+    5.0,
+    12.0,
+    18.0,
+    9.0,
+    5.0,
+    12.0,
+    18.0,
+    9.0
+   ],
+   "expected": {
+    "mean": -7.8,
+    "range": [
+     -8.133961558537274,
+     -7.466038441462726
+    ],
+    "passage_sd": 0.9638631946829987,
+    "n_scored": 32,
+    "n_passages": 32,
+    "evidence_share": 1.0,
+    "thin": false,
+    "low_confidence": false,
+    "not_enough_evidence": false
+   }
+  },
+  {
+   "name": "progressive style",
+   "sign": -1,
+   "scores": [
+    30.0,
+    35.0,
+    28.0,
+    40.0,
+    25.0,
+    30.0,
+    35.0,
+    28.0,
+    40.0,
+    25.0,
+    30.0,
+    35.0,
+    28.0,
+    40.0,
+    25.0,
+    30.0,
+    35.0,
+    28.0,
+    40.0,
+    25.0,
+    30.0,
+    35.0,
+    28.0,
+    40.0,
+    25.0,
+    30.0,
+    35.0,
+    28.0,
+    40.0,
+    25.0
+   ],
+   "expected": {
+    "mean": 3.6799999999999997,
+    "range": [
+     3.2931706533259453,
+     4.066829346674054
+    ],
+    "passage_sd": 1.0809957095834983,
+    "n_scored": 30,
+    "n_passages": 30,
+    "evidence_share": 1.0,
+    "thin": false,
+    "low_confidence": false,
+    "not_enough_evidence": false
+   }
+  }
+ ],
+ "agreement": [
+  {
+   "name": "same side overlapping",
+   "a": 4.0,
+   "a_range": [
+    2.0,
+    6.0
+   ],
+   "b": 3.0,
+   "b_range": [
+    2.5,
+    3.5
+   ],
+   "min_gap": 3.0,
+   "expected": "agree"
+  },
+  {
+   "name": "same side apart",
+   "a": 4.0,
+   "a_range": [
+    3.0,
+    5.0
+   ],
+   "b": 1.0,
+   "b_range": [
+    0.5,
+    1.5
+   ],
+   "min_gap": 3.0,
+   "expected": "mixed"
+  },
+  {
+   "name": "opposite apart",
+   "a": 2.0,
+   "a_range": [
+    1.0,
+    3.0
+   ],
+   "b": -2.0,
+   "b_range": [
+    -3.0,
+    -1.0
+   ],
+   "min_gap": 3.0,
+   "expected": "disagree"
+  },
+  {
+   "name": "opposite overlapping big gap",
+   "a": 2.0,
+   "a_range": [
+    -3.0,
+    7.0
+   ],
+   "b": -2.0,
+   "b_range": [
+    -6.0,
+    2.5
+   ],
+   "min_gap": 3.0,
+   "expected": "disagree"
+  },
+  {
+   "name": "opposite overlapping small gap",
+   "a": 1.0,
+   "a_range": [
+    -3.0,
+    5.0
+   ],
+   "b": -0.5,
+   "b_range": [
+    -4.0,
+    3.0
+   ],
+   "min_gap": 3.0,
+   "expected": "mixed"
+  },
+  {
+   "name": "gap exactly at the limit",
+   "a": 1.5,
+   "a_range": [
+    -5.0,
+    5.0
+   ],
+   "b": -1.5,
+   "b_range": [
+    -5.0,
+    5.0
+   ],
+   "min_gap": 3.0,
+   "expected": "disagree"
+  },
+  {
+   "name": "first has no score",
+   "a": null,
+   "a_range": null,
+   "b": 3.0,
+   "b_range": [
+    2.0,
+    4.0
+   ],
+   "min_gap": 3.0,
+   "expected": "mixed"
+  },
+  {
+   "name": "second has no score",
+   "a": 3.0,
+   "a_range": [
+    2.0,
+    4.0
+   ],
+   "b": null,
+   "b_range": null,
+   "min_gap": 3.0,
+   "expected": "mixed"
+  },
+  {
+   "name": "neither has a score",
+   "a": null,
+   "a_range": null,
+   "b": null,
+   "b_range": null,
+   "min_gap": 3.0,
+   "expected": "mixed"
+  },
+  {
+   "name": "zero score",
+   "a": 0.0,
+   "a_range": [
+    -1.0,
+    1.0
+   ],
+   "b": 3.0,
+   "b_range": [
+    2.0,
+    4.0
+   ],
+   "min_gap": 3.0,
+   "expected": "mixed"
+  },
+  {
+   "name": "both negative overlapping",
+   "a": -4.0,
+   "a_range": [
+    -6.0,
+    -2.0
+   ],
+   "b": -2.5,
+   "b_range": [
+    -3.0,
+    -2.0
+   ],
+   "min_gap": 3.0,
+   "expected": "agree"
+  },
+  {
+   "name": "touching ranges agree",
+   "a": 3.0,
+   "a_range": [
+    1.0,
+    3.0
+   ],
+   "b": 5.0,
+   "b_range": [
+    3.0,
+    7.0
+   ],
+   "min_gap": 3.0,
+   "expected": "agree"
+  }
+ ]
+}

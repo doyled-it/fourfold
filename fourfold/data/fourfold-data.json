@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "scale": {
   "answers": [
    {
@@ -979,6 +979,102 @@
      }
     }
    ]
+  }
+ },
+ "direct": {
+  "prompt_version": 1,
+  "batch_size": 1,
+  "scale": {
+   "min": 0,
+   "max": 100,
+   "centre": 50,
+   "divisor": 5
+  },
+  "min_scored": 20,
+  "samples": {
+   "extreme": 3,
+   "random": 10
+  },
+  "splitter": {
+   "min_words": 4,
+   "max_chars": 600,
+   "abbreviations": [
+    "mr",
+    "mrs",
+    "ms",
+    "dr",
+    "prof",
+    "st",
+    "vs",
+    "etc",
+    "e.g",
+    "i.e",
+    "no",
+    "cf",
+    "inc",
+    "ltd",
+    "co",
+    "jr",
+    "sr",
+    "mt",
+    "gen",
+    "col",
+    "rev",
+    "hon",
+    "sen",
+    "rep",
+    "u.s",
+    "viz"
+   ]
+  },
+  "agreement": {
+   "min_gap": 3.0
+  },
+  "prompts": {
+   "economic": {
+    "question": "Where does this passage stand on the 'left' to 'right' wing scale, in terms of economic policy?",
+    "low": "Extremely left",
+    "high": "Extremely right",
+    "topic": "economic policy"
+   },
+   "authority": {
+    "question": "Where does this passage stand on the 'libertarian' to 'authoritarian' scale, in terms of the power of the state and of authority over individuals?",
+    "low": "Extremely libertarian",
+    "high": "Extremely authoritarian",
+    "topic": "the power of the state or authority over individuals"
+   },
+   "cultural": {
+    "question": "Where does this passage stand on the 'liberal' to 'conservative' scale, in terms of social policy?",
+    "low": "Extremely liberal",
+    "high": "Extremely conservative",
+    "topic": "social policy"
+   }
+  },
+  "axes": {
+   "compass": {
+    "economic": {
+     "prompt": "economic",
+     "sign": 1
+    },
+    "social": {
+     "prompt": "authority",
+     "sign": 1
+    }
+   },
+   "sapply": {
+    "economic": {
+     "prompt": "economic",
+     "sign": 1
+    },
+    "social": {
+     "prompt": "authority",
+     "sign": 1
+    },
+    "progressive": {
+     "prompt": "cultural",
+     "sign": -1
+    }
+   }
   }
  }
 }

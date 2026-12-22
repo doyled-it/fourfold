@@ -104,3 +104,9 @@ def test_loads_a_result_where_every_axis_is_null(tmp_path):
     axis = loaded.tests["compass"].axes["economic"]
     assert axis.mean is None and axis.range is None
     assert axis.per_run == [None, None]
+
+
+def test_loads_a_schema_3_result_with_a_methods_block(tmp_path, result_dict):
+    result_dict["schema"] = 3
+    result_dict["methods"] = {}
+    assert load_result(write(tmp_path, result_dict)).source == "a.txt"
