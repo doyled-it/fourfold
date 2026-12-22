@@ -43,6 +43,25 @@ def test_source_name_classic_uses_author_surname_and_title():
     assert score.source_name(entry()) == "Mill: On Liberty"
 
 
+def test_source_name_prefers_the_short_title():
+    e = entry(group="modern", outlet="Reason", short_title="Billionaire tax")
+    assert score.source_name(e) == "Reason: Billionaire tax"
+
+
+def test_index_model_drops_the_backend_prefix():
+    row = score.index_row(
+        entry(),
+        {
+            "model": "openai-compat / claude-haiku-5-5",
+            "tests": {
+                "compass": {"axes": {"economic": {"mean": 1}, "social": {"mean": 2}}}
+            },
+        },
+        "2026-12-22",
+    )
+    assert row["model"] == "claude-haiku-5-5"
+
+
 def test_source_name_modern_uses_outlet_and_cuts_at_a_word():
     e = entry(
         group="modern",
@@ -293,7 +312,10 @@ def test_scores_and_writes_result_files_and_index_in_manifest_order(run):
     index = json.loads((out / "index.json").read_text())["examples"]
     assert [e["id"] for e in index] == ["alpha", "beta"]
     first, second = index
-    assert first["file"] == "alpha.json" and first["model"] == alpha["model"]
+    assert (
+        first["file"] == "alpha.json"
+        and first["model"] == alpha["model"].split(" / ")[-1]
+    )
     assert "topic" not in first and "side" not in first
     assert second["topic"] == "Taxes" and second["side"] == "for"
     assert set(first["quadrant"]) == {"economic", "social"}

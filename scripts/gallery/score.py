@@ -40,7 +40,7 @@ def source_name(entry: dict) -> str:
         label = entry["author"].split(" (")[0].split(" and ")[0].split()[-1]
     else:
         label = entry["outlet"]
-    full = f"{label}: {clean_title(entry['title'])}"
+    full = f"{label}: {clean_title(entry.get('short_title') or entry['title'])}"
     if len(full) <= SOURCE_MAX:
         return full
     cut = full[: SOURCE_MAX + 1]
@@ -195,7 +195,7 @@ def index_row(entry: dict, result: dict, scored_on: str) -> dict:
     )
     row.update(
         {
-            "model": result["model"],
+            "model": result["model"].split(" / ")[-1],
             "scored_on": scored_on,
             "file": f"{entry['id']}.json",
             "quadrant": {

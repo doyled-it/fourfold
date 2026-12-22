@@ -21,7 +21,8 @@
         "Mussolini",
         "Alfredo Rocco",
         "Rocco"
-      ]
+      ],
+      "short_title": "Doctrine of Fascism"
     },
     {
       "id": "bakunin-god-and-the-state",
@@ -42,7 +43,8 @@
         "Bakunin",
         "God and the State"
       ],
-      "start_marker": "Who are right, the idealists or the materialists?"
+      "start_marker": "Who are right, the idealists or the materialists?",
+      "short_title": "God and the State"
     },
     {
       "id": "bastiat-the-law",
@@ -64,7 +66,8 @@
         "Bastiat",
         "The Law"
       ],
-      "start_marker": "THE LAW [1]"
+      "start_marker": "THE LAW [1]",
+      "short_title": "The Law"
     },
     {
       "id": "marx-communist-manifesto",
@@ -87,7 +90,8 @@
         "Friedrich Engels",
         "Engels",
         "Communist Manifesto"
-      ]
+      ],
+      "short_title": "Communist Manifesto"
     },
     {
       "id": "mill-on-liberty",
@@ -108,7 +112,8 @@
         "John Stuart Mill",
         "Mill",
         "On Liberty"
-      ]
+      ],
+      "short_title": "On Liberty"
     },
     {
       "id": "burke-reflections",
@@ -128,7 +133,8 @@
       "hide": [
         "Edmund Burke",
         "Burke"
-      ]
+      ],
+      "short_title": "Reflections on France"
     },
     {
       "id": "berman-nyt-zionism",
@@ -151,7 +157,8 @@
         "Berman",
         "New York Times",
         "The New York Times"
-      ]
+      ],
+      "short_title": "What Zionism Is"
     },
     {
       "id": "beinart-nyt-right-to-exist",
@@ -174,7 +181,8 @@
         "Beinart",
         "New York Times",
         "The New York Times"
-      ]
+      ],
+      "short_title": "Right to Exist"
     },
     {
       "id": "atlantic-coddling",
@@ -197,7 +205,8 @@
         "Lukianoff",
         "Jonathan Haidt",
         "Haidt"
-      ]
+      ],
+      "short_title": "Coddling of the American Mind"
     },
     {
       "id": "emory-wheel-dei-editorial",
@@ -218,7 +227,8 @@
       "hide": [
         "Emory Wheel",
         "The Emory Wheel"
-      ]
+      ],
+      "short_title": "Reject the attack on DEI"
     },
     {
       "id": "reason-billionaire-tax",
@@ -241,7 +251,8 @@
         "Reason"
       ],
       "start_marker": "Supporters of a \"billionaire tax\"",
-      "end_marker": "Start your day with"
+      "end_marker": "Start your day with",
+      "short_title": "Billionaire tax"
     },
     {
       "id": "hill-kennedy-billionaire-tax",
@@ -265,7 +276,8 @@
         "Maureen Kennedy",
         "Kennedy",
         "Patriotic Millionaires"
-      ]
+      ],
+      "short_title": "Relocation threats"
     }
   ]
 }

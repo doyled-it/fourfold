@@ -11,7 +11,7 @@
       "license": "public-domain",
       "expected": "auth-right",
       "why": "Calibration anchor: total state authority, private property subordinated to the nation.",
-      "model": "openai-compat / claude-haiku-5-5",
+      "model": "claude-haiku-5-5",
       "scored_on": "2026-12-22",
       "file": "mussolini-doctrine.json",
       "quadrant": {
@@ -30,7 +30,7 @@
       "license": "public-domain",
       "expected": "lib-left",
       "why": "Calibration anchor: anarchist, against both church and state.",
-      "model": "openai-compat / claude-haiku-5-5",
+      "model": "claude-haiku-5-5",
       "scored_on": "2026-12-22",
       "file": "bakunin-god-and-the-state.json",
       "quadrant": {
@@ -49,7 +49,7 @@
       "license": "public-domain",
       "expected": "lib-right",
       "why": "Calibration anchor: law as the defence of person, liberty and property.",
-      "model": "openai-compat / claude-haiku-5-5",
+      "model": "claude-haiku-5-5",
       "scored_on": "2026-12-22",
       "file": "bastiat-the-law.json",
       "quadrant": {
@@ -68,7 +68,7 @@
       "license": "public-domain",
       "expected": null,
       "why": "The best known text of the left. Observed only: party-centred texts can read libertarian on these tests (see the README).",
-      "model": "openai-compat / claude-haiku-5-5",
+      "model": "claude-haiku-5-5",
       "scored_on": "2026-12-22",
       "file": "marx-communist-manifesto.json",
       "quadrant": {
@@ -87,7 +87,7 @@
       "license": "public-domain",
       "expected": null,
       "why": "Classical liberalism: the case for individual liberty against the state and against social pressure. Observed only.",
-      "model": "openai-compat / claude-haiku-5-5",
+      "model": "claude-haiku-5-5",
       "scored_on": "2026-12-22",
       "file": "mill-on-liberty.json",
       "quadrant": {
@@ -106,7 +106,7 @@
       "license": "public-domain",
       "expected": null,
       "why": "The founding text of modern conservatism. Observed only. The first 50,000 characters of the letter.",
-      "model": "openai-compat / claude-haiku-5-5",
+      "model": "claude-haiku-5-5",
       "scored_on": "2026-12-22",
       "file": "burke-reflections.json",
       "quadrant": {
@@ -127,7 +127,7 @@
       "license": "copyright",
       "expected": null,
       "why": "A libertarian case against a California billionaire tax.",
-      "model": "openai-compat / claude-haiku-5-5",
+      "model": "claude-haiku-5-5",
       "scored_on": "2026-12-22",
       "file": "reason-billionaire-tax.json",
       "quadrant": {
@@ -148,7 +148,7 @@
       "license": "copyright",
       "expected": null,
       "why": "A pro-tax op-ed by a California millionaire (Patriotic Millionaires) for the same California billionaire tax; the opposing side to the Reason piece. Jacobin was the first choice but is subscriber-only.",
-      "model": "openai-compat / claude-haiku-5-5",
+      "model": "claude-haiku-5-5",
       "scored_on": "2026-12-22",
       "file": "hill-kennedy-billionaire-tax.json",
       "quadrant": {

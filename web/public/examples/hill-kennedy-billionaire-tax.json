@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "source": "The Hill: Relocation threats shouldnt",
+  "source": "The Hill: Relocation threats",
   "model": "openai-compat / claude-haiku-5-5",
   "runs": 3,
   "seed": 20261222,

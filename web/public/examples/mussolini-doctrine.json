@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "source": "Mussolini: The Doctrine of Fascism",
+  "source": "Mussolini: Doctrine of Fascism",
   "model": "openai-compat / claude-haiku-5-5",
   "runs": 3,
   "seed": 20261222,

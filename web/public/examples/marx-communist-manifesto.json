@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "source": "Marx: The Communist Manifesto",
+  "source": "Marx: Communist Manifesto",
   "model": "openai-compat / claude-haiku-5-5",
   "runs": 3,
   "seed": 20261222,

@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "source": "Burke: Reflections on the Revolution in",
+  "source": "Burke: Reflections on France",
   "model": "openai-compat / claude-haiku-5-5",
   "runs": 3,
   "seed": 20261222,
