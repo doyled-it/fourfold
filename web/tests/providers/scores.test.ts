@@ -117,15 +117,15 @@ describe("createAsk with kind scores", () => {
   it("throws reply_invalid after two bad replies", async () => {
     const { fetchImpl, calls } = fakeFetch([anthropicOk(scores(IDS, -5))]);
     const error = await rejection(anthropic(fetchImpl)("P", IDS, undefined, "scores"));
-    expect(error).toMatchObject({ name: "ProviderError", code: "reply_invalid" });
+    expect(error).toMatchObject({ name: "ProviderError", kind: "reply_invalid" });
     expect(calls).toHaveLength(2);
   });
 
   it("does not accept an answers-shaped reply for scores, nor the reverse", async () => {
     const { fetchImpl } = fakeFetch([anthropicOk({ answers: [] })]);
-    await expect(anthropic(fetchImpl)("P", IDS, undefined, "scores")).rejects.toMatchObject({ code: "reply_invalid" });
+    await expect(anthropic(fetchImpl)("P", IDS, undefined, "scores")).rejects.toMatchObject({ kind: "reply_invalid" });
     const other = fakeFetch([anthropicOk(scores(IDS))]);
-    await expect(anthropic(other.fetchImpl)("P", IDS)).rejects.toMatchObject({ code: "reply_invalid" });
+    await expect(anthropic(other.fetchImpl)("P", IDS)).rejects.toMatchObject({ kind: "reply_invalid" });
   });
 
   it("never puts the key in a scores error", async () => {
