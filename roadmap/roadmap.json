@@ -1,6 +1,6 @@
 {
   "title": "Fourfold roadmap",
-  "version": "6",
+  "version": "7",
   "date": "2026-12-14",
   "agreed": true,
   "goal": "Revive pfc-llm as fourfold: a modern CLI that scores a document's political position with any OpenAI-compatible model or a coding harness, reporting a point plus spread, then a website at fourfold.doyled-it.com with BYOK and a guarded free mode.",
@@ -494,7 +494,7 @@
       "title": "Other placement methods",
       "detail": "Add the published methods beside fourfold's test-answer method: direct sentence-level placement averaged over the text (Le Mens and Gallego 2025), pairwise comparison with a Bradley-Terry fit for comparing documents (Wu et al. 2023), and semantic scaling with item response theory (Burnham 2024, a candidate to replace hand-set basis weights). Show them side by side in the CLI and on the site, with their agreement and spread. Research: the 2026-12-14 prompt research report. Note after reading Burnham in full: it uses a DeBERTa entailment classifier, not a chat model, scales authors from many documents each with a binomial 2PL IRT model, one axis at a time, and does not cover placing a new single document. Reusing its IRT idea for fourfold needs a reference corpus of hundreds of scored texts and a two-axis model.",
       "epic": "methods",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "cli-release",
         "web-single"
@@ -509,7 +509,8 @@
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/fourfold/pull/49"
         },
         {
           "gate": "G",
@@ -518,7 +519,9 @@
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-22"
         }
       ],
       "ref": "doyled-it/fourfold#29",
@@ -731,6 +734,12 @@
       "date": "2026-12-21",
       "title": "Direct placement validated and merged",
       "text": "Per-sentence direct placement passed gate G on Haiku 5.5 (6 of 6 pass/fail anchors, control, 4 of 4 party-authority texts) and on Sonnet 5.5 (6 of 6), for about $9.30. PR #44 merged; the CLI runs both methods by default. The owner chose questionnaire-only by default on harness backends. Plot, site and compare integration goes to a fresh lead; R and U stay open.",
+      "author": "fourfold level 1 (claude-opus-5-5)"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Direct placement on the site; release 1.2.0",
+      "text": "PR #49 put direct placement in the plot, site and compare view (owner approved U). A live check on Haiku found that the site's Anthropic calls failed because they sent temperature; PR #50 fixed it and the check then passed (score schema accepted). Release 1.2.0 and redeploy follow.",
       "author": "fourfold level 1 (claude-opus-5-5)"
     }
   ],
