@@ -190,7 +190,7 @@ export function plotFrame(hasStrip: boolean): PlotFrame {
 }
 
 /** The legend when the plot has both methods. */
-const METHODS_LEGEND =
+export const METHODS_LEGEND =
   "Solid marker: questionnaire. Marker with a cut-out centre: direct placement. A line joins the two results for one text, and its length is the gap between the methods. Select a marker to see its range: for the questionnaire also each run as a numbered dot, for direct placement the number of passages scored. A crisp box edge means enough evidence, a faded edge means thin evidence.";
 
 export function plotModel(test: TestResult, directTest: DirectTestResult | null = null): PlotModel {

@@ -37,7 +37,7 @@ export function agreementFor(result: ResultDict, testKey: string): Agreement | n
 
 // ------------------------------------------------------------------ panel
 
-const VERDICT: Record<AgreementState, { text: string; icon: IconName }> = {
+export const VERDICT: Record<AgreementState, { text: string; icon: IconName }> = {
   agree: { text: "Agree", icon: "ok" },
   mixed: { text: "Mixed", icon: "mixed" },
   disagree: { text: "Disagree", icon: "disagree" },
@@ -243,5 +243,22 @@ export function renderMethodsLegend(): HTMLElement {
     h("li", {}, glyph(methodMarker("circle", 12, 10, 7, "questionnaire")), h("span", {}, "Questionnaire: solid marker")),
     h("li", {}, glyph(methodMarker("circle", 12, 10, 7, "direct")), h("span", {}, "Direct placement: marker with a cut-out centre")),
     h("li", {}, glyph(svg("line", { class: "method-connector", x1: 1, y1: 10, x2: 23, y2: 10 })), h("span", {}, "A line joins the two results for one text")),
+  );
+}
+
+/** One set's agreement in the compare view: a verdict per axis with icon and text, then the quadrant sentence. */
+export function renderAgreementLine(name: Node | string, agreement: Agreement): HTMLElement {
+  return h(
+    "li",
+    { class: "agreement-set" },
+    h("strong", { class: "agreement-name" }, name),
+    h(
+      "ul",
+      { class: "agreement-axes" },
+      Object.entries(agreement.axes).map(([axis, state]) =>
+        h("li", {}, `${capitalise(axis)} axis: `, h("span", { class: `verdict verdict-${state}`, "data-verdict": state }, icon(VERDICT[state].icon), VERDICT[state].text)),
+      ),
+    ),
+    h("p", { class: "quadrant-sentence" }, agreement.sentence),
   );
 }
