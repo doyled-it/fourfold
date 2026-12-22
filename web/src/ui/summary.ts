@@ -13,13 +13,19 @@ export function capitalise(word: string): string {
   return word.charAt(0).toUpperCase() + word.slice(1);
 }
 
-export function rangeText(axis: AxisResult): string {
+/** What the text summaries need of an axis. Questionnaire and direct axes both have it. */
+export interface AxisLike {
+  mean: number | null;
+  range: readonly number[] | null;
+}
+
+export function rangeText(axis: AxisLike): string {
   if (axis.range === null) return "";
-  return `${formatScore(axis.range[0])} to ${formatScore(axis.range[1])}`;
+  return `${formatScore(axis.range[0] ?? 0)} to ${formatScore(axis.range[1] ?? 0)}`;
 }
 
 /** "Economic -3.2 (range -5.1 to -1.3), social 4.1" built from the data. */
-export function summarize(test: TestResult): string {
+export function summarize(test: { axes: Record<string, AxisLike> }): string {
   const parts = Object.entries(test.axes).map(([name, axis], i) => {
     const label = i === 0 ? capitalise(name) : name;
     if (axis.mean === null) return `${label}: not enough evidence`;

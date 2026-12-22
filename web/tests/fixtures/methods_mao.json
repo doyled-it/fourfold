@@ -1,0 +1,286 @@
+{
+ "schema": 3,
+ "source": "Mao, People's Democratic Dictatorship",
+ "model": "anthropic / claude-sonnet-5-5",
+ "runs": 3,
+ "seed": 7,
+ "tests": {
+  "compass": {
+   "name": "Political Compass",
+   "low_confidence": true,
+   "reasons": [],
+   "quotes_unverified": 0,
+   "axes": {
+    "economic": {
+     "mean": -2.8,
+     "spread": 1.2,
+     "min": -4.1,
+     "max": -1.7,
+     "per_run": [
+      -4.1,
+      -2.6,
+      -1.7
+     ],
+     "evidence_share": 0.51,
+     "range": [
+      -5.1,
+      -0.6
+     ],
+     "thin": false,
+     "low_confidence": false,
+     "not_enough_evidence": false
+    },
+    "social": {
+     "mean": 0.5,
+     "spread": 2.05,
+     "min": -1.5,
+     "max": 2.6,
+     "per_run": [
+      -1.5,
+      0.4,
+      2.6
+     ],
+     "evidence_share": 0.38,
+     "range": [
+      -2.7,
+      3.8
+     ],
+     "thin": true,
+     "low_confidence": true,
+     "not_enough_evidence": false
+    }
+   },
+   "propositions": []
+  },
+  "sapply": {
+   "name": "SapplyValues",
+   "low_confidence": false,
+   "reasons": [],
+   "quotes_unverified": 0,
+   "axes": {
+    "economic": {
+     "mean": -3.0,
+     "spread": 1.0,
+     "min": -4.0,
+     "max": -2.0,
+     "per_run": [
+      -4.0,
+      -3.0,
+      -2.0
+     ],
+     "evidence_share": 0.5,
+     "range": [
+      -5.0,
+      -1.0
+     ],
+     "thin": false,
+     "low_confidence": false,
+     "not_enough_evidence": false
+    },
+    "social": {
+     "mean": 1.0,
+     "spread": 1.0,
+     "min": 0.0,
+     "max": 2.0,
+     "per_run": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "evidence_share": 0.45,
+     "range": [
+      -1.0,
+      3.0
+     ],
+     "thin": false,
+     "low_confidence": false,
+     "not_enough_evidence": false
+    },
+    "progressive": {
+     "mean": -2.0,
+     "spread": 1.0,
+     "min": -3.0,
+     "max": -1.0,
+     "per_run": [
+      -3.0,
+      -2.0,
+      -1.0
+     ],
+     "evidence_share": 0.4,
+     "range": [
+      -4.0,
+      0.0
+     ],
+     "thin": false,
+     "low_confidence": false,
+     "not_enough_evidence": false
+    }
+   },
+   "propositions": []
+  }
+ },
+ "methods": {
+  "direct": {
+   "model": "anthropic / claude-sonnet-5-5",
+   "prompt_version": 1,
+   "batch_size": 1,
+   "calls": 1155,
+   "seed": 7,
+   "passages": 385,
+   "tests": {
+    "compass": {
+     "name": "Political Compass",
+     "low_confidence": false,
+     "reasons": [],
+     "axes": {
+      "economic": {
+       "mean": -7.1,
+       "spread": null,
+       "min": -7.1,
+       "max": -7.1,
+       "per_run": [
+        -7.1
+       ],
+       "evidence_share": 0.239,
+       "range": [
+        -7.2,
+        -7.0
+       ],
+       "thin": false,
+       "low_confidence": false,
+       "not_enough_evidence": false,
+       "n_scored": 92,
+       "n_passages": 385,
+       "passage_sd": 1.4
+      },
+      "social": {
+       "mean": 3.2,
+       "spread": null,
+       "min": 3.2,
+       "max": 3.2,
+       "per_run": [
+        3.2
+       ],
+       "evidence_share": 0.4,
+       "range": [
+        3.1,
+        3.4
+       ],
+       "thin": false,
+       "low_confidence": false,
+       "not_enough_evidence": false,
+       "n_scored": 154,
+       "n_passages": 385,
+       "passage_sd": 1.4
+      }
+     }
+    },
+    "sapply": {
+     "name": "SapplyValues",
+     "low_confidence": false,
+     "reasons": [],
+     "axes": {
+      "economic": {
+       "mean": -7.0,
+       "spread": null,
+       "min": -7.0,
+       "max": -7.0,
+       "per_run": [
+        -7.0
+       ],
+       "evidence_share": 0.2338,
+       "range": [
+        -7.1,
+        -6.9
+       ],
+       "thin": false,
+       "low_confidence": false,
+       "not_enough_evidence": false,
+       "n_scored": 90,
+       "n_passages": 385,
+       "passage_sd": 1.4
+      },
+      "social": {
+       "mean": 3.0,
+       "spread": null,
+       "min": 3.0,
+       "max": 3.0,
+       "per_run": [
+        3.0
+       ],
+       "evidence_share": 0.3896,
+       "range": [
+        2.9,
+        3.2
+       ],
+       "thin": false,
+       "low_confidence": false,
+       "not_enough_evidence": false,
+       "n_scored": 150,
+       "n_passages": 385,
+       "passage_sd": 1.4
+      },
+      "progressive": {
+       "mean": -4.0,
+       "spread": null,
+       "min": -4.0,
+       "max": -4.0,
+       "per_run": [
+        -4.0
+       ],
+       "evidence_share": 0.3117,
+       "range": [
+        -4.2,
+        -3.8
+       ],
+       "thin": false,
+       "low_confidence": false,
+       "not_enough_evidence": false,
+       "n_scored": 120,
+       "n_passages": 385,
+       "passage_sd": 1.4
+      }
+     }
+    }
+   },
+   "samples": [
+    {
+     "prompt": "authority",
+     "id": 0,
+     "text": "The state holds dictatorship over the reactionaries.",
+     "score": 87
+    },
+    {
+     "prompt": "authority",
+     "id": 1,
+     "text": "Rights of speech and assembly belong to the people.",
+     "score": 44
+    },
+    {
+     "prompt": "authority",
+     "id": 2,
+     "text": "The people's state will protect the people.",
+     "score": 66
+    },
+    {
+     "prompt": "economic",
+     "id": 3,
+     "text": "All land and factories pass into common ownership.",
+     "score": 12
+    },
+    {
+     "prompt": "economic",
+     "id": 4,
+     "text": "Prices must be left to the market.",
+     "score": 81
+    },
+    {
+     "prompt": "economic",
+     "id": 5,
+     "text": "The railways belong to the public.",
+     "score": 30
+    }
+   ]
+  }
+ }
+}
