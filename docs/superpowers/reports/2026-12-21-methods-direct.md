@@ -75,6 +75,8 @@ Per anchor at 50,000 characters on Haiku 5.5 the measured cost was $0.10 to $0.1
 
 ## Not done, and open
 
+- Open caveat: the cultural scale is the least stable under rewording (up to 3.9 points on Haiku, against at most 1.9 on the economic and authority scales), so cultural readings, and the compass social reading if the cultural wording is ever used, should be shown with that in mind.
+- Open caveat: because direct placement is on by default and scores one sentence per request, a default run makes about 1,000 more short requests per 50,000 characters than the questionnaire alone (about $0.12 on Haiku, more on larger models).
 - No second run of the robustness checks and no Sonnet run on the 50,000 character texts or on the 4 party-authority texts.
 - The cultural wording for compass social stays rejected, on 2 of 6 anchors, as in round 1.
 - The calibration anchors are short lists of famous texts; a pass here shows the method separates clear cases, not that it is accurate on any text.
