@@ -27,6 +27,8 @@ export interface AppState {
   notices: string[];
   runs: number;
   hide: string;
+  /** The opt-in for direct placement. Never remembered between visits. */
+  direct: boolean;
   run: { status: "idle" | "running" | "failed"; done: number; total: number; label: string; failure: Failure | null; note: string | null };
   result: ResultDict | null;
   tab: string;
@@ -50,6 +52,7 @@ export function createState(): AppState {
     notices: [],
     runs: 3,
     hide: "",
+    direct: false,
     run: { status: "idle", done: 0, total: 0, label: "", failure: null, note: null },
     result: null,
     tab: "compass",
@@ -136,4 +139,19 @@ export function scoreReadiness(input: {
   if (input.provider === null) return { ok: false, reason: "Choose a provider, because the key does not say which one it is for." };
   if (input.model.trim() === "") return { ok: false, reason: "Enter a model name." };
   return { ok: true, reason: "" };
+}
+
+/** Above this many direct requests the Score tab shows the stronger note. */
+export const DIRECT_WARN_REQUESTS = 500;
+
+/** Whether the direct placement checkbox can be used, and why not when it cannot. */
+export function directAvailability(input: { chars: number; relay: boolean }): { enabled: boolean; reason: string } {
+  if (input.chars === 0) return { enabled: false, reason: "Add a text in step 1 to see how many requests direct placement needs." };
+  if (input.relay) {
+    return {
+      enabled: false,
+      reason: "Not available in relay mode. The relay allows 30 requests a minute, and direct placement needs hundreds. Turn relay off to use it.",
+    };
+  }
+  return { enabled: true, reason: "" };
 }
