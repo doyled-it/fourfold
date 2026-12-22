@@ -2,6 +2,7 @@ import { extractFile, extractUrl } from "../extract";
 import { checkKey } from "../providers/keycheck";
 import { createAsk } from "../providers/ask";
 import { createKeyStore } from "../providers/storage";
+import { scoreDirect } from "../scoring/directRun";
 import { scoreDocument } from "../scoring/run";
 import { createApp } from "./app";
 import { createCompareStore } from "./compareStore";
@@ -34,6 +35,7 @@ if (mount) {
     extractFile,
     extractUrl,
     scoreDocument,
+    scoreDirect,
     createAsk,
     checkKey,
     loadExample,

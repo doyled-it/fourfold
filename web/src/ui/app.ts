@@ -18,6 +18,7 @@ import { charLimitFor, checkLength, estimateCalls, estimateInputTokens } from ".
 import type { ExtractedDocument } from "../extract/types";
 import type { ResultDict } from "../scoring/aggregate";
 import { testKeys } from "../scoring/data";
+import { directRequestCount, scoreDirect as realScoreDirect } from "../scoring/directRun";
 import { scoreDocument as realScoreDocument } from "../scoring/run";
 import { defaultSetName, type CompareStore } from "./compareStore";
 import { h, replace, show } from "./dom";
@@ -27,6 +28,9 @@ import { parseResultFile, resultFileName, serialiseResult } from "./resultFile";
 import { renderResults } from "./results";
 import {
   createState,
+  DIRECT_COUNT_DEBOUNCE_MS,
+  DIRECT_WARN_REQUESTS,
+  directAvailability,
   forgetKey,
   optInRelay,
   resolveProvider,
@@ -46,6 +50,7 @@ export interface Deps {
   extractFile: (file: File) => Promise<ExtractedDocument>;
   extractUrl: (url: string, deps?: { signal?: AbortSignal }) => Promise<ExtractedDocument>;
   scoreDocument: typeof realScoreDocument;
+  scoreDirect: typeof realScoreDirect;
   createAsk: typeof realCreateAsk;
   checkKey: typeof realCheckKey;
   loadExample: () => Promise<string>;
@@ -73,6 +78,14 @@ function setSelect(select: HTMLSelectElement, value: string): void {
 }
 
 const fmtInt = (n: number): string => n.toLocaleString("en-US");
+function fmt(n: number): string {
+  return n.toLocaleString("en-US");
+}
+
+function passagesBy(c: { passages: number; scales: number }): string {
+  return `${fmt(c.passages)} ${c.passages === 1 ? "passage" : "passages"} x ${c.scales} scales`;
+}
+
 function approx(n: number): string {
   if (n < 1000) return String(n);
   const digits = String(Math.round(n)).length;
@@ -93,6 +106,33 @@ export function createApp(root: HTMLElement, deps: Deps): App {
   let modelEdited = false;
   let lastProvider: ProviderId | null | undefined;
   let controller: AbortController | null = null;
+
+  // The direct request count splits the text, so it is computed once per
+  // (text, hidden names) pair, cached, and debounced while the visitor types.
+  type DirectCount = { passages: number; scales: number; requests: number } | { error: string };
+  let directCache: { key: string; value: DirectCount } | null = null;
+  let directTimer: ReturnType<typeof setTimeout> | null = null;
+  const hideList = (): string[] => state.hide.split(",").map((s) => s.trim()).filter((s) => s !== "");
+  const directKey = (): string => `${state.hide}\u0000${state.text}`;
+  function computeDirectCount(): DirectCount {
+    try {
+      return directRequestCount(state.text, undefined, undefined, hideList());
+    } catch (e) {
+      return { error: e instanceof Error ? e.message : "This text cannot be split into passages." };
+    }
+  }
+  function currentDirectCount(): DirectCount | null {
+    if (state.text === "") return null;
+    if (directCache && directCache.key === directKey()) return directCache.value;
+    if (directTimer === null) {
+      directTimer = setTimeout(() => {
+        directTimer = null;
+        directCache = { key: directKey(), value: computeDirectCount() };
+        refresh();
+      }, DIRECT_COUNT_DEBOUNCE_MS);
+    }
+    return null;
+  }
   let extractController: AbortController | null = null;
   /** The name of the result file on screen, when it came from one. */
   let resultFile: string | null = null;
@@ -273,6 +313,21 @@ export function createApp(root: HTMLElement, deps: Deps): App {
     spellcheck: "false",
     placeholder: "Jane Smith, Smith",
   }) as HTMLInputElement;
+  const directBox = h("input", { type: "checkbox", class: "check", id: "direct", "aria-describedby": "direct-sub direct-cost" }) as HTMLInputElement;
+  const directCost = h("p", { class: "direct-cost", id: "direct-cost" });
+  const directWarn = h("div", { class: "notice direct-warn", role: "note" });
+  const directOpt = h(
+    "div",
+    { class: "opt" },
+    h("label", { class: "check-row", for: "direct" }, directBox, h("span", {}, "Also place with direct placement")),
+    h(
+      "p",
+      { class: "direct-sub", id: "direct-sub" },
+      "A second method. It rates each sentence of your text on its own and reports where the sentences sit on average. Results show both methods side by side.",
+    ),
+    directCost,
+    directWarn,
+  );
   const estimate = h("p", { class: "estimate" });
   const scoreButton = h("button", { type: "button", class: "btn btn-primary", id: "score", "aria-describedby": "score-reason", onClick: () => void startRun() }, icon("play"), "Score") as HTMLButtonElement;
   const cancelButton = h("button", { type: "button", class: "btn", onClick: () => controller?.abort() }, icon("close"), "Cancel") as HTMLButtonElement;
@@ -293,6 +348,7 @@ export function createApp(root: HTMLElement, deps: Deps): App {
     h("label", { for: "hide", class: "label" }, "Names to hide (optional)"),
     hideInput,
     h("p", { class: "muted" }, "Separate names with commas. They are replaced before the model reads the text."),
+    directOpt,
     estimate,
     h("div", { class: "row wrap" }, scoreButton, cancelButton),
     scoreReason,
@@ -394,12 +450,16 @@ export function createApp(root: HTMLElement, deps: Deps): App {
     if (!ready.ok || prov === null) return;
     controller = new AbortController();
     const signal = controller.signal;
-    state.run = { status: "running", done: 0, total: 0, label: "Starting", failure: null, note: null };
+    const wantDirect = state.direct;
+    const hide = hideList();
+    const directTotal = wantDirect ? directRequestCount(state.text, undefined, undefined, hide).requests : 0;
+    state.run = { status: "running", done: 0, total: directTotal, label: "Starting", failure: null, note: null, failedStage: null };
     state.loadError = null;
     refresh();
+    let stage: "questionnaire" | "direct" = "questionnaire";
     try {
       const ask = deps.createAsk({ provider: prov, key, model, relay: state.relay });
-      const hide = state.hide.split(",").map((s) => s.trim()).filter((s) => s !== "");
+      let qTotal = 0;
       const result = await deps.scoreDocument(state.text, ask, {
         runs: state.runs,
         hide,
@@ -409,18 +469,33 @@ export function createApp(root: HTMLElement, deps: Deps): App {
         batchSize: BATCH_SIZE,
         concurrency: CONCURRENCY,
         onProgress: (done, total, label) => {
-          state.run = { ...state.run, done, total, label };
+          qTotal = total;
+          state.run = { ...state.run, done, total: total + directTotal, label };
           refresh();
         },
       });
-      state.run = { status: "idle", done: 0, total: 0, label: "", failure: null, note: null };
-      showResult(result);
+      let finished: ResultDict = result;
+      if (wantDirect) {
+        stage = "direct";
+        const block = await deps.scoreDirect(state.text, ask, {
+          hide,
+          modelLabel: `${prov} / ${model}`,
+          signal,
+          onProgress: (done, total, label) => {
+            state.run = { ...state.run, done: qTotal + done, total: qTotal + total, label };
+            refresh();
+          },
+        });
+        finished = { ...result, schema: 3, methods: { ...result.methods, direct: block } };
+      }
+      state.run = { status: "idle", done: 0, total: 0, label: "", failure: null, note: null, failedStage: null };
+      showResult(finished);
     } catch (error) {
       const failure = describeFailure(error, [key], prov, state.relay);
       if (failure.suggestRelay) state.relayOffer = true;
       state.run = failure.cancelled
-        ? { status: "idle", done: 0, total: 0, label: "", failure: null, note: "Cancelled. Nothing was kept." }
-        : { status: "failed", done: 0, total: 0, label: "", failure, note: null };
+        ? { status: "idle", done: 0, total: 0, label: "", failure: null, note: "Cancelled. Nothing was kept.", failedStage: null }
+        : { status: "failed", done: 0, total: 0, label: "", failure, note: null, failedStage: wantDirect ? stage : null };
       refresh();
     } finally {
       controller = null;
@@ -634,14 +709,53 @@ export function createApp(root: HTMLElement, deps: Deps): App {
     relayCardContent(prov);
 
     // step 3
+    const running = state.run.status === "running";
+    const availability = directAvailability({ chars: len.chars, relay: state.relay });
+    const count = availability.enabled ? currentDirectCount() : null;
+    const countError = count !== null && "error" in count ? count.error : null;
+    const counted = count !== null && !("error" in count) ? count : null;
+    const directReady = counted !== null && counted.requests > 0;
+    if (!availability.enabled || countError !== null) state.direct = false;
     const calls = estimateCalls(state.runs, testKeys, BATCH_SIZE);
     const tokens = estimateInputTokens(len.chars, calls);
+    directBox.checked = state.direct;
+    directBox.disabled = running || !availability.enabled || countError !== null || (count === null && availability.enabled);
+    directOpt.classList.toggle("is-on", state.direct);
+    directOpt.classList.toggle("is-off", directBox.disabled);
+    let costText = "";
+    if (!availability.enabled) costText = availability.reason;
+    else if (countError !== null) costText = `Direct placement cannot run on this text. ${countError}`;
+    else if (counted === null) costText = "Counting the requests for this text...";
+    else if (counted.requests === 0) costText = "Direct placement found no passages in this text.";
+    else costText = `About ${fmt(counted.requests)} extra requests for this text (${passagesBy(counted)}). Each request is billed to your key by your provider.`;
+    replace(directCost, costText);
+    const warn = state.direct && counted !== null && counted.requests > DIRECT_WARN_REQUESTS;
+    show(directWarn, warn);
+    replace(
+      directWarn,
+      warn &&
+        counted !== null && [
+          icon("alert"),
+          h(
+            "div",
+            {},
+            h("span", { class: "notice-title" }, "A lot of requests"),
+            h(
+              "p",
+              {},
+              `About ${fmt(counted.requests)} requests (${passagesBy(counted)}), one sentence each. Each one spends your key, and a long text can run into your provider's rate limit. Shorten the text or leave this off if you are unsure.`,
+            ),
+          ),
+        ],
+    );
     replace(
       estimate,
-      len.chars > 0 && `About ${calls} calls, roughly ${approx(tokens)} input tokens. This uses your own API credits.`,
+      len.chars > 0 && [
+        `Questionnaire: about ${calls} requests, roughly ${approx(tokens)} input tokens. This uses your own API credits.`,
+        state.direct && directReady && counted !== null ? [h("br"), `Direct placement: about ${fmt(counted.requests)} requests (${passagesBy(counted)}).`] : null,
+      ],
     );
     show(estimate, len.chars > 0);
-    const running = state.run.status === "running";
     const ready = scoreReadiness({ chars: len.chars, limit: len.limit, key, provider: prov, model: modelInput.value, running });
     scoreButton.disabled = !ready.ok;
     show(scoreButton, !running);
@@ -649,7 +763,7 @@ export function createApp(root: HTMLElement, deps: Deps): App {
     replace(scoreReason, !running && ready.reason);
     show(scoreReason, !running && !ready.ok);
     show(progressBox, running);
-    replace(progressLabel, running ? `${state.run.label} (${state.run.done} of ${state.run.total || "?"} calls)` : "");
+    replace(progressLabel, running ? `Scoring ${fmt(state.run.done)} of ${state.run.total ? fmt(state.run.total) : "?"} requests` : "");
     progress.setAttribute("max", String(Math.max(state.run.total, 1)));
     progress.setAttribute("value", String(state.run.done));
     progress.setAttribute("aria-valuemin", "0");
@@ -667,6 +781,7 @@ export function createApp(root: HTMLElement, deps: Deps): App {
           h("p", { class: "error-title" }, failure.title),
           h("p", {}, failure.advice),
           failure.detail !== "" && h("p", { class: "muted" }, failure.detail),
+          failure.cancelled || state.run.failedStage === null ? null : h("p", { class: "muted" }, state.run.failedStage === "direct" ? "The direct placement stage failed, so nothing was added. The questionnaire finished but its result was not kept." : "The questionnaire stage failed, so nothing was added."),
           failure.suggestRelay && h("p", {}, "OpenAI is the provider that most often blocks browser calls. See the relay option in step 2."),
           h("button", { type: "button", class: "btn", onClick: () => void startRun() }, icon("retry"), "Retry"),
         ),
@@ -703,6 +818,10 @@ export function createApp(root: HTMLElement, deps: Deps): App {
     state.remember = rememberBox.checked;
     syncKey(state, deps.store, provider(), keyInput.value);
     rememberBox.checked = state.remember;
+    refresh();
+  });
+  directBox.addEventListener("change", () => {
+    state.direct = directBox.checked;
     refresh();
   });
   runsSelect.addEventListener("change", refresh);
