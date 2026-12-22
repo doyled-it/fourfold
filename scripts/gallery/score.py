@@ -114,9 +114,30 @@ def trim_copyrighted(data: dict) -> dict:
         for prop in test.get("propositions", []):
             prop["quote"] = shorten(prop.get("quote"))
     for method in data.get("methods", {}).values():
-        for sample in method.get("samples", []):
+        method["samples"] = extreme_samples(method.get("samples", []))
+        for sample in method["samples"]:
             sample["text"] = shorten(sample["text"])
     return data
+
+
+KEEP_EXTREME = 2
+
+
+def extreme_samples(samples: list[dict]) -> list[dict]:
+    """The lowest and highest scored samples of each scale, KEEP_EXTREME of each.
+
+    A short copyrighted piece would otherwise ship a large share of its sentences.
+    """
+    kept = []
+    for prompt in dict.fromkeys(s["prompt"] for s in samples):
+        group = sorted(
+            (s for s in samples if s["prompt"] == prompt), key=lambda s: s["score"]
+        )
+        chosen = group[:KEEP_EXTREME] + [
+            s for s in group[-KEEP_EXTREME:] if s not in group[:KEEP_EXTREME]
+        ]
+        kept.extend(chosen)
+    return kept
 
 
 def check_short_strings(value, where: str = "result") -> None:

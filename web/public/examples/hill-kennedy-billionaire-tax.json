@@ -2741,51 +2741,9 @@
       "samples": [
         {
           "prompt": "economic",
-          "id": 1,
-          "text": "I am proud to pay higher taxes if it makes for a healthier and safer nation.",
-          "score": 22.0
-        },
-        {
-          "prompt": "economic",
           "id": 5,
           "text": "If passed, this initiative would enact a one-time, 5 percent tax on the net worth of billionaires living in California as of Jan.",
           "score": 10.0
-        },
-        {
-          "prompt": "economic",
-          "id": 6,
-          "text": "An estimated 200 billionaires would be liable to pay the tax.",
-          "score": 22.0
-        },
-        {
-          "prompt": "economic",
-          "id": 7,
-          "text": "It would raise about $100 billion in revenue, 90 percent of which would be directed to health care.",
-          "score": 22.0
-        },
-        {
-          "prompt": "economic",
-          "id": 9,
-          "text": "A number of billionaires publicly threatened to relocate on account of the tax, like Google cofounders Larry Page and Sergey Brin and Palantir cofounder Peter Thiel.",
-          "score": 60.0
-        },
-        {
-          "prompt": "economic",
-          "id": 10,
-          "text": "Gavin Newsom (D) and many of thecurrent candidates competing to replace him as governor have also come to their defense, bemoaning the stifling of innovation and long-term loss of tax revenue a...",
-          "score": 68.0
-        },
-        {
-          "prompt": "economic",
-          "id": 13,
-          "text": "And although they may be smart and talented, this is largely because they are not paying their fair share in federal, state, or local taxes right now.",
-          "score": 27.0
-        },
-        {
-          "prompt": "economic",
-          "id": 16,
-          "text": "Let's also not forget that they and the rest of the rich in America got another massive tax break with Republicans' so-called \"One Big Beautiful Bill\" last summer.",
-          "score": 14.0
         },
         {
           "prompt": "economic",
@@ -2795,75 +2753,15 @@
         },
         {
           "prompt": "economic",
-          "id": 18,
-          "text": "While we should not dismiss the idea that some rich people may leave if such a tax is enacted, we should not allow those few individuals to hold the state hostage to their tax preferences.",
-          "score": 20.0
-        },
-        {
-          "prompt": "economic",
-          "id": 23,
-          "text": "In December 2023, the Fiscal Policy Institute reported that the millionaire population in New York state had grown after tax hikes were instituted in 2017 and 2021.",
-          "score": 40.0
-        },
-        {
-          "prompt": "economic",
-          "id": 24,
-          "text": "After Proposition 30 went into effect California, state revenues increased by $7 billion-$8 billion per year, according to the California Budget & Policy Center \u2014 a sure sign the tax didn't empty...",
-          "score": 25.0
+          "id": 10,
+          "text": "Gavin Newsom (D) and many of thecurrent candidates competing to replace him as governor have also come to their defense, bemoaning the stifling of innovation and long-term loss of tax revenue a...",
+          "score": 68.0
         },
         {
           "prompt": "economic",
           "id": 25,
           "text": "More recently, the Institute for Policy Studies found the same when they studied the number of millionaires in Washington and Massachusetts after they passed tax hikes on the rich in 2022.",
           "score": 70.0
-        },
-        {
-          "prompt": "economic",
-          "id": 27,
-          "text": "That's because the initiative would enact the one-time tax on their net worth in 2025.",
-          "score": 15.0
-        },
-        {
-          "prompt": "economic",
-          "id": 31,
-          "text": "The billionaires have to start paying their fair share too.",
-          "score": 22.0
-        },
-        {
-          "prompt": "economic",
-          "id": 32,
-          "text": "We can no longer allow them to exploit tax loopholes that let their wealth grow to oligarchic levels while they benefit from public goods and services.",
-          "score": 18.0
-        },
-        {
-          "prompt": "authority",
-          "id": 0,
-          "text": "As a California millionaire, I have no problem paying more in tax if it means millions of my neighbors get to keep their health care coverage.",
-          "score": 65.0
-        },
-        {
-          "prompt": "authority",
-          "id": 1,
-          "text": "I am proud to pay higher taxes if it makes for a healthier and safer nation.",
-          "score": 62.0
-        },
-        {
-          "prompt": "authority",
-          "id": 5,
-          "text": "If passed, this initiative would enact a one-time, 5 percent tax on the net worth of billionaires living in California as of Jan.",
-          "score": 62.0
-        },
-        {
-          "prompt": "authority",
-          "id": 6,
-          "text": "An estimated 200 billionaires would be liable to pay the tax.",
-          "score": 60.0
-        },
-        {
-          "prompt": "authority",
-          "id": 9,
-          "text": "A number of billionaires publicly threatened to relocate on account of the tax, like Google cofounders Larry Page and Sergey Brin and Palantir cofounder Peter Thiel.",
-          "score": 45.0
         },
         {
           "prompt": "authority",
@@ -2873,45 +2771,9 @@
         },
         {
           "prompt": "authority",
-          "id": 13,
-          "text": "And although they may be smart and talented, this is largely because they are not paying their fair share in federal, state, or local taxes right now.",
-          "score": 60.0
-        },
-        {
-          "prompt": "authority",
-          "id": 18,
-          "text": "While we should not dismiss the idea that some rich people may leave if such a tax is enacted, we should not allow those few individuals to hold the state hostage to their tax preferences.",
-          "score": 62.0
-        },
-        {
-          "prompt": "authority",
-          "id": 19,
-          "text": "Especially because the evidence we have available today suggests that wealthy people do not move in droves when lawmakers raise their taxes.",
-          "score": 58.0
-        },
-        {
-          "prompt": "authority",
-          "id": 23,
-          "text": "In December 2023, the Fiscal Policy Institute reported that the millionaire population in New York state had grown after tax hikes were instituted in 2017 and 2021.",
-          "score": 50.0
-        },
-        {
-          "prompt": "authority",
-          "id": 26,
-          "text": "But even if billionaires do flee California in an attempt to avoid the tax, they will not be successful.",
-          "score": 60.0
-        },
-        {
-          "prompt": "authority",
-          "id": 31,
-          "text": "The billionaires have to start paying their fair share too.",
-          "score": 58.0
-        },
-        {
-          "prompt": "authority",
-          "id": 32,
-          "text": "We can no longer allow them to exploit tax loopholes that let their wealth grow to oligarchic levels while they benefit from public goods and services.",
-          "score": 62.0
+          "id": 9,
+          "text": "A number of billionaires publicly threatened to relocate on account of the tax, like Google cofounders Larry Page and Sergey Brin and Palantir cofounder Peter Thiel.",
+          "score": 45.0
         },
         {
           "prompt": "authority",
@@ -2921,15 +2783,9 @@
         },
         {
           "prompt": "authority",
-          "id": 34,
-          "text": "It is time California residents and lawmakers stand up and break free from the grip billionaires have on our tax policy.",
-          "score": 55.0
-        },
-        {
-          "prompt": "authority",
-          "id": 35,
-          "text": "We can no longer let them dictate what is a reasonable tax policy when it comes to funding social and public services they rely on.",
-          "score": 60.0
+          "id": 0,
+          "text": "As a California millionaire, I have no problem paying more in tax if it means millions of my neighbors get to keep their health care coverage.",
+          "score": 65.0
         },
         {
           "prompt": "cultural",
@@ -2939,9 +2795,9 @@
         },
         {
           "prompt": "cultural",
-          "id": 1,
-          "text": "I am proud to pay higher taxes if it makes for a healthier and safer nation.",
-          "score": 30.0
+          "id": 33,
+          "text": "Despite what the public whining from a few of them may suggest, if the initiative passes and they have to pay the tax, they will be absolutely fine, especially compared to the 7 million...",
+          "score": 25.0
         },
         {
           "prompt": "cultural",
@@ -2954,18 +2810,6 @@
           "id": 29,
           "text": "Those of us who have W-2 income and capital gains pay a lot of tax to make for a healthier, safer and well-educated California, as we should.",
           "score": 30.0
-        },
-        {
-          "prompt": "cultural",
-          "id": 33,
-          "text": "Despite what the public whining from a few of them may suggest, if the initiative passes and they have to pay the tax, they will be absolutely fine, especially compared to the 7 million...",
-          "score": 25.0
-        },
-        {
-          "prompt": "cultural",
-          "id": 35,
-          "text": "We can no longer let them dictate what is a reasonable tax policy when it comes to funding social and public services they rely on.",
-          "score": 25.0
         }
       ]
     }

@@ -255,6 +255,7 @@ export function createGallery(opts: GalleryOptions): Gallery {
 
   details.addEventListener("toggle", () => {
     if (isOpen()) void loadIndex();
+    else pickError = null;
     draw();
   });
   const onKey = (event: Event): void => {

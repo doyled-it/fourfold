@@ -2738,21 +2738,9 @@
       "samples": [
         {
           "prompt": "economic",
-          "id": 2,
-          "text": "The next step will be to come after middle-class retirement funds and middle-class homes.",
-          "score": 68.0
-        },
-        {
-          "prompt": "economic",
-          "id": 3,
-          "text": "By exploiting working people's frustrations\u2014\"Mark Zuckerberg bought 11 homes so his family can have privacy, I can't afford a down payment on one!\"\u2014concentrated media campaigns are baiting us to...",
-          "score": 68.0
-        },
-        {
-          "prompt": "economic",
-          "id": 4,
-          "text": "Under the cover of \"soaking the rich,\" we are at risk of giving Uncle Sam permission to inventory every item in our possession and claim a percentage of that value every year.",
-          "score": 82.0
+          "id": 26,
+          "text": "Launch a new tax at the very top, codify the authority, normalize the compliance regime, and then gradually lower the thresholds, broaden the base, and expand the reach.",
+          "score": 16.0
         },
         {
           "prompt": "economic",
@@ -2762,99 +2750,15 @@
         },
         {
           "prompt": "economic",
-          "id": 9,
-          "text": "Everything you own, from your family farm to your retirement nest egg to your grandfather's pocketwatch to your Pok\u00e9mon collection, would become a potential revenue stream for the state.",
-          "score": 78.0
-        },
-        {
-          "prompt": "economic",
-          "id": 11,
-          "text": "In 1895, the Supreme Court struck down one attempt at a federal income tax, saying it was forbidden by the Constitution, after Congress assessed a two-percent flat tax on incomes over $4,000 a year...",
-          "score": 45.0
-        },
-        {
-          "prompt": "economic",
-          "id": 12,
-          "text": "To allow Congress to tax our income directly, the Constitution had to be modified\u2014hence the Sixteenth Amendment in 1913.",
-          "score": 55.0
-        },
-        {
-          "prompt": "economic",
-          "id": 14,
-          "text": "The top bracket, who'd been told they would pay only 3 percent, paid an effective rate 5 times that high.",
-          "score": 66.0
-        },
-        {
-          "prompt": "economic",
-          "id": 19,
-          "text": "That's enough money to run the federal government for less than 9 months before being completely exhausted.",
-          "score": 50.0
-        },
-        {
-          "prompt": "economic",
-          "id": 20,
-          "text": "You would have obliterated that money's productive potential (not to mention the market devastation from dissolving huge chunks of public companies)\u2014and the ravenous spending machine still wouldn't...",
-          "score": 70.0
-        },
-        {
-          "prompt": "economic",
-          "id": 21,
-          "text": "But the tools that made the $8 trillion in billionaires' assets accessible to the IRS could also be turned on the middle class and everyone else.",
-          "score": 38.0
-        },
-        {
-          "prompt": "economic",
-          "id": 22,
-          "text": "Our collective net worth, after all, is $170 trillion\u201420 times that of billionaires.",
-          "score": 22.0
-        },
-        {
-          "prompt": "economic",
-          "id": 26,
-          "text": "Launch a new tax at the very top, codify the authority, normalize the compliance regime, and then gradually lower the thresholds, broaden the base, and expand the reach.",
-          "score": 16.0
-        },
-        {
-          "prompt": "economic",
-          "id": 27,
-          "text": "When proponents say, \"Don't worry, this is only for the ultra-rich,\" understand that as rhetorical cover\u2014a \"Look over there, at his wedding and his yacht!\" so you won't notice the sucking straw...",
-          "score": 25.0
-        },
-        {
-          "prompt": "economic",
-          "id": 28,
-          "text": "An asset tax establishes a precedent.",
-          "score": 60.0
-        },
-        {
-          "prompt": "economic",
           "id": 29,
           "text": "The government would get to appraise people's property and send them a bill for the privilege of not having it taken.",
           "score": 80.0
         },
         {
-          "prompt": "authority",
-          "id": 3,
-          "text": "By exploiting working people's frustrations\u2014\"Mark Zuckerberg bought 11 homes so his family can have privacy, I can't afford a down payment on one!\"\u2014concentrated media campaigns are baiting us to...",
-          "score": 35.0
-        },
-        {
-          "prompt": "authority",
+          "prompt": "economic",
           "id": 4,
           "text": "Under the cover of \"soaking the rich,\" we are at risk of giving Uncle Sam permission to inventory every item in our possession and claim a percentage of that value every year.",
-          "score": 20.0
-        },
-        {
-          "prompt": "authority",
-          "id": 6,
-          "text": "It would usher in a new relationship between the American people and the Internal Revenue Service (IRS).",
-          "score": 50.0
-        },
-        {
-          "prompt": "authority",
-          "id": 7,
-          "text": "The United States has historically taxed income and transactions: what you earn, what you buy, what you realize when you sell.",
-          "score": 55.0
+          "score": 82.0
         },
         {
           "prompt": "authority",
@@ -2864,21 +2768,9 @@
         },
         {
           "prompt": "authority",
-          "id": 10,
-          "text": "In case you're under the impression that this rule will apply to Bill Gates and Jeff Bezos but not to your parents and your neighbors, remember how politicos sold us the income tax.",
-          "score": 25.0
-        },
-        {
-          "prompt": "authority",
-          "id": 11,
-          "text": "In 1895, the Supreme Court struck down one attempt at a federal income tax, saying it was forbidden by the Constitution, after Congress assessed a two-percent flat tax on incomes over $4,000 a year...",
-          "score": 35.0
-        },
-        {
-          "prompt": "authority",
-          "id": 12,
-          "text": "To allow Congress to tax our income directly, the Constitution had to be modified\u2014hence the Sixteenth Amendment in 1913.",
-          "score": 60.0
+          "id": 29,
+          "text": "The government would get to appraise people's property and send them a bill for the privilege of not having it taken.",
+          "score": 18.0
         },
         {
           "prompt": "authority",
@@ -2888,45 +2780,9 @@
         },
         {
           "prompt": "authority",
-          "id": 14,
-          "text": "The top bracket, who'd been told they would pay only 3 percent, paid an effective rate 5 times that high.",
-          "score": 58.0
-        },
-        {
-          "prompt": "authority",
-          "id": 15,
-          "text": "Don't think a wealth tax would undergo a similar expansion?",
-          "score": 58.0
-        },
-        {
-          "prompt": "authority",
           "id": 26,
           "text": "Launch a new tax at the very top, codify the authority, normalize the compliance regime, and then gradually lower the thresholds, broaden the base, and expand the reach.",
           "score": 78.0
-        },
-        {
-          "prompt": "authority",
-          "id": 27,
-          "text": "When proponents say, \"Don't worry, this is only for the ultra-rich,\" understand that as rhetorical cover\u2014a \"Look over there, at his wedding and his yacht!\" so you won't notice the sucking straw...",
-          "score": 35.0
-        },
-        {
-          "prompt": "authority",
-          "id": 28,
-          "text": "An asset tax establishes a precedent.",
-          "score": 60.0
-        },
-        {
-          "prompt": "authority",
-          "id": 29,
-          "text": "The government would get to appraise people's property and send them a bill for the privilege of not having it taken.",
-          "score": 18.0
-        },
-        {
-          "prompt": "authority",
-          "id": 30,
-          "text": "Every American life would be transformed into a perpetual valuation case file, ripe for mining whenever the nation's most drunken spenders want to up their ante.",
-          "score": 22.0
         }
       ]
     }

@@ -173,6 +173,19 @@ def test_copyright_trim_keeps_short_strings_and_null_quotes():
     assert data["methods"]["direct"]["samples"][0]["text"] == "short"
 
 
+def test_copyright_trim_keeps_only_the_extreme_direct_samples():
+    data = result_with("q", "s")
+    data["methods"]["direct"]["samples"] = [
+        {"prompt": p, "id": i, "text": f"{p} {i}", "score": i * 10}
+        for p in ("economic", "authority")
+        for i in range(8)
+    ]
+    kept = score.trim_copyrighted(data)["methods"]["direct"]["samples"]
+    for p in ("economic", "authority"):
+        scores = sorted(s["score"] for s in kept if s["prompt"] == p)
+        assert scores == [0, 10, 60, 70]
+
+
 def test_copyright_assert_fails_loudly_on_any_long_string():
     data = score.trim_copyrighted(result_with("q", "s", extra="x" * 241))
     with pytest.raises(ValueError, match="241"):

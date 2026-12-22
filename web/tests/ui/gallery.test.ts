@@ -226,6 +226,22 @@ describe("picking an example", () => {
     expect(q(".example-banner")).toBeNull();
     expect(q("details.gallery-disclosure").hasAttribute("open")).toBe(true);
   });
+  it("drops a pick error when the gallery is collapsed from its summary", async () => {
+    const base = fetchText;
+    setup({ fetchText: async (p: string) => { if (p === "examples/law.json") throw new Error("404"); return base(p); } });
+    await openGallery();
+    pickByTitle("The Law").click();
+    await flush();
+    expect(q(".gallery-panel .error")).not.toBeNull();
+    const details = q<HTMLDetailsElement>("details.gallery-disclosure");
+    details.removeAttribute("open");
+    details.dispatchEvent(new win.Event("toggle"));
+    await flush();
+    details.setAttribute("open", "");
+    details.dispatchEvent(new win.Event("toggle"));
+    await flush();
+    expect(q(".gallery-panel .error")).toBeNull();
+  });
   it("marks the entry as loading while its file is on the way", async () => {
     let release: (v: string) => void = () => {};
     const base = fetchText;
