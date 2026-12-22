@@ -78,7 +78,7 @@ function scoreCell(label: string, mean: number | null, range: AxisResult["range"
   return h(
     "td",
     { class: "method-cell", "data-label": label },
-    mean === null ? h("strong", { class: "score" }, "not enough evidence") : h("strong", { class: "score num" }, formatScore(mean)),
+    mean === null ? h("strong", { class: "score" }, "not enough evidence") : h("strong", { class: "score" }, formatScore(mean)),
     " ",
     range !== null && mean !== null && h("span", { class: "cell-line" }, `range ${rangeText({ mean, range })}`),
     " ",
@@ -226,7 +226,8 @@ export function renderMethodToggle(view: MethodView, onChange: (view: MethodView
   return h(
     "div",
     { class: "methods-ctl" },
-    h("fieldset", { class: "seg methods-seg" }, h("legend", { class: "methods-legend" }, "Methods"), radios),
+    h("span", { class: "methods-label", "aria-hidden": "true" }, "Methods"),
+    h("fieldset", { class: "seg methods-seg" }, h("legend", { class: "visually-hidden" }, "Methods"), radios),
   );
 }
 

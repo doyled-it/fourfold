@@ -43,6 +43,19 @@ describe("plotModel with a direct test", () => {
     expect(tag?.lines).toEqual(["Economic: 92 of 385 passages", "Social: 154 of 385 passages"]);
   });
 
+  it("puts the tag on the far side of the direct marker from the questionnaire marker, past its label", () => {
+    const m = model();
+    const tag = m.direct!.compass!.tags[0]!;
+    const dy = m.direct!.compass!.mean.cy;
+    const qy = m.cloud!.mean.cy;
+    expect(dy).toBeLessThan(qy);
+    expect(tag.y).toBeLessThan(dy - 30);
+    const t = d();
+    Object.assign(t.axes["social"]!, { mean: -6, range: [-6.1, -5.9] });
+    const below = plotModel(q(), t);
+    expect(below.direct!.compass!.tags[0]!.y).toBeGreaterThan(below.direct!.compass!.mean.cy + 30);
+  });
+
   it("has no direct marker, a note, and no connector when the direct axis has no score", () => {
     const t = d();
     Object.assign(t.axes["economic"]!, { mean: null, range: null, not_enough_evidence: true });
@@ -148,6 +161,12 @@ describe("renderPlot with both methods", () => {
     const html = root({ selected: "direct" }).outerHTML;
     expect(html).not.toContain("style=");
     expect(html).not.toMatch(/ fill="/);
+  });
+});
+
+describe("mountPlot hint", () => {
+  it("says range, not runs, when the plot has direct placement", () => {
+    expect(mountPlot(model()).querySelector(".plot-hint")?.textContent).toBe("Select a marker to see its range");
   });
 });
 

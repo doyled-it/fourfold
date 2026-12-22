@@ -49,13 +49,15 @@ export function directThinSentence(test: DirectTestResult): string | null {
   return `Thin evidence on the ${names} ${thin.length === 1 ? "axis" : "axes"} (${counts}).`;
 }
 
-function compassTag(econ: DirectAxis, social: DirectAxis, box: CloudBox | null, mean: Dot): Tag {
+/** On the far side of the marker from the questionnaire marker, past the method label, so it never covers the pair. */
+function compassTag(econ: DirectAxis, social: DirectAxis, box: CloudBox | null, mean: Dot, other: Dot | null): Tag {
   const b = box ?? { x: mean.cx, y: mean.cy, width: 0, height: 0 };
-  const below = b.y + b.height + 34 < PAD + SIZE;
+  const up = other === null ? true : mean.cy <= other.cy;
+  const y = up ? Math.max(PAD + 14, b.y - 46) : Math.min(PAD + SIZE - 20, b.y + b.height + 36);
   return {
     lines: [`Economic: ${passages(econ)}`, `Social: ${passages(social)}`],
     x: clamp(mean.cx, PAD + 110, PAD + SIZE - 110),
-    y: Math.max(PAD + 14, below ? b.y + b.height + 14 : b.y - 28),
+    y,
     anchor: "middle",
   };
 }
@@ -80,7 +82,7 @@ export function directPlotModel(
   if (scored(econ) && scored(social)) {
     const mean: Dot = { cx: toX(econ.mean), cy: toY(social.mean) };
     const box = compassBox(econ, social);
-    compass = { mean, box, tags: [compassTag(econ, social, box, mean)] };
+    compass = { mean, box, tags: [compassTag(econ, social, box, mean, qCompass)] };
   }
   let strip: DirectMark | null = null;
   if (hasStrip && scored(prog)) {

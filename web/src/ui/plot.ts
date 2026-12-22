@@ -325,6 +325,7 @@ let plotCount = 0;
 
 /** The line under the plot that tells people the markers can be selected. */
 export const PLOT_HINT = "Select a marker to see its runs";
+export const PLOT_HINT_METHODS = "Select a marker to see its range";
 
 export interface PlotOptions {
   /** Show the range box, the numbered run dots and the thin-evidence tag. Off by default: only the mean is drawn. */
@@ -514,7 +515,7 @@ export function mountPlot(model: PlotModel, options: { view?: PlotView } = {}): 
   const view = options.view ?? "both";
   let selected: MethodSelection = null;
   let current = renderPlot(model, { selected, view });
-  const holder = h("div", { class: "plot-holder" }, current, h("p", { class: "plot-hint" }, PLOT_HINT));
+  const holder = h("div", { class: "plot-holder" }, current, h("p", { class: "plot-hint" }, model.direct ? PLOT_HINT_METHODS : PLOT_HINT));
   const set = (next: MethodSelection, focus = false): void => {
     if (next === selected) return;
     const hadFocus = focus || (typeof document !== "undefined" && current.contains(document.activeElement));

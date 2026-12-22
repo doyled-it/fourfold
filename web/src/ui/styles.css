@@ -464,7 +464,8 @@ table.cmp-table td.runs-cell { min-width: 9rem; }
 
 .methods-ctl { display: flex; flex-wrap: wrap; justify-content: center; }
 .methods-seg { width: min(100%, 24rem); }
-.methods-legend { padding: 0; margin: 0 auto 4px; font-size: 0.9375rem; font-weight: 600; grid-column: 1 / -1; text-align: center; }
+.methods-ctl { align-items: center; gap: 6px 12px; }
+.methods-label { font-size: 0.9375rem; font-weight: 600; }
 .legend-methods { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; list-style: none; margin: 0; padding: 0; font-size: 0.875rem; color: var(--ink); max-width: 90ch; }
 .legend-methods li { display: inline-flex; gap: 6px; align-items: center; }
 .glyph { flex: none; }
@@ -514,3 +515,6 @@ table.cmp-table td.runs-cell { min-width: 9rem; }
   table.methods-table .agreement-row td { background: transparent; }
   table.methods-table .agreement-row { background: var(--surface); }
 }
+/* Methods: let grid children shrink so wide tables scroll inside their wrapper at 390 px. */
+.panel.has-methods, .panel.has-methods > *, .methods-panel > *, .extreme, .extreme > * { min-width: 0; max-width: 100%; }
+.methods-panel h3, .quadrant-sentence, .methods-aside > span, .methods-aside > p { overflow-wrap: anywhere; }
