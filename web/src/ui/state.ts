@@ -29,7 +29,7 @@ export interface AppState {
   hide: string;
   /** The opt-in for direct placement. Never remembered between visits. */
   direct: boolean;
-  run: { status: "idle" | "running" | "failed"; done: number; total: number; label: string; failure: Failure | null; note: string | null };
+  run: { status: "idle" | "running" | "failed"; done: number; total: number; label: string; failure: Failure | null; note: string | null; failedStage: "questionnaire" | "direct" | null };
   result: ResultDict | null;
   tab: string;
   loadError: string | null;
@@ -53,7 +53,7 @@ export function createState(): AppState {
     runs: 3,
     hide: "",
     direct: false,
-    run: { status: "idle", done: 0, total: 0, label: "", failure: null, note: null },
+    run: { status: "idle", done: 0, total: 0, label: "", failure: null, note: null, failedStage: null },
     result: null,
     tab: "compass",
     loadError: null,
@@ -155,3 +155,6 @@ export function directAvailability(input: { chars: number; relay: boolean }): { 
   }
   return { enabled: true, reason: "" };
 }
+
+/** How long the request count waits after the text or the hidden names change. */
+export const DIRECT_COUNT_DEBOUNCE_MS = 250;

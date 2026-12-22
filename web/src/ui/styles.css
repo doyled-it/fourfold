@@ -446,3 +446,13 @@ table.cmp-table td.runs-cell { min-width: 9rem; }
   *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; scroll-behavior: auto !important; }
   .btn:active { transform: none; }
 }
+
+/* ---- Score tab: direct placement opt-in (#29) ---- */
+.opt { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); }
+.opt.is-on { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 1px var(--accent); }
+.opt .check-row { font-weight: 600; }
+.opt.is-off .check-row, .opt .check:disabled + span { color: var(--muted); }
+.opt .direct-sub { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+.opt .direct-cost { margin: 0; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.opt .direct-cost:empty { display: none; }
+/* ---- end Score tab: direct placement opt-in ---- */
