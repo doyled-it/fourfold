@@ -1,6 +1,6 @@
 {
   "title": "Fourfold roadmap",
-  "version": "5",
+  "version": "6",
   "date": "2026-12-14",
   "agreed": true,
   "goal": "Revive pfc-llm as fourfold: a modern CLI that scores a document's political position with any OpenAI-compatible model or a coding harness, reporting a point plus spread, then a website at fourfold.doyled-it.com with BYOK and a guarded free mode.",
@@ -513,7 +513,8 @@
         },
         {
           "gate": "G",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/fourfold/blob/main/docs/superpowers/reports/2026-12-21-methods-direct.md"
         },
         {
           "gate": "U",
@@ -724,6 +725,12 @@
       "date": "2026-12-21",
       "title": "Token rules adopted",
       "text": "The owner set two rules effective now: a fresh lead per issue, and at most 2 Opus 4.8 review rounds per issue (3 for security, credential and privacy work). They apply to every lead brief and handoff.",
+      "author": "fourfold level 1 (claude-opus-5-5)"
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Direct placement validated and merged",
+      "text": "Per-sentence direct placement passed gate G on Haiku 5.5 (6 of 6 pass/fail anchors, control, 4 of 4 party-authority texts) and on Sonnet 5.5 (6 of 6), for about $9.30. PR #44 merged; the CLI runs both methods by default. The owner chose questionnaire-only by default on harness backends. Plot, site and compare integration goes to a fresh lead; R and U stay open.",
       "author": "fourfold level 1 (claude-opus-5-5)"
     }
   ],
