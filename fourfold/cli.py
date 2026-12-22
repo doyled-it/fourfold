@@ -185,14 +185,15 @@ def score(
         typer.Option("--batch-size", help=f"Propositions per request, 1 to {MAX_BATCH}."),
     ] = 12,
     methods: Annotated[
-        str,
+        str | None,
         typer.Option(
             "--methods",
             help="Comma-separated: questionnaire, direct. Direct placement rates "
-            "each passage on its own and is added to the questionnaire. Pass "
-            "'questionnaire' alone to skip it.",
+            "each passage on its own and is added to the questionnaire. Default: "
+            "questionnaire,direct, or questionnaire alone with --harness (about "
+            "1,000 CLI calls per 50,000 characters). Pass 'questionnaire' to skip it.",
         ),
-    ] = "questionnaire,direct",
+    ] = None,
     direct_batch_size: Annotated[
         int | None,
         typer.Option(
@@ -255,8 +256,12 @@ def score(
 def _run_score(
     source, endpoint, model, harness, api_key_env, runs, tests, batch_size,
     seed, max_chars, extractor, output, plot_path, plot_runs, quiet,
-    methods="questionnaire,direct", direct_batch_size=None,
+    methods=None, direct_batch_size=None,
 ) -> None:  # fmt: skip
+    skipped_direct = False
+    if methods is None:
+        skipped_direct = harness is not None
+        methods = "questionnaire" if skipped_direct else "questionnaire,direct"
     chosen_methods = tuple(m.strip() for m in methods.split(",") if m.strip())
     bad = [m for m in chosen_methods if m not in METHODS]
     if not chosen_methods or bad:
@@ -292,6 +297,11 @@ def _run_score(
         if not quiet:
             _err.print(message, markup=False, soft_wrap=True)
 
+    if skipped_direct:
+        say(
+            "Direct placement skipped: with --harness it is about 1,000 CLI calls per "
+            "50,000 characters. Add --methods questionnaire,direct to run it."
+        )
     say(f"Reading {source}")
     document = extract(source, extractor=extractor)
     backend = make_backend(endpoint, model, harness, api_key_env)
