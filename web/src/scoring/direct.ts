@@ -19,6 +19,32 @@ export interface DirectAxis {
   passage_sd: number | null;
 }
 
+export interface DirectTestResult {
+  name: string;
+  low_confidence: boolean;
+  reasons: string[];
+  axes: Record<string, DirectAxis>;
+}
+
+export interface DirectSample {
+  prompt: string;
+  id: number;
+  text: string;
+  score: number;
+}
+
+/** The `methods.direct` block of a schema 3 result file. */
+export interface DirectBlock {
+  model: string | null;
+  prompt_version: number;
+  batch_size: number;
+  calls: number;
+  seed: number;
+  passages: number;
+  tests: Record<string, DirectTestResult>;
+  samples: DirectSample[];
+}
+
 /**
  * One axis from the passage scores (null for a passage the model left out). The
  * mean of the scored passages is mapped to the -10 to +10 scale. The range is

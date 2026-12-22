@@ -1,7 +1,7 @@
 import { ReplyError, type Ask } from "../scoring/run";
 import { errorFromResponse, ProviderError } from "./errors";
 import { postJson } from "./http";
-import { batchSchema } from "./schema";
+import { batchSchema, scoresSchema } from "./schema";
 
 export interface AnthropicOptions {
   key: string;
@@ -18,7 +18,7 @@ const TOOL = "answer";
  * of a forced tool call, whose schema allows exactly the asked ids.
  */
 export function createAnthropicAsk(opts: AnthropicOptions): Ask {
-  return async (prompt, ids, signal) => {
+  return async (prompt, ids, signal, kind = "answers") => {
     const response = await postJson({
       url: URL,
       headers: {
@@ -33,8 +33,8 @@ export function createAnthropicAsk(opts: AnthropicOptions): Ask {
         tools: [
           {
             name: TOOL,
-            description: "Record the answer for each proposition.",
-            input_schema: batchSchema(ids),
+            description: kind === "scores" ? "Record the score for each passage." : "Record the answer for each proposition.",
+            input_schema: kind === "scores" ? scoresSchema(ids) : batchSchema(ids),
           },
         ],
         tool_choice: { type: "tool", name: TOOL },
