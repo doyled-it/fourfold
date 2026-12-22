@@ -14,6 +14,7 @@ import argparse
 import dataclasses
 import json
 import os
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -47,6 +48,15 @@ def source_name(entry: dict) -> str:
     return cut.rstrip(" ,.;:-\u2013")
 
 
+_IMAGE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
+_LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
+
+
+def strip_markup(text: str) -> str:
+    """Drop markdown images and keep the text of markdown links."""
+    return _LINK.sub(r"\1", _IMAGE.sub("", text))
+
+
 def trim_text(text: str, entry: dict, chars: int) -> str:
     start = text.find("*** START")
     if start >= 0:
@@ -58,7 +68,11 @@ def trim_text(text: str, entry: dict, chars: int) -> str:
     if marker:
         at = text.find(marker)
         text = text[at:] if at >= 0 else text
-    return text[:chars]
+    end_marker = entry.get("end_marker")
+    if end_marker:
+        at = text.find(end_marker, 1)
+        text = text[:at] if at >= 0 else text
+    return strip_markup(text)[:chars]
 
 
 def resolve_text(entry: dict, texts_dir: Path | None, chars: int):

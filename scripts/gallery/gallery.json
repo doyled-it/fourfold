@@ -225,7 +225,7 @@
       "group": "modern",
       "topic": "Taxing billionaires",
       "side": "against",
-      "title": "'Billionaire' tax is a bait-and-switch to gouge the middle class",
+      "title": "'Billionaire' Tax is a Bait-and-Switch To Gouge the Middle Class",
       "author": "Laura Williams",
       "outlet": "Reason",
       "date": "2026-02-03",
@@ -239,28 +239,32 @@
       "hide": [
         "Laura Williams",
         "Reason"
-      ]
+      ],
+      "start_marker": "Supporters of a \"billionaire tax\"",
+      "end_marker": "Start your day with"
     },
     {
-      "id": "jacobin-billionaire-tax",
+      "id": "hill-kennedy-billionaire-tax",
       "group": "modern",
       "topic": "Taxing billionaires",
       "side": "for",
-      "title": "The Year of the Billionaire Tax",
-      "author": "Ben Case",
-      "outlet": "Jacobin",
-      "date": "2026-01-23",
-      "link": "https://jacobin.com/2026/01/california-billionaire-tax-thiel-newsom",
+      "title": "Relocation threats shouldn't stop California from taxing billionaires",
+      "author": "Maureen Kennedy",
+      "outlet": "The Hill",
+      "date": "2026-02-26",
+      "link": "https://thehill.com/opinion/finance/5754305-california-billionaire-tax-act/",
       "license": "copyright",
       "expected": null,
-      "why": "A socialist case for the same California billionaire tax; the opposing side to the Reason piece.",
+      "why": "A pro-tax op-ed by a California millionaire (Patriotic Millionaires) for the same California billionaire tax; the opposing side to the Reason piece. Jacobin was the first choice but is subscriber-only.",
       "urls": [
-        "https://jacobin.com/2026/01/california-billionaire-tax-thiel-newsom"
+        "https://www.aol.com/articles/opinion-relocation-threats-shouldn-t-130000867.html"
       ],
+      "start_marker": "As a California millionaire",
+      "end_marker": "Maureen Kennedy is a member",
       "hide": [
-        "Ben Case",
-        "Benjamin Case",
-        "Jacobin"
+        "Maureen Kennedy",
+        "Kennedy",
+        "Patriotic Millionaires"
       ]
     }
   ]

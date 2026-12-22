@@ -120,6 +120,21 @@ def test_start_marker_gutenberg_trim_and_chars(monkeypatch):
     assert short == "CHAPTER"
 
 
+def test_end_marker_and_web_markup_are_cut(monkeypatch):
+    raw = (
+        "nav [Menu](https://x.example/menu)\n![pic](https://x.example/p.png)\n"
+        "BODY starts. It cites [a study](https://x.example/s) and *more*.\n"
+        "[Share on Facebook](https://x.example/f)\nfooter"
+    )
+    monkeypatch.setattr(
+        score, "extract", fake_extract({"https://example.org/toy.txt": raw})
+    )
+    text, _ = score.resolve_text(
+        entry(start_marker="BODY starts", end_marker="[Share on Facebook"), None, 50000
+    )
+    assert text == "BODY starts. It cites a study and *more*.\n"
+
+
 # copyright trimming
 
 
