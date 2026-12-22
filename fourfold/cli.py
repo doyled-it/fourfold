@@ -189,9 +189,10 @@ def score(
         typer.Option(
             "--methods",
             help="Comma-separated: questionnaire, direct. Direct placement rates "
-            "each passage on its own and is added to the questionnaire.",
+            "each passage on its own and is added to the questionnaire. Pass "
+            "'questionnaire' alone to skip it.",
         ),
-    ] = "questionnaire",
+    ] = "questionnaire,direct",
     direct_batch_size: Annotated[
         int | None,
         typer.Option(
@@ -254,7 +255,7 @@ def score(
 def _run_score(
     source, endpoint, model, harness, api_key_env, runs, tests, batch_size,
     seed, max_chars, extractor, output, plot_path, plot_runs, quiet,
-    methods="questionnaire", direct_batch_size=None,
+    methods="questionnaire,direct", direct_batch_size=None,
 ) -> None:  # fmt: skip
     chosen_methods = tuple(m.strip() for m in methods.split(",") if m.strip())
     bad = [m for m in chosen_methods if m not in METHODS]
