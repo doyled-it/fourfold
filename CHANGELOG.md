@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Added
+
+- An example gallery on the site. "See an example" lists stored results for six public-domain classics and three pairs of opposing modern pieces, each scored once on `claude-haiku-5-5` with the questionnaire (3 runs) and direct placement. A picked example opens on the Score tab with a "Stored example" banner (model and date, source link), and "Add to comparison" works for examples. Copyrighted pieces ship as scores and short evidence quotes only. `scripts/gallery/score.py` scores the texts under a cost cap.
+
+### Fixed
+
+- In the compare view, a set's thin-evidence tag no longer draws over its name label, and the "Select a marker to see its runs" hint changes to how to close while a marker is open.
+
+### Removed
+
+- The fake demo result (`web/public/example.json`, `npm run example`).
+
 ### Changed
 
 - An axis below an evidence floor now shows "not enough evidence" and no point, for both methods. Before, only an axis with no evidence at all did, so a few answered items still drew a confident-looking point. The questionnaire floor is 20% of an axis's propositions with a stated or implied basis (`confidence.min_evidence_floor`); direct placement's is 8 scored passages (`direct.min_scored_floor`). The thin-evidence flags are unchanged (40% and 20 passages). The floors were tuned on the stored gallery and calibration results with no new API spend (see [the design report](docs/superpowers/reports/2026-12-23-evidence-floor-design.md)).

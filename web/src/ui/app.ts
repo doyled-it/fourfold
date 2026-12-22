@@ -538,7 +538,7 @@ export function createApp(root: HTMLElement, deps: Deps): App {
           "div",
           { class: "empty" },
           h("h2", {}, "Results"),
-          h("p", {}, "Nothing here yet. Fill in the three steps and press Score. To see what a result looks like first, open the example."),
+          h("p", {}, "Nothing here yet. Fill in the three steps and press Score. To see what a result looks like first, pick an example."),
         ),
       );
       return;
