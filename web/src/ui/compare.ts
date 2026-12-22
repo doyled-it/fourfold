@@ -292,7 +292,7 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
                   { role: "row", "data-method": "questionnaire", "data-paired": dTest ? "" : null },
                   name,
                   anyDirect && h("td", { "data-label": "Method" }, "Questionnaire"),
-                  a ? axisCells(a) : h("td", { colspan: anyDirect ? 6 : 5, class: "muted" }, test ? `No ${axis} axis in this result.` : "No data for this test."),
+                  a ? axisCells(a) : h("td", { colspan: 5, class: "muted" }, test ? `No ${axis} axis in this result.` : "No data for this test."),
                 ),
               ];
               if (dTest) {

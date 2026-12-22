@@ -47,6 +47,17 @@ Screenshots are in `docs/superpowers/reports/screens/alt-methods/`. They come fr
 
 Known cosmetic items: the Score tab states the request count twice (in the option and under it); a passage tag can sit over a grid number or a neighbour's label; the dark compare tables are long at 390 px. None blocks use.
 
+## Review
+
+Round 1: Opus 4.8 at high effort (key and provider handling changed), as a nested Orca worker with a prepared diff package (lockfiles, binaries and the mockup as stat only). It found two things and nothing in the key, provider, untrusted-file, parity, or Python areas.
+
+| Finding | Severity | Verified | Fix |
+| --- | --- | --- | --- |
+| A text with zero passages left the opt-in ticked and enabled, so the questionnaire ran and was billed, then the direct stage threw and its result was discarded. | medium | Reproduced with a failing test (`state.direct` stayed true after the text shrank to no passages). | `refresh` in `app.ts` now switches the opt-in off and disables the checkbox when the count is 0. |
+| Compare axis table: the "no data" cell on a questionnaire row used colspan 6 beside a Method cell, adding a stray column. | nit | Reproduced with a failing test (`colspan` was "6"). | `compare.ts` uses 5 in both cases. |
+
+Both fixes were written test first and the full web suite passed afterwards (1107 passed, 2 skipped; typecheck exit 0). The fix is a few lines in two files and is pinned by the two new tests, so no second Opus round was run; the lead checked it. One review round of the two allowed was used.
+
 ## Not exercised
 
 - A real two-stage run in a browser with a live provider (fake-ask app tests only).

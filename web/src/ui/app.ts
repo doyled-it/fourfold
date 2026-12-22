@@ -719,11 +719,12 @@ export function createApp(root: HTMLElement, deps: Deps): App {
     const countError = count !== null && "error" in count ? count.error : null;
     const counted = count !== null && !("error" in count) ? count : null;
     const directReady = counted !== null && counted.requests > 0;
-    if (!availability.enabled || countError !== null) state.direct = false;
+    const noPassages = counted !== null && counted.requests === 0;
+    if (!availability.enabled || countError !== null || noPassages) state.direct = false;
     const calls = estimateCalls(state.runs, testKeys, BATCH_SIZE);
     const tokens = estimateInputTokens(len.chars, calls);
     directBox.checked = state.direct;
-    directBox.disabled = running || !availability.enabled || countError !== null || (count === null && availability.enabled);
+    directBox.disabled = running || !availability.enabled || countError !== null || noPassages || (count === null && availability.enabled);
     directOpt.classList.toggle("is-on", state.direct);
     directOpt.classList.toggle("is-off", directBox.disabled);
     let costText = "";

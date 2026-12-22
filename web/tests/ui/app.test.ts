@@ -566,6 +566,19 @@ describe("a run with direct placement", () => {
     await flush();
     expect(labels[0]).toBe(`Scoring 0 of ${batches * app.state.runs + d} requests`);
   });
+  it("turns the opt-in off and disables it when the text has no passages to place", async () => {
+    const SHORT = "Yes. No. Maybe. I see. Go now.";
+    expect(directRequestCount(SHORT).requests).toBe(0);
+    const { app } = await ready();
+    tick();
+    expect(app.state.direct).toBe(true);
+    app.setText(SHORT);
+    await settle();
+    expect(app.state.direct).toBe(false);
+    expect(box().checked).toBe(false);
+    expect(box().disabled).toBe(true);
+    expect(q("#direct-cost").textContent).toContain("no passages");
+  });
   it("locks the checkbox while running", async () => {
     await ready(SENTENCES, {
       scoreDocument: (() => new Promise(() => {})) as unknown as Deps["scoreDocument"],

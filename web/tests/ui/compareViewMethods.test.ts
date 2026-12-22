@@ -98,6 +98,19 @@ describe("compare view with both methods", () => {
     expect(rows.some((row) => row.textContent?.includes("No direct score on this axis"))).toBe(true);
   });
 
+  it("a questionnaire row with no data spans exactly the five data columns beside the Method cell", () => {
+    setup([]);
+    const r = resultFor(SETS[0]!);
+    delete (r.tests as Record<string, unknown>)["sapply"];
+    store.add("compass-only", r);
+    const plain = resultFor(SETS[SETS.length - 1]!);
+    delete (plain.tests as Record<string, unknown>)["compass"];
+    store.add("no-compass", plain);
+    const empty = qa("tr[data-method='questionnaire'] td[colspan]");
+    expect(empty.length).toBeGreaterThan(0);
+    for (const cell of empty) expect(cell.getAttribute("colspan")).toBe("5");
+  });
+
   it("has no Method column for a comparison without direct sets", () => {
     setup(["plain"]);
     expect(qa("table.cmp-table thead th").map((c) => c.textContent)).not.toContain("Method");
