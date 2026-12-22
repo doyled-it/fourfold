@@ -188,3 +188,6 @@ input-files/
 roadmap/roadmap.html
 # CodeGraph index
 .codegraph/
+
+# Gallery scoring ledger and scratch output
+calibration-out/
