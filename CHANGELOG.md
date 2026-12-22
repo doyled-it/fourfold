@@ -6,6 +6,7 @@
 
 - `fourfold score --methods questionnaire,direct`: direct passage placement (after Le Mens and Gallego, 2025) rates each sentence on an economic, an authority and a cultural scale and averages the scores. The CLI prints a second table and whether the two methods agree, disagree or are mixed. It runs by default on API backends (pass `--methods questionnaire` to skip it). With `--harness claude` or `--harness codex` the default is `--methods questionnaire`, because direct placement there is about 1,000 CLI calls per 50,000 characters; the CLI prints one line saying it was skipped and scores one sentence per request, as the paper does; it passed the calibration anchors in [the calibration report](docs/superpowers/reports/2026-12-21-methods-direct.md).
 - Result `schema` 3: an additive `methods` block. Schema 2 files still load, and a file without `methods` is still written as schema 2. `plot` and the web page read both.
+- `fourfold plot` (and `score --plot`) draws direct placement beside the questionnaire: a marker with a cut-out centre, joined to the solid questionnaire marker by a thin line, with its own range box under `--runs` (no run dots). Files without a `methods` block plot as before.
 - A shared passage splitter, aggregation and agreement rule, with `golden-direct.json` fixtures that the Python and TypeScript sides both check.
 
 ### Changed

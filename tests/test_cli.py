@@ -2,6 +2,7 @@
 
 import json
 import re
+from pathlib import Path
 
 import pytest
 from fakes import DOC, FakeBackend
@@ -719,3 +720,15 @@ def test_api_backend_keeps_both_methods_by_default_without_skip_line(both, prose
     assert result.exit_code == 0, result.output
     assert len(both.direct_prompts) == 90
     assert "skipped" not in result.stderr
+
+
+def test_plot_mixed_schema_2_and_3_files_draws_both_methods(result_file, tmp_path):
+    sample = Path(__file__).parent / "data" / "sample-both-methods.json"
+    out = tmp_path / "mixed.svg"
+    result = runner.invoke(
+        cli, ["plot", str(result_file), str(sample), "-o", str(out), "--runs"]
+    )
+    assert result.exit_code == 0, result.output
+    svg = out.read_text()
+    assert "direct-point" in svg
+    assert svg.count('id="direct-point') == 1  # only the schema 3 file has one

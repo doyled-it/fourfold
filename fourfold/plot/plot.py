@@ -15,6 +15,10 @@ Rules the picture follows:
 * One run has no range. Nothing is drawn for it beyond the mean, and the
   legend says so.
 * With exactly one result the figure adds a small table of the run scores.
+* A result with a direct placement score (schema 3 ``methods.direct``) gets a
+  second marker: the same shape and colour with a cut-out centre, joined to
+  the questionnaire marker by a thin solid line. Direct placement has one
+  pooled score, so it draws a range box but never run dots.
 """
 
 from __future__ import annotations
@@ -32,6 +36,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.colors import to_rgb, to_rgba  # noqa: E402
 from matplotlib.figure import Figure  # noqa: E402
+from matplotlib.legend import Legend  # noqa: E402
+from matplotlib.legend_handler import HandlerTuple  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
 
@@ -62,6 +68,9 @@ _TAG = "#333333"
 
 # Draw order, low to high.
 Z_BOX, Z_EDGE, Z_SPOKE, Z_DOT, Z_NUMBER, Z_MEAN, Z_TAG = 2.2, 2.5, 3, 5, 5.5, 6, 6.5
+Z_CUTOUT = Z_MEAN + 0.1
+CUTOUT_RATIO = 0.4  # the direct marker's centre is this fraction of the marker size
+_METHOD_GREY = "#555555"
 
 
 def _frac(left: float, bottom: float, width: float, height: float) -> list[float]:
@@ -86,6 +95,100 @@ def has_point(result: DocumentResult, test: str) -> bool:
     return t is not None and all(
         t.axes[a].mean is not None for a in ("economic", "social")
     )
+
+
+def _direct_axes(result: DocumentResult, test: str):
+    """The direct economic and social axes of ``test``, or None when either
+    has no score (or the result has no direct block)."""
+    direct = result.methods.get("direct")
+    t = None if direct is None else direct.tests.get(test)
+    if t is None:
+        return None
+    econ, soc = t.axes.get("economic"), t.axes.get("social")
+    if econ is None or soc is None or econ.mean is None or soc.mean is None:
+        return None
+    return econ, soc
+
+
+def _has_direct_block(result: DocumentResult, test: str) -> bool:
+    direct = result.methods.get("direct")
+    return direct is not None and test in direct.tests
+
+
+def _direct_point(ax, x, y, colour, marker, size):
+    """The direct marker: the mean marker's shape and colour with a cut-out
+    centre (a small background-coloured disc), so it never relies on colour."""
+    point = _point(ax, x, y, colour, marker, size, "direct-point")
+    (cutout,) = ax.plot(
+        [x],
+        [y],
+        linestyle="none",
+        marker="o",
+        markersize=size * CUTOUT_RATIO,
+        color="white",
+        markerfacecolor="white",
+        markeredgecolor="white",
+        markeredgewidth=0,
+        zorder=Z_CUTOUT,
+    )
+    cutout.set_gid("direct-cutout")
+    return point
+
+
+def _connector(ax, start, end, colour):
+    (line,) = ax.plot(
+        [start[0], end[0]],
+        [start[1], end[1]],
+        color=colour,
+        linestyle="-",
+        linewidth=1.2,
+        zorder=Z_SPOKE,
+    )
+    line.set_gid("method-connector")
+    return line
+
+
+def _method_legend(fig, ax, below: Legend, left: float, missing: Sequence[str]) -> None:
+    """Explain the two markers under the Source legend."""
+    renderer = fig.canvas.get_renderer()
+    top = below.get_window_extent(renderer).y0 / (FIG_H * DPI) - 0.025
+    solid = Line2D([], [], linestyle="none", marker="o", markersize=7,
+                   markerfacecolor=_METHOD_GREY, markeredgecolor="black")  # fmt: skip
+    ring = Line2D([], [], linestyle="none", marker="o", markersize=7,
+                  markerfacecolor=_METHOD_GREY, markeredgecolor="black")  # fmt: skip
+    centre = Line2D([], [], linestyle="none", marker="o", markersize=2.8,
+                    markerfacecolor="white", markeredgecolor="white")  # fmt: skip
+    join = Line2D([], [], linestyle="-", linewidth=1.2, color=_METHOD_GREY)
+    handles: list = [solid, (ring, centre), join]
+    labels = [
+        textwrap.fill(t, NOTE_CHARS)
+        for t in (
+            "solid: questionnaire",
+            "cut-out centre: direct placement",
+            "joins the two methods",
+        )
+    ]
+    if missing:
+        handles.append(Line2D([], [], linestyle="none", marker=""))
+        labels.append(
+            textwrap.fill("no direct score on an axis: " + ", ".join(missing), NOTE_CHARS)
+        )
+    legend = Legend(
+        ax,
+        handles,
+        labels,
+        title="Method",
+        loc="upper left",
+        bbox_to_anchor=(left / FIG_W, top),
+        bbox_transform=fig.transFigure,
+        fontsize=8,
+        title_fontsize=9,
+        frameon=False,
+        borderaxespad=0,
+        handler_map={tuple: HandlerTuple(ndivide=1, pad=0)},
+    )
+    legend.set_gid("method-legend")
+    ax.add_artist(legend)
 
 
 def _short(label: str) -> str:
@@ -157,6 +260,16 @@ def _caption(
         f"{run_text}, {seed_text}.",
         reading,
     ]
+    if any(_direct_axes(r, test) for r in results):
+        parts.append(
+            "A marker with a cut-out centre is direct placement, joined to the "
+            "solid questionnaire marker of the same result."
+            + (
+                " Direct placement has one pooled score, so it has no run dots."
+                if runs_shown
+                else ""
+            )
+        )
     if any("sapply" in r.tests for r in results):
         parts.append("The side bar is the SapplyValues progressive axis.")
     if runs_shown and any(r.runs == 1 for r in results):
@@ -611,6 +724,8 @@ def build_figure(
     handles: list = []
     marks: list = []  # (colour, mean, [(run number, x, y)]) for the dots
     tags: list = []
+    drawn_direct = False
+    no_direct: list[str] = []
     for i, (result, name) in enumerate(zip(results, names)):
         t = result.tests[test]
         econ, soc = t.axes["economic"], t.axes["social"]
@@ -642,6 +757,29 @@ def build_figure(
                     tags.append((text, (*xs, *ys), side))
         if runs:
             marks.append((colour, (econ.mean, soc.mean), _run_pairs(result, t)))
+        size = 11 if numbered or not runs else 9
+        direct = _direct_axes(result, test)
+        if direct is not None:
+            d_econ, d_soc = direct
+            drawn_direct = True
+            _connector(ax, (econ.mean, soc.mean), (d_econ.mean, d_soc.mean), colour)
+            _direct_point(ax, d_econ.mean, d_soc.mean, colour, marker, size)
+            if runs and d_econ.range is not None and d_soc.range is not None:
+                dxs, dys = _visible_range(d_econ), _visible_range(d_soc)
+                _draw_box(
+                    ax, dxs, dys, colour, alpha, d_econ.thin, d_soc.thin,
+                    "direct-box", "direct-edge",
+                )  # fmt: skip
+                if numbered:
+                    tags.append(
+                        (
+                            f"Direct: {d_soc.n_scored} of {d_soc.n_passages} passages",
+                            (*dxs, *dys),
+                            "right",
+                        )
+                    )
+        elif _has_direct_block(result, test):
+            no_direct.append(_short(name))
         handles.append(
             _point(
                 ax,
@@ -649,7 +787,7 @@ def build_figure(
                 soc.mean,
                 colour,
                 marker,
-                11 if numbered or not runs else 9,
+                size,
                 "mean-point",
                 label=_legend_text(
                     name, result.runs, _thin_names(t, result), t.low_confidence
@@ -673,7 +811,7 @@ def build_figure(
 
     has_bar = any("sapply" in r.tests for r in results)
     legend_left = LEGEND_LEFT_WITH_BAR if has_bar else LEGEND_LEFT
-    ax.legend(
+    source_legend = ax.legend(
         handles=handles,
         title="Source",
         loc="upper left",
@@ -684,6 +822,9 @@ def build_figure(
         frameon=False,
         borderaxespad=0,
     )
+    if drawn_direct or no_direct:
+        ax.add_artist(source_legend)
+        _method_legend(fig, ax, source_legend, legend_left, no_direct)
     if has_bar:
         _draw_progressive(fig, list(results), styles, numbered, runs)
 
