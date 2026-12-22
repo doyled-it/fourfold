@@ -849,3 +849,176 @@ def test_runs_legend_also_names_a_thin_progressive_axis():
     assert any(
         "thin evidence: progressive" in " ".join(t.split()) for t in legend_text(fig)
     )
+
+
+# two methods: questionnaire marker plus direct placement marker
+
+
+def direct_axis(mean, low=None, high=None, thin=False, nee=False, n=40, of=50):
+    return {
+        "mean": mean,
+        "spread": None,
+        "min": mean,
+        "max": mean,
+        "per_run": [mean],
+        "evidence_share": 0.8,
+        "range": None if mean is None else [low, high],
+        "thin": thin,
+        "low_confidence": thin or nee,
+        "not_enough_evidence": nee,
+        "n_scored": n,
+        "n_passages": of,
+        "passage_sd": 2.0,
+    }
+
+
+def with_direct(
+    result, econ=(-5.0, -6.0, -4.0), soc=(2.0, 1.0, 3.0), test="compass", **kw
+):
+    """Add a schema 3 direct block whose axes sit at the given (mean, low, high)."""
+    data = copy.deepcopy(result.to_dict())
+    data["schema"] = 3
+    block = data.setdefault("methods", {}).setdefault(
+        "direct",
+        {
+            "model": "m",
+            "prompt_version": 1,
+            "batch_size": 1,
+            "calls": 100,
+            "seed": 1,
+            "passages": 50,
+            "tests": {},
+            "samples": [],
+        },
+    )
+    block["tests"][test] = {
+        "name": "Political Compass" if test == "compass" else "SapplyValues",
+        "low_confidence": False,
+        "reasons": [],
+        "axes": {
+            "economic": direct_axis(*(econ if econ[0] is not None else (None,)), **kw)
+            if econ[0] is not None
+            else direct_axis(None, nee=True),
+            "social": direct_axis(*soc)
+            if soc[0] is not None
+            else direct_axis(None, nee=True),
+        },
+    }
+    return DocumentResult.from_dict(data)
+
+
+def test_schema_3_result_draws_two_markers_and_a_connector():
+    fig = build_figure([with_direct(make())], runs=False)
+    assert len(found(fig, "mean-point")) == 1
+    (direct,) = found(fig, "direct-point")
+    assert (direct.get_xdata()[0], direct.get_ydata()[0]) == (-5.0, 2.0)
+    assert direct.get_marker() == found(fig, "mean-point")[0].get_marker()
+    assert (
+        direct.get_markerfacecolor() == found(fig, "mean-point")[0].get_markerfacecolor()
+    )
+    (cutout,) = found(fig, "direct-cutout")
+    assert (cutout.get_xdata()[0], cutout.get_ydata()[0]) == (-5.0, 2.0)
+    assert cutout.get_markerfacecolor() == "white"
+    assert cutout.get_markersize() < direct.get_markersize()
+    (link,) = found(fig, "method-connector")
+    assert link.get_linestyle() == "-"
+    assert list(link.get_xdata()) != [-5.0, -5.0] or list(link.get_ydata()) != [2.0, 2.0]
+    assert (link.get_xdata()[1], link.get_ydata()[1]) == (-5.0, 2.0)
+
+
+def test_schema_2_result_draws_no_direct_artifacts():
+    fig = build_figure([make()], runs=True)
+    for gid in ("direct-point", "direct-cutout", "method-connector", "direct-box"):
+        assert found(fig, gid) == []
+    assert method_legend(fig) is None
+
+
+def test_methodless_figure_is_unchanged_by_the_methods_code(tmp_path):
+    # Guard: the same result, with and without an (empty) methods dict, saves
+    # the same PNG bytes, and the legend has only the Source entries.
+    result = make()
+    a, b = tmp_path / "a.png", tmp_path / "b.png"
+    from fourfold.plot.plot import plot_results
+
+    plot_results([result], ["a"], a, runs=True)
+    plot_results([DocumentResult.from_dict(result.to_dict())], ["a"], b, runs=True)
+    assert a.read_bytes() == b.read_bytes()
+    fig = build_figure([result], runs=True)
+    assert len(fig.axes[0].get_legend_handles_labels()[0]) == 1
+    assert method_legend(fig) is None
+
+
+def test_runs_adds_direct_box_but_no_direct_dots():
+    fig = build_figure([with_direct(make())], runs=True)
+    assert len(found(fig, "direct-box")) == 1
+    assert len(found(fig, "range-box")) == 1
+    assert found(fig, "direct-dot") == []
+    assert len(found(fig, "run-dot")) == 3  # the questionnaire's runs only
+
+
+def test_default_draws_no_boxes_for_either_method():
+    fig = build_figure([with_direct(make())], runs=False)
+    assert found(fig, "direct-box") == []
+    assert found(fig, "range-box") == []
+
+
+def test_direct_axis_without_evidence_draws_only_the_questionnaire_marker():
+    fig = build_figure([with_direct(make(), soc=(None,))], runs=False)
+    assert len(found(fig, "mean-point")) == 1
+    assert found(fig, "direct-point") == []
+    assert found(fig, "method-connector") == []
+    assert any(
+        "no direct score" in " ".join(t.split()).lower() for t in method_legend_text(fig)
+    )
+
+
+def method_legend(fig):
+    return next(
+        (a for a in fig.axes[0].get_children() if a.get_gid() == "method-legend"), None
+    ) or next((a for a in fig.axes[0].artists if a.get_gid() == "method-legend"), None)
+
+
+def method_legend_text(fig):
+    legend = method_legend(fig)
+    return [] if legend is None else [t.get_text() for t in legend.get_texts()]
+
+
+def test_legend_explains_both_markers_and_the_connector():
+    fig = build_figure([with_direct(make())], runs=False)
+    text = " | ".join(" ".join(t.split()) for t in method_legend_text(fig))
+    assert "solid: questionnaire" in text
+    assert "cut-out centre: direct placement" in text
+    assert "joins the two methods" in text
+
+
+def test_direct_not_drawn_when_questionnaire_has_no_point():
+    bad = edit(with_direct(make()), economic=NULL_AXIS)
+    good = make(source="b.txt", seed=2)
+    fig = build_figure([bad, good], runs=False)
+    assert len(found(fig, "mean-point")) == 1
+    assert found(fig, "direct-point") == []
+
+
+def test_direct_marker_for_sapply_main_plot():
+    result = with_direct(make(), test="sapply")
+    fig = build_figure([result], test="sapply", runs=False)
+    assert len(found(fig, "direct-point")) == 1
+
+
+def test_three_results_each_get_a_pair():
+    results = [with_direct(make(source=f"s{i}.txt", seed=i)) for i in range(3)]
+    fig = build_figure(results, runs=True)
+    assert len(found(fig, "direct-point")) == 3
+    assert len(found(fig, "method-connector")) == 3
+
+
+def test_mixed_schema_inputs_plot_from_files(tmp_path):
+    import json
+
+    a = tmp_path / "a.json"
+    b = tmp_path / "b.json"
+    a.write_text(json.dumps(make(source="a.txt").to_dict()))
+    b.write_text(json.dumps(with_direct(make(source="b.txt", seed=2)).to_dict()))
+    out = tmp_path / "out.png"
+    assert plot_files([a, b], out) == []
+    assert out.stat().st_size > 0
