@@ -1,4 +1,5 @@
 import { parseHTML } from "linkedom";
+import { data, testKeys } from "../../src/scoring/data";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ProviderError } from "../../src/providers/errors";
 import { createKeyStore, KEY_STORAGE_KEY } from "../../src/providers/storage";
@@ -548,6 +549,22 @@ describe("a run with direct placement", () => {
     expect(labels[0]).toBe(`Scoring 2 of ${10 + d} requests`);
     expect(labels[1]).toBe(`Scoring ${10 + 4} of ${10 + 36} requests`);
     expect(app.state.result).not.toBeNull();
+  });
+  it("counts both stages in the total before the first questionnaire reply", async () => {
+    const labels: string[] = [];
+    const { app } = await ready(SENTENCES, {
+      scoreDocument: (async () => {
+        labels.push(q("#progress-label").textContent ?? "");
+        return sample;
+      }) as unknown as Deps["scoreDocument"],
+      scoreDirect: (async () => fakeBlock) as unknown as Deps["scoreDirect"],
+    });
+    tick();
+    const d = directRequestCount(SENTENCES).requests;
+    const batches = testKeys.reduce((n, t) => n + Math.ceil(data.tests[t]!.propositions.length / 12), 0);
+    button("Score").click();
+    await flush();
+    expect(labels[0]).toBe(`Scoring 0 of ${batches * app.state.runs + d} requests`);
   });
   it("locks the checkbox while running", async () => {
     await ready(SENTENCES, {

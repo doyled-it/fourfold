@@ -17,7 +17,7 @@ import type { ProviderId } from "../providers/types";
 import { charLimitFor, checkLength, estimateCalls, estimateInputTokens } from "../extract/limits";
 import type { ExtractedDocument } from "../extract/types";
 import type { ResultDict } from "../scoring/aggregate";
-import { testKeys } from "../scoring/data";
+import { data, testKeys } from "../scoring/data";
 import { directRequestCount, scoreDirect as realScoreDirect } from "../scoring/directRun";
 import { scoreDocument as realScoreDocument } from "../scoring/run";
 import { defaultSetName, type CompareStore } from "./compareStore";
@@ -453,7 +453,11 @@ export function createApp(root: HTMLElement, deps: Deps): App {
     const wantDirect = state.direct;
     const hide = hideList();
     const directTotal = wantDirect ? directRequestCount(state.text, undefined, undefined, hide).requests : 0;
-    state.run = { status: "running", done: 0, total: directTotal, label: "Starting", failure: null, note: null, failedStage: null };
+    const questionnaireTotal = testKeys.reduce(
+      (n, t) => n + Math.ceil((data.tests[t]?.propositions.length ?? 0) / BATCH_SIZE),
+      0,
+    ) * state.runs;
+    state.run = { status: "running", done: 0, total: questionnaireTotal + directTotal, label: "Starting", failure: null, note: null, failedStage: null };
     state.loadError = null;
     refresh();
     let stage: "questionnaire" | "direct" = "questionnaire";
