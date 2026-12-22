@@ -17,13 +17,18 @@ describe("parseResultFile", () => {
     expect(r.ok).toBe(true);
     if (r.ok) expect(r.result.tests["compass"]?.name).toBe("Political Compass");
   });
-  it("accepts a schema 3 object and drops the methods block", () => {
-    const r = parseResultFile(JSON.stringify({ ...valid(), schema: 3, methods: { direct: { tests: {} } } }));
+  it("accepts a schema 3 object without a methods block and reads it as schema 2", () => {
+    const r = parseResultFile(JSON.stringify({ ...valid(), schema: 3 }));
     expect(r.ok).toBe(true);
     if (r.ok) {
       expect(r.result.schema).toBe(2);
       expect("methods" in r.result).toBe(false);
     }
+  });
+  it("ignores a methods block with no direct entry", () => {
+    const r = parseResultFile(JSON.stringify({ ...valid(), schema: 3, methods: { other: {} } }));
+    expect(r.ok).toBe(true);
+    if (r.ok) expect("methods" in r.result).toBe(false);
   });
   it("accepts a list and uses the first result", () => {
     const r = parseResultFile(JSON.stringify([valid(), valid()]));
