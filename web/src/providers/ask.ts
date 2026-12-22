@@ -1,4 +1,5 @@
-import { ReplyError, validateReply, type Ask } from "../scoring/run";
+import { validateScoresReply } from "../scoring/directRun";
+import { ReplyError, validateReply, type Ask, type ReplyKind } from "../scoring/run";
 import { createAnthropicAsk } from "./anthropic";
 import { RELAY_ENABLED } from "./config";
 import { abortedError, ProviderError } from "./errors";
@@ -56,10 +57,16 @@ export function createAsk(opts: CreateAskOptions): Ask {
   const wire = wireFor(opts);
   const key = opts.key.trim();
 
-  const attempt = async (prompt: string, ids: number[], signal: AbortSignal | undefined): Promise<{ reply: unknown } | { reason: string }> => {
+  const attempt = async (
+    prompt: string,
+    ids: number[],
+    signal: AbortSignal | undefined,
+    kind: ReplyKind,
+  ): Promise<{ reply: unknown } | { reason: string }> => {
     try {
-      const reply = await wire(prompt, ids, signal);
-      validateReply(reply, ids);
+      const reply = await wire(prompt, ids, signal, kind);
+      if (kind === "scores") validateScoresReply(reply, ids);
+      else validateReply(reply, ids);
       return { reply };
     } catch (error) {
       if (error instanceof ReplyError) return { reason: safeDetail(error.message, [key], 300) };
@@ -67,13 +74,13 @@ export function createAsk(opts: CreateAskOptions): Ask {
     }
   };
 
-  return async (prompt, ids, signal) => {
+  return async (prompt, ids, signal, kind = "answers") => {
     if (signal?.aborted) throw abortedError();
-    const first = await attempt(prompt, ids, signal);
+    const first = await attempt(prompt, ids, signal, kind);
     if ("reply" in first) return first.reply;
     if (signal?.aborted) throw abortedError();
     const note = `${prompt}\n\nYour previous reply was rejected: ${first.reason}\nReply again with only valid JSON that matches the schema.`;
-    const second = await attempt(note, ids, signal);
+    const second = await attempt(note, ids, signal, kind);
     if ("reply" in second) return second.reply;
     throw new ProviderError("reply_invalid", `the model reply was invalid twice: ${second.reason}`);
   };
