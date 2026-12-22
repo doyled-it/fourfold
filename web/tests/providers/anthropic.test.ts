@@ -22,7 +22,9 @@ describe("createAnthropicAsk", () => {
 
     expect(call.body.model).toBe("claude-sonnet-5-5");
     expect(call.body.max_tokens).toBe(8192);
-    expect(call.body.temperature).toBe(0);
+    // The current Claude models answer a request that sets temperature with HTTP 400
+    // ("`temperature` is deprecated for this model"), found in a live check on claude-haiku-5-5.
+    expect("temperature" in call.body).toBe(false);
     expect(call.body.tool_choice).toEqual({ type: "tool", name: "answer" });
     expect(call.body.tools).toHaveLength(1);
     expect(call.body.tools[0].name).toBe("answer");

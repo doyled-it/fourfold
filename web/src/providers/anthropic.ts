@@ -29,7 +29,6 @@ export function createAnthropicAsk(opts: AnthropicOptions): Ask {
       body: {
         model: opts.model,
         max_tokens: opts.maxTokens ?? 8192,
-        temperature: 0,
         tools: [
           {
             name: TOOL,

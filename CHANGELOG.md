@@ -11,6 +11,10 @@
 - The site draws both methods. A result with a direct block shows a second marker beside the questionnaire marker (same shape and colour with a cut-out centre, joined by a thin solid line), a Methods control (Both, Questionnaire, Direct), and a panel under the plot with each method's score, range and evidence, a verdict of agree, mixed or disagree for each axis, the quadrant sentence and a note that both methods used the same model. Selecting the questionnaire marker shows its box and numbered runs as before; selecting the direct marker shows its box and how many passages were scored. The compare view adds a direct row and an agreement line for each set, and the SVG download draws both markers. Downloaded results are schema 3 when they carry a direct block.
 - A shared passage splitter, aggregation and agreement rule, with `golden-direct.json` fixtures that the Python and TypeScript sides both check.
 
+### Fixed
+
+- The site's Anthropic calls no longer send `temperature`. Current Claude models answer a request that sets it with HTTP 400 ("`temperature` is deprecated for this model"), so every Anthropic run on the site, questionnaire or direct, failed on `claude-haiku-5-5`. Found by a live check of direct placement.
+
 ### Changed
 
 - The scoring data file is `version` 2 (the new `direct` section). No questionnaire score changes.
