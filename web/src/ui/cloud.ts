@@ -154,10 +154,18 @@ function span(lo: number, hi: number, start: number, end: number): [number, numb
 
 const clamp = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
 
-function compassBox(econ: AxisResult & { mean: number }, social: AxisResult & { mean: number }): CloudBox | null {
+/** What a range box needs from an axis. Both the questionnaire and the direct axes have it. */
+export interface BoxAxis {
+  mean: number;
+  range: readonly number[] | null;
+  thin: boolean;
+  evidence_share: number;
+}
+
+export function compassBox(econ: BoxAxis, social: BoxAxis): CloudBox | null {
   if (econ.range === null || social.range === null) return null;
-  const [x, width] = span(toX(econ.range[0]), toX(econ.range[1]), PAD, PAD + SIZE);
-  const [y, height] = span(toY(social.range[1]), toY(social.range[0]), PAD, PAD + SIZE);
+  const [x, width] = span(toX(econ.range[0] ?? 0), toX(econ.range[1] ?? 0), PAD, PAD + SIZE);
+  const [y, height] = span(toY(social.range[1] ?? 0), toY(social.range[0] ?? 0), PAD, PAD + SIZE);
   const edges: Edge[] = [];
   if (!econ.thin) {
     edges.push({ side: "left", x1: x, y1: y, x2: x, y2: y + height }, { side: "right", x1: x + width, y1: y, x2: x + width, y2: y + height });
@@ -242,6 +250,21 @@ export interface StripCloud {
   tag: Tag | null;
 }
 
+/** The range box on the side bar, or null when the axis has no range. */
+export function stripBox(axis: Pick<BoxAxis, "range" | "thin">): CloudBox | null {
+  if (axis.range === null) return null;
+  const [y, height] = span(toY(axis.range[1] ?? 0), toY(axis.range[0] ?? 0), PAD, PAD + SIZE);
+  const x = STRIP_CENTER - STRIP_BOX_W / 2;
+  const edges: Edge[] = [
+    { side: "left", x1: x, y1: y, x2: x, y2: y + height },
+    { side: "right", x1: x + STRIP_BOX_W, y1: y, x2: x + STRIP_BOX_W, y2: y + height },
+  ];
+  if (!axis.thin) {
+    edges.push({ side: "top", x1: x, y1: y, x2: x + STRIP_BOX_W, y2: y }, { side: "bottom", x1: x, y1: y + height, x2: x + STRIP_BOX_W, y2: y + height });
+  }
+  return { x, y, width: STRIP_BOX_W, height, fadeX: false, fadeY: axis.thin, edges };
+}
+
 /** The cloud on the side bar, for the progressive axis. Null when the axis has no score. */
 export function stripCloud(axis: AxisResult | undefined, opts: CloudOptions): StripCloud | null {
   if (!hasMean(axis)) return null;
@@ -259,19 +282,7 @@ export function stripCloud(axis: AxisResult | undefined, opts: CloudOptions): St
     r,
     tip: tipText(opts.name, q.n, `progressive ${formatScore(q.v)}`),
   }));
-  let box: CloudBox | null = null;
-  if (axis.range !== null && !single) {
-    const [y, height] = span(toY(axis.range[1]), toY(axis.range[0]), PAD, PAD + SIZE);
-    const x = STRIP_CENTER - STRIP_BOX_W / 2;
-    const edges: Edge[] = [
-      { side: "left", x1: x, y1: y, x2: x, y2: y + height },
-      { side: "right", x1: x + STRIP_BOX_W, y1: y, x2: x + STRIP_BOX_W, y2: y + height },
-    ];
-    if (!axis.thin) {
-      edges.push({ side: "top", x1: x, y1: y, x2: x + STRIP_BOX_W, y2: y }, { side: "bottom", x1: x, y1: y + height, x2: x + STRIP_BOX_W, y2: y + height });
-    }
-    box = { x, y, width: STRIP_BOX_W, height, fadeX: false, fadeY: axis.thin, edges };
-  }
+  const box = single ? null : stripBox(axis);
   return {
     box,
     runs,
