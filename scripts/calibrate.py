@@ -293,6 +293,8 @@ def main(argv: list[str] | None = None) -> int:
         )
     prompt_override = None
     if args.variant:
+        if axis_override is not None:
+            raise SystemExit("--variant and --compass-social cannot be combined.")
         prompt_override, axis_override = variant_overrides(args.variant, load_data())
     rows = []
     direct_table = []
