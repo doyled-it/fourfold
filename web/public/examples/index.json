@@ -110,7 +110,7 @@
       "scored_on": "2026-12-22",
       "file": "burke-reflections.json",
       "quadrant": {
-        "economic": 4.444444444444445,
+        "economic": null,
         "social": 3.32010582010582
       }
     },
@@ -131,8 +131,8 @@
       "scored_on": "2026-12-23",
       "file": "winston-jns-right-to-exist.json",
       "quadrant": {
-        "economic": -1.1111111111111112,
-        "social": -1.8888888888888888
+        "economic": null,
+        "social": null
       }
     },
     {
@@ -152,7 +152,7 @@
       "scored_on": "2026-12-23",
       "file": "beinart-nyt-right-to-exist.json",
       "quadrant": {
-        "economic": -7.222222222222222,
+        "economic": null,
         "social": -6.898148148148148
       }
     },
@@ -173,8 +173,8 @@
       "scored_on": "2026-12-23",
       "file": "atlantic-coddling.json",
       "quadrant": {
-        "economic": -5.277777777777778,
-        "social": -5.694444444444445
+        "economic": null,
+        "social": null
       }
     },
     {
@@ -216,7 +216,7 @@
       "file": "reason-billionaire-tax.json",
       "quadrant": {
         "economic": 2.6455026455026456,
-        "social": -3.9166666666666665
+        "social": null
       }
     },
     {
@@ -237,7 +237,7 @@
       "file": "hill-kennedy-billionaire-tax.json",
       "quadrant": {
         "economic": -5.6767676767676765,
-        "social": -3.888888888888889
+        "social": null
       }
     }
   ]

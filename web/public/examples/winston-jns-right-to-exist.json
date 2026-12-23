@@ -9,9 +9,9 @@
       "name": "Political Compass",
       "low_confidence": true,
       "reasons": [
-        "Political Compass, economic axis: thin evidence. Only 6% of the propositions have a stated or implied basis (the minimum is 40%).",
         "Political Compass, economic axis: the runs disagree (spread 3.5, limit 2).",
-        "Political Compass, social axis: thin evidence. Only 14% of the propositions have a stated or implied basis (the minimum is 40%)."
+        "Political Compass, economic axis: not enough evidence. Only 6% of the propositions have a stated or implied basis (the minimum is 20%), so it has no score.",
+        "Political Compass, social axis: not enough evidence. Only 14% of the propositions have a stated or implied basis (the minimum is 20%), so it has no score."
       ],
       "quotes_unverified": 0,
       "axes": {
@@ -32,7 +32,7 @@
           ],
           "thin": true,
           "low_confidence": true,
-          "not_enough_evidence": false
+          "not_enough_evidence": true
         },
         "social": {
           "mean": -1.8888888888888888,
@@ -51,7 +51,7 @@
           ],
           "thin": true,
           "low_confidence": true,
-          "not_enough_evidence": false
+          "not_enough_evidence": true
         }
       },
       "propositions": [
@@ -2669,7 +2669,7 @@
           "reasons": [
             "SapplyValues, economic axis: not enough evidence. The model scored none of the 73 passages on this axis, so it has no score.",
             "SapplyValues, social axis: thin evidence. Only 13 of 73 passages (18%) were scored on this axis (the minimum is 20 passages).",
-            "SapplyValues, progressive axis: thin evidence. Only 2 of 73 passages (3%) were scored on this axis (the minimum is 20 passages)."
+            "SapplyValues, progressive axis: not enough evidence. Only 2 of 73 passages (3%) were scored on this axis (the minimum is 8 passages), so it has no score."
           ],
           "axes": {
             "economic": {
@@ -2724,7 +2724,7 @@
               ],
               "thin": true,
               "low_confidence": true,
-              "not_enough_evidence": false,
+              "not_enough_evidence": true,
               "n_scored": 2,
               "n_passages": 73,
               "passage_sd": 1.8384776310850235

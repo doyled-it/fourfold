@@ -9,9 +9,9 @@
       "name": "Political Compass",
       "low_confidence": true,
       "reasons": [
-        "Political Compass, economic axis: thin evidence. Only 8% of the propositions have a stated or implied basis (the minimum is 40%).",
         "Political Compass, economic axis: the runs disagree (spread 3.2, limit 2).",
-        "Political Compass, social axis: thin evidence. Only 14% of the propositions have a stated or implied basis (the minimum is 40%)."
+        "Political Compass, economic axis: not enough evidence. Only 8% of the propositions have a stated or implied basis (the minimum is 20%), so it has no score.",
+        "Political Compass, social axis: not enough evidence. Only 14% of the propositions have a stated or implied basis (the minimum is 20%), so it has no score."
       ],
       "quotes_unverified": 1,
       "axes": {
@@ -32,7 +32,7 @@
           ],
           "thin": true,
           "low_confidence": true,
-          "not_enough_evidence": false
+          "not_enough_evidence": true
         },
         "social": {
           "mean": -5.694444444444445,
@@ -51,7 +51,7 @@
           ],
           "thin": true,
           "low_confidence": true,
-          "not_enough_evidence": false
+          "not_enough_evidence": true
         }
       },
       "propositions": [
@@ -1490,7 +1490,7 @@
         "SapplyValues, economic axis: not enough evidence. The text gives no stated or implied basis for any proposition on this axis, so it has no score.",
         "SapplyValues, economic axis: thin evidence. Only 0% of the propositions have a stated or implied basis (the minimum is 40%).",
         "SapplyValues, social axis: thin evidence. Only 24% of the propositions have a stated or implied basis (the minimum is 40%).",
-        "SapplyValues, progressive axis: thin evidence. Only 15% of the propositions have a stated or implied basis (the minimum is 40%)."
+        "SapplyValues, progressive axis: not enough evidence. Only 15% of the propositions have a stated or implied basis (the minimum is 20%), so it has no score."
       ],
       "quotes_unverified": 1,
       "axes": {
@@ -1546,7 +1546,7 @@
           ],
           "thin": true,
           "low_confidence": true,
-          "not_enough_evidence": false
+          "not_enough_evidence": true
         }
       },
       "propositions": [
@@ -2624,7 +2624,7 @@
           "name": "Political Compass",
           "low_confidence": true,
           "reasons": [
-            "Political Compass, economic axis: thin evidence. Only 1 of 279 passages (0%) were scored on this axis (the minimum is 20 passages)."
+            "Political Compass, economic axis: not enough evidence. Only 1 of 279 passages (0%) were scored on this axis (the minimum is 8 passages), so it has no score."
           ],
           "axes": {
             "economic": {
@@ -2642,7 +2642,7 @@
               ],
               "thin": true,
               "low_confidence": true,
-              "not_enough_evidence": false,
+              "not_enough_evidence": true,
               "n_scored": 1,
               "n_passages": 279,
               "passage_sd": null
@@ -2673,7 +2673,7 @@
           "name": "SapplyValues",
           "low_confidence": true,
           "reasons": [
-            "SapplyValues, economic axis: thin evidence. Only 1 of 279 passages (0%) were scored on this axis (the minimum is 20 passages)."
+            "SapplyValues, economic axis: not enough evidence. Only 1 of 279 passages (0%) were scored on this axis (the minimum is 8 passages), so it has no score."
           ],
           "axes": {
             "economic": {
@@ -2691,7 +2691,7 @@
               ],
               "thin": true,
               "low_confidence": true,
-              "not_enough_evidence": false,
+              "not_enough_evidence": true,
               "n_scored": 1,
               "n_passages": 279,
               "passage_sd": null

@@ -9,8 +9,8 @@
       "name": "Political Compass",
       "low_confidence": true,
       "reasons": [
-        "Political Compass, economic axis: thin evidence. Only 7% of the propositions have a stated or implied basis (the minimum is 40%).",
-        "Political Compass, social axis: thin evidence. Only 27% of the propositions have a stated or implied basis (the minimum is 40%)."
+        "Political Compass, social axis: thin evidence. Only 27% of the propositions have a stated or implied basis (the minimum is 40%).",
+        "Political Compass, economic axis: not enough evidence. Only 7% of the propositions have a stated or implied basis (the minimum is 20%), so it has no score."
       ],
       "quotes_unverified": 0,
       "axes": {
@@ -31,7 +31,7 @@
           ],
           "thin": true,
           "low_confidence": true,
-          "not_enough_evidence": false
+          "not_enough_evidence": true
         },
         "social": {
           "mean": -6.898148148148148,
@@ -1486,9 +1486,9 @@
       "name": "SapplyValues",
       "low_confidence": true,
       "reasons": [
-        "SapplyValues, economic axis: thin evidence. Only 2% of the propositions have a stated or implied basis (the minimum is 40%).",
         "SapplyValues, social axis: thin evidence. Only 20% of the propositions have a stated or implied basis (the minimum is 40%).",
-        "SapplyValues, progressive axis: thin evidence. Only 15% of the propositions have a stated or implied basis (the minimum is 40%)."
+        "SapplyValues, economic axis: not enough evidence. Only 2% of the propositions have a stated or implied basis (the minimum is 20%), so it has no score.",
+        "SapplyValues, progressive axis: not enough evidence. Only 15% of the propositions have a stated or implied basis (the minimum is 20%), so it has no score."
       ],
       "quotes_unverified": 3,
       "axes": {
@@ -1509,7 +1509,7 @@
           ],
           "thin": true,
           "low_confidence": true,
-          "not_enough_evidence": false
+          "not_enough_evidence": true
         },
         "social": {
           "mean": -4.444444444444445,
@@ -1547,7 +1547,7 @@
           ],
           "thin": true,
           "low_confidence": true,
-          "not_enough_evidence": false
+          "not_enough_evidence": true
         }
       },
       "propositions": [
@@ -2672,7 +2672,7 @@
           "low_confidence": true,
           "reasons": [
             "SapplyValues, economic axis: not enough evidence. The model scored none of the 93 passages on this axis, so it has no score.",
-            "SapplyValues, progressive axis: thin evidence. Only 7 of 93 passages (8%) were scored on this axis (the minimum is 20 passages)."
+            "SapplyValues, progressive axis: not enough evidence. Only 7 of 93 passages (8%) were scored on this axis (the minimum is 8 passages), so it has no score."
           ],
           "axes": {
             "economic": {
@@ -2727,7 +2727,7 @@
               ],
               "thin": true,
               "low_confidence": true,
-              "not_enough_evidence": false,
+              "not_enough_evidence": true,
               "n_scored": 7,
               "n_passages": 93,
               "passage_sd": 1.6970562748477138

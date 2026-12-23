@@ -1485,9 +1485,9 @@
       "name": "SapplyValues",
       "low_confidence": true,
       "reasons": [
-        "SapplyValues, economic axis: thin evidence. Only 16% of the propositions have a stated or implied basis (the minimum is 40%).",
         "SapplyValues, economic axis: the runs disagree (spread 5.1, limit 2).",
-        "SapplyValues, social axis: the runs disagree (spread 2.4, limit 2)."
+        "SapplyValues, social axis: the runs disagree (spread 2.4, limit 2).",
+        "SapplyValues, economic axis: not enough evidence. Only 16% of the propositions have a stated or implied basis (the minimum is 20%), so it has no score."
       ],
       "quotes_unverified": 1,
       "axes": {
@@ -1508,7 +1508,7 @@
           ],
           "thin": true,
           "low_confidence": true,
-          "not_enough_evidence": false
+          "not_enough_evidence": true
         },
         "social": {
           "mean": -2.185185185185185,
@@ -2624,7 +2624,7 @@
           "name": "Political Compass",
           "low_confidence": true,
           "reasons": [
-            "Political Compass, economic axis: thin evidence. Only 3 of 226 passages (1%) were scored on this axis (the minimum is 20 passages)."
+            "Political Compass, economic axis: not enough evidence. Only 3 of 226 passages (1%) were scored on this axis (the minimum is 8 passages), so it has no score."
           ],
           "axes": {
             "economic": {
@@ -2642,7 +2642,7 @@
               ],
               "thin": true,
               "low_confidence": true,
-              "not_enough_evidence": false,
+              "not_enough_evidence": true,
               "n_scored": 3,
               "n_passages": 226,
               "passage_sd": 2.8728615235220323
@@ -2673,7 +2673,7 @@
           "name": "SapplyValues",
           "low_confidence": true,
           "reasons": [
-            "SapplyValues, economic axis: thin evidence. Only 3 of 226 passages (1%) were scored on this axis (the minimum is 20 passages)."
+            "SapplyValues, economic axis: not enough evidence. Only 3 of 226 passages (1%) were scored on this axis (the minimum is 8 passages), so it has no score."
           ],
           "axes": {
             "economic": {
@@ -2691,7 +2691,7 @@
               ],
               "thin": true,
               "low_confidence": true,
-              "not_enough_evidence": false,
+              "not_enough_evidence": true,
               "n_scored": 3,
               "n_passages": 226,
               "passage_sd": 2.8728615235220323
