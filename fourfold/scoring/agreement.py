@@ -1,13 +1,15 @@
 """How far the questionnaire and direct placement agree.
 
-Per axis the answer is one of three states, never a single score:
+Per axis the answer is one of four states, never a single score:
 
 - agree: both methods have a score on the same side of zero and their ranges
   overlap.
 - disagree: the scores are on opposite sides of zero and either the ranges do not
   overlap or the scores are at least ``direct.agreement.min_gap`` points apart.
-- mixed: everything else (a method has no score, a score is exactly zero, same
-  side but separate ranges, opposite sides but close).
+- mixed: everything else (a score is exactly zero, same side but separate
+  ranges, opposite sides but close).
+- not_compared: a method has no point on the axis (no score, or not enough
+  evidence). An axis with no point cannot agree or disagree.
 
 Agreement is not accuracy: both methods use the same model.
 """
@@ -17,7 +19,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Literal
 
-AgreementState = Literal["agree", "mixed", "disagree"]
+from fourfold.scoring.point import has_point
+
+AgreementState = Literal["agree", "mixed", "disagree", "not_compared"]
 
 SAME_MODEL_NOTE = (
     "Both methods used the same model, so agreement does not show the placement "
@@ -29,6 +33,13 @@ def _side(value: float) -> int:
     return (value > 0) - (value < 0)
 
 
+def _point(axis) -> tuple[float | None, list[float] | None]:
+    """The mean and range to compare: both None when the axis has no point."""
+    if not has_point(axis):
+        return None, None
+    return axis.mean, axis.range
+
+
 def axis_agreement(
     a: float | None,
     a_range: list[float] | None,
@@ -37,7 +48,7 @@ def axis_agreement(
     min_gap: float,
 ) -> AgreementState:
     if a is None or b is None or a_range is None or b_range is None:
-        return "mixed"
+        return "not_compared"
     side_a, side_b = _side(a), _side(b)
     if side_a == 0 or side_b == 0:
         return "mixed"
@@ -61,8 +72,8 @@ def quadrant_name(economic: float | None, social: float | None) -> str | None:
 def quadrant_sentence(questionnaire: str | None, direct: str | None) -> str:
     if questionnaire is None or direct is None:
         return (
-            "The quadrants cannot be compared: a method has no score, or a score of "
-            "exactly zero, on an axis."
+            "The quadrants cannot be compared: a method has no point, or a point "
+            "of exactly zero, on an axis."
         )
     if questionnaire == direct:
         return f"Both methods place this text in the {questionnaire} quadrant."
@@ -91,17 +102,19 @@ def compare_direct(result, min_gap: float) -> dict[str, TestAgreement]:
         if other is None:
             continue
         axes = {
-            axis: axis_agreement(
-                a.mean, a.range, other.axes[axis].mean, other.axes[axis].range, min_gap
-            )
+            axis: axis_agreement(*_point(a), *_point(other.axes[axis]), min_gap)
             for axis, a in test.axes.items()
             if axis in other.axes
         }
         sentence = None
         if "economic" in test.axes and "social" in test.axes:
             sentence = quadrant_sentence(
-                quadrant_name(test.axes["economic"].mean, test.axes["social"].mean),
-                quadrant_name(other.axes["economic"].mean, other.axes["social"].mean),
+                quadrant_name(
+                    _point(test.axes["economic"])[0], _point(test.axes["social"])[0]
+                ),
+                quadrant_name(
+                    _point(other.axes["economic"])[0], _point(other.axes["social"])[0]
+                ),
             )
         out[key] = TestAgreement(axes, sentence)
     return out

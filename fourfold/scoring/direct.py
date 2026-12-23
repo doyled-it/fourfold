@@ -16,7 +16,7 @@ import random
 import secrets
 import statistics
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from pydantic import BaseModel, field_validator, model_validator
@@ -201,11 +201,13 @@ class DirectResult:
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> DirectResult:
         tests = {
-            key: DirectTestResult(
-                name=t["name"],
-                axes={axis: DirectAxisResult(**a) for axis, a in t["axes"].items()},
-                low_confidence=t["low_confidence"],
-                reasons=list(t["reasons"]),
+            key: _apply_floor(
+                DirectTestResult(
+                    name=t["name"],
+                    axes={axis: DirectAxisResult(**a) for axis, a in t["axes"].items()},
+                    low_confidence=t["low_confidence"],
+                    reasons=list(t["reasons"]),
+                )
             )
             for key, t in data["tests"].items()
         }
@@ -219,6 +221,34 @@ class DirectResult:
             tests=tests,
             samples=[DirectSample(**s) for s in data["samples"]],
         )
+
+
+def _apply_floor(test: DirectTestResult) -> DirectTestResult:
+    """Hide the axes of a stored direct block that fall below the passage floor.
+
+    See ``run._apply_floor``: old files are read under today's floor, the numbers
+    stay, and reading twice changes nothing more.
+    """
+    spec = load_data().direct
+    axes = dict(test.axes)
+    reasons = list(test.reasons)
+    changed = False
+    for axis, a in test.axes.items():
+        if a.not_enough_evidence or a.n_scored >= spec.min_scored_floor:
+            continue
+        reasons = [
+            r
+            for r in reasons
+            if not r.startswith(f"{test.name}, {axis} axis: thin evidence")
+        ]
+        reasons.extend(
+            _reasons(test.name, axis, replace(a, not_enough_evidence=True), spec)
+        )
+        axes[axis] = replace(a, not_enough_evidence=True, low_confidence=True)
+        changed = True
+    if not changed:
+        return test
+    return replace(test, axes=axes, reasons=reasons, low_confidence=True)
 
 
 def aggregate_axis(
@@ -237,6 +267,7 @@ def aggregate_axis(
     n_scored, n_passages = len(scored), len(scores)
     share = n_scored / n_passages if n_passages else 0.0
     thin = n_scored < spec.min_scored
+    hidden = n_scored < spec.min_scored_floor
     if not scored:
         return DirectAxisResult(
             None, None, None, None, [None], share, None, thin, True, True,
@@ -258,26 +289,32 @@ def aggregate_axis(
         evidence_share=share,
         range=interval,
         thin=thin,
-        low_confidence=thin,
-        not_enough_evidence=False,
+        low_confidence=thin or hidden,
+        not_enough_evidence=hidden,
         n_scored=n_scored,
         n_passages=n_passages,
         passage_sd=sd,
     )
 
 
-def _reasons(name: str, axis: str, a: DirectAxisResult, min_scored: int) -> list[str]:
+def _reasons(name: str, axis: str, a: DirectAxisResult, spec: DirectSpec) -> list[str]:
     label = f"{name}, {axis} axis"
-    if a.not_enough_evidence:
+    if a.n_scored == 0:
         return [
             f"{label}: not enough evidence. The model scored none of the "
             f"{a.n_passages} passages on this axis, so it has no score."
+        ]
+    if a.not_enough_evidence:
+        return [
+            f"{label}: not enough evidence. Only {a.n_scored} of {a.n_passages} "
+            f"passages ({a.evidence_share:.0%}) were scored on this axis (the minimum "
+            f"is {spec.min_scored_floor} passages), so it has no score."
         ]
     if a.thin:
         return [
             f"{label}: thin evidence. Only {a.n_scored} of {a.n_passages} passages "
             f"({a.evidence_share:.0%}) were scored on this axis (the minimum is "
-            f"{min_scored} passages)."
+            f"{spec.min_scored} passages)."
         ]
     return []
 
@@ -388,7 +425,7 @@ def score_direct(
         for axis, entry in axis_map[test].items():
             a = aggregate_axis(scored[entry.prompt], data, entry.sign)
             axes[axis] = a
-            reasons.extend(_reasons(name, axis, a, spec.min_scored))
+            reasons.extend(_reasons(name, axis, a, spec))
         result_tests[test] = DirectTestResult(
             name=name,
             axes=axes,

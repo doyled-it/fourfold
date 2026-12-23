@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- An axis below an evidence floor now shows "not enough evidence" and no point, for both methods. Before, only an axis with no evidence at all did, so a few answered items still drew a confident-looking point. The questionnaire floor is 20% of an axis's propositions with a stated or implied basis (`confidence.min_evidence_floor`); direct placement's is 8 scored passages (`direct.min_scored_floor`). The thin-evidence flags are unchanged (40% and 20 passages). The floors were tuned on the stored gallery and calibration results with no new API spend (see [the design report](docs/superpowers/reports/2026-12-23-evidence-floor-design.md)).
+- A hidden axis keeps its mean, runs and range in the result file, the CLI tables and the site's tables, shown grey and marked "below the evidence floor". Only the plot point and range box go. A compass point needs both axes, so one hidden axis removes the whole marker.
+- Result files are read under the current floor, so files written earlier (and the stored gallery results) hide their under-evidenced axes too. `not_enough_evidence` in a file now means no score or below the floor, not only a null mean.
+- Agreement has a fourth state, "not compared", for an axis where either method has no point. Before, that case read as "mixed".
+- The scoring data file is `version` 3 (the two floors). `golden-direct.json` and `aggregate_fixture.json` were regenerated on purpose to pin the floors and the new state. `golden.json` (the formula) is unchanged, and no score changes.
+- The calibration script counts an axis below the floor as placing nothing.
+
 ## 1.2.0
 
 ### Added

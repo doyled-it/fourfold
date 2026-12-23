@@ -164,7 +164,8 @@ describe("both axes null", () => {
     const m = plotModel(compass({ economic: nullAxis(), social: nullAxis() }));
     expect(m.cloud).toBeNull();
     expect(m.bands).toHaveLength(0);
-    expect(m.message).toEqual({ text: "Not enough evidence on either axis", x: 200, y: 200 });
+    // Above the centre line, so it clears the tick numbers that sit just below it.
+    expect(m.message).toEqual({ text: "Not enough evidence on either axis", x: 200, y: 186 });
   });
 });
 

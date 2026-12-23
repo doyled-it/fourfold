@@ -56,6 +56,7 @@ class Formula(_Strict):
 
 class Confidence(_Strict):
     min_evidence_share: float
+    min_evidence_floor: float
     max_spread: float
     range_z: float
 
@@ -133,6 +134,7 @@ class DirectSpec(_Strict):
     batch_size: int
     scale: DirectScale
     min_scored: int
+    min_scored_floor: int
     samples: DirectSamples
     splitter: DirectSplitter
     agreement: DirectAgreement
@@ -161,6 +163,10 @@ class ScoringData(_Strict):
                     raise ValueError(f"direct.axes.{key}.{axis} names an unknown prompt")
                 if entry.sign not in (-1, 1):
                     raise ValueError(f"direct.axes.{key}.{axis} sign must be 1 or -1")
+        if self.confidence.min_evidence_floor > self.confidence.min_evidence_share:
+            raise ValueError("the evidence floor must not exceed the thin-evidence flag")
+        if self.direct.min_scored_floor > self.direct.min_scored:
+            raise ValueError("the direct floor must not exceed the thin-evidence flag")
         scale = self.direct.scale
         if (scale.max - scale.centre) / scale.divisor != self.formula.axis_scale:
             raise ValueError(

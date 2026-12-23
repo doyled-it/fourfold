@@ -95,7 +95,7 @@ describe("compareModel", () => {
     expect(m.series[0]?.point).toBeNull();
     expect(m.series[0]?.bands).toHaveLength(0);
     expect(m.series[0]?.noEvidence).toBe(true);
-    expect(m.notes).toContain("A: not enough evidence on either axis");
+    expect(m.notes).toContain("A: no questionnaire point (no evidence on the economic and social axes)");
   });
 
   it("says when nothing is shown", () => {

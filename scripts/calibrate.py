@@ -33,6 +33,15 @@ from fourfold.scoring.direct import score_direct
 MANIFEST = Path(__file__).parent / "calibration" / "anchors.json"
 
 
+def point(axis: dict) -> float | None:
+    """The mean of an axis result, or None when it has no point to place.
+
+    An axis below the evidence floor keeps its number in the file but places
+    nothing, so a calibration anchor must not count it.
+    """
+    return None if axis.get("not_enough_evidence") else axis["mean"]
+
+
 def quadrant(economic: float | None, social: float | None) -> str:
     if economic is None or social is None:
         return NOT_ENOUGH
@@ -89,7 +98,7 @@ def verdict(want: str | None, got: str, axes: dict) -> str:
     if want is None:
         return "n/a"
     if want == "not_enough_evidence":
-        return "PASS" if all(a["mean"] is None for a in axes.values()) else "FAIL"
+        return "PASS" if all(point(a) is None for a in axes.values()) else "FAIL"
     return "PASS" if got == want else "FAIL"
 
 
@@ -204,7 +213,7 @@ def direct_rows(anchor: dict, direct: dict, tests: tuple[str, ...]) -> list[tupl
     for key in tests:
         axes = direct["tests"][key]["axes"]
         e, s = axes["economic"], axes["social"]
-        got = quadrant(e["mean"], s["mean"])
+        got = quadrant(point(e), point(s))
         want = anchor.get("expected")
         rows.append((anchor["id"], key, want, got, e, s, verdict(want, got, axes)))
     return rows
@@ -354,7 +363,7 @@ def main(argv: list[str] | None = None) -> int:
             test = data["tests"][key]
             axes = test["axes"]
             e, s = axes["economic"], axes["social"]
-            got = quadrant(e["mean"], s["mean"])
+            got = quadrant(point(e), point(s))
             want = anchor.get("expected")
             rows.append(
                 (anchor["id"], key, want, got, e, s, verdict(want, got, axes), test)

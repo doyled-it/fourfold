@@ -190,6 +190,21 @@ def main() -> None:
             "compass",
             [make_run("compass", lambda p: ("not_addressed", "agree")) for _ in range(3)],
         ),
+        scenario(
+            "compass, thin economic axis just above the evidence floor",
+            "compass",
+            [
+                make_run(
+                    "compass",
+                    lambda p: (
+                        ("stated", rng.choice(ANSWERS))
+                        if p.weights["economic"] and p.id % 3 == 0
+                        else ("not_addressed", rng.choice(ANSWERS))
+                    ),
+                )
+                for _ in range(3)
+            ],
+        ),
     ]
     OUT.write_text(json.dumps(scenarios, indent=1) + "\n", encoding="utf-8")
     data = load_data()

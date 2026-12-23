@@ -3,7 +3,7 @@
 // call injected as `ask`. The aggregation lives in direct.ts.
 import { anonymise, neutralizeDocument } from "./anonymise";
 import { data, type DirectPrompt } from "./data";
-import { aggregateDirectAxis, type DirectAxis, type DirectBlock, type DirectSample, type DirectTestResult } from "./direct";
+import { aggregateDirectAxis, directReason, type DirectAxis, type DirectBlock, type DirectSample, type DirectTestResult } from "./direct";
 import { makeRng, shuffle } from "./rng";
 import { type Ask, ReplyError, runPool } from "./run";
 import { splitPassages } from "./sentences";
@@ -153,29 +153,6 @@ function randomSeed(): number {
   return buffer[0] as number;
 }
 
-/** Python's `f"{share:.0%}"`: round half to even, so a text and a CLI run word a reason alike. */
-function percent(share: number): string {
-  const r = share * 100;
-  const floor = Math.floor(r);
-  const diff = r - floor;
-  const up = diff > 0.5 || (diff === 0.5 && floor % 2 === 1);
-  return `${up ? floor + 1 : floor}%`;
-}
-
-/** Same words as `_reasons` in direct.py. */
-function reasonsFor(name: string, axis: string, a: DirectAxis, minScored: number): string[] {
-  const label = `${name}, ${axis} axis`;
-  if (a.not_enough_evidence) {
-    return [`${label}: not enough evidence. The model scored none of the ${a.n_passages} passages on this axis, so it has no score.`];
-  }
-  if (a.thin) {
-    return [
-      `${label}: thin evidence. Only ${a.n_scored} of ${a.n_passages} passages (${percent(a.evidence_share)}) were scored on this axis (the minimum is ${minScored} passages).`,
-    ];
-  }
-  return [];
-}
-
 /**
  * The extreme passages on each side plus a seeded random few, in text order.
  * The extreme picks match the Python scorer. The random picks may differ from
@@ -282,7 +259,7 @@ export async function scoreDirect(text: string, ask: Ask, opts: DirectOptions = 
     for (const [axis, entry] of Object.entries(spec.axes[test] ?? {})) {
       const a = aggregateDirectAxis(scored.get(entry.prompt) as (number | null)[], entry.sign);
       axes[axis] = a;
-      reasons.push(...reasonsFor(name, axis, a, spec.min_scored));
+      reasons.push(...directReason(name, axis, a));
     }
     resultTests[test] = { name, low_confidence: Object.values(axes).some((a) => a.low_confidence), reasons, axes };
   }

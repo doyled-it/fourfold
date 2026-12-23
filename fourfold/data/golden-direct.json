@@ -1,5 +1,5 @@
 {
- "data_version": 2,
+ "data_version": 3,
  "splitter": [
   {
    "name": "plain sentences",
@@ -260,6 +260,13 @@
     60.0,
     60.0,
     60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
     null,
     null,
     null,
@@ -273,12 +280,147 @@
      2.0
     ],
     "passage_sd": 0.0,
-    "n_scored": 5,
-    "n_passages": 10,
-    "evidence_share": 0.5,
+    "n_scored": 12,
+    "n_passages": 17,
+    "evidence_share": 0.7058823529411765,
     "thin": true,
     "low_confidence": true,
     "not_enough_evidence": false
+   }
+  },
+  {
+   "name": "at the floor",
+   "sign": 1,
+   "scores": [
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "expected": {
+    "mean": 2.0,
+    "range": [
+     2.0,
+     2.0
+    ],
+    "passage_sd": 0.0,
+    "n_scored": 8,
+    "n_passages": 48,
+    "evidence_share": 0.16666666666666666,
+    "thin": true,
+    "low_confidence": true,
+    "not_enough_evidence": false
+   }
+  },
+  {
+   "name": "one under the floor",
+   "sign": 1,
+   "scores": [
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "expected": {
+    "mean": 2.0,
+    "range": [
+     2.0,
+     2.0
+    ],
+    "passage_sd": 0.0,
+    "n_scored": 7,
+    "n_passages": 47,
+    "evidence_share": 0.14893617021276595,
+    "thin": true,
+    "low_confidence": true,
+    "not_enough_evidence": true
    }
   },
   {
@@ -340,7 +482,7 @@
     "evidence_share": 1.0,
     "thin": true,
     "low_confidence": true,
-    "not_enough_evidence": false
+    "not_enough_evidence": true
    }
   },
   {
@@ -361,7 +503,7 @@
     "evidence_share": 1.0,
     "thin": true,
     "low_confidence": true,
-    "not_enough_evidence": false
+    "not_enough_evidence": true
    }
   },
   {
@@ -383,7 +525,7 @@
     "evidence_share": 1.0,
     "thin": true,
     "low_confidence": true,
-    "not_enough_evidence": false
+    "not_enough_evidence": true
    }
   },
   {
@@ -640,7 +782,7 @@
     4.0
    ],
    "min_gap": 3.0,
-   "expected": "mixed"
+   "expected": "not_compared"
   },
   {
    "name": "second has no score",
@@ -652,7 +794,7 @@
    "b": null,
    "b_range": null,
    "min_gap": 3.0,
-   "expected": "mixed"
+   "expected": "not_compared"
   },
   {
    "name": "neither has a score",
@@ -661,7 +803,7 @@
    "b": null,
    "b_range": null,
    "min_gap": 3.0,
-   "expected": "mixed"
+   "expected": "not_compared"
   },
   {
    "name": "zero score",

@@ -570,6 +570,43 @@ def test_null_axis_is_listed_in_the_legend_without_a_marker():
     assert len(found(fig, "range-box")) == 1  # only the plottable file has one
 
 
+HIDDEN = {
+    "evidence_share": 0.08,
+    "thin": True,
+    "low_confidence": True,
+    "not_enough_evidence": True,
+}  # below the evidence floor: the numbers stay, the point goes
+
+
+def test_an_axis_below_the_floor_keeps_its_numbers_but_gets_no_marker():
+    good = make(source="good.txt", seed=1)
+    low = edit(make(source="low.txt", seed=2), economic=HIDDEN)
+    assert low.tests["compass"].axes["economic"].mean is not None
+    fig = build_figure([good, low], labels=["good.txt", "low.txt"])
+    assert len(found(fig, "mean-point")) == 1
+    assert len(found(fig, "range-box")) == 1
+    notes = [" ".join(t.split()) for t in legend_text(fig)]
+    assert any("low.txt" in t and "not enough evidence: economic" in t for t in notes)
+
+
+def test_a_file_with_every_axis_below_the_floor_cannot_be_plotted():
+    low = edit(make(), economic=HIDDEN, social=HIDDEN)
+    with pytest.raises(PlotError, match="enough evidence"):
+        build_figure([low])
+
+
+def test_a_progressive_axis_below_the_floor_has_no_point_but_the_table_keeps_it():
+    result = edit(make(), test="sapply", progressive=HIDDEN)
+    fig = build_figure([result])
+    assert found(fig, "progressive-point") == []
+    assert any(t.get_text() == "not enough evidence" for t in fig.axes[1].texts)
+    (table,) = found(fig, "run-table")
+    text = table.get_text()
+    assert "Progressive" in text and "none" not in text.splitlines()[1]
+    assert "Below the evidence floor" in text.splitlines()[-1]
+    assert "Progressive" in text.splitlines()[-1]
+
+
 def test_no_plottable_point_is_an_error():
     empty = edit(make(), economic=NULL_AXIS)
     with pytest.raises(PlotError, match="enough evidence"):
@@ -599,7 +636,7 @@ def test_plot_files_reports_files_it_could_not_plot(tmp_path):
 
 
 def test_thinness_follows_the_result_flag_alone():
-    low_share = edit(make(), economic={"evidence_share": 0.01, "range": [0.0, 4.0]})
+    low_share = edit(make(), economic={"evidence_share": 0.25, "range": [0.0, 4.0]})
     assert fading_box(build_figure([low_share])) == []
     assert len(plain_box(build_figure([low_share]))) == 1
 

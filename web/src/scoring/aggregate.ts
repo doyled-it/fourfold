@@ -101,6 +101,15 @@ function percent(x: number): string {
   return `${formatFixed(x * 100, 0)}%`;
 }
 
+/** The reason for an axis that has some evidence but less than the floor. */
+export function notEnoughEvidence(label: string, share: number): string {
+  return (
+    `${label}: not enough evidence. Only ${percent(share)} of the propositions have a ` +
+    `stated or implied basis (the minimum is ${percent(data.confidence.min_evidence_floor)}), ` +
+    "so it has no score."
+  );
+}
+
 /**
  * Standard error of the evidence items' values on an axis, one run. Values are
  * axis weight times answer weight. null when the run has no evidence on the
@@ -151,6 +160,7 @@ export function aggregate(test: string, runs: readonly RunOutcome[]): TestResult
       }),
     );
     const thin = share < conf.min_evidence_share;
+    const hidden = axisMean === null || share < conf.min_evidence_floor;
     let range: [number, number] | null = null;
     if (axisMean !== null) {
       const ses = runs.map((r) => itemSe(test, axis, r)).filter((v): v is number => v !== null);
@@ -166,8 +176,10 @@ export function aggregate(test: string, runs: readonly RunOutcome[]): TestResult
         `${label}: not enough evidence. The text gives no stated or implied ` +
           "basis for any proposition on this axis, so it has no score.",
       );
+    } else if (hidden) {
+      flags.push(notEnoughEvidence(label, share));
     }
-    if (thin) {
+    if (thin && !hidden) {
       flags.push(
         `${label}: thin evidence. Only ${percent(share)} of the propositions have a ` +
           `stated or implied basis (the minimum is ${percent(conf.min_evidence_share)}).`,
@@ -187,7 +199,7 @@ export function aggregate(test: string, runs: readonly RunOutcome[]): TestResult
       range,
       thin,
       low_confidence: flags.length > 0,
-      not_enough_evidence: axisMean === null,
+      not_enough_evidence: hidden,
     };
   }
 
@@ -291,4 +303,25 @@ export function toResultDict(
     seed: meta.seed,
     tests: out,
   };
+}
+
+/**
+ * Hide the axes of a stored result that fall below the evidence floor. The twin
+ * of `_apply_floor` in fourfold/scoring/run.py: an old file is read under
+ * today's floor, the numbers stay, and reading twice changes nothing more.
+ */
+export function applyFloor(test: TestResult): TestResult {
+  const floor = data.confidence.min_evidence_floor;
+  const axes: Record<string, AxisResult> = { ...test.axes };
+  let reasons = [...test.reasons];
+  let changed = false;
+  for (const [axis, a] of Object.entries(test.axes)) {
+    if (a.not_enough_evidence || a.evidence_share >= floor) continue;
+    const label = `${test.name}, ${axis} axis`;
+    reasons = reasons.filter((r) => !r.startsWith(`${label}: thin evidence`));
+    reasons.push(notEnoughEvidence(label, a.evidence_share));
+    axes[axis] = { ...a, not_enough_evidence: true, low_confidence: true };
+    changed = true;
+  }
+  return changed ? { ...test, axes, reasons, low_confidence: true } : test;
 }

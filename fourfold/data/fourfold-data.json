@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "scale": {
   "answers": [
    {
@@ -47,6 +47,7 @@
  },
  "confidence": {
   "min_evidence_share": 0.4,
+  "min_evidence_floor": 0.2,
   "max_spread": 2.0,
   "range_z": 1.96
  },
@@ -991,6 +992,7 @@
    "divisor": 5
   },
   "min_scored": 20,
+  "min_scored_floor": 8,
   "samples": {
    "extreme": 3,
    "random": 10

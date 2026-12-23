@@ -1,10 +1,13 @@
 """How far two methods agree: per axis, then per quadrant."""
 
+from types import SimpleNamespace
+
 import pytest
 
 from fourfold.scoring.agreement import (
     SAME_MODEL_NOTE,
     axis_agreement,
+    compare_direct,
     quadrant_name,
     quadrant_sentence,
 )
@@ -23,9 +26,9 @@ GAP = 3.0
         (2.0, [-3.0, 7.0], -2.0, [-6.0, 2.5], "disagree"),  # overlap, but gap 4
         (5.0, [-4.0, 9.0], -0.5, [-5.0, 4.0], "disagree"),  # overlap, gap 5.5
         (1.0, [-3.0, 5.0], -0.5, [-4.0, 3.0], "mixed"),  # overlap, gap 1.5
-        (None, None, 3.0, [2.0, 4.0], "mixed"),
-        (3.0, [2.0, 4.0], None, None, "mixed"),
-        (None, None, None, None, "mixed"),
+        (None, None, 3.0, [2.0, 4.0], "not_compared"),
+        (3.0, [2.0, 4.0], None, None, "not_compared"),
+        (None, None, None, None, "not_compared"),
         (0.0, [-1.0, 1.0], 3.0, [2.0, 4.0], "mixed"),
     ],
 )
@@ -66,3 +69,35 @@ def test_quadrant_sentences():
 
 def test_the_same_model_note_says_agreement_is_not_accuracy():
     assert "same model" in SAME_MODEL_NOTE and "not" in SAME_MODEL_NOTE
+
+
+def _axis(mean, hidden=False):
+    return SimpleNamespace(
+        mean=mean, range=[mean - 1, mean + 1], not_enough_evidence=hidden
+    )
+
+
+def _result(q, d):
+    test = lambda axes: SimpleNamespace(axes=axes)  # noqa: E731
+    return SimpleNamespace(
+        tests={"compass": test(q)},
+        methods={"direct": SimpleNamespace(tests={"compass": test(d)})},
+    )
+
+
+def test_an_axis_below_the_floor_is_not_compared_even_though_it_has_numbers():
+    result = _result(
+        {"economic": _axis(-5.3, hidden=True), "social": _axis(2.0)},
+        {"economic": _axis(-4.0), "social": _axis(2.5)},
+    )
+    got = compare_direct(result, GAP)["compass"]
+    assert got.axes == {"economic": "not_compared", "social": "agree"}
+    assert "cannot be compared" in got.quadrant
+
+
+def test_a_hidden_direct_axis_is_not_compared_too():
+    result = _result(
+        {"economic": _axis(-5.0), "social": _axis(2.0)},
+        {"economic": _axis(3.0, hidden=True), "social": _axis(2.5)},
+    )
+    assert compare_direct(result, GAP)["compass"].axes["economic"] == "not_compared"

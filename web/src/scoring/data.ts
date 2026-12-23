@@ -34,6 +34,7 @@ export interface DirectSpec {
   batch_size: number;
   scale: { min: number; max: number; centre: number; divisor: number };
   min_scored: number;
+  min_scored_floor: number;
   samples: { extreme: number; random: number };
   splitter: { min_words: number; max_chars: number; abbreviations: string[] };
   agreement: { min_gap: number };
@@ -45,7 +46,7 @@ export interface ScoringData {
   version: number;
   scale: { answers: ScaleEntry[]; basis: ScaleEntry[] };
   formula: { axis_scale: number; rule: string };
-  confidence: { min_evidence_share: number; max_spread: number; range_z: number };
+  confidence: { min_evidence_share: number; min_evidence_floor: number; max_spread: number; range_z: number };
   tests: Record<string, TestSpec>;
   direct: DirectSpec;
 }

@@ -5,6 +5,7 @@
 // The model functions are pure. The `*Els` functions build SVG and take every
 // colour from classes, so a parent class sets `--series`.
 import type { AxisResult, TestResult } from "../scoring/aggregate";
+import { hasPoint } from "../scoring/point";
 import { svg } from "./dom";
 import { PAD, SIZE, STRIP_CENTER, toX, toY } from "./geometry";
 import { formatScore, percent } from "./summary";
@@ -200,7 +201,7 @@ function compassTags(econ: AxisResult & { mean: number }, social: AxisResult & {
   return tags;
 }
 
-const hasMean = (a: AxisResult | undefined): a is AxisResult & { mean: number } => a !== undefined && a.mean !== null;
+const hasMean = (a: AxisResult | undefined): a is AxisResult & { mean: number } => a !== undefined && hasPoint(a);
 
 /** The cloud for a compass result, or null when either compass axis has no score. */
 export function cloudModel(test: TestResult, opts: CloudOptions): Cloud | null {

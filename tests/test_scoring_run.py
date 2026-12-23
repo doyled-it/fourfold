@@ -15,6 +15,7 @@ from fourfold.scoring import (
     score_answers,
     score_document,
 )
+from fourfold.scoring.point import has_point
 from fourfold.scoring.run import _normalise, batch_model, quote_in_text
 
 LINE = re.compile(r"^\[(\d+)\] ", re.MULTILINE)
@@ -263,7 +264,7 @@ def test_one_axis_with_evidence_and_one_without():
 
 def test_thin_evidence_is_flagged_with_share_and_limit():
     spec = load_data().tests["compass"]
-    evidence = {p.id for p in spec.propositions[:10]}  # well under 40% on each axis
+    evidence = {p.id for p in spec.propositions[:20]}  # social 22%: thin, above the floor
 
     def respond(test, pid, call):
         return "agree" if pid in evidence else guess()
@@ -274,6 +275,50 @@ def test_thin_evidence_is_flagged_with_share_and_limit():
     assert thin and all(a.low_confidence for a in thin)
     assert any("thin evidence" in r and "40%" in r for r in t.reasons)
     assert t.low_confidence
+
+
+def test_an_axis_below_the_evidence_floor_keeps_its_numbers_but_has_no_point():
+    spec = load_data().tests["compass"]
+    # 3 of the 35 economic items and 3 of the 37 social items: well under 20%.
+    evidence = {p.id for p in spec.propositions if p.weights["economic"] != 0}
+    evidence = set(sorted(evidence)[:3])
+
+    def respond(test, pid, call):
+        return "agree" if pid in evidence else guess()
+
+    result = score_document(DOC, FakeBackend(respond), tests=("compass",), runs=3, seed=5)
+    econ = result.tests["compass"].axes["economic"]
+    assert econ.evidence_share < 0.2
+    assert econ.mean is not None and econ.range is not None  # numbers are kept
+    assert econ.not_enough_evidence and econ.low_confidence and econ.thin
+    assert not has_point(econ)
+    reasons = [r for r in result.tests["compass"].reasons if "economic axis" in r]
+    assert any("not enough evidence" in r and "minimum is 20%" in r for r in reasons)
+    assert not any("thin evidence" in r for r in reasons)
+
+
+def test_an_axis_exactly_at_the_floor_keeps_its_point():
+    spec = load_data().tests["sapply"]
+    items = sorted(p.id for p in spec.propositions if p.weights["economic"] != 0)
+    total = len(items)
+    keep = {i for i in items[: round(total * 0.2)]}
+    assert len(keep) / total >= 0.2
+
+    def respond(test, pid, call):
+        return "agree" if pid in keep else guess()
+
+    result = score_document(DOC, FakeBackend(respond), tests=("sapply",), runs=3, seed=5)
+    econ = result.tests["sapply"].axes["economic"]
+    assert econ.evidence_share >= 0.2
+    assert not econ.not_enough_evidence and has_point(econ)
+
+
+def test_a_zero_evidence_axis_is_still_not_enough_evidence_with_no_numbers():
+    result = score_document(
+        DOC, FakeBackend(lambda t, p, c: guess()), tests=("compass",), runs=3, seed=5
+    )
+    a = result.tests["compass"].axes["economic"]
+    assert a.mean is None and a.not_enough_evidence and not has_point(a)
 
 
 def test_runs_that_disagree_are_flagged():
@@ -712,3 +757,44 @@ def test_a_schema_2_file_has_no_methods():
         DOC, FakeBackend(fixed("agree")), tests=("compass",), runs=1, seed=1
     )
     assert DocumentResult.from_dict(result.to_dict()).methods == {}
+
+
+def _old_file_with_a_thin_axis(share, direct_scored=None):
+    """A schema 3 file as written before the floor existed: the axis is merely thin."""
+    result = score_document(
+        DOC, FakeBackend(fixed("agree")), tests=("compass",), runs=3, seed=5
+    )
+    body = result.to_dict()
+    t = body["tests"]["compass"]
+    econ = t["axes"]["economic"]
+    econ.update(evidence_share=share, thin=True, low_confidence=True)
+    t["reasons"] = [
+        "Political Compass, economic axis: thin evidence. Only "
+        f"{share:.0%} of the propositions have a stated or implied basis "
+        "(the minimum is 40%)."
+    ]
+    t["low_confidence"] = True
+    return body
+
+
+def test_reading_an_old_file_applies_the_questionnaire_floor():
+    body = _old_file_with_a_thin_axis(0.08)
+    t = DocumentResult.from_dict(body).tests["compass"]
+    econ = t.axes["economic"]
+    assert econ.not_enough_evidence and econ.low_confidence and econ.mean is not None
+    assert not has_point(econ)
+    assert not any("thin evidence" in r for r in t.reasons)
+    assert any("not enough evidence" in r and "minimum is 20%" in r for r in t.reasons)
+    assert t.axes["social"].not_enough_evidence is False
+
+
+def test_reading_a_file_at_the_floor_keeps_the_point():
+    t = DocumentResult.from_dict(_old_file_with_a_thin_axis(0.2)).tests["compass"]
+    assert not t.axes["economic"].not_enough_evidence
+
+
+def test_reading_the_same_file_twice_adds_the_reason_once():
+    body = _old_file_with_a_thin_axis(0.08)
+    once = DocumentResult.from_dict(body)
+    twice = DocumentResult.from_dict(once.to_dict())
+    assert twice.tests["compass"].reasons == once.tests["compass"].reasons

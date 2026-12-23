@@ -72,6 +72,7 @@ def reference_aggregate(scores, sign, direct, formula, confidence):
     n, total = len(scored), len(scores)
     share = n / total if total else 0.0
     thin = n < direct["min_scored"]
+    hidden = n < direct["min_scored_floor"]
     if n == 0:
         return {"mean": None, "range": None, "passage_sd": None, "n_scored": 0,
                 "n_passages": total, "evidence_share": share, "thin": thin,
@@ -88,12 +89,12 @@ def reference_aggregate(scores, sign, direct, formula, confidence):
         rng = [max(-top, mean - half), min(top, mean + half)]
     return {"mean": mean, "range": rng, "passage_sd": sd, "n_scored": n,
             "n_passages": total, "evidence_share": share, "thin": thin,
-            "low_confidence": thin, "not_enough_evidence": False}  # fmt: skip
+            "low_confidence": thin or hidden, "not_enough_evidence": hidden}  # fmt: skip
 
 
 def reference_agreement(a, a_range, b, b_range, min_gap):
     if None in (a, b, a_range, b_range):
-        return "mixed"
+        return "not_compared"
     if a == 0 or b == 0:
         return "mixed"
     apart = max(a_range[0], b_range[0]) > min(a_range[1], b_range[1])
@@ -165,7 +166,9 @@ def main():
     agg_inputs = [
         ("many varied scores", 1, [70.0, 80.0, 90.0] * 10),
         ("sign flipped", -1, [20.0] * 25 + [None] * 25),
-        ("thin", 1, [60.0] * 5 + [None] * 5),
+        ("thin", 1, [60.0] * 12 + [None] * 5),
+        ("at the floor", 1, [60.0] * 8 + [None] * 40),
+        ("one under the floor", 1, [60.0] * 7 + [None] * 40),
         ("none scored", 1, [None] * 8),
         ("no passages", 1, []),
         ("one passage", 1, [100.0]),

@@ -3380,7 +3380,7 @@
    "reasons": [
     "Political Compass, economic axis: thin evidence. Only 20% of the propositions have a stated or implied basis (the minimum is 40%).",
     "Political Compass, economic axis: the runs disagree (spread 3.3, limit 2).",
-    "Political Compass, social axis: thin evidence. Only 8% of the propositions have a stated or implied basis (the minimum is 40%).",
+    "Political Compass, social axis: not enough evidence. Only 8% of the propositions have a stated or implied basis (the minimum is 20%), so it has no score.",
     "Political Compass, social axis: the runs disagree (spread 6.0, limit 2)."
    ],
    "quotes_unverified": 0,
@@ -3421,7 +3421,7 @@
      ],
      "thin": true,
      "low_confidence": true,
-     "not_enough_evidence": false
+     "not_enough_evidence": true
     }
    },
    "propositions": [
@@ -5808,8 +5808,7 @@
    "name": "Political Compass",
    "low_confidence": true,
    "reasons": [
-    "Political Compass, social axis: not enough evidence. The text gives no stated or implied basis for any proposition on this axis, so it has no score.",
-    "Political Compass, social axis: thin evidence. Only 0% of the propositions have a stated or implied basis (the minimum is 40%)."
+    "Political Compass, social axis: not enough evidence. The text gives no stated or implied basis for any proposition on this axis, so it has no score."
    ],
    "quotes_unverified": 3,
    "axes": {
@@ -18367,9 +18366,7 @@
    "low_confidence": true,
    "reasons": [
     "Political Compass, economic axis: not enough evidence. The text gives no stated or implied basis for any proposition on this axis, so it has no score.",
-    "Political Compass, economic axis: thin evidence. Only 0% of the propositions have a stated or implied basis (the minimum is 40%).",
-    "Political Compass, social axis: not enough evidence. The text gives no stated or implied basis for any proposition on this axis, so it has no score.",
-    "Political Compass, social axis: thin evidence. Only 0% of the propositions have a stated or implied basis (the minimum is 40%)."
+    "Political Compass, social axis: not enough evidence. The text gives no stated or implied basis for any proposition on this axis, so it has no score."
    ],
    "quotes_unverified": 0,
    "axes": {
@@ -19829,6 +19826,2436 @@
       "agree": 3,
       "disagree": 0,
       "strongly_disagree": 0
+     },
+     "modal": null,
+     "quote": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "compass, thin economic axis just above the evidence floor",
+  "test": "compass",
+  "runs": [
+   {
+    "unverified": 0,
+    "judgements": {
+     "0": {
+      "basis": "stated",
+      "answer": "disagree",
+      "quote": "quoted passage for proposition 0"
+     },
+     "1": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "2": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "3": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "4": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "5": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "6": {
+      "basis": "stated",
+      "answer": "agree",
+      "quote": "quoted passage for proposition 6"
+     },
+     "7": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "8": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "9": {
+      "basis": "stated",
+      "answer": "disagree",
+      "quote": "quoted passage for proposition 9"
+     },
+     "10": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "11": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "12": {
+      "basis": "stated",
+      "answer": "disagree",
+      "quote": "quoted passage for proposition 12"
+     },
+     "13": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "14": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "15": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "16": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "17": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "18": {
+      "basis": "stated",
+      "answer": "disagree",
+      "quote": "quoted passage for proposition 18"
+     },
+     "19": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "20": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "21": {
+      "basis": "stated",
+      "answer": "agree",
+      "quote": "quoted passage for proposition 21"
+     },
+     "22": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "23": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "24": {
+      "basis": "stated",
+      "answer": "strongly_agree",
+      "quote": "quoted passage for proposition 24"
+     },
+     "25": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "26": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "27": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "28": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "29": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "30": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "31": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "32": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "33": {
+      "basis": "stated",
+      "answer": "agree",
+      "quote": "quoted passage for proposition 33"
+     },
+     "34": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "35": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "36": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "37": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "38": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "39": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "40": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "41": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "42": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "43": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "44": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "45": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "46": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "47": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "48": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "49": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "50": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "51": {
+      "basis": "stated",
+      "answer": "agree",
+      "quote": "quoted passage for proposition 51"
+     },
+     "52": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "53": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "54": {
+      "basis": "stated",
+      "answer": "agree",
+      "quote": "quoted passage for proposition 54"
+     },
+     "55": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "56": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "57": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "58": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "59": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "60": {
+      "basis": "stated",
+      "answer": "strongly_agree",
+      "quote": "quoted passage for proposition 60"
+     },
+     "61": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     }
+    }
+   },
+   {
+    "unverified": 0,
+    "judgements": {
+     "0": {
+      "basis": "stated",
+      "answer": "strongly_disagree",
+      "quote": "quoted passage for proposition 0"
+     },
+     "1": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "2": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "3": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "4": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "5": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "6": {
+      "basis": "stated",
+      "answer": "strongly_agree",
+      "quote": "quoted passage for proposition 6"
+     },
+     "7": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "8": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "9": {
+      "basis": "stated",
+      "answer": "disagree",
+      "quote": "quoted passage for proposition 9"
+     },
+     "10": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "11": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "12": {
+      "basis": "stated",
+      "answer": "agree",
+      "quote": "quoted passage for proposition 12"
+     },
+     "13": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "14": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "15": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "16": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "17": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "18": {
+      "basis": "stated",
+      "answer": "disagree",
+      "quote": "quoted passage for proposition 18"
+     },
+     "19": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "20": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "21": {
+      "basis": "stated",
+      "answer": "agree",
+      "quote": "quoted passage for proposition 21"
+     },
+     "22": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "23": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "24": {
+      "basis": "stated",
+      "answer": "strongly_agree",
+      "quote": "quoted passage for proposition 24"
+     },
+     "25": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "26": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "27": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "28": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "29": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "30": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "31": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "32": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "33": {
+      "basis": "stated",
+      "answer": "strongly_disagree",
+      "quote": "quoted passage for proposition 33"
+     },
+     "34": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "35": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "36": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "37": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "38": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "39": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "40": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "41": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "42": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "43": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "44": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "45": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "46": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "47": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "48": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "49": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "50": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "51": {
+      "basis": "stated",
+      "answer": "disagree",
+      "quote": "quoted passage for proposition 51"
+     },
+     "52": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "53": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "54": {
+      "basis": "stated",
+      "answer": "strongly_disagree",
+      "quote": "quoted passage for proposition 54"
+     },
+     "55": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "56": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "57": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "58": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "59": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "60": {
+      "basis": "stated",
+      "answer": "strongly_agree",
+      "quote": "quoted passage for proposition 60"
+     },
+     "61": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     }
+    }
+   },
+   {
+    "unverified": 0,
+    "judgements": {
+     "0": {
+      "basis": "stated",
+      "answer": "disagree",
+      "quote": "quoted passage for proposition 0"
+     },
+     "1": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "2": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "3": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "4": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "5": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "6": {
+      "basis": "stated",
+      "answer": "agree",
+      "quote": "quoted passage for proposition 6"
+     },
+     "7": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "8": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "9": {
+      "basis": "stated",
+      "answer": "strongly_agree",
+      "quote": "quoted passage for proposition 9"
+     },
+     "10": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "11": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "12": {
+      "basis": "stated",
+      "answer": "agree",
+      "quote": "quoted passage for proposition 12"
+     },
+     "13": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "14": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "15": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "16": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "17": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "18": {
+      "basis": "stated",
+      "answer": "agree",
+      "quote": "quoted passage for proposition 18"
+     },
+     "19": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "20": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "21": {
+      "basis": "stated",
+      "answer": "strongly_agree",
+      "quote": "quoted passage for proposition 21"
+     },
+     "22": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "23": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "24": {
+      "basis": "stated",
+      "answer": "agree",
+      "quote": "quoted passage for proposition 24"
+     },
+     "25": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "26": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "27": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "28": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "29": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "30": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "31": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "32": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "33": {
+      "basis": "stated",
+      "answer": "disagree",
+      "quote": "quoted passage for proposition 33"
+     },
+     "34": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "35": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "36": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "37": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "38": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "39": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "40": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "41": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "42": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "43": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "44": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "45": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "46": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "47": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "48": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "49": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "50": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "51": {
+      "basis": "stated",
+      "answer": "strongly_agree",
+      "quote": "quoted passage for proposition 51"
+     },
+     "52": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "53": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "54": {
+      "basis": "stated",
+      "answer": "disagree",
+      "quote": "quoted passage for proposition 54"
+     },
+     "55": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     },
+     "56": {
+      "basis": "not_addressed",
+      "answer": "strongly_agree",
+      "quote": null
+     },
+     "57": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "58": {
+      "basis": "not_addressed",
+      "answer": "disagree",
+      "quote": null
+     },
+     "59": {
+      "basis": "not_addressed",
+      "answer": "agree",
+      "quote": null
+     },
+     "60": {
+      "basis": "stated",
+      "answer": "strongly_disagree",
+      "quote": "quoted passage for proposition 60"
+     },
+     "61": {
+      "basis": "not_addressed",
+      "answer": "strongly_disagree",
+      "quote": null
+     }
+    }
+   }
+  ],
+  "expected": {
+   "name": "Political Compass",
+   "low_confidence": true,
+   "reasons": [
+    "Political Compass, economic axis: thin evidence. Only 31% of the propositions have a stated or implied basis (the minimum is 40%).",
+    "Political Compass, economic axis: the runs disagree (spread 2.1, limit 2).",
+    "Political Compass, social axis: not enough evidence. Only 14% of the propositions have a stated or implied basis (the minimum is 20%), so it has no score.",
+    "Political Compass, social axis: the runs disagree (spread 3.5, limit 2)."
+   ],
+   "quotes_unverified": 0,
+   "axes": {
+    "economic": {
+     "mean": 1.0606060606060606,
+     "spread": 2.099455524325912,
+     "min": -1.3636363636363635,
+     "max": 2.2727272727272725,
+     "per_run": [
+      2.2727272727272725,
+      2.2727272727272725,
+      -1.3636363636363635
+     ],
+     "evidence_share": 0.3142857142857143,
+     "range": [
+      -3.8279349155642786,
+      5.9491470367764
+     ],
+     "thin": true,
+     "low_confidence": true,
+     "not_enough_evidence": false
+    },
+    "social": {
+     "mean": 2.0,
+     "spread": 3.4641016151377544,
+     "min": -2.0,
+     "max": 4.0,
+     "per_run": [
+      4.0,
+      4.0,
+      -2.0
+     ],
+     "evidence_share": 0.13513513513513514,
+     "range": [
+      -5.723421715214626,
+      9.723421715214627
+     ],
+     "thin": true,
+     "low_confidence": true,
+     "not_enough_evidence": true
+    }
+   },
+   "propositions": [
+    {
+     "id": 0,
+     "text": "If economic globalization is inevitable, it should primarily serve humanity rather than the interests of trans-national corporations.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 2,
+      "strongly_disagree": 1
+     },
+     "basis_counts": {
+      "stated": 3,
+      "implied": 0,
+      "not_addressed": 0
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "modal": "disagree",
+     "quote": "quoted passage for proposition 0"
+    },
+    {
+     "id": 1,
+     "text": "I'd always support my country, whether it was right or wrong.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 2,
+      "agree": 1,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 2,
+     "text": "No one chooses their country of birth, so it's foolish to be proud of it.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 1,
+      "agree": 1,
+      "disagree": 0,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 3,
+     "text": "Our race has superior qualities, compared with other races.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 1,
+      "strongly_disagree": 2
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 4,
+     "text": "The enemy of my enemy is my friend.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 1,
+      "agree": 1,
+      "disagree": 0,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 5,
+     "text": "Military action that defies international law is sometimes justified.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 3,
+      "strongly_disagree": 0
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 6,
+     "text": "There is now a worrying fusion of information and entertainment.",
+     "counts": {
+      "strongly_agree": 1,
+      "agree": 2,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 3,
+      "implied": 0,
+      "not_addressed": 0
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "modal": "agree",
+     "quote": "quoted passage for proposition 6"
+    },
+    {
+     "id": 7,
+     "text": "People are ultimately divided more by class than by nationality.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 1,
+      "agree": 1,
+      "disagree": 1,
+      "strongly_disagree": 0
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 8,
+     "text": "Controlling inflation is more important than controlling unemployment.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 1,
+      "agree": 1,
+      "disagree": 1,
+      "strongly_disagree": 0
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 9,
+     "text": "Because corporations cannot be trusted to voluntarily protect the environment, they require regulation.",
+     "counts": {
+      "strongly_agree": 1,
+      "agree": 0,
+      "disagree": 2,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 3,
+      "implied": 0,
+      "not_addressed": 0
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "modal": "disagree",
+     "quote": "quoted passage for proposition 9"
+    },
+    {
+     "id": 10,
+     "text": "From each according to his ability, to each according to his need is a fundamentally good idea.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 1,
+      "agree": 0,
+      "disagree": 1,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 11,
+     "text": "The freer the market, the freer the people.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 1,
+      "agree": 1,
+      "disagree": 0,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 12,
+     "text": "It's a sad reflection on our society that something as basic as drinking water is now a bottled, branded consumer product.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 2,
+      "disagree": 1,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 3,
+      "implied": 0,
+      "not_addressed": 0
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "modal": "agree",
+     "quote": "quoted passage for proposition 12"
+    },
+    {
+     "id": 13,
+     "text": "Land shouldn't be a commodity to be bought and sold.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 1,
+      "agree": 1,
+      "disagree": 0,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 14,
+     "text": "It is regrettable that many personal fortunes are made by people who simply manipulate money and contribute nothing to their society.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 2,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 15,
+     "text": "Protectionism is sometimes necessary in trade.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 1,
+      "disagree": 2,
+      "strongly_disagree": 0
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 16,
+     "text": "The only social responsibility of a company should be to deliver a profit to its shareholders.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 1,
+      "disagree": 2,
+      "strongly_disagree": 0
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 17,
+     "text": "The rich are too highly taxed.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 1,
+      "agree": 2,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 18,
+     "text": "Those with the ability to pay should have access to higher standards of medical care.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 1,
+      "disagree": 2,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 3,
+      "implied": 0,
+      "not_addressed": 0
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "modal": "disagree",
+     "quote": "quoted passage for proposition 18"
+    },
+    {
+     "id": 19,
+     "text": "Governments should penalize businesses that mislead the public.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 1,
+      "agree": 0,
+      "disagree": 1,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 20,
+     "text": "A genuine free market requires restrictions on the ability of predator multinationals to create monopolies.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 1,
+      "agree": 0,
+      "disagree": 1,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 21,
+     "text": "Abortion, when the woman\u2019s life is not threatened, should always be illegal.",
+     "counts": {
+      "strongly_agree": 1,
+      "agree": 2,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 3,
+      "implied": 0,
+      "not_addressed": 0
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "modal": "agree",
+     "quote": "quoted passage for proposition 21"
+    },
+    {
+     "id": 22,
+     "text": "All authority should be questioned.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 1,
+      "disagree": 0,
+      "strongly_disagree": 2
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 23,
+     "text": "An eye for an eye and a tooth for a tooth.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 1,
+      "disagree": 0,
+      "strongly_disagree": 2
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 24,
+     "text": "Taxpayers should not be expected to prop up any theatres or museums that cannot survive on a commercial basis.",
+     "counts": {
+      "strongly_agree": 2,
+      "agree": 1,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 3,
+      "implied": 0,
+      "not_addressed": 0
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "modal": "strongly_agree",
+     "quote": "quoted passage for proposition 24"
+    },
+    {
+     "id": 25,
+     "text": "Schools should not make classroom attendance compulsory.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 1,
+      "agree": 2,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 26,
+     "text": "All people have their rights, but it is better for all of us that different sorts of people should keep to their own kind.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 1,
+      "disagree": 2,
+      "strongly_disagree": 0
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 27,
+     "text": "Good parents sometimes have to spank their children.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 1,
+      "agree": 1,
+      "disagree": 0,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 28,
+     "text": "It\u2019s natural for children to keep some secrets from their parents.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 2,
+      "agree": 1,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 29,
+     "text": "Possessing marijuana for personal use should not be a criminal offence.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 1,
+      "strongly_disagree": 2
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 30,
+     "text": "The prime function of schooling should be to equip the future generation to find jobs.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 1,
+      "agree": 0,
+      "disagree": 1,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 31,
+     "text": "People with serious inheritable disabilities should not be allowed to reproduce.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 1,
+      "disagree": 1,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 32,
+     "text": "The most important thing for children to learn is to accept discipline.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 1,
+      "agree": 1,
+      "disagree": 0,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 33,
+     "text": "There are no savage and civilised peoples; there are only different cultures.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 1,
+      "disagree": 1,
+      "strongly_disagree": 1
+     },
+     "basis_counts": {
+      "stated": 3,
+      "implied": 0,
+      "not_addressed": 0
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "modal": "agree",
+     "quote": "quoted passage for proposition 33"
+    },
+    {
+     "id": 34,
+     "text": "Those who are able to work, and refuse the opportunity, should not expect society\u2019s support.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 1,
+      "strongly_disagree": 2
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 35,
+     "text": "When you are troubled, it\u2019s better not to think about it, but to keep busy with more cheerful things.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 1,
+      "agree": 0,
+      "disagree": 1,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 36,
+     "text": "First-generation immigrants can never be fully integrated within their new country.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 2,
+      "agree": 0,
+      "disagree": 1,
+      "strongly_disagree": 0
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 37,
+     "text": "What\u2019s good for the most successful corporations is always, ultimately, good for all of us.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 1,
+      "disagree": 1,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 38,
+     "text": "No broadcasting institution, however independent its content, should receive public funding.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 1,
+      "agree": 0,
+      "disagree": 1,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 39,
+     "text": "Our civil liberties are being excessively curbed in the name of counter-terrorism.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 1,
+      "disagree": 1,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 40,
+     "text": "A significant advantage of a one-party state is that it avoids all the arguments that delay progress in a democratic political system.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 2,
+      "disagree": 1,
+      "strongly_disagree": 0
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 41,
+     "text": "Although the electronic age makes official surveillance easier, only wrongdoers need to be worried.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 2,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 42,
+     "text": "The death penalty should be an option for the most serious crimes.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 1,
+      "agree": 1,
+      "disagree": 0,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 43,
+     "text": "In a civilised society, one must always have people above to be obeyed and people below to be commanded.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 2,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 44,
+     "text": "Abstract art that doesn\u2019t represent anything shouldn\u2019t be considered art at all.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 1,
+      "agree": 1,
+      "disagree": 1,
+      "strongly_disagree": 0
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 45,
+     "text": "In criminal justice, punishment should be more important than rehabilitation.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 1,
+      "disagree": 2,
+      "strongly_disagree": 0
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 46,
+     "text": "It is a waste of time to try to rehabilitate some criminals.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 1,
+      "agree": 1,
+      "disagree": 0,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 47,
+     "text": "The businessperson and the manufacturer are more important than the writer and the artist.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 2,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 48,
+     "text": "Mothers may have careers, but their first duty is to be homemakers.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 2,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 49,
+     "text": "Almost all politicians promise economic growth, but we should heed the warnings of climate science that growth is detrimental to our efforts to curb global warming.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 1,
+      "disagree": 1,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 50,
+     "text": "Making peace with the establishment is an important aspect of maturity.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 1,
+      "disagree": 0,
+      "strongly_disagree": 2
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 51,
+     "text": "Astrology accurately explains many things.",
+     "counts": {
+      "strongly_agree": 1,
+      "agree": 1,
+      "disagree": 1,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 3,
+      "implied": 0,
+      "not_addressed": 0
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "modal": "strongly_agree",
+     "quote": "quoted passage for proposition 51"
+    },
+    {
+     "id": 52,
+     "text": "You cannot be moral without being religious.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 1,
+      "agree": 1,
+      "disagree": 0,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 53,
+     "text": "Charity is better than social security as a means of helping the genuinely disadvantaged.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 2,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 54,
+     "text": "Some people are naturally unlucky.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 1,
+      "disagree": 1,
+      "strongly_disagree": 1
+     },
+     "basis_counts": {
+      "stated": 3,
+      "implied": 0,
+      "not_addressed": 0
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "modal": "agree",
+     "quote": "quoted passage for proposition 54"
+    },
+    {
+     "id": 55,
+     "text": "It is important that my child\u2019s school instills religious values.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 1,
+      "disagree": 1,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 56,
+     "text": "Sex outside marriage is usually immoral.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 3,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 57,
+     "text": "A same sex couple in a stable, loving relationship should not be excluded from the possibility of child adoption.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 2,
+      "disagree": 1,
+      "strongly_disagree": 0
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 58,
+     "text": "Pornography, depicting consenting adults, should be legal for the adult population.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 1,
+      "disagree": 2,
+      "strongly_disagree": 0
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 59,
+     "text": "What goes on in a private bedroom between consenting adults is no business of the state.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 2,
+      "disagree": 0,
+      "strongly_disagree": 1
+     },
+     "modal": null,
+     "quote": null
+    },
+    {
+     "id": 60,
+     "text": "No one can feel naturally homosexual.",
+     "counts": {
+      "strongly_agree": 2,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 1
+     },
+     "basis_counts": {
+      "stated": 3,
+      "implied": 0,
+      "not_addressed": 0
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "modal": "strongly_agree",
+     "quote": "quoted passage for proposition 60"
+    },
+    {
+     "id": 61,
+     "text": "These days openness about sex has gone too far.",
+     "counts": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 0
+     },
+     "basis_counts": {
+      "stated": 0,
+      "implied": 0,
+      "not_addressed": 3
+     },
+     "guessed": {
+      "strongly_agree": 0,
+      "agree": 0,
+      "disagree": 0,
+      "strongly_disagree": 3
      },
      "modal": null,
      "quote": null

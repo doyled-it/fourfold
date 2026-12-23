@@ -59,6 +59,7 @@ export function aggregateDirectAxis(scores: readonly (number | null)[], sign: nu
   const nPassages = scores.length;
   const share = nPassages ? nScored / nPassages : 0;
   const thin = nScored < spec.min_scored;
+  const hidden = nScored < spec.min_scored_floor;
   if (nScored === 0) {
     return {
       mean: null,
@@ -98,10 +99,54 @@ export function aggregateDirectAxis(scores: readonly (number | null)[], sign: nu
     evidence_share: share,
     range,
     thin,
-    low_confidence: thin,
-    not_enough_evidence: false,
+    low_confidence: thin || hidden,
+    not_enough_evidence: hidden,
     n_scored: nScored,
     n_passages: nPassages,
     passage_sd: sd,
   };
+}
+
+/** Python's `f"{share:.0%}"`: round half to even, so a text and a CLI run word a reason alike. */
+export function percentText(share: number): string {
+  const r = share * 100;
+  const floor = Math.floor(r);
+  const diff = r - floor;
+  const up = diff > 0.5 || (diff === 0.5 && floor % 2 === 1);
+  return `${up ? floor + 1 : floor}%`;
+}
+
+/** The reason an axis gives, as in `_reasons` of fourfold/scoring/direct.py. */
+export function directReason(name: string, axis: string, a: DirectAxis): string[] {
+  const spec = data.direct;
+  const label = `${name}, ${axis} axis`;
+  if (a.n_scored === 0) {
+    return [`${label}: not enough evidence. The model scored none of the ${a.n_passages} passages on this axis, so it has no score.`];
+  }
+  const detail = `Only ${a.n_scored} of ${a.n_passages} passages (${percentText(a.evidence_share)}) were scored on this axis`;
+  if (a.not_enough_evidence) {
+    return [`${label}: not enough evidence. ${detail} (the minimum is ${spec.min_scored_floor} passages), so it has no score.`];
+  }
+  if (a.thin) return [`${label}: thin evidence. ${detail} (the minimum is ${spec.min_scored} passages).`];
+  return [];
+}
+
+/**
+ * Hide the axes of a stored direct block that fall below the passage floor. The
+ * twin of `_apply_floor` in fourfold/scoring/direct.py; reading twice changes
+ * nothing more.
+ */
+export function applyDirectFloor(test: DirectTestResult): DirectTestResult {
+  const floor = data.direct.min_scored_floor;
+  const axes: Record<string, DirectAxis> = { ...test.axes };
+  let reasons = [...test.reasons];
+  let changed = false;
+  for (const [axis, a] of Object.entries(test.axes)) {
+    if (a.not_enough_evidence || a.n_scored >= floor) continue;
+    reasons = reasons.filter((r) => !r.startsWith(`${test.name}, ${axis} axis: thin evidence`));
+    reasons.push(...directReason(test.name, axis, { ...a, not_enough_evidence: true }));
+    axes[axis] = { ...a, not_enough_evidence: true, low_confidence: true };
+    changed = true;
+  }
+  return changed ? { ...test, axes, reasons, low_confidence: true } : test;
 }
