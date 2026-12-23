@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from fourfold.scoring import Judgement, ScoreResult, load_data, score_answers
+from fourfold.scoring import Judgement, ScoreResult, ScoringData, load_data, score_answers
 
 GOLDEN = json.loads(
     resources.files("fourfold").joinpath("data/golden.json").read_text(encoding="utf-8")
@@ -34,7 +34,7 @@ def judgements(raw):
 
 def test_data_validates_and_has_expected_shape():
     data = load_data()
-    assert data.version == 2
+    assert data.version == 3
     assert len(data.tests["compass"].propositions) == 62
     assert len(data.tests["sapply"].propositions) == 46
     for spec in data.tests.values():
@@ -43,6 +43,27 @@ def test_data_validates_and_has_expected_shape():
     assert data.confidence.min_evidence_share == 0.4
     assert data.confidence.max_spread == 2.0
     assert data.confidence.range_z == 1.96
+
+
+def test_evidence_floors_sit_below_the_thin_flags():
+    data = load_data()
+    assert data.confidence.min_evidence_floor == 0.2
+    assert data.direct.min_scored_floor == 8
+    assert data.confidence.min_evidence_floor < data.confidence.min_evidence_share
+    assert data.direct.min_scored_floor < data.direct.min_scored
+
+
+def test_a_floor_above_its_thin_flag_is_rejected():
+    raw = json.loads(
+        resources.files("fourfold").joinpath("data/fourfold-data.json").read_text("utf-8")
+    )
+    raw["confidence"]["min_evidence_floor"] = 0.5
+    with pytest.raises(ValueError, match="floor"):
+        ScoringData.model_validate(raw)
+    raw["confidence"]["min_evidence_floor"] = 0.2
+    raw["direct"]["min_scored_floor"] = 25
+    with pytest.raises(ValueError, match="floor"):
+        ScoringData.model_validate(raw)
 
 
 def test_scale_has_four_answers_and_three_basis_levels_and_no_abstentions():

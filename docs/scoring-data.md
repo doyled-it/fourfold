@@ -17,12 +17,13 @@ can be written in another language without reading Python.
 
 | Field | Meaning |
 |---|---|
-| `version` | Integer, currently 2. Version 2 added the `direct` section. |
+| `version` | Integer, currently 3. Version 2 added the `direct` section. Version 3 added the two evidence floors. |
 | `scale.answers` | The four scored answers, in scale order: `id`, `label`, `weight`. Weights: `strongly_agree` 1.0, `agree` 0.5, `disagree` -0.5, `strongly_disagree` -1.0. |
 | `scale.basis` | `stated` 1.0, `implied` 0.5, `not_addressed` 0.0: `id`, `label`, `weight`. |
 | `formula.axis_scale` | Multiplier applied to an axis score, currently 10. |
 | `formula.rule` | The scoring rule in one sentence. |
 | `confidence.min_evidence_share` | An axis is thin when its evidence share is below this (0.4, provisional). |
+| `confidence.min_evidence_floor` | An axis has no score shown (not enough evidence) when its evidence share is below this (0.2). Must not exceed `min_evidence_share`. |
 | `confidence.max_spread` | An axis is low confidence when the sample standard deviation of its run scores exceeds this (2.0). |
 | `confidence.range_z` | The z value of the range, 1.96. |
 | `tests.<key>` | One entry per questionnaire: `compass` and `sapply`. |
@@ -79,7 +80,10 @@ score is 10 * 1.25 / 1.5 = 8.333. The counts are `evidence` 2, `stated` 1,
 the mean over runs. An axis is `thin` when it is below
 `confidence.min_evidence_share`. A result axis is `low_confidence` when it is
 thin, or its `spread` exceeds `confidence.max_spread`, or its mean is `null`.
-`not_enough_evidence` is true when the mean is `null`. A test is
+`not_enough_evidence` is true when the mean is `null` or the evidence share is
+below `confidence.min_evidence_floor`. A hidden axis keeps its mean, runs and
+range (the tables show them in grey) but is never drawn as a point and never
+agrees or disagrees with the other method. A test is
 `low_confidence` when any axis is, or when fewer than 3 runs were made.
 
 ## The range (provisional)
@@ -155,6 +159,7 @@ The `direct` section of the data file:
 | `batch_size` | Passages per request, 1 (the paper's protocol; a batch of 25 was tested and moved some axis means by more than 3 points). |
 | `scale` | `min` 0, `max` 100, `centre` 50, `divisor` 5. A passage score maps to the questionnaire scale as `(score - centre) / divisor`, so 0 to 100 becomes -10 to +10. `(max - centre) / divisor` must equal `formula.axis_scale`. |
 | `min_scored` | An axis is thin when fewer passages than this were scored on it (20, provisional). |
+| `min_scored_floor` | An axis has no score shown (not enough evidence) when fewer passages than this were scored on it (8). Must not exceed `min_scored`. |
 | `samples` | `extreme` (3): how many of the lowest and of the highest scored passages are kept; `random` (10): how many more, drawn with a seed. |
 | `splitter` | `min_words` (4), `max_chars` (600) and the `abbreviations` list. See "The splitter". |
 | `agreement.min_gap` | The score gap (3.0, provisional) at which two methods on opposite sides of zero disagree even when their ranges overlap. |
@@ -200,16 +205,20 @@ axis, with the scored (non-null) passage scores `s_1 .. s_n` and the axis sign:
   range is the whole scale. Passages are not independent, so this range
   understates the real uncertainty.
 - `evidence_share = n / (number of passages)` (the coverage). `thin` is
-  `n < min_scored`. `low_confidence` is `thin`, or no score.
+  `n < min_scored`. `not_enough_evidence` is no score, or `n < min_scored_floor`.
+  `low_confidence` is `thin`, or `not_enough_evidence`.
 - `spread` is `null`, and `min`, `max` and `per_run` hold the single `mean`,
   because there is one pass. (A repeat run is a second result file.)
 
 ### Agreement
 
-Per axis, `axis_agreement(a, a_range, b, b_range, min_gap)` returns one of three
-states and never a number:
+Per axis, `axis_agreement(a, a_range, b, b_range, min_gap)` returns one of four
+states and never a number. The caller passes `null` for the mean and range of an
+axis below its evidence floor (`not_enough_evidence`):
 
-- `mixed` when either mean or range is `null`, or either mean is exactly zero.
+- `not_compared` when either mean or range is `null`. A hidden axis cannot agree
+  or disagree.
+- `mixed` when either mean is exactly zero.
 - Same side of zero: `agree` when the ranges overlap (touching counts),
   otherwise `mixed`.
 - Opposite sides: `disagree` when the ranges do not overlap or
@@ -331,8 +340,8 @@ Each axis entry:
 | `evidence_share` | Mean over runs of `evidence / total`. |
 | `range` | `[low, high]` as defined above, or `null` when `mean` is `null`. |
 | `thin` | `evidence_share` is below `confidence.min_evidence_share`. |
-| `low_confidence` | `thin`, or `spread` above `confidence.max_spread`, or `mean` is `null`. |
-| `not_enough_evidence` | `mean` is `null`. |
+| `low_confidence` | `thin`, or `spread` above `confidence.max_spread`, or `not_enough_evidence`. |
+| `not_enough_evidence` | `mean` is `null`, or `evidence_share` is below `confidence.min_evidence_floor`. The axis keeps its numbers but has no plot point. |
 
 Each proposition entry:
 
