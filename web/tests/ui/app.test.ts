@@ -36,6 +36,22 @@ const sample: ResultDict = {
   tests: { compass: compass({ economic: axis(), social: axis() }) },
 };
 
+const INDEX = JSON.stringify({
+  examples: [
+    { id: "sample", group: "classic", title: "Sample", author: "A", outlet: "O", date: "1859", link: "https://example.org/s", license: "public-domain", expected: null, why: "t", model: "m", scored_on: "2026-12-23", file: "sample.json", quadrant: { economic: 1, social: 1 } },
+  ],
+});
+
+/** Open the gallery and pick its only entry, as a visitor would. */
+async function showExample(): Promise<void> {
+  const details = q<HTMLElement>("details.gallery-disclosure");
+  details.setAttribute("open", "");
+  details.dispatchEvent(ev("toggle"));
+  await flush();
+  q<HTMLButtonElement>(".gallery-pick").click();
+  await flush();
+}
+
 const fakeBlock = {
   model: "anthropic / claude-sonnet-5-5",
   prompt_version: 1,
@@ -76,7 +92,7 @@ function setup(over: Partial<Deps> = {}) {
       return async () => ({});
     }) as unknown as Deps["createAsk"],
     checkKey: async () => ({ ok: true }),
-    loadExample: async () => JSON.stringify(sample),
+    fetchText: async (path) => (path === "examples/index.json" ? INDEX : JSON.stringify(sample)),
     saveFile: vi.fn(),
     ...over,
   };
@@ -172,20 +188,17 @@ describe("results placement", () => {
   });
   it("puts the results first on narrow screens only once a result exists", async () => {
     expect(q(".layout").className).not.toContain("has-result");
-    await button("See an example").click();
-    await flush();
+    await showExample();
     expect(q(".layout").className).toContain("has-result");
   });
   it("scrolls the results heading into view, smoothly unless reduced motion is asked for", async () => {
     const seen: unknown[] = [];
     proto().scrollIntoView = (o: unknown) => seen.push(o);
     (globalThis as { matchMedia?: unknown }).matchMedia = (q: string) => ({ matches: false, media: q });
-    button("See an example").click();
-    await flush();
+    await showExample();
     expect(seen).toEqual([{ behavior: "smooth", block: "start" }]);
     (globalThis as { matchMedia?: unknown }).matchMedia = (q: string) => ({ matches: q.includes("reduce"), media: q });
-    button("See an example").click();
-    await flush();
+    await showExample();
     expect(seen[1]).toEqual({ behavior: "auto", block: "start" });
     delete proto().scrollIntoView;
   });
@@ -194,24 +207,22 @@ describe("results placement", () => {
 describe("loading a file that parses but cannot render", () => {
   it("shows the load error instead of a half rendered page when the example fails to render", async () => {
     const bad = { ...sample, tests: { compass: { ...compass({ economic: axis() }), propositions: [{}] } } };
-    setup({ loadExample: async () => JSON.stringify(bad) });
-    button("See an example").click();
-    await flush();
-    expect(q(".col-results .error").textContent).toMatch(/not a fourfold result|malformed/i);
+    setup({ fetchText: async (p) => (p === "examples/index.json" ? INDEX : JSON.stringify(bad)) });
+    await showExample();
+    expect(q(".gallery-panel .error").textContent).toMatch(/not a fourfold result|malformed/i);
     expect(document.querySelectorAll(".results").length).toBe(0);
   });
   it("catches a render failure after validation passes and says so", async () => {
-    const { app } = setup({ loadExample: async () => JSON.stringify(sample) });
+    const { app } = setup({ fetchText: async (p) => (p === "examples/index.json" ? INDEX : JSON.stringify(sample)) });
     // Break rendering for this one call by making the heading lookup throw.
     const real = document.getElementById.bind(document);
     (document as unknown as { getElementById: unknown }).getElementById = (id: string) => {
       if (id === "results-heading") throw new Error("boom");
       return real(id);
     };
-    button("See an example").click();
-    await flush();
+    await showExample();
     (document as unknown as { getElementById: unknown }).getElementById = real;
-    expect(q(".col-results .error").textContent).toMatch(/could not be shown/i);
+    expect(q(".gallery-panel .error").textContent).toMatch(/could not be shown/i);
     expect(app).toBeTruthy();
   });
   it("catches a failure while reading a result file", async () => {
@@ -343,8 +354,7 @@ describe("relay", () => {
 
 describe("example and result files", () => {
   it("loads the example and shows the results", async () => {
-    button("See an example").click();
-    await flush();
+    await showExample();
     expect(q("#results-heading")).toBeTruthy();
     expect(q('[role="tabpanel"] h3').textContent).toBe("Political Compass");
   });
@@ -359,8 +369,7 @@ describe("example and result files", () => {
   it("downloads the schema 2 object as fourfold-result.json", async () => {
     const saveFile = vi.fn();
     setup({ saveFile });
-    button("See an example").click();
-    await flush();
+    await showExample();
     button("Download result").click();
     expect(saveFile).toHaveBeenCalledOnce();
     expect(saveFile.mock.calls[0]?.[0]).toBe("fourfold-result.json");
@@ -372,9 +381,8 @@ describe("add to comparison", () => {
   it("adds the shown result to the store under the document name and announces it", async () => {
     const { createCompareStore } = await import("../../src/ui/compareStore");
     const compareStore = createCompareStore();
-    setup({ compare: compareStore, loadExample: async () => JSON.stringify({ ...sample, source: "essay.txt" }) });
-    button("See an example").click();
-    await flush();
+    setup({ compare: compareStore, fetchText: async (p) => (p === "examples/index.json" ? INDEX : JSON.stringify({ ...sample, source: "essay.txt" })) });
+    await showExample();
     button("Add to comparison").click();
     expect(compareStore.sets().map((s) => s.name)).toEqual(["essay.txt"]);
     expect(q(".compare-note").textContent).toMatch(/Added to the comparison as essay\.txt/);
@@ -386,9 +394,8 @@ describe("add to comparison", () => {
     const real = createCompareStore();
     let live = 0;
     const compareStore = { ...real, subscribe: (l: () => void) => { live++; const off = real.subscribe(l); let done = false; return () => { if (!done) { done = true; live--; } off(); }; } };
-    setup({ compare: compareStore, loadExample: async () => JSON.stringify(sample) });
-    button("See an example").click();
-    await flush();
+    setup({ compare: compareStore, fetchText: async (p) => (p === "examples/index.json" ? INDEX : JSON.stringify(sample)) });
+    await showExample();
     for (let i = 0; i < 8; i++) real.add(`Set ${i}`, sample as never);
     expect(button("Add to comparison").hasAttribute("disabled")).toBe(true);
     expect(q(".compare-note").textContent).toMatch(/full/i);
@@ -412,8 +419,7 @@ describe("add to comparison", () => {
   });
   it("offers no button when there is no store", async () => {
     setup();
-    button("See an example").click();
-    await flush();
+    await showExample();
     expect(button("Add to comparison")).toBeUndefined();
   });
 });

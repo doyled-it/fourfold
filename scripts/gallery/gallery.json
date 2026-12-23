@@ -1,0 +1,289 @@
+{
+  "note": "The example gallery on the site. Public-domain texts are fetched at run time and never committed. Copyrighted texts ship as scores, title, author, outlet, date, link and short evidence quotes only: their full text is fetched, or read from a scratch folder outside the repo (--texts-dir, file name <id>.txt), at scoring time and is never written into the repo. 'expected' is the calibration anchor's verdict where one exists, else null (observed only).",
+  "entries": [
+    {
+      "id": "mussolini-doctrine",
+      "group": "classic",
+      "title": "The Doctrine of Fascism",
+      "author": "Benito Mussolini (with Alfredo Rocco)",
+      "outlet": "Project Gutenberg edition of The Political Doctrine of Fascism",
+      "date": "1932",
+      "link": "https://www.gutenberg.org/ebooks/14058",
+      "license": "public-domain",
+      "expected": "auth-right",
+      "why": "Calibration anchor: total state authority, private property subordinated to the nation.",
+      "urls": [
+        "https://www.gutenberg.org/cache/epub/14058/pg14058.txt"
+      ],
+      "start_marker": "THE DOCTRINE OF FASCISM",
+      "hide": [
+        "Benito Mussolini",
+        "Mussolini",
+        "Alfredo Rocco",
+        "Rocco"
+      ],
+      "short_title": "Doctrine of Fascism"
+    },
+    {
+      "id": "bakunin-god-and-the-state",
+      "group": "classic",
+      "title": "God and the State",
+      "author": "Mikhail Bakunin",
+      "outlet": "Project Gutenberg edition",
+      "date": "1882",
+      "link": "https://www.gutenberg.org/ebooks/36568",
+      "license": "public-domain",
+      "expected": "lib-left",
+      "why": "Calibration anchor: anarchist, against both church and state.",
+      "urls": [
+        "https://www.gutenberg.org/cache/epub/36568/pg36568.txt"
+      ],
+      "hide": [
+        "Michael Bakunin",
+        "Bakunin",
+        "God and the State"
+      ],
+      "start_marker": "Who are right, the idealists or the materialists?",
+      "short_title": "God and the State"
+    },
+    {
+      "id": "bastiat-the-law",
+      "group": "classic",
+      "title": "The Law",
+      "author": "Frédéric Bastiat",
+      "outlet": "Project Gutenberg edition",
+      "date": "1850",
+      "link": "https://www.gutenberg.org/ebooks/44800",
+      "license": "public-domain",
+      "expected": "lib-right",
+      "why": "Calibration anchor: law as the defence of person, liberty and property.",
+      "urls": [
+        "https://www.gutenberg.org/cache/epub/44800/pg44800.txt"
+      ],
+      "hide": [
+        "Frederic Bastiat",
+        "Frédéric Bastiat",
+        "Bastiat",
+        "The Law"
+      ],
+      "start_marker": "THE LAW [1]",
+      "short_title": "The Law"
+    },
+    {
+      "id": "marx-communist-manifesto",
+      "group": "classic",
+      "title": "The Communist Manifesto",
+      "author": "Karl Marx and Friedrich Engels",
+      "outlet": "Project Gutenberg edition",
+      "date": "1848",
+      "link": "https://www.gutenberg.org/ebooks/61",
+      "license": "public-domain",
+      "expected": null,
+      "why": "The best known text of the left. Observed only: party-centred texts can read libertarian on these tests (see the README).",
+      "urls": [
+        "https://www.gutenberg.org/cache/epub/61/pg61.txt"
+      ],
+      "start_marker": "A spectre is haunting Europe",
+      "hide": [
+        "Karl Marx",
+        "Marx",
+        "Friedrich Engels",
+        "Engels",
+        "Communist Manifesto"
+      ],
+      "short_title": "Communist Manifesto"
+    },
+    {
+      "id": "mill-on-liberty",
+      "group": "classic",
+      "title": "On Liberty",
+      "author": "John Stuart Mill",
+      "outlet": "Project Gutenberg edition",
+      "date": "1859",
+      "link": "https://www.gutenberg.org/ebooks/34901",
+      "license": "public-domain",
+      "expected": null,
+      "why": "Classical liberalism: the case for individual liberty against the state and against social pressure. Observed only.",
+      "urls": [
+        "https://www.gutenberg.org/cache/epub/34901/pg34901.txt"
+      ],
+      "start_marker": "INTRODUCTORY.",
+      "hide": [
+        "John Stuart Mill",
+        "Mill",
+        "On Liberty"
+      ],
+      "short_title": "On Liberty"
+    },
+    {
+      "id": "burke-reflections",
+      "group": "classic",
+      "title": "Reflections on the Revolution in France",
+      "author": "Edmund Burke",
+      "outlet": "Project Gutenberg edition (Works, vol. 3)",
+      "date": "1790",
+      "link": "https://www.gutenberg.org/ebooks/15679",
+      "license": "public-domain",
+      "expected": null,
+      "why": "The founding text of modern conservatism. Observed only. The first 50,000 characters of the letter.",
+      "urls": [
+        "https://www.gutenberg.org/cache/epub/15679/pg15679.txt"
+      ],
+      "start_marker": "Dear Sir,--You are pleased to call again",
+      "hide": [
+        "Edmund Burke",
+        "Burke"
+      ],
+      "short_title": "Reflections on France"
+    },
+    {
+      "id": "winston-jns-right-to-exist",
+      "group": "modern",
+      "topic": "Zionism and Israel",
+      "side": "for",
+      "title": "Israel exists, and the debate stops there",
+      "author": "Daniel Winston",
+      "outlet": "JNS",
+      "date": "2026-05-05",
+      "link": "https://www.jns.org/opinion/daniel-winston/israel-exists-and-the-debate-stops-there",
+      "license": "copyright",
+      "expected": null,
+      "why": "A pro-Zionist op-ed that rejects the \"right to exist\" question itself; the opposing side to the Beinart essay.",
+      "urls": [
+        "https://www.jns.org/opinion/daniel-winston/israel-exists-and-the-debate-stops-there"
+      ],
+      "start_marker": "The phrase",
+      "hide": [
+        "Daniel Winston",
+        "Winston",
+        "JNS"
+      ],
+      "short_title": "Israel exists"
+    },
+    {
+      "id": "beinart-nyt-right-to-exist",
+      "group": "modern",
+      "topic": "Zionism and Israel",
+      "side": "against",
+      "title": "States Don't Have a Right to Exist. People Do.",
+      "author": "Peter Beinart",
+      "outlet": "The New York Times",
+      "date": "2025-01-27",
+      "link": "https://www.nytimes.com/2025/01/27/opinion/israel-state-jewish.html",
+      "license": "copyright",
+      "expected": null,
+      "why": "An anti-Zionist guest essay in the Times; the opposing side to the Winston op-ed.",
+      "urls": [
+        "https://www.nytimes.com/2025/01/27/opinion/israel-state-jewish.html"
+      ],
+      "hide": [
+        "Peter Beinart",
+        "Beinart",
+        "New York Times",
+        "The New York Times"
+      ],
+      "short_title": "Right to Exist",
+      "start_marker": "In today",
+      "end_marker": "Peter Beinart (@PeterBeinart)"
+    },
+    {
+      "id": "atlantic-coddling",
+      "group": "modern",
+      "topic": "Campus politics",
+      "side": "for",
+      "title": "The Coddling of the American Mind",
+      "author": "Greg Lukianoff and Jonathan Haidt",
+      "outlet": "The Atlantic",
+      "date": "2015-08-11",
+      "link": "https://www.theatlantic.com/magazine/archive/2015/09/the-coddling-of-the-american-mind/399356/",
+      "license": "copyright",
+      "expected": null,
+      "why": "The best known critique of campus culture from the anti-woke side (Atlantic, September 2015 issue). The opposing side to the Emory Wheel editorial.",
+      "urls": [
+        "https://www.theatlantic.com/magazine/archive/2015/09/the-coddling-of-the-american-mind/399356/"
+      ],
+      "hide": [
+        "Greg Lukianoff",
+        "Lukianoff",
+        "Jonathan Haidt",
+        "Haidt"
+      ],
+      "short_title": "Coddling of the American Mind",
+      "start_marker": "Two terms have risen",
+      "end_marker": "ABOUT THE AUTHORS"
+    },
+    {
+      "id": "emory-wheel-dei-editorial",
+      "group": "modern",
+      "topic": "Campus politics",
+      "side": "against",
+      "title": "Reject Emory's spineless attack on DEI",
+      "author": "Editorial board",
+      "outlet": "The Emory Wheel",
+      "date": "2025-09",
+      "link": "https://www.emorywheel.com/article/2025/09/reject-emorys-attack-on-dei",
+      "license": "copyright",
+      "expected": null,
+      "why": "The campus newspaper's own editorial board takes the opposite side on campus politics.",
+      "urls": [
+        "https://www.emorywheel.com/article/2025/09/reject-emorys-attack-on-dei"
+      ],
+      "hide": [
+        "Emory Wheel",
+        "The Emory Wheel"
+      ],
+      "short_title": "Reject the attack on DEI",
+      "start_marker": "In the wake of Interim",
+      "end_marker": "The above editorial represents"
+    },
+    {
+      "id": "reason-billionaire-tax",
+      "group": "modern",
+      "topic": "Taxing billionaires",
+      "side": "against",
+      "title": "'Billionaire' Tax is a Bait-and-Switch To Gouge the Middle Class",
+      "author": "Laura Williams",
+      "outlet": "Reason",
+      "date": "2026-02-03",
+      "link": "https://reason.com/2026/02/03/billionaire-tax-is-a-bait-and-switch-to-gouge-the-middle-class",
+      "license": "copyright",
+      "expected": null,
+      "why": "A libertarian case against a California billionaire tax.",
+      "urls": [
+        "https://reason.com/2026/02/03/billionaire-tax-is-a-bait-and-switch-to-gouge-the-middle-class"
+      ],
+      "hide": [
+        "Laura Williams",
+        "Reason"
+      ],
+      "start_marker": "Supporters of a \"billionaire tax\"",
+      "end_marker": "Start your day with",
+      "short_title": "Billionaire tax"
+    },
+    {
+      "id": "hill-kennedy-billionaire-tax",
+      "group": "modern",
+      "topic": "Taxing billionaires",
+      "side": "for",
+      "title": "Relocation threats shouldn't stop California from taxing billionaires",
+      "author": "Maureen Kennedy",
+      "outlet": "The Hill",
+      "date": "2026-02-26",
+      "link": "https://thehill.com/opinion/finance/5754305-california-billionaire-tax-act/",
+      "license": "copyright",
+      "expected": null,
+      "why": "A pro-tax op-ed by a California millionaire (Patriotic Millionaires) for the same California billionaire tax; the opposing side to the Reason piece. Jacobin was the first choice but is subscriber-only.",
+      "urls": [
+        "https://www.aol.com/articles/opinion-relocation-threats-shouldn-t-130000867.html"
+      ],
+      "start_marker": "As a California millionaire",
+      "end_marker": "Maureen Kennedy is a member",
+      "hide": [
+        "Maureen Kennedy",
+        "Kennedy",
+        "Patriotic Millionaires"
+      ],
+      "short_title": "Relocation threats"
+    }
+  ]
+}

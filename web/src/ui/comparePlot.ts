@@ -1,5 +1,5 @@
 // The comparison plot. `compareModel` is pure: it turns the sets that have the
-// chosen test into marker geometry and label positions, reusing `plotModel` for
+// chosen test into marker geometry and label positions, reusing `cloudModel` for
 // the single-set rules (null axes with no point). Each set is a run cloud, as
 // in the single plot (see cloud.ts), but only the mean marker and its label are
 // drawn until a marker is selected; then that one set shows its range box,
@@ -15,7 +15,7 @@ import { hasPoint } from "../scoring/point";
 import { missingAxes } from "./missing";
 import { h, svg } from "./dom";
 import { methodMarker } from "./methodMarker";
-import { METHODS_LEGEND, PAD, SIZE, bar, drawFrame, plotFrame, plotModel, textEl, toX, toY, watchEscape, type PlotFrame } from "./plot";
+import { METHODS_LEGEND, PAD, SIZE, bar, drawFrame, plotFrame, textEl, toX, toY, watchEscape, type PlotFrame } from "./plot";
 import series from "./series.json";
 import { formatScore, summarize, thinSentence } from "./summary";
 
@@ -32,7 +32,6 @@ export interface Rect {
 const R = 7; // marker radius in viewBox units
 const FONT = 15;
 const LABEL_H = 18;
-const BAND_LABEL_NAME = 12;
 const POINT_LABEL_NAME = 16;
 const STRIP_Y = 424;
 const STRIP_H = 44;
@@ -70,11 +69,6 @@ export interface PlacedLabel {
   leader: Bar | null;
   box: Rect;
 }
-export interface BandMark {
-  rect: Rect;
-  line: Bar;
-  label: PlacedLabel;
-}
 export interface StripEntry {
   cx: number;
   cy: number;
@@ -109,10 +103,9 @@ export interface SeriesMarks {
   point: { cx: number; cy: number } | null;
   /** The runs, spokes, range box and thin-evidence tags of the set. */
   cloud: Cloud | null;
-  bands: BandMark[];
   label: PlacedLabel | null;
   strip: StripEntry | null;
-  /** True when no shown method has a compass point and the questionnaire has no band either. */
+  /** True when no shown method has a compass point. */
   noEvidence: boolean;
   /** What each shown method lacks on the compass, in words, or null when it has a point. */
   missing: { questionnaire: string | null; direct: string | null };
@@ -297,32 +290,12 @@ function pointCandidates(cx: number, cy: number, text: string): Candidate[] {
   return out;
 }
 
-function bandCandidates(orientation: "horizontal" | "vertical", rect: Rect, text: string): Candidate[] {
-  const out: Candidate[] = [];
-  const step = LABEL_H + 2;
-  if (orientation === "horizontal") {
-    const w = textWidth(text);
-    for (let k = 0; k < 4; k++) {
-      for (const y of [rect.y - LABEL_H - 1 - k * step, rect.y + rect.h + 1 + k * step]) {
-        for (const x of [PAD + 4, PAD + SIZE - w - 4]) {
-          const box = { x, y, w, h: LABEL_H };
-          out.push({ box, anchor: "start", rotate: 0, tx: box.x + 2, ty: box.y + 14, leader: null });
-        }
-      }
-    }
-  } else {
-    const h = textWidth(text);
-    for (let k = 0; k < 4; k++) {
-      for (const x of [rect.x - LABEL_H - 1 - k * step, rect.x + rect.w + 1 + k * step]) {
-        for (const y of [PAD + SIZE / 2 - h / 2, PAD + 4, PAD + SIZE - h - 4]) {
-          const box = { x, y, w: LABEL_H, h };
-          out.push({ box, anchor: "middle", rotate: -90, tx: box.x + 14, ty: box.y + h / 2, leader: null });
-        }
-      }
-    }
-  }
-  return out;
-}
+/** The room a tag takes, by the same width estimate as the labels, so a label is never placed under it. */
+const tagRect = (t: Tag): Rect => {
+  const w = Math.max(...t.lines.map(textWidth));
+  const x = t.anchor === "start" ? t.x : t.anchor === "end" ? t.x - w : t.x - w / 2;
+  return { x, y: t.y - FONT + 1, w, h: LABEL_H * t.lines.length };
+};
 
 const placed = (text: string, c: Candidate): PlacedLabel => ({ text, x: c.tx, y: c.ty, anchor: c.anchor, rotate: c.rotate, leader: c.leader, box: c.box });
 
@@ -337,6 +310,8 @@ const STRIP_TEXT = " The strip under the square shows the progressive axis, from
 /** The line under the plot that tells people the markers can be selected. */
 export const COMPARE_HINT = "Select a marker to see its runs";
 export const COMPARE_HINT_METHODS = "Select a marker to see its range";
+/** The line under the plot while a set is open. */
+export const COMPARE_HINT_OPEN = "Select it again, press Escape or select empty space to close.";
 const RUN_RADIUS = 9;
 const STRIP_RUN_RADIUS = 3.5;
 
@@ -375,14 +350,21 @@ function stripRangeBox(range: [number, number] | null, thin: boolean, cy: number
 /**
  * The note for a set that lacks a compass point. It names the method and the axis, and says
  * when the other method still has a point, so it never claims the whole set has no evidence.
- * A set with a one-axis band keeps the band's own label and gets no note. A missing direct
- * marker is already explained by the direct placement notes.
+ * A missing direct marker is already explained by the direct placement notes.
  */
 function missingNote(s: SeriesMarks): string[] {
   const { questionnaire: q, direct: d } = s.missing;
-  if (q === null || s.bands.length > 0) return [];
+  if (q === null) return [];
   if (d !== null) return [`${s.name}: no questionnaire point (${q}) and no direct placement point (${d})`];
   return [`${s.name}: no questionnaire point (${q})${s.direct?.point ? "; direct placement still has a point" : ""}`];
+}
+
+/** The legend chip hint for a set with no point in any shown method, or null. */
+function noPointNote(s: SeriesMarks | undefined, both: boolean): string | null {
+  if (!s?.noEvidence) return null;
+  if (both) return "no point from either method";
+  const why = s.missing.questionnaire ?? s.missing.direct;
+  return why ? `no point (${why})` : "no point";
 }
 
 export function compareModel(inputs: SeriesInput[], testKey: string, view: CompareView = "both"): CompareModel {
@@ -396,7 +378,6 @@ export function compareModel(inputs: SeriesInput[], testKey: string, view: Compa
   const inputOf = (id: number): (SeriesInput & { test: TestResult }) | undefined => drawn.find((i) => i.id === id);
 
   const marks: SeriesMarks[] = drawn.map((i) => {
-    const m = plotModel(i.test);
     const full = cloudModel(i.test, { runRadius: RUN_RADIUS, spokes: true, tags: true, name: i.name });
     const cloud = showQ ? full : null;
     let direct: DirectMarks | null = null;
@@ -424,10 +405,9 @@ export function compareModel(inputs: SeriesInput[], testKey: string, view: Compa
       shape: shapeFor(i.slot),
       point: cloud ? cloud.mean : null,
       cloud,
-      bands: [],
       label: null,
       strip: null,
-      noEvidence: showQ ? m.message !== null && directPoint === null : directPoint === null,
+      noEvidence: (showQ ? cloud === null : true) && directPoint === null,
       missing,
       summary: summarize(i.test),
       thin: thinSentence(i.test),
@@ -443,6 +423,7 @@ export function compareModel(inputs: SeriesInput[], testKey: string, view: Compa
     if (s.point) taken.push(marker(s.point));
     if (s.direct?.draw) taken.push(marker(s.direct.draw));
     if (s.point && s.direct?.draw && s.direct.connector) taken.push(...lineRects(s.point, s.direct.draw));
+    for (const t of [...(s.cloud?.tags ?? []), ...(s.direct?.tags ?? [])]) taken.push(tagRect(t));
   }
   const byPosition = marks.filter((s) => anchorOf(s)).sort((a, b) => (anchorOf(a)?.cy ?? 0) - (anchorOf(b)?.cy ?? 0) || (anchorOf(a)?.cx ?? 0) - (anchorOf(b)?.cx ?? 0) || a.id - b.id);
   for (const s of byPosition) {
@@ -451,21 +432,6 @@ export function compareModel(inputs: SeriesInput[], testKey: string, view: Compa
     const c = pick(pointCandidates(p.cx, p.cy, text), taken, BOUNDS);
     s.label = placed(text, c);
     taken.push(c.box);
-  }
-
-  // Labelled bands for sets with one compass axis missing (questionnaire only).
-  if (showQ) {
-    for (const s of marks) {
-      const input = inputOf(s.id);
-      if (!input) continue;
-      for (const b of plotModel(input.test).bands) {
-        const rect = { x: b.x, y: b.y, w: b.width, h: b.height };
-        const text = `${shorten(s.name, BAND_LABEL_NAME)}: no ${b.axis} evidence`;
-        const c = pick(bandCandidates(b.orientation, rect, text), taken, BOUNDS);
-        taken.push(c.box);
-        s.bands.push({ rect, line: b.line, label: placed(text, c) });
-      }
-    }
   }
 
   // The progressive strip, laid out under the square so every label stays horizontal.
@@ -582,7 +548,7 @@ export function compareModel(inputs: SeriesInput[], testKey: string, view: Compa
     visible: i.visible,
     hasData: i.test !== undefined,
     hasDirect: i.direct !== undefined,
-    note: i.test === undefined ? "not in this test" : marks.find((s) => s.id === i.id)?.noEvidence ? (showD && i.direct ? "no point from either method" : "not enough evidence on either axis") : null,
+    note: i.test === undefined ? "not in this test" : noPointNote(marks.find((s) => s.id === i.id), showQ && showD && i.direct !== undefined),
   }));
 
   let empty: string | null = null;
@@ -716,12 +682,9 @@ export function renderCompare(model: CompareModel, options: RenderOptions = {}):
   const at = (s: SeriesMarks): SVGElement => group(s.slot, s.id, faded(s.id));
   // Names are not focusable, so the open set's name can go last. Markers stay in model order for the keyboard; a copy of the open marker is drawn on top instead.
   const openLast = [...model.series].sort((a, b) => Number(isOpen(a)) - Number(isOpen(b)));
-  // Under layer: bands and the open set's range boxes. Then its spokes and run dots, then markers and tags, then leaders and labels, so a marker never hides a name.
+  // Under layer: the open set's range boxes. Then its spokes and run dots, then markers and tags, then leaders and labels, so a marker never hides a name.
   for (const s of model.series) {
     const g = at(s);
-    for (const b of s.bands) {
-      g.append(svg("rect", { class: "cmp-band", x: b.rect.x, y: b.rect.y, width: b.rect.w, height: b.rect.h }), bar(b.line, "cmp-bar-halo"), bar(b.line, "cmp-bar"));
-    }
     for (const c of [s.direct?.connector, s.direct?.strip?.connector]) {
       if (c) g.append(svg("line", { class: "method-connector", x1: c.x1, y1: c.y1, x2: c.x2, y2: c.y2 }, svg("title", {}, `${s.name}: the line joins the questionnaire and direct placement results; its length is the gap between the methods.`)));
     }
@@ -783,7 +746,7 @@ export function renderCompare(model: CompareModel, options: RenderOptions = {}):
   }
   for (const s of openLast) {
     const g = at(s);
-    for (const l of [s.label, s.strip?.label, ...s.bands.map((b) => b.label)]) {
+    for (const l of [s.label, s.strip?.label]) {
       if (!l) continue;
       if (l.leader) g.append(bar(l.leader, "cmp-leader"));
       g.append(labelEl(l));
@@ -835,7 +798,9 @@ export function mountCompare(
   }
   if (openId !== initial || openMethod !== initialMethod) onChange(openId, openMethod);
   let current = renderCompare(model, { openId, openMethod });
-  const holder = h("div", { class: "plot-holder" }, current, h("p", { class: "plot-hint" }, model.hasDirect ? COMPARE_HINT_METHODS : COMPARE_HINT));
+  const idle = model.hasDirect ? COMPARE_HINT_METHODS : COMPARE_HINT;
+  const hint = h("p", { class: "plot-hint" }, openId !== null ? COMPARE_HINT_OPEN : idle);
+  const holder = h("div", { class: "plot-holder" }, current, hint);
   if (openId !== null) watchEscape(holder, true, () => set(null));
   const set = (next: number | null, method: CompareMethod = "questionnaire", focus = false): void => {
     if (next === openId && (next === null || method === openMethod)) return;
@@ -847,6 +812,7 @@ export function mountCompare(
     openMethod = next === null ? "questionnaire" : method;
     watchEscape(holder, openId !== null, () => set(null));
     onChange(next, openMethod);
+    hint.textContent = openId !== null ? COMPARE_HINT_OPEN : idle;
     const fresh = renderCompare(model, { openId, openMethod });
     current.replaceWith(fresh);
     current = fresh;
@@ -910,9 +876,6 @@ export function exportCss(): string {
     `.plot-tick{fill:${INK};fill-opacity:0.75;font:500 12.5px ${FONT_STACK}}`,
     `.plot-label{fill:${INK};font:600 ${FONT}px ${FONT_STACK}}`,
     `.cmp-strip{fill:${INK};fill-opacity:0.07;stroke:${INK};stroke-opacity:0.55;stroke-width:1}`,
-    `.cmp-band{fill-opacity:0.14}`,
-    `.cmp-bar-halo{stroke:${WHITE};stroke-width:5;stroke-linecap:butt}`,
-    `.cmp-bar{stroke-width:2.5;stroke-linecap:butt}`,
     `.cmp-mark{stroke:${INK};stroke-width:1.6}`,
     `.method-cut{fill:${WHITE};stroke:none}`,
     `.method-connector{stroke-width:2.2;stroke-linecap:round;fill:none}`,
@@ -938,8 +901,6 @@ export function exportCss(): string {
   series.light.forEach((c, i) => {
     const n = i + 1;
     rules.push(
-      `.cmp-s${n} .cmp-bar{stroke:${c}}`,
-      `.cmp-s${n} .cmp-band{fill:${c}}`,
       `.cmp-s${n} .cmp-mark{fill:${c}}`,
       `.cmp-s${n} .method-connector{stroke:${c}}`,
       `.cmp-s${n} .cloud-fill{fill:${c}}`,

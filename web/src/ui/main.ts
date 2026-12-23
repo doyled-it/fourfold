@@ -19,9 +19,9 @@ function saveFile(name: string, text: string, type = "application/json"): void {
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
-async function loadExample(): Promise<string> {
-  const response = await fetch("example.json", { cache: "no-store" });
-  if (!response.ok) throw new Error(`example.json: HTTP ${response.status}`);
+async function fetchText(path: string): Promise<string> {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
   return response.text();
 }
 
@@ -38,7 +38,7 @@ if (mount) {
     scoreDirect,
     createAsk,
     checkKey,
-    loadExample,
+    fetchText,
     saveFile,
     compare: compareStore,
   });

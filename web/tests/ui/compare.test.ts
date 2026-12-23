@@ -275,6 +275,12 @@ describe("opening a set", () => {
     expect(qa(".cmp-label")).toHaveLength(5);
     expect(q(".plot-hint").textContent).toBe("Select a marker to see its runs");
   });
+  it("tells people how to close an open set, then returns to the normal hint", () => {
+    bubble(markerOf(3), "click");
+    expect(q(".plot-hint").textContent).toBe("Select it again, press Escape or select empty space to close.");
+    bubble(markerOf(3), "click");
+    expect(q(".plot-hint").textContent).toBe("Select a marker to see its runs");
+  });
   it("shows the range box, numbered runs and spokes of the set that is pressed", () => {
     bubble(markerOf(3), "click");
     expect(markerOf(3).getAttribute("aria-pressed")).toBe("true");
@@ -384,15 +390,6 @@ describe("opening a set", () => {
       bubble(q(sel), "click");
       expect(boxes(), sel).toBe(1);
     }
-  });
-  it("does nothing when a label that has no marker is pressed", () => {
-    setup([["Gap", nullResult()], ["Full", result()]]);
-    const gap = qa(".cmp-label").find((l) => l.textContent?.includes("no economic evidence")) as Element;
-    expect(gap).toBeTruthy();
-    bubble(markerOf(2), "click");
-    bubble(gap, "click");
-    expect(markerOf(2).getAttribute("aria-pressed")).toBe("true");
-    expect(boxes()).toBe(1);
   });
   it("opens when the set name next to the marker is pressed", () => {
     bubble(qa(".cmp-series[data-set='1'] .cmp-label")[0]!, "click");

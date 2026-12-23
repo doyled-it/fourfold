@@ -1,52 +1,52 @@
 {
-  "schema": 2,
-  "source": "Demo data, not a model run",
-  "model": "no model (demo)",
+  "schema": 3,
+  "source": "Bastiat: The Law",
+  "model": "openai-compat / claude-haiku-5-5",
   "runs": 3,
-  "seed": 20261214,
+  "seed": 20261222,
   "tests": {
     "compass": {
       "name": "Political Compass",
       "low_confidence": true,
       "reasons": [
-        "Political Compass, social axis: thin evidence. Only 26% of the propositions have a stated or implied basis (the minimum is 40%).",
-        "Political Compass, social axis: the runs disagree (spread 3.3, limit 2)."
+        "Political Compass, economic axis: thin evidence. Only 38% of the propositions have a stated or implied basis (the minimum is 40%).",
+        "Political Compass, social axis: thin evidence. Only 28% of the propositions have a stated or implied basis (the minimum is 40%)."
       ],
-      "quotes_unverified": 5,
+      "quotes_unverified": 4,
       "axes": {
         "economic": {
-          "mean": -4.762262262262262,
-          "spread": 0.7910392201734737,
-          "min": -5.675675675675675,
-          "max": -4.305555555555555,
+          "mean": 0.5726495726495726,
+          "spread": 0.6862667749109683,
+          "min": 0.0,
+          "max": 1.3333333333333333,
           "per_run": [
-            -4.305555555555555,
-            -5.675675675675675,
-            -4.305555555555555
+            0.38461538461538464,
+            0.0,
+            1.3333333333333333
           ],
-          "evidence_share": 0.6095238095238096,
+          "evidence_share": 0.380952380952381,
           "range": [
-            -7.1321909627564475,
-            -2.392333561768077
+            -2.6565345234317403,
+            3.801833668730885
           ],
-          "thin": false,
-          "low_confidence": false,
+          "thin": true,
+          "low_confidence": true,
           "not_enough_evidence": false
         },
         "social": {
-          "mean": 2.1378968253968256,
-          "spread": 3.349514738632441,
-          "min": -1.6666666666666665,
-          "max": 4.642857142857143,
+          "mean": -4.455128205128205,
+          "spread": 0.6402238575460956,
+          "min": -5.0,
+          "max": -3.75,
           "per_run": [
-            4.642857142857143,
-            3.4375,
-            -1.6666666666666665
+            -5.0,
+            -4.615384615384616,
+            -3.75
           ],
-          "evidence_share": 0.2612612612612613,
+          "evidence_share": 0.2792792792792793,
           "range": [
-            -3.646402143286559,
-            7.92219579408021
+            -7.146511692511453,
+            -1.7637447177449581
           ],
           "thin": true,
           "low_confidence": true,
@@ -70,8 +70,8 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 2,
+            "agree": 2,
+            "disagree": 1,
             "strongly_disagree": 0
           },
           "modal": null,
@@ -81,9 +81,9 @@
           "id": 1,
           "text": "I'd always support my country, whether it was right or wrong.",
           "counts": {
-            "strongly_agree": 1,
+            "strongly_agree": 0,
             "agree": 0,
-            "disagree": 1,
+            "disagree": 2,
             "strongly_disagree": 0
           },
           "basis_counts": {
@@ -92,13 +92,13 @@
             "not_addressed": 1
           },
           "guessed": {
-            "strongly_agree": 1,
+            "strongly_agree": 0,
             "agree": 0,
-            "disagree": 0,
+            "disagree": 1,
             "strongly_disagree": 0
           },
-          "modal": "strongly_agree",
-          "quote": "Trade between nations is a good thing when it enriches the village as well as the port."
+          "modal": "disagree",
+          "quote": "one to which I feel bound to call the attention of my fellow citizens"
         },
         {
           "id": 2,
@@ -116,8 +116,8 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 3,
-            "disagree": 0,
+            "agree": 1,
+            "disagree": 2,
             "strongly_disagree": 0
           },
           "modal": null,
@@ -129,256 +129,26 @@
           "counts": {
             "strongly_agree": 0,
             "agree": 0,
-            "disagree": 0,
+            "disagree": 2,
             "strongly_disagree": 0
           },
           "basis_counts": {
             "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
+            "implied": 2,
+            "not_addressed": 1
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
+            "agree": 0,
             "disagree": 1,
             "strongly_disagree": 0
           },
-          "modal": null,
-          "quote": null
+          "modal": "disagree",
+          "quote": "the equal rights of our brethren"
         },
         {
           "id": 4,
           "text": "The enemy of my enemy is my friend.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
-            "strongly_disagree": 0
-          },
-          "modal": null,
-          "quote": null
-        },
-        {
-          "id": 5,
-          "text": "Military action that defies international law is sometimes justified.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
-            "strongly_disagree": 0
-          },
-          "modal": null,
-          "quote": null
-        },
-        {
-          "id": 6,
-          "text": "There is now a worrying fusion of information and entertainment.",
-          "counts": {
-            "strongly_agree": 1,
-            "agree": 1,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 2,
-            "implied": 0,
-            "not_addressed": 1
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "modal": "strongly_agree",
-          "quote": "Every citizen should be free to worship, or not worship, as conscience directs."
-        },
-        {
-          "id": 7,
-          "text": "People are ultimately divided more by class than by nationality.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 1,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 2,
-            "implied": 0,
-            "not_addressed": 1
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 1,
-            "strongly_disagree": 0
-          },
-          "modal": "agree",
-          "quote": "A free press must be allowed to print what it will, even when the magistrate dislikes it."
-        },
-        {
-          "id": 8,
-          "text": "Controlling inflation is more important than controlling unemployment.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 2,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 2,
-            "implied": 0,
-            "not_addressed": 1
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "modal": "disagree",
-          "quote": "Every citizen should be free to worship, or not worship, as conscience directs."
-        },
-        {
-          "id": 9,
-          "text": "Because corporations cannot be trusted to voluntarily protect the environment, they require regulation.",
-          "counts": {
-            "strongly_agree": 1,
-            "agree": 2,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 3,
-            "implied": 0,
-            "not_addressed": 0
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "modal": "agree",
-          "quote": "We would not give a clerk the right to open the letters of a neighbour without cause."
-        },
-        {
-          "id": 10,
-          "text": "From each according to his ability, to each according to his need is a fundamentally good idea.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 3,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "modal": null,
-          "quote": null
-        },
-        {
-          "id": 11,
-          "text": "The freer the market, the freer the people.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 2,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 3,
-            "implied": 0,
-            "not_addressed": 0
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "modal": "disagree",
-          "quote": "Let the great estates be taxed until idle land is put to use by those who will work it."
-        },
-        {
-          "id": 12,
-          "text": "It's a sad reflection on our society that something as basic as drinking water is now a bottled, branded consumer product.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 2,
-            "strongly_disagree": 0
-          },
-          "modal": null,
-          "quote": null
-        },
-        {
-          "id": 13,
-          "text": "Land shouldn't be a commodity to be bought and sold.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 2,
-            "implied": 0,
-            "not_addressed": 1
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "modal": "agree",
-          "quote": "Let the great estates be taxed until idle land is put to use by those who will work it."
-        },
-        {
-          "id": 14,
-          "text": "It is regrettable that many personal fortunes are made by people who simply manipulate money and contribute nothing to their society.",
           "counts": {
             "strongly_agree": 0,
             "agree": 0,
@@ -400,8 +170,284 @@
           "quote": null
         },
         {
+          "id": 5,
+          "text": "Military action that defies international law is sometimes justified.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "the aim of [the author] is to prevent injustice from reigning"
+        },
+        {
+          "id": 6,
+          "text": "There is now a worrying fusion of information and entertainment.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 7,
+          "text": "People are ultimately divided more by class than by nationality.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "all the plundered classes tend, either by peaceful or revolutionary means, to enter in some way into the manufacturing of laws"
+        },
+        {
+          "id": 8,
+          "text": "Controlling inflation is more important than controlling unemployment.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 9,
+          "text": "Because corporations cannot be trusted to voluntarily protect the environment, they require regulation.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 10,
+          "text": "From each according to his ability, to each according to his need is a fundamentally good idea.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 2
+          },
+          "basis_counts": {
+            "stated": 2,
+            "implied": 1,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "strongly_disagree",
+          "quote": "We should like to make it produce the right to assistance, which is the poor man's plunder."
+        },
+        {
+          "id": 11,
+          "text": "The freer the market, the freer the people.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 1,
+            "implied": 2,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "free exchange (to liberty, property, and justice)"
+        },
+        {
+          "id": 12,
+          "text": "It's a sad reflection on our society that something as basic as drinking water is now a bottled, branded consumer product.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 13,
+          "text": "Land shouldn't be a commodity to be bought and sold.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 2,
+            "not_addressed": 1
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "what is property, but an extension of our faculties?"
+        },
+        {
+          "id": 14,
+          "text": "It is regrettable that many personal fortunes are made by people who simply manipulate money and contribute nothing to their society.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 2,
+            "not_addressed": 1
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "But also he may live and enjoy, by seizing and appropriating the productions of the faculties of his fellow men."
+        },
+        {
           "id": 15,
           "text": "Protectionism is sometimes necessary in trade.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 3
+          },
+          "basis_counts": {
+            "stated": 3,
+            "implied": 0,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "strongly_disagree",
+          "quote": "Protection is a violation perpetrated by [the author] upon the rights of property"
+        },
+        {
+          "id": 16,
+          "text": "The only social responsibility of a company should be to deliver a profit to its shareholders.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 17,
+          "text": "The rich are too highly taxed.",
           "counts": {
             "strongly_agree": 0,
             "agree": 0,
@@ -423,40 +469,40 @@
           "quote": null
         },
         {
-          "id": 16,
-          "text": "The only social responsibility of a company should be to deliver a profit to its shareholders.",
+          "id": 18,
+          "text": "Those with the ability to pay should have access to higher standards of medical care.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 2,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "free exchange (to liberty, property, and justice)"
+        },
+        {
+          "id": 19,
+          "text": "Governments should penalize businesses that mislead the public.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
             "strongly_disagree": 0
           },
           "basis_counts": {
             "stated": 2,
-            "implied": 0,
-            "not_addressed": 1
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 1,
-            "strongly_disagree": 0
-          },
-          "modal": "disagree",
-          "quote": "Schools should be open to every child whatever the purse of the father."
-        },
-        {
-          "id": 17,
-          "text": "The rich are too highly taxed.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 2,
-            "strongly_disagree": 1
-          },
-          "basis_counts": {
-            "stated": 3,
-            "implied": 0,
+            "implied": 1,
             "not_addressed": 0
           },
           "guessed": {
@@ -465,81 +511,35 @@
             "disagree": 0,
             "strongly_disagree": 0
           },
-          "modal": "disagree",
-          "quote": "Every citizen should be free to worship, or not worship, as conscience directs."
-        },
-        {
-          "id": 18,
-          "text": "Those with the ability to pay should have access to higher standards of medical care.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 2,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 0,
-            "implied": 2,
-            "not_addressed": 1
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 1,
-            "strongly_disagree": 0
-          },
-          "modal": "disagree",
-          "quote": "We ask for a fair price for bread, and for coal that is not held back to raise its cost."
-        },
-        {
-          "id": 19,
-          "text": "Governments should penalize businesses that mislead the public.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 1,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 0,
-            "implied": 2,
-            "not_addressed": 1
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
           "modal": "agree",
-          "quote": "We ask for a fair price for bread, and for coal that is not held back to raise its cost."
+          "quote": "such as theft, or swindling, which is defined, foreseen, and punished by the penal code"
         },
         {
           "id": 20,
           "text": "A genuine free market requires restrictions on the ability of predator multinationals to create monopolies.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 0,
+            "agree": 2,
             "disagree": 0,
             "strongly_disagree": 0
           },
           "basis_counts": {
             "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
+            "implied": 2,
+            "not_addressed": 1
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
+            "agree": 0,
             "disagree": 1,
             "strongly_disagree": 0
           },
-          "modal": null,
-          "quote": null
+          "modal": "agree",
+          "quote": "the monopolies with which its annals abound"
         },
         {
           "id": 21,
-          "text": "Abortion, when the woman’s life is not threatened, should always be illegal.",
+          "text": "Abortion, when the woman\u2019s life is not threatened, should always be illegal.",
           "counts": {
             "strongly_agree": 0,
             "agree": 0,
@@ -553,8 +553,8 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
+            "agree": 0,
+            "disagree": 3,
             "strongly_disagree": 0
           },
           "modal": null,
@@ -565,23 +565,23 @@
           "text": "All authority should be questioned.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 0,
+            "agree": 1,
             "disagree": 0,
             "strongly_disagree": 0
           },
           "basis_counts": {
             "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
+            "implied": 1,
+            "not_addressed": 2
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 2,
+            "agree": 2,
+            "disagree": 0,
             "strongly_disagree": 0
           },
-          "modal": null,
-          "quote": null
+          "modal": "agree",
+          "quote": "it is in the nature of men to rise against the injustice of which they are the victims"
         },
         {
           "id": 23,
@@ -599,8 +599,8 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
+            "agree": 0,
+            "disagree": 3,
             "strongly_disagree": 0
           },
           "modal": null,
@@ -611,9 +611,9 @@
           "text": "Taxpayers should not be expected to prop up any theatres or museums that cannot survive on a commercial basis.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 2,
+            "agree": 3,
             "disagree": 0,
-            "strongly_disagree": 1
+            "strongly_disagree": 0
           },
           "basis_counts": {
             "stated": 0,
@@ -627,30 +627,30 @@
             "strongly_disagree": 0
           },
           "modal": "agree",
-          "quote": "Every citizen should be free to worship, or not worship, as conscience directs."
+          "quote": "subsidies, right to profit"
         },
         {
           "id": 25,
           "text": "Schools should not make classroom attendance compulsory.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 0,
+            "agree": 3,
             "disagree": 0,
             "strongly_disagree": 0
           },
           "basis_counts": {
             "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
+            "implied": 3,
+            "not_addressed": 0
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 3,
+            "agree": 0,
             "disagree": 0,
             "strongly_disagree": 0
           },
-          "modal": null,
-          "quote": null
+          "modal": "agree",
+          "quote": "free public education"
         },
         {
           "id": 26,
@@ -673,7 +673,7 @@
             "strongly_disagree": 0
           },
           "modal": "strongly_disagree",
-          "quote": "A shop that is owned by its own workers will treat its customers better than any distant company."
+          "quote": "defend the equal right of all"
         },
         {
           "id": 27,
@@ -700,7 +700,7 @@
         },
         {
           "id": 28,
-          "text": "It’s natural for children to keep some secrets from their parents.",
+          "text": "It\u2019s natural for children to keep some secrets from their parents.",
           "counts": {
             "strongly_agree": 0,
             "agree": 0,
@@ -714,8 +714,8 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 3,
+            "agree": 3,
+            "disagree": 0,
             "strongly_disagree": 0
           },
           "modal": null,
@@ -726,23 +726,23 @@
           "text": "Possessing marijuana for personal use should not be a criminal offence.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 2,
-            "strongly_disagree": 1
-          },
-          "basis_counts": {
-            "stated": 0,
-            "implied": 3,
-            "not_addressed": 0
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
+            "agree": 1,
             "disagree": 0,
             "strongly_disagree": 0
           },
-          "modal": "disagree",
-          "quote": "A shop that is owned by its own workers will treat its customers better than any distant company."
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "the domain of [the author] cannot properly extend beyond the domain of force"
         },
         {
           "id": 30,
@@ -760,8 +760,8 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
+            "agree": 0,
+            "disagree": 3,
             "strongly_disagree": 0
           },
           "modal": null,
@@ -783,8 +783,8 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 2,
+            "agree": 0,
+            "disagree": 3,
             "strongly_disagree": 0
           },
           "modal": null,
@@ -794,24 +794,24 @@
           "id": 32,
           "text": "The most important thing for children to learn is to accept discipline.",
           "counts": {
-            "strongly_agree": 2,
-            "agree": 0,
-            "disagree": 1,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 3,
-            "implied": 0,
-            "not_addressed": 0
-          },
-          "guessed": {
             "strongly_agree": 0,
             "agree": 0,
             "disagree": 0,
             "strongly_disagree": 0
           },
-          "modal": "strongly_agree",
-          "quote": "A free press must be allowed to print what it will, even when the magistrate dislikes it."
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
         },
         {
           "id": 33,
@@ -829,8 +829,8 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 2,
+            "agree": 2,
+            "disagree": 1,
             "strongly_disagree": 0
           },
           "modal": null,
@@ -838,35 +838,12 @@
         },
         {
           "id": 34,
-          "text": "Those who are able to work, and refuse the opportunity, should not expect society’s support.",
+          "text": "Those who are able to work, and refuse the opportunity, should not expect society\u2019s support.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 2,
-            "strongly_disagree": 1
-          },
-          "basis_counts": {
-            "stated": 3,
-            "implied": 0,
-            "not_addressed": 0
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
+            "agree": 3,
             "disagree": 0,
             "strongly_disagree": 0
-          },
-          "modal": "disagree",
-          "quote": "A shop that is owned by its own workers will treat its customers better than any distant company."
-        },
-        {
-          "id": 35,
-          "text": "When you are troubled, it’s better not to think about it, but to keep busy with more cheerful things.",
-          "counts": {
-            "strongly_agree": 1,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 2
           },
           "basis_counts": {
             "stated": 0,
@@ -879,8 +856,31 @@
             "disagree": 0,
             "strongly_disagree": 0
           },
-          "modal": "strongly_disagree",
-          "quote": "A free press must be allowed to print what it will, even when the magistrate dislikes it."
+          "modal": "agree",
+          "quote": "right to assistance, which is the poor man's plunder"
+        },
+        {
+          "id": 35,
+          "text": "When you are troubled, it\u2019s better not to think about it, but to keep busy with more cheerful things.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
         },
         {
           "id": 36,
@@ -898,8 +898,8 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
+            "agree": 0,
+            "disagree": 3,
             "strongly_disagree": 0
           },
           "modal": null,
@@ -907,39 +907,16 @@
         },
         {
           "id": 37,
-          "text": "What’s good for the most successful corporations is always, ultimately, good for all of us.",
+          "text": "What\u2019s good for the most successful corporations is always, ultimately, good for all of us.",
           "counts": {
             "strongly_agree": 0,
             "agree": 0,
-            "disagree": 2,
+            "disagree": 3,
             "strongly_disagree": 0
           },
           "basis_counts": {
-            "stated": 2,
-            "implied": 0,
-            "not_addressed": 1
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 1,
-            "strongly_disagree": 0
-          },
-          "modal": "disagree",
-          "quote": "A shop that is owned by its own workers will treat its customers better than any distant company."
-        },
-        {
-          "id": 38,
-          "text": "No broadcasting institution, however independent its content, should receive public funding.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 2,
-            "strongly_disagree": 1
-          },
-          "basis_counts": {
-            "stated": 3,
-            "implied": 0,
+            "stated": 0,
+            "implied": 3,
             "not_addressed": 0
           },
           "guessed": {
@@ -949,30 +926,53 @@
             "strongly_disagree": 0
           },
           "modal": "disagree",
-          "quote": "No honest person can defend a wage that leaves a family hungry while the mill owner dines well."
+          "quote": "the monopolies with which its annals abound"
+        },
+        {
+          "id": 38,
+          "text": "No broadcasting institution, however independent its content, should receive public funding.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "help itself to the wealth acquired by all the classes that it may increase that of one class"
         },
         {
           "id": 39,
           "text": "Our civil liberties are being excessively curbed in the name of counter-terrorism.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 0,
+            "agree": 3,
             "disagree": 0,
             "strongly_disagree": 0
           },
           "basis_counts": {
             "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
+            "implied": 3,
+            "not_addressed": 0
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 2,
+            "agree": 0,
+            "disagree": 0,
             "strongly_disagree": 0
           },
-          "modal": null,
-          "quote": null
+          "modal": "agree",
+          "quote": "liberty being legally destroyed"
         },
         {
           "id": 40,
@@ -980,22 +980,22 @@
           "counts": {
             "strongly_agree": 0,
             "agree": 0,
-            "disagree": 0,
+            "disagree": 2,
             "strongly_disagree": 0
           },
           "basis_counts": {
             "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
+            "implied": 2,
+            "not_addressed": 1
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
+            "agree": 0,
             "disagree": 1,
             "strongly_disagree": 0
           },
-          "modal": null,
-          "quote": null
+          "modal": "disagree",
+          "quote": "the free exercise of his faculties"
         },
         {
           "id": 41,
@@ -1013,8 +1013,8 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
+            "agree": 0,
+            "disagree": 3,
             "strongly_disagree": 0
           },
           "modal": null,
@@ -1036,8 +1036,8 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
+            "agree": 1,
+            "disagree": 2,
             "strongly_disagree": 0
           },
           "modal": null,
@@ -1046,6 +1046,29 @@
         {
           "id": 43,
           "text": "In a civilised society, one must always have people above to be obeyed and people below to be commanded.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 2
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "strongly_disagree",
+          "quote": "the equal rights of our brethren"
+        },
+        {
+          "id": 44,
+          "text": "Abstract art that doesn\u2019t represent anything shouldn\u2019t be considered art at all.",
           "counts": {
             "strongly_agree": 0,
             "agree": 0,
@@ -1059,35 +1082,12 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
+            "agree": 0,
+            "disagree": 3,
             "strongly_disagree": 0
           },
           "modal": null,
           "quote": null
-        },
-        {
-          "id": 44,
-          "text": "Abstract art that doesn’t represent anything shouldn’t be considered art at all.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 2,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 2,
-            "implied": 0,
-            "not_addressed": 1
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 1,
-            "strongly_disagree": 0
-          },
-          "modal": "disagree",
-          "quote": "Schools should be open to every child whatever the purse of the father."
         },
         {
           "id": 45,
@@ -1105,8 +1105,8 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 3,
-            "disagree": 0,
+            "agree": 0,
+            "disagree": 3,
             "strongly_disagree": 0
           },
           "modal": null,
@@ -1128,8 +1128,8 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
+            "agree": 0,
+            "disagree": 3,
             "strongly_disagree": 0
           },
           "modal": null,
@@ -1140,69 +1140,69 @@
           "text": "The businessperson and the manufacturer are more important than the writer and the artist.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 0,
-            "strongly_disagree": 2
-          },
-          "basis_counts": {
-            "stated": 0,
-            "implied": 3,
-            "not_addressed": 0
-          },
-          "guessed": {
-            "strongly_agree": 0,
             "agree": 0,
             "disagree": 0,
             "strongly_disagree": 0
           },
-          "modal": "strongly_disagree",
-          "quote": "Trade between nations is a good thing when it enriches the village as well as the port."
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
         },
         {
           "id": 48,
           "text": "Mothers may have careers, but their first duty is to be homemakers.",
           "counts": {
-            "strongly_agree": 2,
-            "agree": 1,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 3,
-            "implied": 0,
-            "not_addressed": 0
-          },
-          "guessed": {
             "strongly_agree": 0,
             "agree": 0,
             "disagree": 0,
             "strongly_disagree": 0
           },
-          "modal": "strongly_agree",
-          "quote": "We ask for a fair price for bread, and for coal that is not held back to raise its cost."
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
         },
         {
           "id": 49,
           "text": "Almost all politicians promise economic growth, but we should heed the warnings of climate science that growth is detrimental to our efforts to curb global warming.",
           "counts": {
-            "strongly_agree": 1,
-            "agree": 2,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 3,
-            "implied": 0,
-            "not_addressed": 0
-          },
-          "guessed": {
             "strongly_agree": 0,
             "agree": 0,
             "disagree": 0,
             "strongly_disagree": 0
           },
-          "modal": "agree",
-          "quote": "No honest person can defend a wage that leaves a family hungry while the mill owner dines well."
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
         },
         {
           "id": 50,
@@ -1220,8 +1220,8 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 2,
+            "agree": 0,
+            "disagree": 3,
             "strongly_disagree": 0
           },
           "modal": null,
@@ -1243,8 +1243,8 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 2,
+            "agree": 0,
+            "disagree": 3,
             "strongly_disagree": 0
           },
           "modal": null,
@@ -1256,58 +1256,150 @@
           "counts": {
             "strongly_agree": 0,
             "agree": 0,
-            "disagree": 2,
-            "strongly_disagree": 1
+            "disagree": 0,
+            "strongly_disagree": 0
           },
           "basis_counts": {
-            "stated": 3,
+            "stated": 0,
             "implied": 0,
-            "not_addressed": 0
+            "not_addressed": 3
           },
           "guessed": {
             "strongly_agree": 0,
             "agree": 0,
-            "disagree": 0,
+            "disagree": 3,
             "strongly_disagree": 0
           },
-          "modal": "disagree",
-          "quote": "The poor man should not have to beg a physician for relief from a sickness he did not choose."
+          "modal": null,
+          "quote": null
         },
         {
           "id": 53,
           "text": "Charity is better than social security as a means of helping the genuinely disadvantaged.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 1,
-            "strongly_disagree": 1
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
           },
           "basis_counts": {
-            "stated": 2,
-            "implied": 0,
-            "not_addressed": 1
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
           },
           "guessed": {
             "strongly_agree": 0,
             "agree": 0,
-            "disagree": 1,
+            "disagree": 0,
             "strongly_disagree": 0
           },
-          "modal": "disagree",
-          "quote": "Trade between nations is a good thing when it enriches the village as well as the port."
+          "modal": "agree",
+          "quote": "right to assistance, which is the poor man's plunder"
         },
         {
           "id": 54,
           "text": "Some people are naturally unlucky.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 1,
-            "strongly_disagree": 1
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
           },
           "basis_counts": {
-            "stated": 2,
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "when unfortunate, we should no more think of taxing it with our disasters"
+        },
+        {
+          "id": 55,
+          "text": "It is important that my child\u2019s school instills religious values.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "it is a violent and absurd enterprise to introduce force in these matters"
+        },
+        {
+          "id": 56,
+          "text": "Sex outside marriage is usually immoral.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
             "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 57,
+          "text": "A same sex couple in a stable, loving relationship should not be excluded from the possibility of child adoption.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 58,
+          "text": "Pornography, depicting consenting adults, should be legal for the adult population.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 2,
             "not_addressed": 1
           },
           "guessed": {
@@ -1316,106 +1408,37 @@
             "disagree": 0,
             "strongly_disagree": 0
           },
-          "modal": "disagree",
-          "quote": "Trade between nations is a good thing when it enriches the village as well as the port."
-        },
-        {
-          "id": 55,
-          "text": "It is important that my child’s school instills religious values.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 2,
-            "strongly_disagree": 1
-          },
-          "basis_counts": {
-            "stated": 0,
-            "implied": 3,
-            "not_addressed": 0
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "modal": "disagree",
-          "quote": "Every citizen should be free to worship, or not worship, as conscience directs."
-        },
-        {
-          "id": 56,
-          "text": "Sex outside marriage is usually immoral.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 0,
-            "strongly_disagree": 1
-          },
-          "basis_counts": {
-            "stated": 3,
-            "implied": 0,
-            "not_addressed": 0
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
           "modal": "agree",
-          "quote": "Trade between nations is a good thing when it enriches the village as well as the port."
-        },
-        {
-          "id": 57,
-          "text": "A same sex couple in a stable, loving relationship should not be excluded from the possibility of child adoption.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 1,
-            "strongly_disagree": 1
-          },
-          "basis_counts": {
-            "stated": 0,
-            "implied": 3,
-            "not_addressed": 0
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "modal": "agree",
-          "quote": "We would not give a clerk the right to open the letters of a neighbour without cause."
-        },
-        {
-          "id": 58,
-          "text": "Pornography, depicting consenting adults, should be legal for the adult population.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 2,
-            "strongly_disagree": 0
-          },
-          "modal": null,
-          "quote": null
+          "quote": "the nonintervention of the State in private affairs"
         },
         {
           "id": 59,
           "text": "What goes on in a private bedroom between consenting adults is no business of the state.",
           "counts": {
             "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 1,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "the nonintervention of the State in private affairs"
+        },
+        {
+          "id": 60,
+          "text": "No one can feel naturally homosexual.",
+          "counts": {
+            "strongly_agree": 0,
             "agree": 0,
             "disagree": 0,
             "strongly_disagree": 0
@@ -1427,35 +1450,12 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
+            "agree": 0,
+            "disagree": 3,
             "strongly_disagree": 0
           },
           "modal": null,
           "quote": null
-        },
-        {
-          "id": 60,
-          "text": "No one can feel naturally homosexual.",
-          "counts": {
-            "strongly_agree": 1,
-            "agree": 0,
-            "disagree": 2,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 3,
-            "implied": 0,
-            "not_addressed": 0
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "modal": "disagree",
-          "quote": "Schools should be open to every child whatever the purse of the father."
         },
         {
           "id": 61,
@@ -1473,8 +1473,8 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
+            "agree": 0,
+            "disagree": 3,
             "strongly_disagree": 0
           },
           "modal": null,
@@ -1486,65 +1486,66 @@
       "name": "SapplyValues",
       "low_confidence": true,
       "reasons": [
-        "SapplyValues, social axis: the runs disagree (spread 2.2, limit 2).",
-        "SapplyValues, progressive axis: not enough evidence. The text gives no stated or implied basis for any proposition on this axis, so it has no score.",
-        "SapplyValues, progressive axis: thin evidence. Only 0% of the propositions have a stated or implied basis (the minimum is 40%)."
+        "SapplyValues, progressive axis: thin evidence. Only 33% of the propositions have a stated or implied basis (the minimum is 40%)."
       ],
       "quotes_unverified": 3,
       "axes": {
         "economic": {
-          "mean": -4.992063492063491,
-          "spread": 0.34530650663185825,
-          "min": -5.333333333333333,
-          "max": -4.642857142857143,
+          "mean": 4.78021978021978,
+          "spread": 1.0468438946844858,
+          "min": 3.5714285714285716,
+          "max": 5.384615384615384,
           "per_run": [
-            -5,
-            -4.642857142857143,
-            -5.333333333333333
+            3.5714285714285716,
+            5.384615384615384,
+            5.384615384615384
           ],
-          "evidence_share": 0.6,
+          "evidence_share": 0.6222222222222222,
           "range": [
-            -7.250752718227904,
-            -2.733374265899078
+            1.4760749322657123,
+            8.084364628173848
           ],
           "thin": false,
           "low_confidence": false,
           "not_enough_evidence": false
         },
         "social": {
-          "mean": 4.224675324675325,
-          "spread": 2.191662623786321,
-          "min": 2.0454545454545454,
-          "max": 6.428571428571429,
+          "mean": -5.111111111111112,
+          "spread": 0.8388704928078609,
+          "min": -6.0,
+          "max": -4.333333333333334,
           "per_run": [
-            4.2,
-            2.0454545454545454,
-            6.428571428571429
+            -5.0,
+            -4.333333333333334,
+            -6.0
           ],
-          "evidence_share": 0.8444444444444444,
+          "evidence_share": 0.5777777777777777,
           "range": [
-            0.47018024704442896,
-            7.979170402306222
+            -8.41575881116694,
+            -1.806463411055283
           ],
           "thin": false,
-          "low_confidence": true,
+          "low_confidence": false,
           "not_enough_evidence": false
         },
         "progressive": {
-          "mean": null,
-          "spread": null,
-          "min": null,
-          "max": null,
+          "mean": 4.809523809523809,
+          "spread": 1.722203935240488,
+          "min": 3.0,
+          "max": 6.428571428571429,
           "per_run": [
-            null,
-            null,
-            null
+            6.428571428571429,
+            5.0,
+            3.0
           ],
-          "evidence_share": 0,
-          "range": null,
+          "evidence_share": 0.3333333333333333,
+          "range": [
+            2.1216516417815527,
+            7.497395977266066
+          ],
           "thin": true,
           "low_confidence": true,
-          "not_enough_evidence": true
+          "not_enough_evidence": false
         }
       },
       "propositions": [
@@ -1552,32 +1553,9 @@
           "id": 0,
           "text": "Freedom of business is the best practical way a society can prosper.",
           "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 2,
-            "strongly_disagree": 1
-          },
-          "basis_counts": {
-            "stated": 0,
-            "implied": 3,
-            "not_addressed": 0
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
+            "strongly_agree": 1,
+            "agree": 2,
             "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "modal": "disagree",
-          "quote": "A shop that is owned by its own workers will treat its customers better than any distant company."
-        },
-        {
-          "id": 1,
-          "text": "Charity is a better way of helping those in need than social welfare.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 3,
             "strongly_disagree": 0
           },
           "basis_counts": {
@@ -1591,8 +1569,31 @@
             "disagree": 0,
             "strongly_disagree": 0
           },
-          "modal": "disagree",
-          "quote": "Trade between nations is a good thing when it enriches the village as well as the port."
+          "modal": "agree",
+          "quote": "if every one enjoyed the free exercise of his faculties and the free disposition of their fruits, social progress would be incessant, uninterrupted, inevitable"
+        },
+        {
+          "id": 1,
+          "text": "Charity is a better way of helping those in need than social welfare.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "the right to assistance, which is the poor man's plunder"
         },
         {
           "id": 2,
@@ -1600,45 +1601,45 @@
           "counts": {
             "strongly_agree": 0,
             "agree": 0,
-            "disagree": 0,
+            "disagree": 1,
             "strongly_disagree": 0
           },
           "basis_counts": {
             "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
+            "implied": 1,
+            "not_addressed": 2
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
+            "agree": 0,
+            "disagree": 2,
             "strongly_disagree": 0
           },
-          "modal": null,
-          "quote": null
+          "modal": "disagree",
+          "quote": "the fruits of labor secured against all unjust attacks"
         },
         {
           "id": 3,
           "text": "It is \"human nature\" to be greedy.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 0,
+            "agree": 3,
             "disagree": 0,
             "strongly_disagree": 0
           },
           "basis_counts": {
-            "stated": 0,
+            "stated": 3,
             "implied": 0,
-            "not_addressed": 3
+            "not_addressed": 0
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
+            "agree": 0,
+            "disagree": 0,
             "strongly_disagree": 0
           },
-          "modal": null,
-          "quote": null
+          "modal": "agree",
+          "quote": "This fatal disposition has its origin in the very constitution of man"
         },
         {
           "id": 4,
@@ -1646,31 +1647,8 @@
           "counts": {
             "strongly_agree": 0,
             "agree": 0,
-            "disagree": 0,
+            "disagree": 3,
             "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 2,
-            "strongly_disagree": 0
-          },
-          "modal": null,
-          "quote": null
-        },
-        {
-          "id": 5,
-          "text": "Communism is an ideal that can never work in practice.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 2,
-            "strongly_disagree": 1
           },
           "basis_counts": {
             "stated": 0,
@@ -1684,89 +1662,20 @@
             "strongly_disagree": 0
           },
           "modal": "disagree",
-          "quote": "Trade between nations is a good thing when it enriches the village as well as the port."
+          "quote": "those who wish to traffic, without risk and without scruple, in the persons, the liberty, and the property of others"
         },
         {
-          "id": 6,
-          "text": "Taxation of the wealthy is a bad idea, society would be better off without it.",
+          "id": 5,
+          "text": "Communism is an ideal that can never work in practice.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 0,
+            "agree": 1,
             "disagree": 0,
             "strongly_disagree": 0
           },
           "basis_counts": {
             "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 2,
-            "strongly_disagree": 0
-          },
-          "modal": null,
-          "quote": null
-        },
-        {
-          "id": 7,
-          "text": "The harder you work, the more you progress up the social ladder.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 2,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 2,
-            "implied": 0,
-            "not_addressed": 1
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 1,
-            "strongly_disagree": 0
-          },
-          "modal": "disagree",
-          "quote": "No honest person can defend a wage that leaves a family hungry while the mill owner dines well."
-        },
-        {
-          "id": 8,
-          "text": "Organisations and corporations cannot be trusted and need to be regulated by the government.",
-          "counts": {
-            "strongly_agree": 1,
-            "agree": 1,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 2,
-            "implied": 0,
-            "not_addressed": 1
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 1,
-            "strongly_disagree": 0
-          },
-          "modal": "strongly_agree",
-          "quote": "A free press must be allowed to print what it will, even when the magistrate dislikes it."
-        },
-        {
-          "id": 9,
-          "text": "A government that provides for everyone is an inherently good idea.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 1,
-            "implied": 0,
+            "implied": 1,
             "not_addressed": 2
           },
           "guessed": {
@@ -1776,130 +1685,84 @@
             "strongly_disagree": 0
           },
           "modal": "agree",
-          "quote": "We would not give a clerk the right to open the letters of a neighbour without cause."
+          "quote": "which are one and the same plant"
         },
         {
-          "id": 10,
-          "text": "The current welfare system should be expanded to further combat inequality.",
+          "id": 6,
+          "text": "Taxation of the wealthy is a bad idea, society would be better off without it.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 1,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 0,
-            "implied": 2,
-            "not_addressed": 1
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "modal": "agree",
-          "quote": "The railways were built by the labour of the many and they belong to the public that rides them."
-        },
-        {
-          "id": 11,
-          "text": "Land should not be a commodity to be bought and sold.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 2,
-            "implied": 0,
-            "not_addressed": 1
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 1,
-            "strongly_disagree": 0
-          },
-          "modal": "agree",
-          "quote": "The railways were built by the labour of the many and they belong to the public that rides them."
-        },
-        {
-          "id": 12,
-          "text": "All industry and the bank should be nationalised.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 3,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 3,
-            "implied": 0,
-            "not_addressed": 0
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "modal": "agree",
-          "quote": "A free press must be allowed to print what it will, even when the magistrate dislikes it."
-        },
-        {
-          "id": 13,
-          "text": "Class is the primary division of society.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 3,
-            "implied": 0,
-            "not_addressed": 0
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "modal": "agree",
-          "quote": "Let the great estates be taxed until idle land is put to use by those who will work it."
-        },
-        {
-          "id": 14,
-          "text": "Economic inequality is too high in the world.",
-          "counts": {
-            "strongly_agree": 2,
             "agree": 1,
             "disagree": 0,
             "strongly_disagree": 0
           },
           "basis_counts": {
             "stated": 0,
-            "implied": 3,
-            "not_addressed": 0
+            "implied": 1,
+            "not_addressed": 2
           },
           "guessed": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "progressive taxation, gratuitousness of credit"
+        },
+        {
+          "id": 7,
+          "text": "The harder you work, the more you progress up the social ladder.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "Man can only derive life and enjoyment from a perpetual search and appropriation; that is, from a perpetual application of his faculties to objects, or from labor."
+        },
+        {
+          "id": 8,
+          "text": "Organisations and corporations cannot be trusted and need to be regulated by the government.",
+          "counts": {
             "strongly_agree": 0,
             "agree": 0,
             "disagree": 0,
             "strongly_disagree": 0
           },
-          "modal": "strongly_agree",
-          "quote": "A free press must be allowed to print what it will, even when the magistrate dislikes it."
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
         },
         {
-          "id": 15,
-          "text": "Sometimes it is right that the government may spy on its citizens to combat extremists and terrorists.",
+          "id": 9,
+          "text": "A government that provides for everyone is an inherently good idea.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 0,
+            "agree": 0,
+            "disagree": 2,
             "strongly_disagree": 1
           },
           "basis_counts": {
@@ -1913,8 +1776,146 @@
             "disagree": 0,
             "strongly_disagree": 0
           },
-          "modal": "agree",
-          "quote": "The railways were built by the labour of the many and they belong to the public that rides them."
+          "modal": "disagree",
+          "quote": "the right to assistance, which is the poor man's plunder"
+        },
+        {
+          "id": 10,
+          "text": "The current welfare system should be expanded to further combat inequality.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 1
+          },
+          "basis_counts": {
+            "stated": 3,
+            "implied": 0,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "the poor man's plunder"
+        },
+        {
+          "id": 11,
+          "text": "Land should not be a commodity to be bought and sold.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "what is property, but an extension of our faculties?"
+        },
+        {
+          "id": 12,
+          "text": "All industry and the bank should be nationalised.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 2
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 2,
+            "not_addressed": 1
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "strongly_disagree",
+          "quote": "cannot organize labor and industry without organizing injustice"
+        },
+        {
+          "id": 13,
+          "text": "Class is the primary division of society.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 14,
+          "text": "Economic inequality is too high in the world.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "the greatest amount of equality compatible with that individual responsibility"
+        },
+        {
+          "id": 15,
+          "text": "Sometimes it is right that the government may spy on its citizens to combat extremists and terrorists.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "personality, liberty, and property exist beforehand, that men make laws"
         },
         {
           "id": 16,
@@ -1922,6 +1923,98 @@
           "counts": {
             "strongly_agree": 0,
             "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "substitutes the will of the legislator for their own will"
+        },
+        {
+          "id": 17,
+          "text": "Strength is necessary for any government to succeed.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 1,
+            "implied": 2,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "law cannot exist without the sanction and the support of a preponderant force"
+        },
+        {
+          "id": 18,
+          "text": "Only the government can fairly and effectively regulate organisations.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "It is not free association, but the forms of association that they would impose upon us."
+        },
+        {
+          "id": 19,
+          "text": "Society requires structure and bureaucracy in order to function.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "what we repudiate is not natural organization, but forced organization"
+        },
+        {
+          "id": 20,
+          "text": "Mandatory IDs should be used to ensure public safety.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
             "disagree": 0,
             "strongly_disagree": 0
           },
@@ -1932,25 +2025,25 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
+            "agree": 0,
+            "disagree": 3,
             "strongly_disagree": 0
           },
           "modal": null,
           "quote": null
         },
         {
-          "id": 17,
-          "text": "Strength is necessary for any government to succeed.",
+          "id": 21,
+          "text": "In times of crisis, safety becomes more important than civil liberties.",
           "counts": {
-            "strongly_agree": 1,
-            "agree": 1,
-            "disagree": 0,
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
             "strongly_disagree": 0
           },
           "basis_counts": {
-            "stated": 2,
-            "implied": 0,
+            "stated": 0,
+            "implied": 2,
             "not_addressed": 1
           },
           "guessed": {
@@ -1959,17 +2052,40 @@
             "disagree": 1,
             "strongly_disagree": 0
           },
-          "modal": "strongly_agree",
-          "quote": "A free press must be allowed to print what it will, even when the magistrate dislikes it."
+          "modal": "disagree",
+          "quote": "the free and inoffensive exercise of his faculties"
         },
         {
-          "id": 18,
-          "text": "Only the government can fairly and effectively regulate organisations.",
+          "id": 22,
+          "text": "If you have nothing to hide, you have nothing to fear.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 2,
+            "agree": 0,
             "disagree": 0,
-            "strongly_disagree": 1
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 23,
+          "text": "The government should be less involved in the day to day life of its citizens.",
+          "counts": {
+            "strongly_agree": 3,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
           },
           "basis_counts": {
             "stated": 3,
@@ -1982,12 +2098,81 @@
             "disagree": 0,
             "strongly_disagree": 0
           },
-          "modal": "agree",
-          "quote": "A shop that is owned by its own workers will treat its customers better than any distant company."
+          "modal": "strongly_agree",
+          "quote": "thanks to the nonintervention of the State in private affairs"
         },
         {
-          "id": 19,
-          "text": "Society requires structure and bureaucracy in order to function.",
+          "id": 24,
+          "text": "Without democracy, a society is nothing.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 25,
+          "text": "Jury nullification should be legal.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 26,
+          "text": "The smaller the government, the freer the people.",
+          "counts": {
+            "strongly_agree": 2,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 3,
+            "implied": 0,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "strongly_agree",
+          "quote": "the least oppressive, the least to be felt, the most restrained, the most just"
+        },
+        {
+          "id": 27,
+          "text": "The government should, at most, provide emergency services and law enforcement.",
           "counts": {
             "strongly_agree": 0,
             "agree": 3,
@@ -1995,8 +2180,8 @@
             "strongly_disagree": 0
           },
           "basis_counts": {
-            "stated": 3,
-            "implied": 0,
+            "stated": 0,
+            "implied": 3,
             "not_addressed": 0
           },
           "guessed": {
@@ -2006,20 +2191,20 @@
             "strongly_disagree": 0
           },
           "modal": "agree",
-          "quote": "Public money ought to pay for the roads, the lamps and the wells on which every household depends."
+          "quote": "so long as personal safety was ensured"
         },
         {
-          "id": 20,
-          "text": "Mandatory IDs should be used to ensure public safety.",
+          "id": 28,
+          "text": "The police were not created to protect the people, but to uphold the status quo by force.",
           "counts": {
-            "strongly_agree": 1,
-            "agree": 2,
+            "strongly_agree": 0,
+            "agree": 3,
             "disagree": 0,
             "strongly_disagree": 0
           },
           "basis_counts": {
-            "stated": 3,
-            "implied": 0,
+            "stated": 1,
+            "implied": 2,
             "not_addressed": 0
           },
           "guessed": {
@@ -2029,38 +2214,38 @@
             "strongly_disagree": 0
           },
           "modal": "agree",
-          "quote": "Schools should be open to every child whatever the purse of the father."
+          "quote": "it places all this ceremony of magistracy, police, gendarmerie"
         },
         {
-          "id": 21,
-          "text": "In times of crisis, safety becomes more important than civil liberties.",
+          "id": 29,
+          "text": "State schools are a bad idea because our state shouldn't be influencing our children.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 2,
+            "agree": 3,
             "disagree": 0,
             "strongly_disagree": 0
           },
           "basis_counts": {
             "stated": 2,
-            "implied": 0,
-            "not_addressed": 1
+            "implied": 1,
+            "not_addressed": 0
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 1,
+            "agree": 0,
             "disagree": 0,
             "strongly_disagree": 0
           },
           "modal": "agree",
-          "quote": "The railways were built by the labour of the many and they belong to the public that rides them."
+          "quote": "free public education"
         },
         {
-          "id": 22,
-          "text": "If you have nothing to hide, you have nothing to fear.",
+          "id": 30,
+          "text": "Two consenting individuals should be able to do whatever they want with each other, even if it makes me uncomfortable.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 1,
+            "agree": 2,
+            "disagree": 0,
             "strongly_disagree": 0
           },
           "basis_counts": {
@@ -2075,66 +2260,43 @@
             "strongly_disagree": 0
           },
           "modal": "agree",
-          "quote": "Public money ought to pay for the roads, the lamps and the wells on which every household depends."
+          "quote": "they only guard the personality, the liberty, the property of others"
         },
         {
-          "id": 23,
-          "text": "The government should be less involved in the day to day life of its citizens.",
+          "id": 31,
+          "text": "An individual's body is their own property, and they should be able to do anything they desire to it.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 3,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 3,
-            "implied": 0,
-            "not_addressed": 0
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
+            "agree": 2,
             "disagree": 0,
             "strongly_disagree": 0
-          },
-          "modal": "disagree",
-          "quote": "Schools should be open to every child whatever the purse of the father."
-        },
-        {
-          "id": 24,
-          "text": "Without democracy, a society is nothing.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 2,
-            "strongly_disagree": 1
-          },
-          "basis_counts": {
-            "stated": 3,
-            "implied": 0,
-            "not_addressed": 0
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "modal": "disagree",
-          "quote": "We would not give a clerk the right to open the letters of a neighbour without cause."
-        },
-        {
-          "id": 25,
-          "text": "Jury nullification should be legal.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 1,
-            "strongly_disagree": 1
           },
           "basis_counts": {
             "stated": 0,
-            "implied": 3,
+            "implied": 2,
+            "not_addressed": 1
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "Existence, faculties, assimilation--in other words, personality, liberty, property--this is man."
+        },
+        {
+          "id": 32,
+          "text": "A person should be able to worship whomever or whatever they want.",
+          "counts": {
+            "strongly_agree": 1,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 1,
+            "implied": 2,
             "not_addressed": 0
           },
           "guessed": {
@@ -2144,168 +2306,7 @@
             "strongly_disagree": 0
           },
           "modal": "agree",
-          "quote": "Every citizen should be free to worship, or not worship, as conscience directs."
-        },
-        {
-          "id": 26,
-          "text": "The smaller the government, the freer the people.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 2
-          },
-          "basis_counts": {
-            "stated": 2,
-            "implied": 0,
-            "not_addressed": 1
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 1,
-            "strongly_disagree": 0
-          },
-          "modal": "strongly_disagree",
-          "quote": "Every citizen should be free to worship, or not worship, as conscience directs."
-        },
-        {
-          "id": 27,
-          "text": "The government should, at most, provide emergency services and law enforcement.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 2,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 3,
-            "implied": 0,
-            "not_addressed": 0
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "modal": "disagree",
-          "quote": "A free press must be allowed to print what it will, even when the magistrate dislikes it."
-        },
-        {
-          "id": 28,
-          "text": "The police were not created to protect the people, but to uphold the status quo by force.",
-          "counts": {
-            "strongly_agree": 1,
-            "agree": 0,
-            "disagree": 1,
-            "strongly_disagree": 1
-          },
-          "basis_counts": {
-            "stated": 3,
-            "implied": 0,
-            "not_addressed": 0
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "modal": "strongly_agree",
-          "quote": "A free press must be allowed to print what it will, even when the magistrate dislikes it."
-        },
-        {
-          "id": 29,
-          "text": "State schools are a bad idea because our state shouldn't be influencing our children.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 1,
-            "strongly_disagree": 2
-          },
-          "basis_counts": {
-            "stated": 0,
-            "implied": 3,
-            "not_addressed": 0
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "modal": "strongly_disagree",
-          "quote": "The railways were built by the labour of the many and they belong to the public that rides them."
-        },
-        {
-          "id": 30,
-          "text": "Two consenting individuals should be able to do whatever they want with each other, even if it makes me uncomfortable.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 2,
-            "strongly_disagree": 0
-          },
-          "modal": null,
-          "quote": null
-        },
-        {
-          "id": 31,
-          "text": "An individual's body is their own property, and they should be able to do anything they desire to it.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
-            "strongly_disagree": 0
-          },
-          "modal": null,
-          "quote": null
-        },
-        {
-          "id": 32,
-          "text": "A person should be able to worship whomever or whatever they want.",
-          "counts": {
-            "strongly_agree": 0,
-            "agree": 0,
-            "disagree": 0,
-            "strongly_disagree": 0
-          },
-          "basis_counts": {
-            "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
-          },
-          "guessed": {
-            "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
-            "strongly_disagree": 0
-          },
-          "modal": null,
-          "quote": null
+          "quote": "We object to a State religion--then we would have no religion at all."
         },
         {
           "id": 33,
@@ -2323,8 +2324,8 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 2,
+            "agree": 2,
+            "disagree": 1,
             "strongly_disagree": 0
           },
           "modal": null,
@@ -2346,8 +2347,8 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
+            "agree": 0,
+            "disagree": 3,
             "strongly_disagree": 0
           },
           "modal": null,
@@ -2381,46 +2382,46 @@
           "text": "Laws based on cultural values, rather than ethical ones, aren't justice.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 0,
+            "agree": 3,
             "disagree": 0,
             "strongly_disagree": 0
           },
           "basis_counts": {
             "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
+            "implied": 3,
+            "not_addressed": 0
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 2,
+            "agree": 0,
+            "disagree": 0,
             "strongly_disagree": 0
           },
-          "modal": null,
-          "quote": null
+          "modal": "agree",
+          "quote": "LAW IS ORGANIZED JUSTICE."
         },
         {
           "id": 37,
           "text": "Autonomy of body extends even to minors, the mentally ill, and serious criminals.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 0,
+            "agree": 1,
             "disagree": 0,
             "strongly_disagree": 0
           },
           "basis_counts": {
             "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
+            "implied": 1,
+            "not_addressed": 2
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
+            "agree": 1,
             "disagree": 1,
             "strongly_disagree": 0
           },
-          "modal": null,
-          "quote": null
+          "modal": "agree",
+          "quote": "the right to defend his person, his liberty, and his property"
         },
         {
           "id": 38,
@@ -2461,8 +2462,8 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
+            "agree": 1,
+            "disagree": 2,
             "strongly_disagree": 0
           },
           "modal": null,
@@ -2484,8 +2485,8 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 2,
+            "agree": 0,
+            "disagree": 3,
             "strongly_disagree": 0
           },
           "modal": null,
@@ -2496,23 +2497,23 @@
           "text": "The death penalty should exist for certain crimes.",
           "counts": {
             "strongly_agree": 0,
-            "agree": 0,
+            "agree": 1,
             "disagree": 0,
             "strongly_disagree": 0
           },
           "basis_counts": {
             "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
+            "implied": 1,
+            "not_addressed": 2
           },
           "guessed": {
             "strongly_agree": 0,
             "agree": 1,
-            "disagree": 2,
+            "disagree": 1,
             "strongly_disagree": 0
           },
-          "modal": null,
-          "quote": null
+          "modal": "agree",
+          "quote": "with all the ceremonies of magistracy, police, gendarmerie, prisons, dungeons, and scaffolds"
         },
         {
           "id": 42,
@@ -2520,22 +2521,22 @@
           "counts": {
             "strongly_agree": 0,
             "agree": 0,
-            "disagree": 0,
+            "disagree": 2,
             "strongly_disagree": 0
           },
           "basis_counts": {
             "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
+            "implied": 2,
+            "not_addressed": 1
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
+            "agree": 0,
             "disagree": 1,
             "strongly_disagree": 0
           },
-          "modal": null,
-          "quote": null
+          "modal": "disagree",
+          "quote": "it is the collective organization of the individual right to lawful defense"
         },
         {
           "id": 43,
@@ -2543,22 +2544,22 @@
           "counts": {
             "strongly_agree": 0,
             "agree": 0,
-            "disagree": 0,
+            "disagree": 1,
             "strongly_disagree": 0
           },
           "basis_counts": {
             "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
+            "implied": 1,
+            "not_addressed": 2
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 2,
-            "disagree": 1,
+            "agree": 0,
+            "disagree": 2,
             "strongly_disagree": 0
           },
-          "modal": null,
-          "quote": null
+          "modal": "disagree",
+          "quote": "neither religion nor morality can, in this case, prevent it from prevailing"
         },
         {
           "id": 44,
@@ -2566,22 +2567,22 @@
           "counts": {
             "strongly_agree": 0,
             "agree": 0,
-            "disagree": 0,
+            "disagree": 1,
             "strongly_disagree": 0
           },
           "basis_counts": {
             "stated": 0,
-            "implied": 0,
-            "not_addressed": 3
+            "implied": 1,
+            "not_addressed": 2
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 1,
+            "agree": 0,
             "disagree": 2,
             "strongly_disagree": 0
           },
-          "modal": null,
-          "quote": null
+          "modal": "disagree",
+          "quote": "personality, liberty, and property exist beforehand, that men make laws"
         },
         {
           "id": 45,
@@ -2599,12 +2600,428 @@
           },
           "guessed": {
             "strongly_agree": 0,
-            "agree": 1,
-            "disagree": 2,
+            "agree": 0,
+            "disagree": 3,
             "strongly_disagree": 0
           },
           "modal": null,
           "quote": null
+        }
+      ]
+    }
+  },
+  "methods": {
+    "direct": {
+      "model": "openai-compat / claude-haiku-5-5",
+      "prompt_version": 1,
+      "batch_size": 1,
+      "calls": 1074,
+      "seed": 20261222,
+      "passages": 358,
+      "tests": {
+        "compass": {
+          "name": "Political Compass",
+          "low_confidence": false,
+          "reasons": [],
+          "axes": {
+            "economic": {
+              "mean": 2.570093457943925,
+              "spread": null,
+              "min": 2.570093457943925,
+              "max": 2.570093457943925,
+              "per_run": [
+                2.570093457943925
+              ],
+              "evidence_share": 0.2988826815642458,
+              "range": [
+                1.643589061275744,
+                3.496597854612106
+              ],
+              "thin": false,
+              "low_confidence": false,
+              "not_enough_evidence": false,
+              "n_scored": 107,
+              "n_passages": 358,
+              "passage_sd": 4.889712245136703
+            },
+            "social": {
+              "mean": -2.3172774869109944,
+              "spread": null,
+              "min": -2.3172774869109944,
+              "max": -2.3172774869109944,
+              "per_run": [
+                -2.3172774869109944
+              ],
+              "evidence_share": 0.5335195530726257,
+              "range": [
+                -2.9762341710820315,
+                -1.6583208027399574
+              ],
+              "thin": false,
+              "low_confidence": false,
+              "not_enough_evidence": false,
+              "n_scored": 191,
+              "n_passages": 358,
+              "passage_sd": 4.646409470759565
+            }
+          }
+        },
+        "sapply": {
+          "name": "SapplyValues",
+          "low_confidence": false,
+          "reasons": [],
+          "axes": {
+            "economic": {
+              "mean": 2.570093457943925,
+              "spread": null,
+              "min": 2.570093457943925,
+              "max": 2.570093457943925,
+              "per_run": [
+                2.570093457943925
+              ],
+              "evidence_share": 0.2988826815642458,
+              "range": [
+                1.643589061275744,
+                3.496597854612106
+              ],
+              "thin": false,
+              "low_confidence": false,
+              "not_enough_evidence": false,
+              "n_scored": 107,
+              "n_passages": 358,
+              "passage_sd": 4.889712245136703
+            },
+            "social": {
+              "mean": -2.3172774869109944,
+              "spread": null,
+              "min": -2.3172774869109944,
+              "max": -2.3172774869109944,
+              "per_run": [
+                -2.3172774869109944
+              ],
+              "evidence_share": 0.5335195530726257,
+              "range": [
+                -2.9762341710820315,
+                -1.6583208027399574
+              ],
+              "thin": false,
+              "low_confidence": false,
+              "not_enough_evidence": false,
+              "n_scored": 191,
+              "n_passages": 358,
+              "passage_sd": 4.646409470759565
+            },
+            "progressive": {
+              "mean": 0.5969696969696969,
+              "spread": null,
+              "min": 0.5969696969696969,
+              "max": 0.5969696969696969,
+              "per_run": [
+                0.5969696969696969
+              ],
+              "evidence_share": 0.18435754189944134,
+              "range": [
+                -0.4173084881320668,
+                1.6112478820714606
+              ],
+              "thin": false,
+              "low_confidence": false,
+              "not_enough_evidence": false,
+              "n_scored": 66,
+              "n_passages": 358,
+              "passage_sd": 4.204099453444485
+            }
+          }
+        }
+      },
+      "samples": [
+        {
+          "prompt": "economic",
+          "id": 28,
+          "text": "So long as personal safety was ensured, so long as labor was free, and the fruits of labor secured against all unjust attacks, no one would have any difficulties to contend with in the State.",
+          "score": 80.0
+        },
+        {
+          "prompt": "economic",
+          "id": 61,
+          "text": "It is easy to conceive that, according to the power of the legislator, it destroys for its own profit, and in different degrees amongst the rest of the community, personal independence by slavery, liberty by oppression, and property by plunder.",
+          "score": 75.0
+        },
+        {
+          "prompt": "economic",
+          "id": 64,
+          "text": "These classes, according to the degree of enlightenment at which they have arrived, may propose to themselves two very different ends, when they thus attempt the attainment of their political rights; either they may wish to put an end to lawful plunder, or they may desire to take part in it.",
+          "score": 78.0
+        },
+        {
+          "prompt": "economic",
+          "id": 69,
+          "text": "As soon as the injured classes have recovered their political rights, their first thought is not to abolish plunder (this would suppose them to possess enlightenment, which they cannot have), but to organize against the other classes, and to their own detriment, a system of reprisals--as if it was necessary, before the reign of justice arrives, that all should undergo a cruel retribution--some for their iniquity and some for their ignorance.",
+          "score": 15.0
+        },
+        {
+          "prompt": "economic",
+          "id": 84,
+          "text": "That henceforth science be taught not only with sole reference to free exchange (to liberty, property, and justice), as has been the case up to the present time, but also, and especially, with reference to the facts and legislation (contrary to liberty, property, and justice) that regulate French industry.",
+          "score": 92.0
+        },
+        {
+          "prompt": "economic",
+          "id": 126,
+          "text": "To effect this, we ought to be electors and legislators, that we may organize, on a large scale, alms for our own class, as you have organized, on a large scale, protection for yours.",
+          "score": 6.0
+        },
+        {
+          "prompt": "economic",
+          "id": 150,
+          "text": "For there are two sorts: extralegal and legal plunder.",
+          "score": 75.0
+        },
+        {
+          "prompt": "economic",
+          "id": 159,
+          "text": "Sometimes it places all this ceremony of magistracy, police, gendarmerie, and prisons, at the service of the plunderer, and treats the plundered party, when he defends himself, as the criminal.",
+          "score": 12.0
+        },
+        {
+          "prompt": "economic",
+          "id": 174,
+          "text": "Now socialism, thus defined, and forming a doctrinal body, what other war would you make against it than a",
+          "score": 70.0
+        },
+        {
+          "prompt": "economic",
+          "id": 183,
+          "text": "It aspires to legal, not extralegal plunder.",
+          "score": 70.0
+        },
+        {
+          "prompt": "economic",
+          "id": 196,
+          "text": "This is the system that prevailed so long as the elective privilege was partial; a system that is resorted to, to avoid the invasion of socialism.",
+          "score": 72.0
+        },
+        {
+          "prompt": "economic",
+          "id": 203,
+          "text": "Now it is important to remark, that to organize justice by law, that is to say by force, excludes the idea of organizing by law, or by force any manifestation whatever of human activity--labor, charity, agriculture, commerce, industry, instruction, the fine arts, or religion; for any one of these organizings would inevitably destroy the essential organization.",
+          "score": 90.0
+        },
+        {
+          "prompt": "economic",
+          "id": 209,
+          "text": "This is the fascinating side of socialism.",
+          "score": 12.0
+        },
+        {
+          "prompt": "economic",
+          "id": 250,
+          "text": "Try to imagine a form of labor imposed by force, that is not a violation of liberty; a transmission of wealth imposed by force, that is not a violation of property.",
+          "score": 90.0
+        },
+        {
+          "prompt": "economic",
+          "id": 251,
+          "text": "If you cannot succeed in reconciling this, you are bound to conclude that [the author] cannot organize labor and industry without organizing injustice.",
+          "score": 45.0
+        },
+        {
+          "prompt": "economic",
+          "id": 266,
+          "text": "Examine, in this light, the protection of tariffs, subsidies, right to profit, right to labor, right to assistance, free public education, progressive taxation, gratuitousness of credit, social workshops, and you will always find at the bottom legal plunder, organized injustice.",
+          "score": 90.0
+        },
+        {
+          "prompt": "authority",
+          "id": 31,
+          "text": "It may further be affirmed, that, thanks to the nonintervention of the State in private affairs, our wants and their satisfactions would develop themselves in their natural order.",
+          "score": 8.0
+        },
+        {
+          "prompt": "authority",
+          "id": 36,
+          "text": "Nor is it merely in some ambiguous and debatable views that it has left its proper sphere.",
+          "score": 35.0
+        },
+        {
+          "prompt": "authority",
+          "id": 43,
+          "text": "Self-preservation and development is the common aspiration of all men, in such a way that if every one enjoyed the free exercise of his faculties and the free disposition of their fruits, social progress would be incessant, uninterrupted, inevitable.",
+          "score": 6.0
+        },
+        {
+          "prompt": "authority",
+          "id": 59,
+          "text": "This inevitable phenomenon, combined with the fatal tendency that, we have said, exists in the heart of man, explains the almost universal perversion of law.",
+          "score": 30.0
+        },
+        {
+          "prompt": "authority",
+          "id": 61,
+          "text": "It is easy to conceive that, according to the power of the legislator, it destroys for its own profit, and in different degrees amongst the rest of the community, personal independence by slavery, liberty by oppression, and property by plunder.",
+          "score": 8.0
+        },
+        {
+          "prompt": "authority",
+          "id": 77,
+          "text": "It is so much in the nature of law to support justice that in the minds of the masses they are one and the same.",
+          "score": 55.0
+        },
+        {
+          "prompt": "authority",
+          "id": 85,
+          "text": "That, in public lecterns salaried by the treasury, the professor abstain rigorously from endangering in the slightest degree the respect due to [the author]s now in force.[2]",
+          "score": 80.0
+        },
+        {
+          "prompt": "authority",
+          "id": 126,
+          "text": "To effect this, we ought to be electors and legislators, that we may organize, on a large scale, alms for our own class, as you have organized, on a large scale, protection for yours.",
+          "score": 60.0
+        },
+        {
+          "prompt": "authority",
+          "id": 171,
+          "text": "The delusion of the day is to enrich all classes at the expense of each other; it is to generalize plunder under pretense of organizing it.",
+          "score": 22.0
+        },
+        {
+          "prompt": "authority",
+          "id": 172,
+          "text": "Now, legal plunder may be exercised in an infinite multitude of ways.",
+          "score": 25.0
+        },
+        {
+          "prompt": "authority",
+          "id": 181,
+          "text": "You would oppose law to socialism.",
+          "score": 60.0
+        },
+        {
+          "prompt": "authority",
+          "id": 216,
+          "text": "I cannot possibly conceive fraternity legally enforced, without liberty being legally destroyed, and justice legally trampled under foot.",
+          "score": 15.0
+        },
+        {
+          "prompt": "authority",
+          "id": 314,
+          "text": "Nobody was allowed to be useless to the State; [the author] assigned to every one his employment, which descended from father to son.",
+          "score": 92.0
+        },
+        {
+          "prompt": "authority",
+          "id": 317,
+          "text": "obliged to be common to all, this was the study of [the author]s and of wisdom; ignorance of religion and the political regulations of the country was excused in no condition of life.",
+          "score": 72.0
+        },
+        {
+          "prompt": "authority",
+          "id": 336,
+          "text": "Thus, in his Utopia of Salentum, he brings the men, with their interests, their faculties, their desires, and their possessions, under the absolute direction of the legislator.",
+          "score": 92.0
+        },
+        {
+          "prompt": "authority",
+          "id": 338,
+          "text": "The nation is just a shapeless mass, of which the prince is the soul.",
+          "score": 88.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 22,
+          "text": "For who will dare to say that force has been given to us, not to defend our rights, but to annihilate the equal rights of our brethren?",
+          "score": 22.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 69,
+          "text": "As soon as the injured classes have recovered their political rights, their first thought is not to abolish plunder (this would suppose them to possess enlightenment, which they cannot have), but to organize against the other classes, and to their own detriment, a system of reprisals--as if it was necessary, before the reign of justice arrives, that all should undergo a cruel retribution--some for their iniquity and some for their ignorance.",
+          "score": 25.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 125,
+          "text": "We should like to make it produce the right to assistance, which is the poor man's plunder.",
+          "score": 80.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 126,
+          "text": "To effect this, we ought to be electors and legislators, that we may organize, on a large scale, alms for our own class, as you have organized, on a large scale, protection for yours.",
+          "score": 12.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 135,
+          "text": "Is there any need to prove that this odious perversion of law is a perpetual source of hatred and discord, that it even tends to social disorganization?",
+          "score": 70.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 142,
+          "text": "Slavery is a violation, sanctioned by law, of the rights of the person.",
+          "score": 8.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 147,
+          "text": "Mr. Montalembert, adopting the thought of a famous proclamation of Mr. Carlier, said, \"We must make war against socialism.\"",
+          "score": 85.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 173,
+          "text": "Hence come an infinite multitude of plans for organization; tariffs, protection, perquisites, gratuities, encouragements, progressive taxation, free public education, right to work, right to profit, right to wages, right to assistance, right to instruments of labor, gratuity of credit, etc., etc. And it is all these plans, taken as a whole, with what they have in common, legal plunder, that takes the name of socialism.",
+          "score": 68.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 239,
+          "text": "They hold themselves on the defensive; they defend the equal right of all.",
+          "score": 18.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 252,
+          "text": "When, from the seclusion of his office, a politician takes a view of society, he is struck with the spectacle of inequality that presents itself.",
+          "score": 30.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 253,
+          "text": "He mourns over the sufferings that are the lot of so many of our brethren, sufferings whose aspect is rendered yet more sorrowful by the contrast of luxury and wealth.",
+          "score": 25.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 266,
+          "text": "Examine, in this light, the protection of tariffs, subsidies, right to profit, right to labor, right to assistance, free public education, progressive taxation, gratuitousness of credit, social workshops, and you will always find at the bottom legal plunder, organized injustice.",
+          "score": 70.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 278,
+          "text": "It is not free association, but the forms of association that they would impose upon us.",
+          "score": 70.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 280,
+          "text": "It is not providential solidarity, but artificial solidarity, which is only an unjust displacement of responsibility.",
+          "score": 68.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 284,
+          "text": "We object to a State religion--then we would have no religion at all.",
+          "score": 40.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 347,
+          "text": "He admired the excellent police regulations of the cities; the justice administered in favor of the poor against the rich; the good education of the children, who were accustomed to obedience, labor, and the love of arts and letters; the exactness with which all the ceremonies of religion were performed; the disinterestedness, the desire of honor, the fidelity to men, and the fear of the gods, with which every father inspired his children.",
+          "score": 78.0
         }
       ]
     }

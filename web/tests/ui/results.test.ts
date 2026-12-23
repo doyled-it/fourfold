@@ -79,7 +79,8 @@ describe("renderTestPanel", () => {
     const panel = renderTestPanel(t);
     expect(panel.querySelector("table.axes")?.textContent).toContain("not enough evidence");
     expect(panel.querySelectorAll("circle.plot-point")).toHaveLength(0);
-    expect(panel.querySelector(".plot-note")?.textContent).toBe("Economic axis: not enough evidence");
+    expect(panel.querySelector(".plot-band")).toBeNull();
+    expect(panel.querySelector(".plot-note")).toBeNull();
   });
   it("shows no notice when the result is confident", () => {
     const t = compass({ economic: axis(), social: axis() });

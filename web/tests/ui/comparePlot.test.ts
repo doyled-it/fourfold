@@ -81,19 +81,21 @@ describe("compareModel", () => {
     expect(s?.cloud?.runs.map((r) => r.tip)).toEqual(["Alpha, run 1: economic 1.0, social 2.0", "Alpha, run 2: economic 3.0, social 2.0"]);
   });
 
-  it("draws no point for a null axis, only a labelled band in the set's own colour", () => {
+  it("draws no point and no band for a null axis, and says so in a note and the legend chip", () => {
     const test = compass({ economic: nullAxis(), social: axis({ mean: 3, range: [2, 4] }) });
-    const s = compareModel([input(1, "Essay", test)], "compass").series[0];
+    const m = compareModel([input(1, "Essay", test)], "compass");
+    const s = m.series[0];
     expect(s?.point).toBeNull();
-    expect(s?.bands).toHaveLength(1);
-    expect(s?.bands[0]?.label.text).toBe("Essay: no economic evidence");
+    expect(s).not.toHaveProperty("bands");
+    expect(s?.noEvidence).toBe(true);
+    expect(m.notes).toContain("Essay: no questionnaire point (no evidence on the economic axis)");
+    expect(m.legend[0]?.note).toBe("no point (no evidence on the economic axis)");
   });
 
   it("says so when both axes are null", () => {
     const test = compass({ economic: nullAxis(), social: nullAxis() });
     const m = compareModel([input(1, "A", test)], "compass");
     expect(m.series[0]?.point).toBeNull();
-    expect(m.series[0]?.bands).toHaveLength(0);
     expect(m.series[0]?.noEvidence).toBe(true);
     expect(m.notes).toContain("A: no questionnaire point (no evidence on the economic and social axes)");
   });
@@ -247,6 +249,25 @@ describe("series colours", () => {
       for (const c of colours) {
         for (const bg of backgrounds) expect(ratio(hex(c), bg), `${name} ${c}`).toBeGreaterThanOrEqual(3);
       }
+    }
+  });
+});
+
+describe("compareModel label and tag room", () => {
+  it("keeps a set's name label clear of its thin-evidence tags", () => {
+    const test = compass({
+      economic: axis({ mean: 1, range: [0, 2], per_run: [1, 1] }),
+      social: axis({ mean: -3, range: [-5, -1], per_run: [-3, -3], thin: true, evidence_share: 0.26 }),
+    });
+    const m = compareModel([input(1, "Demo data, not a model run", test)], "compass");
+    const s = m.series[0]!;
+    expect(s.cloud?.tags.length).toBeGreaterThan(0);
+    const label = s.label!.box;
+    for (const t of s.cloud!.tags) {
+      const w = Math.max(...t.lines.map((l) => Array.from(l).length)) * 15 * 0.58 + 4;
+      const x = t.anchor === "start" ? t.x : t.anchor === "end" ? t.x - w : t.x - w / 2;
+      const tagBox = { x, y: t.y - 14, w, h: 14 * t.lines.length + 4 };
+      expect(hits(label, tagBox), `label ${JSON.stringify(label)} vs tag ${JSON.stringify(tagBox)}`).toBe(false);
     }
   });
 });

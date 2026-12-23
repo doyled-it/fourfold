@@ -39,9 +39,8 @@ describe("plotModel with both axes", () => {
   it("labels the four sides like the CLI plot", () => {
     expect(m.labels.map((l) => l.text).sort()).toEqual(["Authority", "Left", "Liberty", "Right"]);
   });
-  it("draws the mean at economic x, social y, with no band and no message", () => {
+  it("draws the mean at economic x, social y, with no message", () => {
     expect(m.cloud?.mean).toEqual({ cx: toX(-4), cy: toY(5) });
-    expect(m.bands).toHaveLength(0);
     expect(m.message).toBeNull();
   });
   it("draws every run as a numbered dot at its own economic and social score", () => {
@@ -131,39 +130,25 @@ describe("thin axes", () => {
 });
 
 describe("one null axis", () => {
-  it("never draws a point; draws a full-width band at the social value", () => {
-    const t = compass({ economic: nullAxis(), social: axis({ mean: 4, range: [2, 6] }) });
-    const m = plotModel(t);
+  it("draws no point and no band when economic is null", () => {
+    const m = plotModel(compass({ economic: nullAxis(), social: axis({ mean: 4, range: [2, 6] }) }));
     expect(m.cloud).toBeNull();
-    expect(m.bands).toHaveLength(1);
-    const band = m.bands[0]!;
-    expect(band.orientation).toBe("horizontal");
-    expect(band.x).toBe(28);
-    expect(band.width).toBe(344);
-    expect(band.line.y1).toBe(toY(4));
-    expect(band.y).toBeLessThanOrEqual(toY(6) + 0.001);
-    expect(band.y + band.height).toBeGreaterThanOrEqual(toY(2) - 0.001);
-    expect(band.label).toBe("Economic axis: not enough evidence");
+    expect(m).not.toHaveProperty("bands");
     expect(m.message).toBeNull();
+    expect(renderPlot(m).querySelector(".plot-band")).toBeNull();
   });
-  it("draws a full-height band at the economic value when social is null", () => {
-    const t = compass({ economic: axis({ mean: -3, range: [-5, -1] }), social: nullAxis() });
-    const m = plotModel(t);
+  it("draws no point and no band when social is null", () => {
+    const m = plotModel(compass({ economic: axis({ mean: -3, range: [-5, -1] }), social: nullAxis() }));
     expect(m.cloud).toBeNull();
-    const band = m.bands[0]!;
-    expect(band.orientation).toBe("vertical");
-    expect(band.y).toBe(28);
-    expect(band.height).toBe(344);
-    expect(band.line.x1).toBe(toX(-3));
-    expect(band.label).toBe("Social axis: not enough evidence");
+    expect(m).not.toHaveProperty("bands");
+    expect(renderPlot(m).querySelector(".plot-band")).toBeNull();
   });
 });
 
 describe("both axes null", () => {
-  it("has no point, no band and a centred message", () => {
+  it("has no point and a centred message", () => {
     const m = plotModel(compass({ economic: nullAxis(), social: nullAxis() }));
     expect(m.cloud).toBeNull();
-    expect(m.bands).toHaveLength(0);
     // Above the centre line, so it clears the tick numbers that sit just below it.
     expect(m.message).toEqual({ text: "Not enough evidence on either axis", x: 200, y: 186 });
   });

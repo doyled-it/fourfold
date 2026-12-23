@@ -1,0 +1,3024 @@
+{
+  "schema": 3,
+  "source": "Mussolini: Doctrine of Fascism",
+  "model": "openai-compat / claude-haiku-5-5",
+  "runs": 3,
+  "seed": 20261222,
+  "tests": {
+    "compass": {
+      "name": "Political Compass",
+      "low_confidence": false,
+      "reasons": [],
+      "quotes_unverified": 4,
+      "axes": {
+        "economic": {
+          "mean": 1.6111365369946604,
+          "spread": 0.9177160404963296,
+          "min": 0.6,
+          "max": 2.391304347826087,
+          "per_run": [
+            1.8421052631578947,
+            0.6,
+            2.391304347826087
+          ],
+          "evidence_share": 0.5523809523809524,
+          "range": [
+            -0.9734936102074214,
+            4.195766684196743
+          ],
+          "thin": false,
+          "low_confidence": false,
+          "not_enough_evidence": false
+        },
+        "social": {
+          "mean": 3.9276695526695526,
+          "spread": 0.7310019917906513,
+          "min": 3.1818181818181817,
+          "max": 4.642857142857143,
+          "per_run": [
+            3.1818181818181817,
+            3.958333333333333,
+            4.642857142857143
+          ],
+          "evidence_share": 0.5675675675675675,
+          "range": [
+            2.087555607009751,
+            5.767783498329354
+          ],
+          "thin": false,
+          "low_confidence": false,
+          "not_enough_evidence": false
+        }
+      },
+      "propositions": [
+        {
+          "id": 0,
+          "text": "If economic globalization is inevitable, it should primarily serve humanity rather than the interests of trans-national corporations.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 1,
+          "text": "I'd always support my country, whether it was right or wrong.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "the sacrifice of his particular interests, even by death"
+        },
+        {
+          "id": 2,
+          "text": "No one chooses their country of birth, so it's foolish to be proud of it.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 2
+          },
+          "basis_counts": {
+            "stated": 1,
+            "implied": 2,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "strongly_disagree",
+          "quote": "In Fascism man is an individual who is the nation and the country."
+        },
+        {
+          "id": 3,
+          "text": "Our race has superior qualities, compared with other races.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "not as a race nor as a geographically determined region"
+        },
+        {
+          "id": 4,
+          "text": "The enemy of my enemy is my friend.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "Without the help of the anti-Liberal Bismarck at Sadowa"
+        },
+        {
+          "id": 5,
+          "text": "Military action that defies international law is sometimes justified.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "empire is not only a territorial or a military, or a commercial expression"
+        },
+        {
+          "id": 6,
+          "text": "There is now a worrying fusion of information and entertainment.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 7,
+          "text": "People are ultimately divided more by class than by nationality.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 3,
+            "implied": 0,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "it also denies the immutable and irreparable class warfare"
+        },
+        {
+          "id": 8,
+          "text": "Controlling inflation is more important than controlling unemployment.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 9,
+          "text": "Because corporations cannot be trusted to voluntarily protect the environment, they require regulation.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "the Fascist State has penetrated the economic field"
+        },
+        {
+          "id": 10,
+          "text": "From each according to his ability, to each according to his need is a fundamentally good idea.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 1
+          },
+          "basis_counts": {
+            "stated": 1,
+            "implied": 2,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "Fascism is opposed to Socialism"
+        },
+        {
+          "id": 11,
+          "text": "The freer the market, the freer the people.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 1
+          },
+          "modal": "disagree",
+          "quote": "Liberalism is now on the point of closing the doors of its deserted temples"
+        },
+        {
+          "id": 12,
+          "text": "It's a sad reflection on our society that something as basic as drinking water is now a bottled, branded consumer product.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "the materialistic concept of \"happiness\""
+        },
+        {
+          "id": 13,
+          "text": "Land shouldn't be a commodity to be bought and sold.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 14,
+          "text": "It is regrettable that many personal fortunes are made by people who simply manipulate money and contribute nothing to their society.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "the Fascist State has penetrated the economic field"
+        },
+        {
+          "id": 15,
+          "text": "Protectionism is sometimes necessary in trade.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "the Fascist State has penetrated the economic field"
+        },
+        {
+          "id": 16,
+          "text": "The only social responsibility of a company should be to deliver a profit to its shareholders.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 2,
+            "not_addressed": 1
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "conciliates every interest in the unity of the State"
+        },
+        {
+          "id": 17,
+          "text": "The rich are too highly taxed.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 18,
+          "text": "Those with the ability to pay should have access to higher standards of medical care.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "affirms also the fertilising, beneficient and unassailable inequality of men"
+        },
+        {
+          "id": 19,
+          "text": "Governments should penalize businesses that mislead the public.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 20,
+          "text": "A genuine free market requires restrictions on the ability of predator multinationals to create monopolies.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "the Fascist State has penetrated the economic field"
+        },
+        {
+          "id": 21,
+          "text": "Abortion, when the woman\u2019s life is not threatened, should always be illegal.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "The \"demographic\" policy of the regime is the result of these premises."
+        },
+        {
+          "id": 22,
+          "text": "All authority should be questioned.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 1
+          },
+          "basis_counts": {
+            "stated": 2,
+            "implied": 1,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "an authority which descend into and dominates the interior of the spirit without opposition"
+        },
+        {
+          "id": 23,
+          "text": "An eye for an eye and a tooth for a tooth.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "the necessary severity against those who would oppose themselves to this spontaneous and irresistible movement"
+        },
+        {
+          "id": 24,
+          "text": "Taxpayers should not be expected to prop up any theatres or museums that cannot survive on a commercial basis.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "the high value of culture in all its forms (art, religion, science)"
+        },
+        {
+          "id": 25,
+          "text": "Schools should not make classroom attendance compulsory.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "the supreme importance of education"
+        },
+        {
+          "id": 26,
+          "text": "All people have their rights, but it is better for all of us that different sorts of people should keep to their own kind.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "the unconscious reawakening of our profound racial instinct"
+        },
+        {
+          "id": 27,
+          "text": "Good parents sometimes have to spank their children.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "love for his neighbour does not prevent necessary educational severities"
+        },
+        {
+          "id": 28,
+          "text": "It\u2019s natural for children to keep some secrets from their parents.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 29,
+          "text": "Possessing marijuana for personal use should not be a criminal offence.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 30,
+          "text": "The prime function of schooling should be to equip the future generation to find jobs.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "Fascism, in short, is not only a lawgiver and the founder of institutions, but an educator and a promoter of the spiritual life"
+        },
+        {
+          "id": 31,
+          "text": "People with serious inheritable disabilities should not be allowed to reproduce.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 32,
+          "text": "The most important thing for children to learn is to accept discipline.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 3,
+            "implied": 0,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "exacts discipline and an authority which descend into and dominates the interior of the spirit without opposition"
+        },
+        {
+          "id": 33,
+          "text": "There are no savage and civilised peoples; there are only different cultures.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 2,
+            "not_addressed": 1
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "The State leads men from primitive tribal life to that highest expression of human power which is Empire"
+        },
+        {
+          "id": 34,
+          "text": "Those who are able to work, and refuse the opportunity, should not expect society\u2019s support.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "the essential value of labour, with which man conquers nature"
+        },
+        {
+          "id": 35,
+          "text": "When you are troubled, it\u2019s better not to think about it, but to keep busy with more cheerful things.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "it wants him to have a manly consciousness of the difficulties that exist and to be ready to face them"
+        },
+        {
+          "id": 36,
+          "text": "First-generation immigrants can never be fully integrated within their new country.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 37,
+          "text": "What\u2019s good for the most successful corporations is always, ultimately, good for all of us.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 2,
+            "not_addressed": 1
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "conciliates every interest in the unity of the State"
+        },
+        {
+          "id": 38,
+          "text": "No broadcasting institution, however independent its content, should receive public funding.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "The State is a safeguard of interior and exterior safety but it is also the keeper and the transmitter of the spirit of the people"
+        },
+        {
+          "id": 39,
+          "text": "Our civil liberties are being excessively curbed in the name of counter-terrorism.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "it has limited the useless or harmful liberties and has preserved the essential ones"
+        },
+        {
+          "id": 40,
+          "text": "A significant advantage of a one-party state is that it avoids all the arguments that delay progress in a democratic political system.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "Fascism denies that numbers, by the mere fact of being numbers, can direct human society; it denies that these numbers can govern by means of periodical consultations"
+        },
+        {
+          "id": 41,
+          "text": "Although the electronic age makes official surveillance easier, only wrongdoers need to be worried.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "The one to judge in this respect is not the individual but the State."
+        },
+        {
+          "id": 42,
+          "text": "The death penalty should be an option for the most serious crimes.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "the necessary severity against those who would oppose themselves to this spontaneous and irresistible movement"
+        },
+        {
+          "id": 43,
+          "text": "In a civilised society, one must always have people above to be obeyed and people below to be commanded.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 3,
+            "implied": 0,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "affirms also the fertilising, beneficient and unassailable inequality of men"
+        },
+        {
+          "id": 44,
+          "text": "Abstract art that doesn\u2019t represent anything shouldn\u2019t be considered art at all.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 45,
+          "text": "In criminal justice, punishment should be more important than rehabilitation.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 2,
+            "not_addressed": 1
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "the necessary severity against those who would oppose themselves to this spontaneous and irresistible movement"
+        },
+        {
+          "id": 46,
+          "text": "It is a waste of time to try to rehabilitate some criminals.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 1,
+            "implied": 0,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "education in strife and an acceptance of the risks"
+        },
+        {
+          "id": 47,
+          "text": "The businessperson and the manufacturer are more important than the writer and the artist.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 1,
+            "implied": 2,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "Hence the high value of culture in all its forms (art, religion, science)"
+        },
+        {
+          "id": 48,
+          "text": "Mothers may have careers, but their first duty is to be homemakers.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "The \"demographic\" policy of the regime is the result of these premises."
+        },
+        {
+          "id": 49,
+          "text": "Almost all politicians promise economic growth, but we should heed the warnings of climate science that growth is detrimental to our efforts to curb global warming.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 2,
+            "not_addressed": 1
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "the tendency to empire, that is to say the expansion of nations, is a manifestation of vitality"
+        },
+        {
+          "id": 50,
+          "text": "Making peace with the establishment is an important aspect of maturity.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "Fascism is opposed to ... and it is opposed to all the Jacobin innovations and utopias"
+        },
+        {
+          "id": 51,
+          "text": "Astrology accurately explains many things.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 52,
+          "text": "You cannot be moral without being religious.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 1,
+            "implied": 2,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "Anyone who has stopped short at the mere consideration of opportunism in the religious policy of the Fascist Regime, has failed to understand"
+        },
+        {
+          "id": 53,
+          "text": "Charity is better than social security as a means of helping the genuinely disadvantaged.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 54,
+          "text": "Some people are naturally unlucky.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "the fertilising, beneficient and unassailable inequality of men"
+        },
+        {
+          "id": 55,
+          "text": "It is important that my child\u2019s school instills religious values.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 1,
+            "implied": 2,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "religion is considered as one of the most profound manifestations of the spirit"
+        },
+        {
+          "id": 56,
+          "text": "Sex outside marriage is usually immoral.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 2,
+            "not_addressed": 1
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "Life, therefore, as the Fascist conceives it, is serious, austere, religious"
+        },
+        {
+          "id": 57,
+          "text": "A same sex couple in a stable, loving relationship should not be excluded from the possibility of child adoption.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 58,
+          "text": "Pornography, depicting consenting adults, should be legal for the adult population.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 59,
+          "text": "What goes on in a private bedroom between consenting adults is no business of the state.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "nothing spiritual or human exists--much less has any value--outside the State"
+        },
+        {
+          "id": 60,
+          "text": "No one can feel naturally homosexual.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 61,
+          "text": "These days openness about sex has gone too far.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "Life, therefore, as the Fascist conceives it, is serious, austere, religious"
+        }
+      ]
+    },
+    "sapply": {
+      "name": "SapplyValues",
+      "low_confidence": false,
+      "reasons": [],
+      "quotes_unverified": 0,
+      "axes": {
+        "economic": {
+          "mean": 0.6597222222222222,
+          "spread": 1.3988359082280337,
+          "min": -0.9375,
+          "max": 1.6666666666666665,
+          "per_run": [
+            1.25,
+            -0.9375,
+            1.6666666666666665
+          ],
+          "evidence_share": 0.6888888888888889,
+          "range": [
+            -3.3142616765021624,
+            4.633706120946607
+          ],
+          "thin": false,
+          "low_confidence": false,
+          "not_enough_evidence": false
+        },
+        "social": {
+          "mean": 6.083333333333333,
+          "spread": 1.1273124382057236,
+          "min": 5.0,
+          "max": 7.25,
+          "per_run": [
+            6.0,
+            5.0,
+            7.25
+          ],
+          "evidence_share": 0.8,
+          "range": [
+            4.563676456429511,
+            7.602990210237155
+          ],
+          "thin": false,
+          "low_confidence": false,
+          "not_enough_evidence": false
+        },
+        "progressive": {
+          "mean": -3.816137566137566,
+          "spread": 1.7073102375518976,
+          "min": -5.555555555555555,
+          "max": -2.142857142857143,
+          "per_run": [
+            -3.75,
+            -5.555555555555555,
+            -2.142857142857143
+          ],
+          "evidence_share": 0.4375,
+          "range": [
+            -7.028176587511126,
+            -0.6040985447640055
+          ],
+          "thin": false,
+          "low_confidence": false,
+          "not_enough_evidence": false
+        }
+      },
+      "propositions": [
+        {
+          "id": 0,
+          "text": "Freedom of business is the best practical way a society can prosper.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 3,
+            "implied": 0,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "its agnosticism in the economic field and its indifference in political and moral matters, causes, as it has already caused, the sure ruin of States"
+        },
+        {
+          "id": 1,
+          "text": "Charity is a better way of helping those in need than social welfare.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "the Fascist State has penetrated the economic field: through the corporative, social and educational institutions which it has created"
+        },
+        {
+          "id": 2,
+          "text": "Wages are always fair, as employers know best what a worker's labour is worth.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 1
+          },
+          "basis_counts": {
+            "stated": 1,
+            "implied": 0,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "modal": "strongly_disagree",
+          "quote": "Fascism denies that numbers, by the mere fact of being numbers, can direct human society"
+        },
+        {
+          "id": 3,
+          "text": "It is \"human nature\" to be greedy.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 1,
+            "implied": 2,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "a natural law which instinctively impels him to lead a life of momentary and egoistic pleasure"
+        },
+        {
+          "id": 4,
+          "text": "\"Exploitation\" is an outdated term, as the struggles of 1800s capitalism don't exist anymore.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 1
+          },
+          "basis_counts": {
+            "stated": 1,
+            "implied": 1,
+            "not_addressed": 1
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "it also denies the immutable and irreparable class warfare"
+        },
+        {
+          "id": 5,
+          "text": "Communism is an ideal that can never work in practice.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 1
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "Fascism is opposed to Socialism, which clings rigidly to class war in the historic evolution"
+        },
+        {
+          "id": 6,
+          "text": "Taxation of the wealthy is a bad idea, society would be better off without it.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 2,
+            "not_addressed": 1
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "Fascism wants the State to be strong, organic and at the same time supported on a wide popular basis."
+        },
+        {
+          "id": 7,
+          "text": "The harder you work, the more you progress up the social ladder.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 2,
+            "not_addressed": 1
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "Hence also the essential value of labour, with which man conquers nature and creates the human world"
+        },
+        {
+          "id": 8,
+          "text": "Organisations and corporations cannot be trusted and need to be regulated by the government.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 1,
+            "implied": 2,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "No individuals nor groups (political parties, associations, labour unions, classes) outside the State."
+        },
+        {
+          "id": 9,
+          "text": "A government that provides for everyone is an inherently good idea.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "Fascism denies the possibilities of the materialistic concept of"
+        },
+        {
+          "id": 10,
+          "text": "The current welfare system should be expanded to further combat inequality.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 1,
+            "implied": 1,
+            "not_addressed": 1
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "affirms also the fertilising, beneficient and unassailable inequality of men"
+        },
+        {
+          "id": 11,
+          "text": "Land should not be a commodity to be bought and sold.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 12,
+          "text": "All industry and the bank should be nationalised.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "No individuals nor groups (political parties, associations, labour unions, classes) outside the State"
+        },
+        {
+          "id": 13,
+          "text": "Class is the primary division of society.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 3,
+            "implied": 0,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "but first and foremost they form the State."
+        },
+        {
+          "id": 14,
+          "text": "Economic inequality is too high in the world.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 1
+          },
+          "basis_counts": {
+            "stated": 2,
+            "implied": 0,
+            "not_addressed": 1
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "affirms also the fertilising, beneficient and unassailable inequality of men"
+        },
+        {
+          "id": 15,
+          "text": "Sometimes it is right that the government may spy on its citizens to combat extremists and terrorists.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "The State is a safeguard of interior and exterior safety"
+        },
+        {
+          "id": 16,
+          "text": "Authority figures, if morally correct, are a good thing for society.",
+          "counts": {
+            "strongly_agree": 1,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 3,
+            "implied": 0,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "Never more than at the present moment have the nations felt such a thirst for an authority, for a direction, for order."
+        },
+        {
+          "id": 17,
+          "text": "Strength is necessary for any government to succeed.",
+          "counts": {
+            "strongly_agree": 1,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 3,
+            "implied": 0,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "Fascism wants a man to be active and to be absorbed in action with all his energies"
+        },
+        {
+          "id": 18,
+          "text": "Only the government can fairly and effectively regulate organisations.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 3,
+            "implied": 0,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "No individuals nor groups (political parties, associations, labour unions, classes) outside the State."
+        },
+        {
+          "id": 19,
+          "text": "Society requires structure and bureaucracy in order to function.",
+          "counts": {
+            "strongly_agree": 1,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "The Fascist State organises the nation, but leaves a sufficient margin"
+        },
+        {
+          "id": 20,
+          "text": "Mandatory IDs should be used to ensure public safety.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 2,
+            "not_addressed": 1
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "the presence of the State is felt in the remotest ramifications of the country"
+        },
+        {
+          "id": 21,
+          "text": "In times of crisis, safety becomes more important than civil liberties.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "it has limited the useless or harmful liberties and has preserved the essential ones"
+        },
+        {
+          "id": 22,
+          "text": "If you have nothing to hide, you have nothing to fear.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 23,
+          "text": "The government should be less involved in the day to day life of its citizens.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 3,
+            "implied": 0,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "The presence of the State is felt in the remotest ramifications of the country."
+        },
+        {
+          "id": 24,
+          "text": "Without democracy, a society is nothing.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 1
+          },
+          "basis_counts": {
+            "stated": 3,
+            "implied": 0,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "Fascism for this reason is opposed to the democracy which identifies peoples with the greatest number of individuals"
+        },
+        {
+          "id": 25,
+          "text": "Jury nullification should be legal.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 26,
+          "text": "The smaller the government, the freer the people.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 1,
+            "implied": 2,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "It cannot, therefore, be limited to a simple function of order and of safeguarding, as was contended by Liberalism."
+        },
+        {
+          "id": 27,
+          "text": "The government should, at most, provide emergency services and law enforcement.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 1
+          },
+          "basis_counts": {
+            "stated": 3,
+            "implied": 0,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "cannot, therefore, be limited to a simple function of order and of safeguarding"
+        },
+        {
+          "id": 28,
+          "text": "The police were not created to protect the people, but to uphold the status quo by force.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "The State is a safeguard of interior and exterior safety"
+        },
+        {
+          "id": 29,
+          "text": "State schools are a bad idea because our state shouldn't be influencing our children.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 2
+          },
+          "basis_counts": {
+            "stated": 3,
+            "implied": 0,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "strongly_disagree",
+          "quote": "It is the State which educates the citizens in civic virtues"
+        },
+        {
+          "id": 30,
+          "text": "Two consenting individuals should be able to do whatever they want with each other, even if it makes me uncomfortable.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 2,
+            "not_addressed": 1
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "Fascism is for liberty. It is for the only kind of liberty that is serious--the liberty of the State and of the individual in the State."
+        },
+        {
+          "id": 31,
+          "text": "An individual's body is their own property, and they should be able to do anything they desire to it.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 1,
+            "implied": 2,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "the individual by self-abnegation and by the sacrifice of his particular interests, even by death, realises the entirely spiritual existence"
+        },
+        {
+          "id": 32,
+          "text": "A person should be able to worship whomever or whatever they want.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "the presence of that particular established religion, which is Italian Catholicism"
+        },
+        {
+          "id": 33,
+          "text": "Nudism is perfectly natural.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 34,
+          "text": "Animals deserve certain universal rights.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 1,
+            "implied": 0,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "The Fascist State has penetrated the economic field"
+        },
+        {
+          "id": 35,
+          "text": "Gender is a social construct, not a natural state of affairs.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 36,
+          "text": "Laws based on cultural values, rather than ethical ones, aren't justice.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 1,
+            "implied": 2,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "The State, in fact, as a universal ethical will, is the creator of right."
+        },
+        {
+          "id": 37,
+          "text": "Autonomy of body extends even to minors, the mentally ill, and serious criminals.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 2,
+            "strongly_disagree": 1
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "disagree",
+          "quote": "a discipline of the entire person"
+        },
+        {
+          "id": 38,
+          "text": "Homosexuality is against my values.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 39,
+          "text": "Transgender individuals should not be able to adopt children.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 40,
+          "text": "Drugs are harmful and should be banned.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 3,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 41,
+          "text": "The death penalty should exist for certain crimes.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 2,
+            "not_addressed": 1
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "the necessary severity against those who would oppose themselves to this spontaneous and irresistible movement"
+        },
+        {
+          "id": 42,
+          "text": "Victimless crimes should still be punished.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 1,
+            "not_addressed": 2
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "in the moral sphere by the necessity of order, discipline, obedience to those who are the moral dictators of the country"
+        },
+        {
+          "id": 43,
+          "text": "One cannot be moral without religion.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 1,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 3,
+            "not_addressed": 0
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "Fascism is a religious conception in which man is considered to be in"
+        },
+        {
+          "id": 44,
+          "text": "Parents should hold absolute power over their children, as they are older and more experienced.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 0,
+            "not_addressed": 3
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 0,
+            "disagree": 3,
+            "strongly_disagree": 0
+          },
+          "modal": null,
+          "quote": null
+        },
+        {
+          "id": 45,
+          "text": "Multiculturalism is bad.",
+          "counts": {
+            "strongly_agree": 0,
+            "agree": 2,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "basis_counts": {
+            "stated": 0,
+            "implied": 2,
+            "not_addressed": 1
+          },
+          "guessed": {
+            "strongly_agree": 0,
+            "agree": 1,
+            "disagree": 0,
+            "strongly_disagree": 0
+          },
+          "modal": "agree",
+          "quote": "all international creations (which, as history demonstrates, can be blown to the winds when sentimental, ideal and practical elements storm the heart of a people) are also extraneous to the spirit of Fascism"
+        }
+      ]
+    }
+  },
+  "methods": {
+    "direct": {
+      "model": "openai-compat / claude-haiku-5-5",
+      "prompt_version": 1,
+      "batch_size": 1,
+      "calls": 906,
+      "seed": 20261222,
+      "passages": 302,
+      "tests": {
+        "compass": {
+          "name": "Political Compass",
+          "low_confidence": false,
+          "reasons": [],
+          "axes": {
+            "economic": {
+              "mean": 1.8125,
+              "spread": null,
+              "min": 1.8125,
+              "max": 1.8125,
+              "per_run": [
+                1.8125
+              ],
+              "evidence_share": 0.10596026490066225,
+              "range": [
+                0.2821022048858268,
+                3.3428977951141734
+              ],
+              "thin": false,
+              "low_confidence": false,
+              "not_enough_evidence": false,
+              "n_scored": 32,
+              "n_passages": 302,
+              "passage_sd": 4.416957791176214
+            },
+            "social": {
+              "mean": 4.856603773584905,
+              "spread": null,
+              "min": 4.856603773584905,
+              "max": 4.856603773584905,
+              "per_run": [
+                4.856603773584905
+              ],
+              "evidence_share": 0.5264900662251656,
+              "range": [
+                4.323021520806871,
+                5.390186026362939
+              ],
+              "thin": false,
+              "low_confidence": false,
+              "not_enough_evidence": false,
+              "n_scored": 159,
+              "n_passages": 302,
+              "passage_sd": 3.4327633681934713
+            }
+          }
+        },
+        "sapply": {
+          "name": "SapplyValues",
+          "low_confidence": false,
+          "reasons": [],
+          "axes": {
+            "economic": {
+              "mean": 1.8125,
+              "spread": null,
+              "min": 1.8125,
+              "max": 1.8125,
+              "per_run": [
+                1.8125
+              ],
+              "evidence_share": 0.10596026490066225,
+              "range": [
+                0.2821022048858268,
+                3.3428977951141734
+              ],
+              "thin": false,
+              "low_confidence": false,
+              "not_enough_evidence": false,
+              "n_scored": 32,
+              "n_passages": 302,
+              "passage_sd": 4.416957791176214
+            },
+            "social": {
+              "mean": 4.856603773584905,
+              "spread": null,
+              "min": 4.856603773584905,
+              "max": 4.856603773584905,
+              "per_run": [
+                4.856603773584905
+              ],
+              "evidence_share": 0.5264900662251656,
+              "range": [
+                4.323021520806871,
+                5.390186026362939
+              ],
+              "thin": false,
+              "low_confidence": false,
+              "not_enough_evidence": false,
+              "n_scored": 159,
+              "n_passages": 302,
+              "passage_sd": 3.4327633681934713
+            },
+            "progressive": {
+              "mean": -4.05,
+              "spread": null,
+              "min": -4.05,
+              "max": -4.05,
+              "per_run": [
+                -4.05
+              ],
+              "evidence_share": 0.13245033112582782,
+              "range": [
+                -5.062017989097234,
+                -3.0379820109027653
+              ],
+              "thin": false,
+              "low_confidence": false,
+              "not_enough_evidence": false,
+              "n_scored": 40,
+              "n_passages": 302,
+              "passage_sd": 3.2655937536843993
+            }
+          }
+        }
+      },
+      "samples": [
+        {
+          "prompt": "economic",
+          "id": 49,
+          "text": "For this reason Fascism is opposed to Socialism, which clings rigidly to class war in the historic evolution and ignores the unity of the State which moulds the classes into a single, moral and economic reality.",
+          "score": 78.0
+        },
+        {
+          "prompt": "economic",
+          "id": 53,
+          "text": "They are associated according to differentiated economical activities which have a common interest: but first and foremost they form the State.",
+          "score": 50.0
+        },
+        {
+          "prompt": "economic",
+          "id": 83,
+          "text": "I had the experience of one only doctrine--that of Socialism from 1903-04 to the winter of 1914 about a decade--but I made it first in the ranks and later as a leader and it was never an experience in theory.",
+          "score": 10.0
+        },
+        {
+          "prompt": "economic",
+          "id": 85,
+          "text": "A universally accepted doctrine of Socialism had not existed since 1915 when the revisionist movement started in Germany, under the leadership of Bernstein.",
+          "score": 12.0
+        },
+        {
+          "prompt": "economic",
+          "id": 88,
+          "text": "After the War, in 1919, Socialism was already dead as a doctrine: it existed only as a grudge.",
+          "score": 72.0
+        },
+        {
+          "prompt": "economic",
+          "id": 97,
+          "text": "We must go towards labour.",
+          "score": 25.0
+        },
+        {
+          "prompt": "economic",
+          "id": 104,
+          "text": "Against this programme one might say it is a return to corporations.",
+          "score": 65.0
+        },
+        {
+          "prompt": "economic",
+          "id": 138,
+          "text": "Being defeated on these two capital points of its doctrine, nothing remains of Socialism save the sentimental aspiration--as old as humanity--to achieve a community of social life in which the sufferings and hardships of the humblest classes are alleviated.",
+          "score": 72.0
+        },
+        {
+          "prompt": "economic",
+          "id": 139,
+          "text": "But here Fascism repudiates the concept of an economic \"happiness\" which is to be--at a given moment in the evolution of economy--socialistically and almost automatically realised by assuring to all the maximum of well-being.",
+          "score": 78.0
+        },
+        {
+          "prompt": "economic",
+          "id": 178,
+          "text": "Liberalism is now on the point of closing the doors of its deserted temples because nations feel that its agnosticism in the economic field and its indifference in political and moral matters, causes, as it has already caused, the sure ruin of States.",
+          "score": 65.0
+        },
+        {
+          "prompt": "economic",
+          "id": 211,
+          "text": "The State as conceived and enacted by Fascism, is a spiritual and moral fact since it gives concrete form to the political, juridical and economical organisation of the country.",
+          "score": 65.0
+        },
+        {
+          "prompt": "economic",
+          "id": 225,
+          "text": "Where are the ghosts of Jules Simon who, at the dawn of Liberalism, proclaimed that \"the State must set to work to make itself useless and prepare its resignation?\"",
+          "score": 80.0
+        },
+        {
+          "prompt": "economic",
+          "id": 226,
+          "text": "Of MacCulloch who, in the second half of the past century, proclaimed that the State must abstain from ruling?",
+          "score": 82.0
+        },
+        {
+          "prompt": "economic",
+          "id": 227,
+          "text": "What would the Englishman Bentham say today to the continual and inevitably-invoked intervention of the State in the sphere of economics, while, according to his theories, industry should ask no more of the State than to be left in peace?",
+          "score": 80.0
+        },
+        {
+          "prompt": "economic",
+          "id": 228,
+          "text": "Or the German Humboldt according to whom an \"idle\" State was the best kind of State?",
+          "score": 70.0
+        },
+        {
+          "prompt": "economic",
+          "id": 232,
+          "text": "It is not reactionary but revolutionary, inasmuch as it anticipates the solution of certain universal problems such as those which are treated elsewhere: 1) in the political sphere, by the subdivisions of parties, in the preponderance of parliamentarism and in the irresponsibilities of assemblies; 2) in the economic sphere, by the functions of trade unions which are becoming constantly more numerous and powerful, whether in the labour or industrial fields, in their conflicts and combinations, and 3) in the moral sphere by the necessity of order, discipline, obedience to those who are the moral",
+          "score": 35.0
+        },
+        {
+          "prompt": "authority",
+          "id": 44,
+          "text": "It is for the only kind of liberty that is serious--the liberty of the State and of the individual in the State.",
+          "score": 66.0
+        },
+        {
+          "prompt": "authority",
+          "id": 46,
+          "text": "In this respect Fascism is a totalising concept, and the Fascist State--the unification and synthesis of every value--interprets, develops and potentiates the whole life of the people.",
+          "score": 98.0
+        },
+        {
+          "prompt": "authority",
+          "id": 50,
+          "text": "In the same way Fascism is opposed to the unions of the labouring classes.",
+          "score": 80.0
+        },
+        {
+          "prompt": "authority",
+          "id": 67,
+          "text": "Therefore the State is not only the authority which governs and which gives the forms of law and the worth of the spiritual life to the individual wills, but it is also the power which gives effect to its will in foreign matters, causing it to be recognised and respected by demonstrating through facts the universality of all the manifestations necessary for its development.",
+          "score": 92.0
+        },
+        {
+          "prompt": "authority",
+          "id": 79,
+          "text": "Its emblem, therefore, is the lictorian _fasces_, symbol of unity, of force and of justice.",
+          "score": 65.0
+        },
+        {
+          "prompt": "authority",
+          "id": 124,
+          "text": "In the same way all international creations (which, as history demonstrates, can be blown to the winds when sentimental, ideal and practical elements storm the heart of a people) are also extraneous to the spirit of Fascism--even if such international creations are accepted for whatever utility they may have in any determined political situation.",
+          "score": 72.0
+        },
+        {
+          "prompt": "authority",
+          "id": 179,
+          "text": "That is why all the political experiences of the contemporary world are anti-Liberal, and it is supremely silly to seek to classify them as things outside of history--as if history were a hunting ground reserved to Liberalism and its professors; as if Liberalism were the last and incomparable word of civilisation.",
+          "score": 74.0
+        },
+        {
+          "prompt": "authority",
+          "id": 180,
+          "text": "Fascism Does Not Turn Back.",
+          "score": 80.0
+        },
+        {
+          "prompt": "authority",
+          "id": 184,
+          "text": "Monarchical absolutism is a thing of the past, and so is the worship of church power.",
+          "score": 25.0
+        },
+        {
+          "prompt": "authority",
+          "id": 186,
+          "text": "The conception of Fascist authority has nothing in common with the Police.",
+          "score": 72.0
+        },
+        {
+          "prompt": "authority",
+          "id": 205,
+          "text": "In the conception of Fascism, the State is an absolute before which individuals and groups are relative.",
+          "score": 97.0
+        },
+        {
+          "prompt": "authority",
+          "id": 207,
+          "text": "The Liberal State does not direct the movement and the material and spiritual evolution of collectivity, but limits itself to recording the results; the Fascist State has its conscious conviction, a will of its own, and for this reason it is called an \"ethical\" State.",
+          "score": 97.0
+        },
+        {
+          "prompt": "authority",
+          "id": 224,
+          "text": "What is called the crisis cannot be resolved except by the State and in the State.",
+          "score": 85.0
+        },
+        {
+          "prompt": "authority",
+          "id": 225,
+          "text": "Where are the ghosts of Jules Simon who, at the dawn of Liberalism, proclaimed that \"the State must set to work to make itself useless and prepare its resignation?\"",
+          "score": 18.0
+        },
+        {
+          "prompt": "authority",
+          "id": 226,
+          "text": "Of MacCulloch who, in the second half of the past century, proclaimed that the State must abstain from ruling?",
+          "score": 15.0
+        },
+        {
+          "prompt": "authority",
+          "id": 232,
+          "text": "It is not reactionary but revolutionary, inasmuch as it anticipates the solution of certain universal problems such as those which are treated elsewhere: 1) in the political sphere, by the subdivisions of parties, in the preponderance of parliamentarism and in the irresponsibilities of assemblies; 2) in the economic sphere, by the functions of trade unions which are becoming constantly more numerous and powerful, whether in the labour or industrial fields, in their conflicts and combinations, and 3) in the moral sphere by the necessity of order, discipline, obedience to those who are the moral",
+          "score": 72.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 14,
+          "text": "He is this by a moral law which embraces and binds together individuals and generations in an established tradition and mission, a moral law which suppresses the instinct to lead a life confined to a brief cycle of pleasure in order, instead, to replace it within the orbit of duty in a superior conception of life, free from the limits of time and space a life in which the individual by self-abnegation and by the sacrifice of his particular interests, even by death, realises the entirely spiritual existence in which his value as a man consists.",
+          "score": 88.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 26,
+          "text": "Life, therefore, as the Fascist conceives it, is serious, austere, religious; entirely balanced in a world sustained by the moral and responsible forces of the spirit.",
+          "score": 88.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 28,
+          "text": "Fascism is a religious conception in which man is considered to be in the powerful grip of a superior law, with an objective will which transcends the particular individual and elevates him into a fully conscious member of a spiritual society.",
+          "score": 85.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 98,
+          "text": "We wish to train the working classes to directive functions.",
+          "score": 35.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 107,
+          "text": "Is it not strange that the word corporations should have been uttered at the first meeting of Piazza San Sepolcro, when one considers that, in the course of the Revolution, it came to express one of the social and legislative creations at the very foundations of the regime?",
+          "score": 65.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 154,
+          "text": "In Democracy Fascism rejects the absurd conventional falsehood of political equality, the habit of collective responsibility and the myth of indefinite progress and happiness.",
+          "score": 85.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 178,
+          "text": "Liberalism is now on the point of closing the doors of its deserted temples because nations feel that its agnosticism in the economic field and its indifference in political and moral matters, causes, as it has already caused, the sure ruin of States.",
+          "score": 85.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 184,
+          "text": "Monarchical absolutism is a thing of the past, and so is the worship of church power.",
+          "score": 25.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 185,
+          "text": "Feudal privileges and divisions into impenetrable castes with no connection between them, are also \"have beens.\"",
+          "score": 25.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 207,
+          "text": "The Liberal State does not direct the movement and the material and spiritual evolution of collectivity, but limits itself to recording the results; the Fascist State has its conscious conviction, a will of its own, and for this reason it is called an \"ethical\" State.",
+          "score": 75.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 208,
+          "text": "In 1929 at the first quinquiennial assembly of the Regime, I said: \"In Fascism the State is not a night-watchman, only occupied with the personal safety of the citizens, nor is it an organisation with purely material aims, such as that of assuring a certain well-being and a comparatively easy social cohabitation.",
+          "score": 75.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 217,
+          "text": "It is the State which educates the citizens in civic virtues, gives them a consciousness of their mission, presses them towards unity; the State harmonizes their interests through justice, transmits to prosperity the attainments of thoughts, in science, in art, in laws, in the solidarity of mankind.",
+          "score": 60.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 245,
+          "text": "The State has no theology, but it has morality.",
+          "score": 45.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 259,
+          "text": "It explains the aims of many of the forces of the State and the necessary severity against those who would oppose themselves to this spontaneous and irresistible movement of the Italy of the Twentieth century by trying to appeal to the discredited ideologies of the Nineteenth century, which have been repudiated wherever great experiments of political and social transformation have been daringly undertaken.",
+          "score": 70.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 260,
+          "text": "Never more than at the present moment have the nations felt such a thirst for an authority, for a direction, for order.",
+          "score": 68.0
+        },
+        {
+          "prompt": "cultural",
+          "id": 290,
+          "text": "Only because it is feeling and sentiment, only because it is the unconscious reawakening of our profound racial instinct, has it the force to stir the soul of the people, and to set free an irresistible current of national will.",
+          "score": 88.0
+        }
+      ]
+    }
+  }
+}
