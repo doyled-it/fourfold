@@ -72,8 +72,8 @@ def quadrant_name(economic: float | None, social: float | None) -> str | None:
 def quadrant_sentence(questionnaire: str | None, direct: str | None) -> str:
     if questionnaire is None or direct is None:
         return (
-            "The quadrants cannot be compared: a method has no score, or a score of "
-            "exactly zero, on an axis."
+            "The quadrants cannot be compared: a method has no point, or a point "
+            "of exactly zero, on an axis."
         )
     if questionnaire == direct:
         return f"Both methods place this text in the {questionnaire} quadrant."

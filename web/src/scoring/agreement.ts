@@ -39,7 +39,7 @@ export function quadrantName(economic: number | null, social: number | null): st
 
 export function quadrantSentence(questionnaire: string | null, direct: string | null): string {
   if (questionnaire === null || direct === null) {
-    return "The quadrants cannot be compared: a method has no score, or a score of exactly zero, on an axis.";
+    return "The quadrants cannot be compared: a method has no point, or a point of exactly zero, on an axis.";
   }
   if (questionnaire === direct) return `Both methods place this text in the ${questionnaire} quadrant.`;
   return `The methods place this text in different quadrants: the questionnaire says ${questionnaire}, direct placement says ${direct}.`;
