@@ -61,7 +61,19 @@ def test_agreement(case):
 
 
 def test_golden_covers_the_required_shapes():
-    assert {c["expected"] for c in GOLDEN["agreement"]} == {"agree", "mixed", "disagree"}
+    assert {c["expected"] for c in GOLDEN["agreement"]} == {
+        "agree",
+        "mixed",
+        "disagree",
+        "not_compared",
+    }
     assert any(c["expected"]["not_enough_evidence"] for c in GOLDEN["aggregate"])
     assert any(len(c["passages"]) > 1 for c in GOLDEN["splitter"])
     assert any(c["passages"] == [] for c in GOLDEN["splitter"])
+
+
+def test_golden_pins_both_sides_of_the_passage_floor():
+    by_name = {c["name"]: c["expected"] for c in GOLDEN["aggregate"]}
+    assert by_name["at the floor"]["not_enough_evidence"] is False
+    assert by_name["one under the floor"]["not_enough_evidence"] is True
+    assert by_name["one under the floor"]["mean"] is not None

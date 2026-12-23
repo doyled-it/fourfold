@@ -761,7 +761,9 @@ def test_a_schema_2_file_has_no_methods():
 
 def _old_file_with_a_thin_axis(share, direct_scored=None):
     """A schema 3 file as written before the floor existed: the axis is merely thin."""
-    result = score_document(DOC, FakeBackend(fixed("agree")), tests=("compass",), runs=3, seed=5)
+    result = score_document(
+        DOC, FakeBackend(fixed("agree")), tests=("compass",), runs=3, seed=5
+    )
     body = result.to_dict()
     t = body["tests"]["compass"]
     econ = t["axes"]["economic"]
@@ -796,4 +798,3 @@ def test_reading_the_same_file_twice_adds_the_reason_once():
     once = DocumentResult.from_dict(body)
     twice = DocumentResult.from_dict(once.to_dict())
     assert twice.tests["compass"].reasons == once.tests["compass"].reasons
-

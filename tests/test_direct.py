@@ -7,7 +7,6 @@ import pytest
 
 from fourfold.backends.base import BackendError
 from fourfold.scoring.data import load_data
-from fourfold.scoring.point import has_point
 from fourfold.scoring.direct import (
     DirectResult,
     aggregate_axis,
@@ -15,6 +14,7 @@ from fourfold.scoring.direct import (
     score_direct,
     scores_model,
 )
+from fourfold.scoring.point import has_point
 from tests.fakes import FakeDirectBackend
 
 DATA = load_data()
@@ -155,7 +155,9 @@ def test_score_direct_reports_thin_evidence_in_words():
     result = score_direct(DOC, backend, seed=1)
     reasons = result.tests["compass"].reasons
     assert any(
-        "thin evidence" in r and "Only 12 of 30 passages (40%)" in r and "minimum is 20" in r
+        "thin evidence" in r
+        and "Only 12 of 30 passages (40%)" in r
+        and "minimum is 20" in r
         for r in reasons
     )
 
@@ -167,7 +169,9 @@ def test_score_direct_says_how_few_passages_fall_under_the_floor():
     assert econ.not_enough_evidence and econ.mean is not None
     reasons = result.tests["compass"].reasons
     assert any(
-        "not enough evidence" in r and "Only 5 of 30 passages" in r and "minimum is 8" in r
+        "not enough evidence" in r
+        and "Only 5 of 30 passages" in r
+        and "minimum is 8" in r
         for r in reasons
     )
 
@@ -276,4 +280,3 @@ def test_reading_an_old_direct_block_applies_the_passage_floor():
     assert not any("thin evidence" in r and "economic" in r for r in t.reasons)
     assert any("not enough evidence" in r and "minimum is 8" in r for r in t.reasons)
     assert t.low_confidence
-

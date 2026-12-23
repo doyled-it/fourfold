@@ -237,9 +237,13 @@ def _apply_floor(test: DirectTestResult) -> DirectTestResult:
         if a.not_enough_evidence or a.n_scored >= spec.min_scored_floor:
             continue
         reasons = [
-            r for r in reasons if not r.startswith(f"{test.name}, {axis} axis: thin evidence")
+            r
+            for r in reasons
+            if not r.startswith(f"{test.name}, {axis} axis: thin evidence")
         ]
-        reasons.extend(_reasons(test.name, axis, replace(a, not_enough_evidence=True), spec))
+        reasons.extend(
+            _reasons(test.name, axis, replace(a, not_enough_evidence=True), spec)
+        )
         axes[axis] = replace(a, not_enough_evidence=True, low_confidence=True)
         changed = True
     if not changed:
