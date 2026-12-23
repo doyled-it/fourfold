@@ -11,7 +11,7 @@ Screens are in `docs/superpowers/reports/screens/evidence-floor/`:
 
 CLI plot: `cli-plot-compass.png` (with `--runs`), `cli-plot-sapply.png`.
 
-I opened the light 1280 and dark 1280 single screens, the light 390 single screen, the light 1280 and dark 390 compare screens and the CLI compass plot. The other four are the same layouts in the other theme or width; I did not open each one separately.
+I opened the retaken light 1280, dark 1280 and light 390 single screens (before the range fix, the first set), the light 1280 and dark 390 compare screens and the CLI compass plot. The other four are the same layouts in the other theme or width; I did not open each one separately.
 
 ## What I checked and found
 
@@ -39,8 +39,8 @@ CLI plot:
 ## Findings
 
 1. Fixed: the sentence under the agreement row said "a method has no score, or a score of exactly zero". A hidden axis still has a score, only no point. Changed to "no point" in Python and TypeScript (commit after this report was drafted).
-2. Minor, not fixed: in "Scores by axis" and the compare tables, only the Point cell is grey. The Range and Spread cells of a hidden axis are in normal ink, while the Methods table greys the whole cell. The owner's wording was "numbers in grey"; this is a partial match. Fix is a CSS class on two cells per table.
+2. Fixed: the Methods table dropped the range line for a hidden axis, while the axis tables and the compare tables kept it (the Opus review found the same gap, review round 1). The Methods table now shows the grey range too ("-5.3, below the evidence floor, range -10.0 to 0.8, evidence 8%"). The single-result screens were retaken after the fix. First draft of this report wrongly said the Range cells in the axis tables were not grey; the computed colour is rgb(77, 83, 92), the same grey as the Point cell, the difference is only hard to see at this scale. Spread and Evidence share stay in normal ink on purpose: they describe the evidence, they are not the number that lost its point.
 3. Minor, not fixed: the centre message "No questionnaire point" overlaps the "-5" and "5" tick labels on the single plot, and the "bastiat-the-law" label touches the "-5" tick on the compare plot. The compare label overlap is old behaviour; the single-plot message is new and sits on the axis crossing.
 4. Observation: the compare tables are wider than their wrapper at 1280 (833 px against 738 px) and scroll sideways inside it, so the Status column is clipped until scrolled. I did not check whether main behaves the same, so I am not calling this new.
 
-Findings 2 and 3 go to level 1 with the PR so the owner can say whether they matter for U.
+Finding 3 goes to level 1 with the PR so the owner can say whether they matter for U.

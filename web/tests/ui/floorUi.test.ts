@@ -167,7 +167,7 @@ describe("agreement", () => {
     expect(q.classList.contains("below-floor")).toBe(true);
     expect(q.textContent).toContain("1.5");
     expect(q.textContent).toContain("below the evidence floor");
-    expect(q.textContent).not.toContain("range");
+    expect(q.textContent).toContain("range");
     const d = panel.querySelector('tr[data-method="direct"] td')!;
     expect(d.classList.contains("below-floor")).toBe(true);
   });

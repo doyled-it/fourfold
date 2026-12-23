@@ -87,7 +87,7 @@ function scoreCell(label: string, mean: number | null, range: AxisResult["range"
     { class: cellClass("method-cell", below), "data-label": label },
     mean === null ? h("strong", { class: "score" }, "not enough evidence") : h("strong", { class: "score" }, floorContent(formatScore(mean), below)),
     " ",
-    range !== null && mean !== null && !below && h("span", { class: "cell-line" }, `range ${rangeText({ mean, range, not_enough_evidence: false })}`),
+    range !== null && mean !== null && h("span", { class: "cell-line" }, `range ${rangeText({ mean, range, not_enough_evidence: false })}`),
     " ",
     h("span", { class: "cell-line" }, evidence),
   );
