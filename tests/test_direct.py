@@ -7,6 +7,7 @@ import pytest
 
 from fourfold.backends.base import BackendError
 from fourfold.scoring.data import load_data
+from fourfold.scoring.point import has_point
 from fourfold.scoring.direct import (
     DirectResult,
     aggregate_axis,
@@ -38,6 +39,16 @@ def test_aggregate_maps_the_mean_to_the_questionnaire_scale():
     assert not a.thin and not a.low_confidence and not a.not_enough_evidence
 
 
+def test_fewer_passages_than_the_floor_hide_the_axis_but_keep_its_numbers():
+    seven = aggregate_axis([60.0] * 7 + [None] * 10, DATA, 1)
+    assert seven.n_scored == 7 and seven.mean == pytest.approx(2.0)
+    assert seven.not_enough_evidence and seven.low_confidence and seven.thin
+    assert seven.range is not None and not has_point(seven)
+    eight = aggregate_axis([60.0] * 8 + [None] * 10, DATA, 1)
+    assert eight.thin and eight.low_confidence and not eight.not_enough_evidence
+    assert has_point(eight)
+
+
 def test_aggregate_applies_the_sign_and_counts_none_as_not_scored():
     scores = [20.0] * 25 + [None] * 25
     a = aggregate_axis(scores, DATA, -1)
@@ -47,7 +58,7 @@ def test_aggregate_applies_the_sign_and_counts_none_as_not_scored():
 
 
 def test_aggregate_flags_thin_and_empty_axes():
-    thin = aggregate_axis([60.0] * 5 + [None] * 5, DATA, 1)
+    thin = aggregate_axis([60.0] * 12 + [None] * 5, DATA, 1)
     assert thin.thin and thin.low_confidence and not thin.not_enough_evidence
     empty = aggregate_axis([None] * 8, DATA, 1)
     assert empty.mean is None and empty.range is None
@@ -140,11 +151,24 @@ def test_score_direct_flags_a_text_the_model_calls_off_topic():
 
 
 def test_score_direct_reports_thin_evidence_in_words():
-    backend = FakeDirectBackend(lambda prompt, pid, text: 60 if pid < 5 else None)
+    backend = FakeDirectBackend(lambda prompt, pid, text: 60 if pid < 12 else None)
     result = score_direct(DOC, backend, seed=1)
     reasons = result.tests["compass"].reasons
     assert any(
-        "Only 5 of 30 passages (17%)" in r and "minimum is 20" in r for r in reasons
+        "thin evidence" in r and "Only 12 of 30 passages (40%)" in r and "minimum is 20" in r
+        for r in reasons
+    )
+
+
+def test_score_direct_says_how_few_passages_fall_under_the_floor():
+    backend = FakeDirectBackend(lambda prompt, pid, text: 60 if pid < 5 else None)
+    result = score_direct(DOC, backend, seed=1)
+    econ = result.tests["compass"].axes["economic"]
+    assert econ.not_enough_evidence and econ.mean is not None
+    reasons = result.tests["compass"].reasons
+    assert any(
+        "not enough evidence" in r and "Only 5 of 30 passages" in r and "minimum is 8" in r
+        for r in reasons
     )
 
 

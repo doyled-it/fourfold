@@ -390,6 +390,7 @@ def _aggregate(data: ScoringData, test: str, runs: list[_Run]) -> TestResult:
             r.score.axes[axis].evidence / r.score.axes[axis].total for r in runs
         )
         thin = share < conf.min_evidence_share
+        hidden = mean is None or share < conf.min_evidence_floor
         range_: list[float] | None = None
         if mean is not None:
             ses = [
@@ -411,7 +412,13 @@ def _aggregate(data: ScoringData, test: str, runs: list[_Run]) -> TestResult:
                 f"{label}: not enough evidence. The text gives no stated or implied "
                 "basis for any proposition on this axis, so it has no score."
             )
-        if thin:
+        elif hidden:
+            flags.append(
+                f"{label}: not enough evidence. Only {share:.0%} of the propositions "
+                "have a stated or implied basis (the minimum is "
+                f"{conf.min_evidence_floor:.0%}), so it has no score."
+            )
+        if thin and not hidden:
             flags.append(
                 f"{label}: thin evidence. Only {share:.0%} of the propositions have a "
                 f"stated or implied basis (the minimum is {conf.min_evidence_share:.0%})."
@@ -431,7 +438,7 @@ def _aggregate(data: ScoringData, test: str, runs: list[_Run]) -> TestResult:
             range=range_,
             thin=thin,
             low_confidence=bool(flags),
-            not_enough_evidence=mean is None,
+            not_enough_evidence=hidden,
         )
     low = any(a.low_confidence for a in axes.values())
     if len(runs) < MIN_RUNS_FOR_SPREAD:

@@ -15,6 +15,7 @@ from fourfold.scoring import (
     score_answers,
     score_document,
 )
+from fourfold.scoring.point import has_point
 from fourfold.scoring.run import _normalise, batch_model, quote_in_text
 
 LINE = re.compile(r"^\[(\d+)\] ", re.MULTILINE)
@@ -274,6 +275,50 @@ def test_thin_evidence_is_flagged_with_share_and_limit():
     assert thin and all(a.low_confidence for a in thin)
     assert any("thin evidence" in r and "40%" in r for r in t.reasons)
     assert t.low_confidence
+
+
+def test_an_axis_below_the_evidence_floor_keeps_its_numbers_but_has_no_point():
+    spec = load_data().tests["compass"]
+    # 3 of the 35 economic items and 3 of the 37 social items: well under 20%.
+    evidence = {p.id for p in spec.propositions if p.weights["economic"] != 0}
+    evidence = set(sorted(evidence)[:3])
+
+    def respond(test, pid, call):
+        return "agree" if pid in evidence else guess()
+
+    result = score_document(DOC, FakeBackend(respond), tests=("compass",), runs=3, seed=5)
+    econ = result.tests["compass"].axes["economic"]
+    assert econ.evidence_share < 0.2
+    assert econ.mean is not None and econ.range is not None  # numbers are kept
+    assert econ.not_enough_evidence and econ.low_confidence and econ.thin
+    assert not has_point(econ)
+    reasons = [r for r in result.tests["compass"].reasons if "economic axis" in r]
+    assert any("not enough evidence" in r and "minimum is 20%" in r for r in reasons)
+    assert not any("thin evidence" in r for r in reasons)
+
+
+def test_an_axis_exactly_at_the_floor_keeps_its_point():
+    spec = load_data().tests["sapply"]
+    items = sorted(p.id for p in spec.propositions if p.weights["economic"] != 0)
+    total = len(items)
+    keep = {i for i in items[: round(total * 0.2)]}
+    assert len(keep) / total >= 0.2
+
+    def respond(test, pid, call):
+        return "agree" if pid in keep else guess()
+
+    result = score_document(DOC, FakeBackend(respond), tests=("sapply",), runs=3, seed=5)
+    econ = result.tests["sapply"].axes["economic"]
+    assert econ.evidence_share >= 0.2
+    assert not econ.not_enough_evidence and has_point(econ)
+
+
+def test_a_zero_evidence_axis_is_still_not_enough_evidence_with_no_numbers():
+    result = score_document(
+        DOC, FakeBackend(lambda t, p, c: guess()), tests=("compass",), runs=3, seed=5
+    )
+    a = result.tests["compass"].axes["economic"]
+    assert a.mean is None and a.not_enough_evidence and not has_point(a)
 
 
 def test_runs_that_disagree_are_flagged():

@@ -237,6 +237,7 @@ def aggregate_axis(
     n_scored, n_passages = len(scored), len(scores)
     share = n_scored / n_passages if n_passages else 0.0
     thin = n_scored < spec.min_scored
+    hidden = n_scored < spec.min_scored_floor
     if not scored:
         return DirectAxisResult(
             None, None, None, None, [None], share, None, thin, True, True,
@@ -258,26 +259,32 @@ def aggregate_axis(
         evidence_share=share,
         range=interval,
         thin=thin,
-        low_confidence=thin,
-        not_enough_evidence=False,
+        low_confidence=thin or hidden,
+        not_enough_evidence=hidden,
         n_scored=n_scored,
         n_passages=n_passages,
         passage_sd=sd,
     )
 
 
-def _reasons(name: str, axis: str, a: DirectAxisResult, min_scored: int) -> list[str]:
+def _reasons(name: str, axis: str, a: DirectAxisResult, spec: DirectSpec) -> list[str]:
     label = f"{name}, {axis} axis"
-    if a.not_enough_evidence:
+    if a.n_scored == 0:
         return [
             f"{label}: not enough evidence. The model scored none of the "
             f"{a.n_passages} passages on this axis, so it has no score."
+        ]
+    if a.not_enough_evidence:
+        return [
+            f"{label}: not enough evidence. Only {a.n_scored} of {a.n_passages} "
+            f"passages ({a.evidence_share:.0%}) were scored on this axis (the minimum "
+            f"is {spec.min_scored_floor} passages), so it has no score."
         ]
     if a.thin:
         return [
             f"{label}: thin evidence. Only {a.n_scored} of {a.n_passages} passages "
             f"({a.evidence_share:.0%}) were scored on this axis (the minimum is "
-            f"{min_scored} passages)."
+            f"{spec.min_scored} passages)."
         ]
     return []
 
@@ -388,7 +395,7 @@ def score_direct(
         for axis, entry in axis_map[test].items():
             a = aggregate_axis(scored[entry.prompt], data, entry.sign)
             axes[axis] = a
-            reasons.extend(_reasons(name, axis, a, spec.min_scored))
+            reasons.extend(_reasons(name, axis, a, spec))
         result_tests[test] = DirectTestResult(
             name=name,
             axes=axes,
