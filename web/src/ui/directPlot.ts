@@ -2,6 +2,8 @@
 // own cloud is built in plot.ts and cloud.ts; this adds a marker, a range box and a
 // connector for direct placement. Direct has one value per axis, so no run dots.
 import type { DirectAxis, DirectTestResult } from "../scoring/direct";
+import { hasPoint } from "../scoring/point";
+import { noPointText } from "./missing";
 import { compassBox, stripBox, type Bar, type CloudBox, type Dot, type Tag } from "./cloud";
 import { PAD, SIZE, STRIP_CENTER, toX, toY } from "./geometry";
 import { capitalise, summarize } from "./summary";
@@ -35,14 +37,17 @@ export interface DirectPlotModel {
   notes: string[];
 }
 
-const scored = (a: DirectAxis | undefined): a is DirectAxis & { mean: number } => a !== undefined && a.mean !== null;
+const scored = (a: DirectAxis | undefined): a is DirectAxis & { mean: number } => a !== undefined && hasPoint(a);
 const clamp = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
+
+/** "no direct placement point (...)" when the direct compass marker is missing, else null. */
+export const directMissing = (test: DirectTestResult): string | null => noPointText("direct placement", test.axes);
 
 export const passages = (a: DirectAxis): string => `${a.n_scored} of ${a.n_passages} passages`;
 
 /** "Thin evidence on the social axis (12 of 385 passages)." or null. */
 export function directThinSentence(test: DirectTestResult): string | null {
-  const thin = Object.entries(test.axes).filter(([, a]) => a.thin && a.mean !== null);
+  const thin = Object.entries(test.axes).filter(([, a]) => a.thin && hasPoint(a));
   if (thin.length === 0) return null;
   const names = thin.map(([n]) => n).join(" and ");
   const counts = thin.map(([, a]) => passages(a)).join(" and ");
@@ -107,7 +112,13 @@ export function directPlotModel(
   const names = new Set([...qAxes, ...Object.keys(test.axes)]);
   const notes: string[] = [];
   for (const axis of names) {
-    if (!scored(test.axes[axis])) notes.push(`Direct placement has no score on the ${axis} axis, so it has no marker.`);
+    const a = test.axes[axis];
+    if (scored(a)) continue;
+    if (a !== undefined && a.mean !== null) {
+      notes.push(`Direct placement has no point on the ${axis} axis (below the evidence floor), so it has no marker.`);
+    } else {
+      notes.push(`Direct placement has no score on the ${axis} axis, so it has no marker.`);
+    }
   }
 
   const summary = summarize(test);

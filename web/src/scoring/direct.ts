@@ -1,7 +1,6 @@
 // Direct passage placement, the aggregation half. The twin of aggregate_axis in
 // fourfold/scoring/direct.py, pinned by fourfold/data/golden-direct.json. The
 // prompt and the model calls belong to the site integration, not to this file.
-import { formatFixed } from "./aggregate";
 import { data } from "./data";
 
 export interface DirectAxis {
@@ -108,6 +107,15 @@ export function aggregateDirectAxis(scores: readonly (number | null)[], sign: nu
   };
 }
 
+/** Python's `f"{share:.0%}"`: round half to even, so a text and a CLI run word a reason alike. */
+export function percentText(share: number): string {
+  const r = share * 100;
+  const floor = Math.floor(r);
+  const diff = r - floor;
+  const up = diff > 0.5 || (diff === 0.5 && floor % 2 === 1);
+  return `${up ? floor + 1 : floor}%`;
+}
+
 /** The reason an axis gives, as in `_reasons` of fourfold/scoring/direct.py. */
 export function directReason(name: string, axis: string, a: DirectAxis): string[] {
   const spec = data.direct;
@@ -115,7 +123,7 @@ export function directReason(name: string, axis: string, a: DirectAxis): string[
   if (a.n_scored === 0) {
     return [`${label}: not enough evidence. The model scored none of the ${a.n_passages} passages on this axis, so it has no score.`];
   }
-  const detail = `Only ${a.n_scored} of ${a.n_passages} passages (${formatFixed(a.evidence_share * 100, 0)}%) were scored on this axis`;
+  const detail = `Only ${a.n_scored} of ${a.n_passages} passages (${percentText(a.evidence_share)}) were scored on this axis`;
   if (a.not_enough_evidence) {
     return [`${label}: not enough evidence. ${detail} (the minimum is ${spec.min_scored_floor} passages), so it has no score.`];
   }

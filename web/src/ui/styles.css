@@ -486,6 +486,8 @@ table.cmp-table td.runs-cell { min-width: 9rem; }
 .methods-panel h3 { font-size: 1.0625rem; }
 .methods-table th, .methods-table td { vertical-align: top; }
 .methods-table .cell-line { display: block; color: var(--muted); font-size: 0.875rem; }
+.below-floor, .below-floor .score { color: var(--muted); }
+.below-floor .floor-label, .floor-label { display: block; font-size: 0.8125rem; font-weight: 400; }
 .methods-table .score { display: block; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
 .methods-table .agreement-row th, .methods-table .agreement-row td { background: var(--surface-2); }
 .verdict {
@@ -495,6 +497,7 @@ table.cmp-table td.runs-cell { min-width: 9rem; }
 .verdict .icon { width: 18px; height: 18px; }
 .verdict-agree { color: var(--ok-ink); border-color: var(--ok-ink); }
 .verdict-mixed { color: var(--warn-ink); border-color: var(--warn-border); background: var(--warn-bg); }
+.verdict-not_compared { color: var(--muted); border-color: var(--border); background: var(--surface-2); }
 .verdict-disagree { color: var(--error-ink); border-color: var(--error-border); background: var(--error-bg); }
 .verdict-reason { display: block; margin-top: 4px; color: var(--muted); font-size: 0.875rem; }
 .quadrant-sentence { margin: 0; font-weight: 700; }
