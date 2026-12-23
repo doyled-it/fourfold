@@ -125,6 +125,19 @@ describe("floor footnote", () => {
     expect(note?.textContent).toContain("Below floor");
     expect(note?.textContent).toContain("no point");
   });
+  it("sits right under the methods table, once, when only a direct axis is hidden", () => {
+    const okQ = compass({ economic: axis({ mean: 1 }), social: axis({ mean: 2 }) });
+    const r = withBoth(okQ, dTest(hiddenD(), dAxis()));
+    const panel = renderTestPanel(okQ, { result: r, key: "compass" });
+    const notes = panel.querySelectorAll(".floor-note");
+    expect(notes).toHaveLength(1);
+    expect(notes[0]?.previousElementSibling?.classList.contains("methods-panel")).toBe(true);
+  });
+  it("is absent in the methods layout when no axis in either method is hidden", () => {
+    const okQ = compass({ economic: axis({ mean: 1 }), social: axis({ mean: 2 }) });
+    const r = withBoth(okQ, dTest(dAxis(), dAxis()));
+    expect(renderTestPanel(okQ, { result: r, key: "compass" }).querySelector(".floor-note")).toBeNull();
+  });
   it("is absent when no axis is hidden", () => {
     const panel = renderTestPanel(compass({ economic: axis({ mean: 1 }), social: axis({ mean: 2 }) }));
     expect(panel.querySelector(".floor-note")).toBeNull();
@@ -227,5 +240,26 @@ describe("compare strip", () => {
     const m = compareModel([{ id: 1, slot: 0, name: "A", test, visible: true }], "sapply");
     expect(m.series[0]?.strip).toBeNull();
     expect(m.strip?.missing).toHaveLength(1);
+  });
+});
+
+describe("compare footnote", () => {
+  it("is absent when no set has a hidden axis, and present for a hidden direct axis alone", async () => {
+    const { parseHTML } = await import("linkedom");
+    const { createCompare } = await import("../../src/ui/compare");
+    const { createCompareStore } = await import("../../src/ui/compareStore");
+    const { document } = parseHTML('<!doctype html><html><body><div id="root"></div></body></html>');
+    (globalThis as unknown as { document: Document }).document = document as unknown as Document;
+    const run = (q: ReturnType<typeof compass>, d: DirectTestResult): Element | null => {
+      const root = document.getElementById("root") as unknown as HTMLElement;
+      root.textContent = "";
+      const store = createCompareStore();
+      store.add("a", withBoth(q, d));
+      createCompare(root, { store, saveFile: () => undefined });
+      return root.querySelector(".floor-note");
+    };
+    const okQ = compass({ economic: axis({ mean: 1 }), social: axis({ mean: 2 }) });
+    expect(run(okQ, dTest(dAxis(), dAxis()))).toBeNull();
+    expect(run(okQ, dTest(hiddenD(), dAxis()))).not.toBeNull();
   });
 });

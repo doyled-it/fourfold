@@ -239,10 +239,11 @@ export function renderTestPanel(test: TestResult, ctx?: { result: ResultDict; ke
       [...model.notes, ...notes].map((n) => h("p", { class: "plot-method-note" }, n)),
     ),
     methods,
+    // Right under the first table that uses the short label; it also covers the tables further down.
+    anyBelowFloor([...Object.values(test.axes), ...Object.values(direct.axes)]) && floorNote(),
     notice(test),
     runTable(test),
     axisTable(test),
-    anyBelowFloor([...Object.values(test.axes), ...Object.values(direct.axes)]) && floorNote(),
     propositions(test),
   );
 }
