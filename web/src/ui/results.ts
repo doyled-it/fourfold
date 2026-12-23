@@ -1,5 +1,6 @@
 // Draw a result: tabs per test, then for the open test a heading, a summary
 // line, the plot, a notice, the axis table and the per-proposition answers.
+import { belowFloor, cellClass, floorContent } from "./floorCell";
 import type { AxisResult, PropositionResult, ResultDict, TestResult } from "../scoring/aggregate";
 import { data } from "../scoring/data";
 import { h, replace } from "./dom";
@@ -33,13 +34,17 @@ function tally(counts: Record<string, number>, labels: Record<string, string>): 
 }
 
 function axisRow(name: string, a: AxisResult): HTMLElement {
-  const none = a.mean === null;
+  const below = belowFloor(a);
   return h(
     "tr",
     { role: "row" },
     h("th", { scope: "row", role: "rowheader" }, capitalise(name)),
-    h("td", { class: "num", "data-label": "Point" }, none ? "not enough evidence" : formatScore(a.mean as number)),
-    h("td", { class: "num range", "data-label": "Range" }, rangeText(a) || "none"),
+    h(
+      "td",
+      { class: cellClass("num", below), "data-label": "Point" },
+      a.mean === null ? "not enough evidence" : floorContent(formatScore(a.mean), below),
+    ),
+    h("td", { class: cellClass("num range", below), "data-label": "Range" }, rangeText(a) || "none"),
     h("td", { class: "num", "data-label": "Spread across runs" }, a.spread === null ? "not measured" : formatScore(a.spread)),
     h("td", { class: "num", "data-label": "Evidence share" }, percent(a.evidence_share)),
     h("td", { class: "status-cell", "data-label": "Status" }, axisStatus(a)),
@@ -78,8 +83,12 @@ export function runTable(test: TestResult): HTMLElement | null {
   const entries = Object.entries(test.axes);
   const runs = Math.max(0, ...entries.map(([, a]) => a.per_run.length));
   if (runs === 0) return null;
-  const cell = (v: number | null | undefined, label: string): HTMLElement =>
-    h("td", { class: "num", "data-label": label }, v === null || v === undefined ? "none" : formatScore(v));
+  const cell = (v: number | null | undefined, label: string, below: boolean, withLabel = false): HTMLElement =>
+    h(
+      "td",
+      { class: cellClass("num", below), "data-label": label },
+      v === null || v === undefined ? "none" : floorContent(formatScore(v), below && withLabel),
+    );
   const rows: HTMLElement[] = [];
   for (let i = 0; i < runs; i++) {
     rows.push(
@@ -87,7 +96,7 @@ export function runTable(test: TestResult): HTMLElement | null {
         "tr",
         { role: "row" },
         h("th", { scope: "row", role: "rowheader" }, `Run ${i + 1}`),
-        entries.map(([name, a]) => cell(a.per_run[i], capitalise(name))),
+        entries.map(([name, a]) => cell(a.per_run[i], capitalise(name), belowFloor(a))),
       ),
     );
   }
@@ -96,7 +105,7 @@ export function runTable(test: TestResult): HTMLElement | null {
       "tr",
       { role: "row", class: "mean-row" },
       h("th", { scope: "row", role: "rowheader" }, "Mean"),
-      entries.map(([name, a]) => cell(a.mean, capitalise(name))),
+      entries.map(([name, a]) => cell(a.mean, capitalise(name), belowFloor(a), true)),
     ),
   );
   return h(
@@ -226,7 +235,7 @@ export function renderTestPanel(test: TestResult, ctx?: { result: ResultDict; ke
       plotSlot,
       renderMethodsLegend(),
       h("figcaption", { class: "legend" }, model.legend),
-      notes.map((n) => h("p", { class: "plot-method-note" }, n)),
+      [...model.notes, ...notes].map((n) => h("p", { class: "plot-method-note" }, n)),
     ),
     methods,
     notice(test),

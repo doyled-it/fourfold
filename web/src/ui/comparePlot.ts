@@ -11,6 +11,8 @@ import type { TestResult } from "../scoring/aggregate";
 import type { DirectTestResult } from "../scoring/direct";
 import { boxEls, cloudModel, runEls, spokeEls, tagEls, type Bar, type Cloud, type CloudBox, type RunDot, type Tag } from "./cloud";
 import { directPlotModel, passages } from "./directPlot";
+import { hasPoint } from "../scoring/point";
+import { missingAxes } from "./missing";
 import { h, svg } from "./dom";
 import { methodMarker } from "./methodMarker";
 import { METHODS_LEGEND, PAD, SIZE, bar, drawFrame, plotFrame, plotModel, textEl, toX, toY, watchEscape, type PlotFrame } from "./plot";
@@ -110,8 +112,10 @@ export interface SeriesMarks {
   bands: BandMark[];
   label: PlacedLabel | null;
   strip: StripEntry | null;
-  /** True when neither compass axis has a value. */
+  /** True when no shown method has a compass point and the questionnaire has no band either. */
   noEvidence: boolean;
+  /** What each shown method lacks on the compass, in words, or null when it has a point. */
+  missing: { questionnaire: string | null; direct: string | null };
   /** The scores in words, and the thin-evidence sentence, for the marker's accessible name. */
   summary: string;
   thin: string | null;
@@ -368,6 +372,19 @@ function stripRangeBox(range: [number, number] | null, thin: boolean, cy: number
   return { x, y, width: w, height: barH, fadeX: thin, fadeY: false, edges };
 }
 
+/**
+ * The note for a set that lacks a compass point. It names the method and the axis, and says
+ * when the other method still has a point, so it never claims the whole set has no evidence.
+ * A set with a one-axis band keeps the band's own label and gets no note. A missing direct
+ * marker is already explained by the direct placement notes.
+ */
+function missingNote(s: SeriesMarks): string[] {
+  const { questionnaire: q, direct: d } = s.missing;
+  if (q === null || s.bands.length > 0) return [];
+  if (d !== null) return [`${s.name}: no questionnaire point (${q}) and no direct placement point (${d})`];
+  return [`${s.name}: no questionnaire point (${q})${s.direct?.point ? "; direct placement still has a point" : ""}`];
+}
+
 export function compareModel(inputs: SeriesInput[], testKey: string, view: CompareView = "both"): CompareModel {
   const withData = inputs.filter((i): i is SeriesInput & { test: TestResult } => i.test !== undefined);
   const hasDirect = withData.some((i) => i.direct !== undefined);
@@ -395,7 +412,11 @@ export function compareModel(inputs: SeriesInput[], testKey: string, view: Compa
       }
       direct = { point, draw, box: d.compass?.box ?? null, tags: d.compass?.tags ?? [], connector, strip: null, name: d.name, summary: d.summary, thin: d.thin };
     }
-    const primary = cloud ? cloud.mean : (direct?.point ?? null);
+    const directPoint = direct?.point ?? null;
+    const missing = {
+      questionnaire: showQ && !full ? missingAxes(i.test.axes) : null,
+      direct: showD && i.direct && directPoint === null ? missingAxes(i.direct.axes) : null,
+    };
     return {
       id: i.id,
       slot: i.slot,
@@ -406,7 +427,8 @@ export function compareModel(inputs: SeriesInput[], testKey: string, view: Compa
       bands: [],
       label: null,
       strip: null,
-      noEvidence: showQ ? m.message !== null : primary === null,
+      noEvidence: showQ ? m.message !== null && directPoint === null : directPoint === null,
+      missing,
       summary: summarize(i.test),
       thin: thinSentence(i.test),
       direct,
@@ -459,8 +481,8 @@ export function compareModel(inputs: SeriesInput[], testKey: string, view: Compa
       const qProg = showQ ? input?.test.axes["progressive"] : undefined;
       const dProg = showD ? input?.direct?.axes["progressive"] : undefined;
       if (!qProg && !dProg) continue;
-      const qMean = qProg?.mean ?? null;
-      const dMean = dProg?.mean ?? null;
+      const qMean = qProg && hasPoint(qProg) ? qProg.mean : null;
+      const dMean = dProg && hasPoint(dProg) ? dProg.mean : null;
       if (qMean === null && dMean === null) {
         s.strip = null;
         missing.push({ id: s.id, slot: s.slot, shape: s.shape, text: "", glyph: { cx: 0, cy: 0 }, x: 0, y: 0 });
@@ -548,7 +570,7 @@ export function compareModel(inputs: SeriesInput[], testKey: string, view: Compa
     else if (view === "direct") directNotes.push(`${i.name}: no direct placement result`);
   }
   const notes = [
-    ...marks.filter((s) => s.noEvidence).map((s) => `${s.name}: not enough evidence on either axis`),
+    ...marks.flatMap(missingNote),
     ...marks.filter((s) => s.thin !== null && showQ).map((s) => `${s.name}: ${(s.thin as string).replace(/^Thin/, "thin")}`),
     ...directNotes,
   ];
@@ -560,7 +582,7 @@ export function compareModel(inputs: SeriesInput[], testKey: string, view: Compa
     visible: i.visible,
     hasData: i.test !== undefined,
     hasDirect: i.direct !== undefined,
-    note: i.test === undefined ? "not in this test" : marks.find((s) => s.id === i.id)?.noEvidence ? "not enough evidence on either axis" : null,
+    note: i.test === undefined ? "not in this test" : marks.find((s) => s.id === i.id)?.noEvidence ? (showD && i.direct ? "no point from either method" : "not enough evidence on either axis") : null,
   }));
 
   let empty: string | null = null;

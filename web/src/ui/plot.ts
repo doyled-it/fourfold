@@ -4,6 +4,8 @@
 // dot (see cloud.ts); the table next to the plot lists the same scores.
 import type { AxisResult, TestResult } from "../scoring/aggregate";
 import type { DirectTestResult } from "../scoring/direct";
+import { hasPoint } from "../scoring/point";
+import { noPointText } from "./missing";
 import {
   boxEls,
   cloudModel,
@@ -105,6 +107,8 @@ export interface PlotModel {
   thin: string | null;
   /** Direct placement, when the result has it. Null draws the plot exactly as before. */
   direct: DirectPlotModel | null;
+  /** What the questionnaire lacks when direct placement is also shown: says which method still has a point. */
+  notes: string[];
 }
 
 /** Which method's marker is pressed, or none. */
@@ -112,7 +116,7 @@ export type MethodSelection = "questionnaire" | "direct" | null;
 export type PlotView = "both" | "questionnaire" | "direct";
 
 const present = (axis: AxisResult | undefined): axis is AxisResult & { mean: number } =>
-  axis !== undefined && axis.mean !== null;
+  axis !== undefined && hasPoint(axis);
 
 function legendFor(test: TestResult, thinAxes: string[]): string {
   let text =
@@ -124,7 +128,7 @@ function legendFor(test: TestResult, thinAxes: string[]): string {
     text += " With a single run there is no range, so only the mean is drawn.";
   }
   if (Object.values(test.axes).some((a) => a.not_enough_evidence)) {
-    text += " An axis with no evidence has no marker.";
+    text += " An axis with not enough evidence has no marker.";
   }
   return text;
 }
@@ -202,7 +206,7 @@ export function plotModel(test: TestResult, directTest: DirectTestResult | null 
   const { quadrants, axisLines, labels } = frame;
 
   const thinAxes: string[] = [];
-  for (const [name, a] of Object.entries(test.axes)) if (a.thin && a.mean !== null) thinAxes.push(name);
+  for (const [name, a] of Object.entries(test.axes)) if (a.thin && hasPoint(a)) thinAxes.push(name);
 
   const opts = { runRadius: RUN_RADIUS, spokes: true, tags: true };
   const cloud = cloudModel(test, opts);
@@ -276,6 +280,16 @@ export function plotModel(test: TestResult, directTest: DirectTestResult | null 
   const direct = directTest
     ? directPlotModel(directTest, test.name, Object.keys(test.axes), cloud?.mean ?? null, strip?.cloud?.mean ?? null, hasStrip)
     : null;
+  // With direct placement shown, the message must not claim the whole plot has no
+  // evidence: name the questionnaire's gap and say whether direct placement has a point.
+  const notes: string[] = [];
+  if (direct && !cloud) {
+    const gap = noPointText("questionnaire", test.axes);
+    if (gap !== null) {
+      if (message) message = { ...message, text: "No questionnaire point" };
+      notes.push(`${capitalise(gap)}${direct.compass ? "; direct placement still has a point" : ""}.`);
+    }
+  }
   return {
     viewBox: frame.viewBox,
     width: frame.width,
@@ -296,6 +310,7 @@ export function plotModel(test: TestResult, directTest: DirectTestResult | null 
     name: test.name,
     thin: thinSentence(test),
     direct,
+    notes,
   };
 }
 

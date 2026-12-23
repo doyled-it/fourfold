@@ -83,7 +83,7 @@ describe("renderResults with both methods", () => {
     const el = renderResults(r, opts);
     expect(marks(el)).toEqual(["questionnaire"]);
     expect(text(el.querySelector(".plot-method-note"))).toBe("Direct placement has no score on the economic axis, so it has no marker.");
-    expect(text(el.querySelector(".verdict"))).toBe("Mixed");
+    expect(text(el.querySelector(".verdict"))).toBe("Not compared");
   });
 });
 

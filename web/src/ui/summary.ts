@@ -2,6 +2,7 @@
 // the heading and the tests all use these, so they cannot drift apart.
 import type { AxisResult, TestResult } from "../scoring/aggregate";
 import { data } from "../scoring/data";
+import { hasPoint } from "../scoring/point";
 
 /** One decimal, with a plain hyphen for minus and no negative zero. */
 export function formatScore(value: number): string {
@@ -17,6 +18,7 @@ export function capitalise(word: string): string {
 export interface AxisLike {
   mean: number | null;
   range: readonly number[] | null;
+  not_enough_evidence: boolean;
 }
 
 export function rangeText(axis: AxisLike): string {
@@ -28,7 +30,7 @@ export function rangeText(axis: AxisLike): string {
 export function summarize(test: { axes: Record<string, AxisLike> }): string {
   const parts = Object.entries(test.axes).map(([name, axis], i) => {
     const label = i === 0 ? capitalise(name) : name;
-    if (axis.mean === null) return `${label}: not enough evidence`;
+    if (!hasPoint(axis) || axis.mean === null) return `${label}: not enough evidence`;
     const range = rangeText(axis);
     return range === "" ? `${label} ${formatScore(axis.mean)}` : `${label} ${formatScore(axis.mean)} (range ${range})`;
   });
@@ -51,7 +53,7 @@ export function percent(share: number): string {
 
 /** "Thin evidence on the social axis (26%)." for the axes that have a value but little evidence behind it, or null. */
 export function thinSentence(test: TestResult): string | null {
-  const thin = Object.entries(test.axes).filter(([, a]) => a.thin && a.mean !== null);
+  const thin = Object.entries(test.axes).filter(([, a]) => a.thin && hasPoint(a));
   if (thin.length === 0) return null;
   const names = thin.map(([name]) => name).join(" and ");
   const shares = thin.map(([, a]) => percent(a.evidence_share)).join(" and ");
