@@ -2,6 +2,7 @@
 // first page load carries only the store. The view redraws as a block when the
 // store or the chosen test changes, and puts focus back on the control that
 // had it (found by its data-fk key), so keyboard use is never interrupted.
+import { belowFloor, cellClass, floorContent } from "./floorCell";
 import type { AxisResult, TestResult } from "../scoring/aggregate";
 import { SHAPES, compareModel, exportCompareSvg, markerEl, mountCompare, type CompareMethod, type CompareView, type LegendItem, type SeriesInput } from "./comparePlot";
 import { MAX_NAME, MAX_SETS, defaultSetName, type CompareSet, type CompareStore } from "./compareStore";
@@ -226,22 +227,28 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
   }
 
   function axisCells(a: AxisResult): HTMLElement[] {
+    const below = belowFloor(a);
     return [
-      h("td", { class: "num", "data-label": "Point" }, a.mean === null ? "not enough evidence" : formatScore(a.mean)),
-      h("td", { class: "num range", "data-label": "Range" }, rangeText(a) || "none"),
+      h("td", { class: cellClass("num", below), "data-label": "Point" }, a.mean === null ? "not enough evidence" : floorContent(formatScore(a.mean), below)),
+      h("td", { class: cellClass("num range", below), "data-label": "Range" }, rangeText(a) || "none"),
       h("td", { class: "num", "data-label": "Evidence share" }, percent(a.evidence_share)),
-      h("td", { class: "num runs-cell", "data-label": "Runs" }, a.per_run.length === 0 ? "none" : a.per_run.map((v) => (v === null ? "none" : formatScore(v))).join(", ")),
+      h(
+        "td",
+        { class: cellClass("num runs-cell", below), "data-label": "Runs" },
+        a.per_run.length === 0 ? "none" : a.per_run.map((v) => (v === null ? "none" : formatScore(v))).join(", "),
+      ),
       h("td", { class: "status-cell", "data-label": "Status" }, axisStatus(a)),
     ];
   }
 
   function directCells(a: DirectAxis): HTMLElement[] {
-    const status = a.mean === null ? "Not enough evidence" : a.thin ? "Thin evidence" : "Enough passages";
+    const below = belowFloor(a);
+    const status = a.mean === null || a.not_enough_evidence ? "Not enough evidence" : a.thin ? "Thin evidence" : "Enough passages";
     return [
-      h("td", { class: "num", "data-label": "Point" }, a.mean === null ? "not enough evidence" : formatScore(a.mean)),
-      h("td", { class: "num range", "data-label": "Range" }, rangeText(a) || "none"),
+      h("td", { class: cellClass("num", below), "data-label": "Point" }, a.mean === null ? "not enough evidence" : floorContent(formatScore(a.mean), below)),
+      h("td", { class: cellClass("num range", below), "data-label": "Range" }, rangeText(a) || "none"),
       h("td", { class: "num", "data-label": "Evidence share" }, passages(a)),
-      h("td", { class: "num runs-cell", "data-label": "Runs" }, a.mean === null ? "none" : "one pooled score"),
+      h("td", { class: cellClass("num runs-cell", below), "data-label": "Runs" }, a.mean === null ? "none" : "one pooled score"),
       h("td", { class: "status-cell", "data-label": "Status" }, status),
     ];
   }

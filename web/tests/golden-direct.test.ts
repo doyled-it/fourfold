@@ -67,6 +67,11 @@ describe("golden-direct", () => {
     });
   }
 
+  it("covers every agreement state", () => {
+    const seen = new Set(g.agreement.map((c) => c.expected));
+    for (const state of ["agree", "mixed", "disagree", "not_compared"]) expect(seen, state).toContain(state);
+  });
+
   for (const c of g.agreement) {
     it(`agreement: ${c.name}`, () => {
       expect(axisAgreement(c.a, c.a_range, c.b, c.b_range, c.min_gap)).toBe(c.expected);

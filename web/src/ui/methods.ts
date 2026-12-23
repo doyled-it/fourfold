@@ -1,11 +1,13 @@
 // The methods panel: how the questionnaire and direct placement compare on one test.
 // `agreementFor` is the model (pure, built on scoring/agreement.ts, which is golden-pinned).
 import type { AxisResult, ResultDict } from "../scoring/aggregate";
-import { SAME_MODEL_NOTE, axisAgreement, quadrantName, quadrantSentence, type AgreementState } from "../scoring/agreement";
+import { SAME_MODEL_NOTE, axisAgreement, comparable, quadrantName, quadrantSentence, type AgreementState } from "../scoring/agreement";
 import { data } from "../scoring/data";
 import type { DirectAxis, DirectSample } from "../scoring/direct";
+import { hasPoint } from "../scoring/point";
 import { passages } from "./directPlot";
 import { h, svg } from "./dom";
+import { belowFloor, cellClass, floorContent } from "./floorCell";
 import { icon, type IconName } from "./icons";
 import { methodMarker } from "./methodMarker";
 import { capitalise, formatScore, percent, rangeText } from "./summary";
@@ -28,10 +30,14 @@ export function agreementFor(result: ResultDict, testKey: string): Agreement | n
   const axes: Record<string, AgreementState> = {};
   for (const [name, qa] of Object.entries(q.axes)) {
     const da = d.axes[name];
-    axes[name] = axisAgreement(qa.mean, qa.range, da?.mean ?? null, da?.range ?? null, minGap);
+    const qp = comparable(qa);
+    const dp = da ? comparable(da) : { mean: null, range: null };
+    axes[name] = axisAgreement(qp.mean, qp.range, dp.mean, dp.range, minGap);
   }
-  const qq = quadrantName(q.axes["economic"]?.mean ?? null, q.axes["social"]?.mean ?? null);
-  const dq = quadrantName(d.axes["economic"]?.mean ?? null, d.axes["social"]?.mean ?? null);
+  // A hidden axis has no point, so it cannot name a quadrant.
+  const meanOf = (a: { mean: number | null; not_enough_evidence: boolean } | undefined): number | null => (a && hasPoint(a) ? a.mean : null);
+  const qq = quadrantName(meanOf(q.axes["economic"]), meanOf(q.axes["social"]));
+  const dq = quadrantName(meanOf(d.axes["economic"]), meanOf(d.axes["social"]));
   return { axes, quadrant: qq !== null && qq === dq ? qq : null, sentence: quadrantSentence(qq, dq), note: SAME_MODEL_NOTE };
 }
 
@@ -41,6 +47,7 @@ export const VERDICT: Record<AgreementState, { text: string; icon: IconName }> =
   agree: { text: "Agree", icon: "ok" },
   mixed: { text: "Mixed", icon: "mixed" },
   disagree: { text: "Disagree", icon: "disagree" },
+  not_compared: { text: "Not compared", icon: "notCompared" },
 };
 
 const sideOf = (v: number): number => (v > 0 ? 1 : v < 0 ? -1 : 0);
@@ -48,8 +55,8 @@ const overlaps = (a: readonly number[], b: readonly number[]): boolean => (a[0] 
 
 /** One line that says why an axis got its verdict. The verdict itself always comes from `axisAgreement`. */
 export function agreementReason(q: AxisResult, d: DirectAxis | undefined, state: AgreementState): string {
-  if (q.mean === null || q.range === null || !d || d.mean === null || d.range === null) {
-    return "One method has no score on this axis.";
+  if (state === "not_compared" || !hasPoint(q) || q.mean === null || q.range === null || !d || !hasPoint(d) || d.mean === null || d.range === null) {
+    return "One method has no point on this axis.";
   }
   const sq = sideOf(q.mean);
   const sd = sideOf(d.mean);
@@ -74,26 +81,26 @@ function differLine(axes: Record<string, AgreementState>): string | null {
   return parts.join(" ");
 }
 
-function scoreCell(label: string, mean: number | null, range: AxisResult["range"], evidence: string): HTMLElement {
+function scoreCell(label: string, mean: number | null, range: AxisResult["range"], evidence: string, below = false): HTMLElement {
   return h(
     "td",
-    { class: "method-cell", "data-label": label },
-    mean === null ? h("strong", { class: "score" }, "not enough evidence") : h("strong", { class: "score" }, formatScore(mean)),
+    { class: cellClass("method-cell", below), "data-label": label },
+    mean === null ? h("strong", { class: "score" }, "not enough evidence") : h("strong", { class: "score" }, floorContent(formatScore(mean), below)),
     " ",
-    range !== null && mean !== null && h("span", { class: "cell-line" }, `range ${rangeText({ mean, range })}`),
+    range !== null && mean !== null && !below && h("span", { class: "cell-line" }, `range ${rangeText({ mean, range, not_enough_evidence: false })}`),
     " ",
     h("span", { class: "cell-line" }, evidence),
   );
 }
 
 function questionnaireCell(name: string, a: AxisResult): HTMLElement {
-  const evidence = `evidence ${percent(a.evidence_share)}${a.thin && a.mean !== null ? ", thin" : ""}`;
-  return scoreCell(capitalise(name), a.mean, a.range, evidence);
+  const evidence = `evidence ${percent(a.evidence_share)}${a.thin && hasPoint(a) ? ", thin" : ""}`;
+  return scoreCell(capitalise(name), a.mean, a.range, evidence, belowFloor(a));
 }
 
 function directCell(name: string, a: DirectAxis | undefined): HTMLElement {
   if (!a) return scoreCell(capitalise(name), null, null, "no direct result");
-  return scoreCell(capitalise(name), a.mean, a.range, `${passages(a)}${a.thin && a.mean !== null ? ", thin" : ""}`);
+  return scoreCell(capitalise(name), a.mean, a.range, `${passages(a)}${a.thin && hasPoint(a) ? ", thin" : ""}`, belowFloor(a));
 }
 
 interface Extreme {
@@ -184,7 +191,7 @@ export function renderMethodsPanel(result: ResultDict, testKey: string, view: Me
             { role: "row", class: "agreement-row" },
             h("th", { scope: "row", role: "rowheader" }, "Agreement"),
             names.map((n) => {
-              const state = agreement.axes[n] ?? "mixed";
+              const state = agreement.axes[n] ?? "not_compared";
               const v = VERDICT[state];
               return h(
                 "td",

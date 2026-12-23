@@ -50,18 +50,18 @@ describe("agreementFor", () => {
     );
   });
 
-  it("is mixed with no quadrant when a method has no score on an axis", () => {
+  it("is not compared, with no quadrant, when a method has no score on an axis", () => {
     const r = withDirect(maoResult(), "compass", { social: { mean: null, range: null, not_enough_evidence: true } });
     const a = agreementFor(r, "compass");
-    expect(a?.axes["social"]).toBe("mixed");
+    expect(a?.axes["social"]).toBe("not_compared");
     expect(a?.quadrant).toBeNull();
     expect(a?.sentence).toContain("cannot be compared");
   });
 
-  it("is mixed when an axis is missing from the direct test altogether", () => {
+  it("is not compared when an axis is missing from the direct test altogether", () => {
     const r = maoResult();
     delete r.methods?.direct?.tests["compass"]?.axes["social"];
-    expect(agreementFor(r, "compass")?.axes["social"]).toBe("mixed");
+    expect(agreementFor(r, "compass")?.axes["social"]).toBe("not_compared");
   });
 
   it("treats exactly zero as mixed and gives no quadrant", () => {

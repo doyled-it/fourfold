@@ -84,7 +84,7 @@ describe("the passage floor on read (direct)", () => {
 
   it("hides an axis scored on 7 passages and rewrites the reason", () => {
     const r = read(withDirect(dAxis({ n_scored: 7, evidence_share: 7 / 30, thin: true, low_confidence: true }), [thinReason]));
-    const t = r.methods?.direct.tests["compass"];
+    const t = r.methods!.direct!.tests["compass"];
     expect(t?.axes["economic"]?.not_enough_evidence).toBe(true);
     expect(t?.axes["economic"]?.mean).toBe(2.5);
     expect(t?.low_confidence).toBe(true);
@@ -92,12 +92,12 @@ describe("the passage floor on read (direct)", () => {
   });
   it("keeps an axis scored on 8 passages", () => {
     const r = read(withDirect(dAxis({ n_scored: 8, evidence_share: 8 / 30, thin: true, low_confidence: true }), [thinReason]));
-    const a = r.methods?.direct.tests["compass"]?.axes["economic"];
+    const a = r.methods!.direct!.tests["compass"]?.axes["economic"];
     expect(a?.not_enough_evidence).toBe(false);
   });
   it("is idempotent", () => {
     const once = read(withDirect(dAxis({ n_scored: 7, evidence_share: 7 / 30, thin: true, low_confidence: true }), [thinReason]));
     const twice = read(once);
-    expect(twice.methods?.direct.tests["compass"]?.reasons).toEqual([hiddenReason]);
+    expect(twice.methods!.direct!.tests["compass"]?.reasons).toEqual([hiddenReason]);
   });
 });
