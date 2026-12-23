@@ -199,8 +199,8 @@ def index_row(entry: dict, result: dict, scored_on: str) -> dict:
             "scored_on": scored_on,
             "file": f"{entry['id']}.json",
             "quadrant": {
-                "economic": axes["economic"]["mean"],
-                "social": axes["social"]["mean"],
+                key: None if axes[key].get("not_enough_evidence") else axes[key]["mean"]
+                for key in ("economic", "social")
             },
         }
     )
