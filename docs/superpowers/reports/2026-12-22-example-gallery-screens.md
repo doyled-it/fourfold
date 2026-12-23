@@ -42,8 +42,14 @@ All 20 shots in `screens/example-gallery/` were retaken at 1280 and 390 px, ligh
 | Shot | What it shows |
 | --- | --- |
 | `gallery-1280-dark.png` | Six cards with an empty swatch (no quadrant), six with a quadrant swatch. |
-| `example-copyright-1280-light.png` (Reason) | Social axis band "not enough evidence" with the direct marker still drawn, "No questionnaire point (social axis below the evidence floor); direct placement still has a point", grey "below floor" cell, footnote under the methods table, agreement "Not compared" on social. |
-| `compare-closed-1280-light.png` (Mill, Reason, Burke) | Hidden sets get a band and a label instead of a marker, tables fit with Status visible, "below floor" on one line, footnote, "Not compared" in the agreement list. |
+| `example-copyright-1280-light.png` (Reason) | No band for the social axis (dropped, see below); the direct marker is still drawn, "No questionnaire point (social axis below the evidence floor); direct placement still has a point", grey "below floor" cell, footnote under the methods table, agreement "Not compared" on social. |
+| `compare-closed-1280-light.png` (Mill, Reason, Burke) | Hidden sets get no mark at all (no band, no label); the legend chip says "no point from either method" for Burke, tables fit with Status visible, "below floor" on one line, footnote, "Not compared" in the agreement list. |
 | `compare-open-390-dark.png` | Cards layout, no horizontal overflow, footnote and agreement readable. |
 
 Checks on all four conditions: no console or page errors, no horizontal overflow at 390 px (scrollWidth equals the viewport), no "NaN" in the page. Not opened one by one: the remaining 16 shots; their pages passed the same three checks.
+
+## One-axis bands dropped (owner decision 2026-12-23)
+
+A set with a point on only one axis used to draw a faint band across the plot with a label such as "Burke: Refl...: no economic evidence". The owner found it crowded the plot, so the band is gone from the single result view, the compare view and the SVG export (the CLI plot never had one). A one-axis set now has no mark. Its known axis stays in the tables, and the notes and the legend chip still say why there is no point ("Burke: Reflections on France: no questionnaire point (economic axis below the evidence floor)", chip "no point (...)" or "no point from either method").
+
+All 20 shots were retaken at 1280 and 390 px, light and dark, from the rebuilt site. I opened `compare-open-1280-light.png`, `compare-closed-390-dark.png` and `example-copyright-1280-light.png`: no band or band label, chips and notes read correctly, tables and footnote unchanged. Checks on all four conditions: no console or page errors, no horizontal overflow at 390 px, no "NaN", and zero `.cmp-band` or `.plot-band` elements in the page.

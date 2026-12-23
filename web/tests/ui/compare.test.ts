@@ -391,15 +391,6 @@ describe("opening a set", () => {
       expect(boxes(), sel).toBe(1);
     }
   });
-  it("does nothing when a label that has no marker is pressed", () => {
-    setup([["Gap", nullResult()], ["Full", result()]]);
-    const gap = qa(".cmp-label").find((l) => l.textContent?.includes("no economic evidence")) as Element;
-    expect(gap).toBeTruthy();
-    bubble(markerOf(2), "click");
-    bubble(gap, "click");
-    expect(markerOf(2).getAttribute("aria-pressed")).toBe("true");
-    expect(boxes()).toBe(1);
-  });
   it("opens when the set name next to the marker is pressed", () => {
     bubble(qa(".cmp-series[data-set='1'] .cmp-label")[0]!, "click");
     expect(boxes()).toBe(1);

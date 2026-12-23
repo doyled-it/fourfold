@@ -33,12 +33,12 @@ describe("renderCompare", () => {
     expect(all(".cmp-mark")).toHaveLength(2);
     expect(root.outerHTML).not.toMatch(/hollow|dash/);
   });
-  it("draws only the means and names until a set is open, and keeps the labelled band for the null axis", () => {
+  it("draws only the means and names until a set is open, and draws no band for the null axis", () => {
     expect(all(".cloud-run")).toHaveLength(0);
     expect(all(".cloud-box")).toHaveLength(0);
     expect(all(".cloud-tag")).toHaveLength(0);
-    expect(all(".cmp-band")).toHaveLength(1);
-    expect(root.textContent).toContain("Gamma: no economic evidence");
+    expect(all(".cmp-band")).toHaveLength(0);
+    expect(root.textContent).not.toContain("Gamma: no economic evidence");
   });
   it("draws the numbered runs, spokes, range box and tag of the open set only", () => {
     const open = renderCompare(model, { openId: 2 });

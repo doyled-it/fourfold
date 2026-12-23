@@ -81,19 +81,21 @@ describe("compareModel", () => {
     expect(s?.cloud?.runs.map((r) => r.tip)).toEqual(["Alpha, run 1: economic 1.0, social 2.0", "Alpha, run 2: economic 3.0, social 2.0"]);
   });
 
-  it("draws no point for a null axis, only a labelled band in the set's own colour", () => {
+  it("draws no point and no band for a null axis, and says so in a note and the legend chip", () => {
     const test = compass({ economic: nullAxis(), social: axis({ mean: 3, range: [2, 4] }) });
-    const s = compareModel([input(1, "Essay", test)], "compass").series[0];
+    const m = compareModel([input(1, "Essay", test)], "compass");
+    const s = m.series[0];
     expect(s?.point).toBeNull();
-    expect(s?.bands).toHaveLength(1);
-    expect(s?.bands[0]?.label.text).toBe("Essay: no economic evidence");
+    expect(s).not.toHaveProperty("bands");
+    expect(s?.noEvidence).toBe(true);
+    expect(m.notes).toContain("Essay: no questionnaire point (no evidence on the economic axis)");
+    expect(m.legend[0]?.note).toBe("no point (no evidence on the economic axis)");
   });
 
   it("says so when both axes are null", () => {
     const test = compass({ economic: nullAxis(), social: nullAxis() });
     const m = compareModel([input(1, "A", test)], "compass");
     expect(m.series[0]?.point).toBeNull();
-    expect(m.series[0]?.bands).toHaveLength(0);
     expect(m.series[0]?.noEvidence).toBe(true);
     expect(m.notes).toContain("A: no questionnaire point (no evidence on the economic and social axes)");
   });

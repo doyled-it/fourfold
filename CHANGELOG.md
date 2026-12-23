@@ -6,6 +6,10 @@
 
 - An example gallery on the site. "See an example" lists stored results for six public-domain classics and three pairs of opposing modern pieces, each scored once on `claude-haiku-5-5` with the questionnaire (3 runs) and direct placement. A picked example opens on the Score tab with a "Stored example" banner (model and date, source link), and "Add to comparison" works for examples. Copyrighted pieces ship as scores and short evidence quotes only. `scripts/gallery/score.py` scores the texts under a cost cap. The stored results are read under the evidence floor, so an axis with too little evidence shows no point; `scripts/gallery/rederive.py` refreshes the derived fields of the stored files without scoring anything.
 
+### Changed
+
+- A set with a point on only one axis no longer draws a band across the plot (single result, compare and SVG export). It has no mark; the notes, legend chip and tables still say which axis has no point.
+
 ### Fixed
 
 - In the compare view, a set's thin-evidence tag no longer draws over its name label, and the "Select a marker to see its runs" hint changes to how to close while a marker is open.

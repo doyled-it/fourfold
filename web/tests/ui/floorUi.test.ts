@@ -47,10 +47,10 @@ describe("summaries", () => {
 });
 
 describe("single plot", () => {
-  it("draws no cloud for a hidden axis and keeps the other axis as a band", () => {
+  it("draws no cloud and no band for a hidden axis", () => {
     const m = plotModel(hiddenEcon());
     expect(m.cloud).toBeNull();
-    expect(m.bands.map((b) => b.axis)).toEqual(["economic"]);
+    expect(m).not.toHaveProperty("bands");
     expect(m.message).toBeNull();
   });
   it("says there is no point when both axes are hidden", () => {
@@ -109,7 +109,9 @@ describe("compare plot", () => {
   });
   it("says neither method has a point when both are hidden", () => {
     const m = compareModel([set(compass({ economic: hiddenAxis(), social: axis() }), dTest(hiddenD(), dAxis()))], "compass");
-    expect(m.series[0]?.noEvidence).toBe(false);
+    // The one-axis questionnaire set has no band now, so with no direct point either it has nothing drawn.
+    expect(m.series[0]?.noEvidence).toBe(true);
+    expect(m.series[0]?.missing.questionnaire).toBe("economic axis below the evidence floor");
     const both = compareModel([set(compass({ economic: hiddenAxis(), social: hiddenAxis() }), dTest(hiddenD(), hiddenD()))], "compass");
     expect(both.series[0]?.noEvidence).toBe(true);
     expect(both.notes).toContain(

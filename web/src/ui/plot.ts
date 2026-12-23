@@ -37,7 +37,6 @@ import { capitalise, summarize, thinSentence } from "./summary";
 export { CENTER, LIMIT, PAD, SIZE, toX, toY };
 export type { Bar };
 
-const MIN_BAND = 10;
 const RUN_RADIUS = 9;
 const MEAN_RADIUS = 10;
 const TICKS = [-5, 5] as const;
@@ -50,19 +49,6 @@ export interface Label {
   y: number;
   anchor: "start" | "middle" | "end";
   /** Degrees, around (x, y). */
-  rotate: number;
-}
-export interface Band {
-  axis: string;
-  orientation: "horizontal" | "vertical";
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  line: Bar;
-  label: string;
-  labelX: number;
-  labelY: number;
   rotate: number;
 }
 export interface Strip {
@@ -98,7 +84,6 @@ export interface PlotModel {
   ticks: Label[];
   labels: Label[];
   cloud: Cloud | null;
-  bands: Band[];
   message: { text: string; x: number; y: number } | null;
   strip: Strip | null;
   legend: string;
@@ -212,53 +197,12 @@ export function plotModel(test: TestResult, directTest: DirectTestResult | null 
 
   const opts = { runRadius: RUN_RADIUS, spokes: true, tags: true };
   const cloud = cloudModel(test, opts);
-  const bands: Band[] = [];
   let message: PlotModel["message"] = null;
 
   if (cloud) {
     // Both compass axes have a score: the cloud is the whole picture.
-  } else if (present(social)) {
-    // Economic is missing: a full-width band at the social value.
-    const [lo, hi] = social.range ?? [social.mean, social.mean];
-    const top = Math.min(toY(hi), toY(lo));
-    const bottom = Math.max(toY(hi), toY(lo));
-    const h = Math.max(bottom - top, MIN_BAND);
-    const mid = toY(social.mean);
-    const y = Math.max(PAD, Math.min(PAD + SIZE - h, mid - h / 2));
-    bands.push({
-      axis: "economic",
-      orientation: "horizontal",
-      x: PAD,
-      y,
-      width: SIZE,
-      height: h,
-      line: { x1: PAD, y1: mid, x2: PAD + SIZE, y2: mid },
-      label: "Economic axis: not enough evidence",
-      labelX: CENTER,
-      labelY: y - 6 > PAD + 8 ? y - 6 : y + h + 14,
-      rotate: 0,
-    });
-  } else if (present(econ)) {
-    const [lo, hi] = econ.range ?? [econ.mean, econ.mean];
-    const left = Math.min(toX(hi), toX(lo));
-    const right = Math.max(toX(hi), toX(lo));
-    const w = Math.max(right - left, MIN_BAND);
-    const mid = toX(econ.mean);
-    const x = Math.max(PAD, Math.min(PAD + SIZE - w, mid - w / 2));
-    const labelX = x - 6 > PAD + 8 ? x - 6 : x + w + 14;
-    bands.push({
-      axis: "social",
-      orientation: "vertical",
-      x,
-      y: PAD,
-      width: w,
-      height: SIZE,
-      line: { x1: mid, y1: PAD, x2: mid, y2: PAD + SIZE },
-      label: "Social axis: not enough evidence",
-      labelX,
-      labelY: CENTER,
-      rotate: -90,
-    });
+  } else if (present(social) || present(econ)) {
+    // One compass axis has a score and the other does not: no mark, the legend note and tables say so.
   } else {
     message = { text: "Not enough evidence on either axis", x: CENTER, y: MESSAGE_Y };
   }
@@ -303,7 +247,6 @@ export function plotModel(test: TestResult, directTest: DirectTestResult | null 
     ticks: frame.ticks,
     labels,
     cloud,
-    bands,
     message,
     strip,
     legend: direct ? METHODS_LEGEND : legendFor(test, thinAxes),
@@ -407,19 +350,6 @@ export function renderPlot(model: PlotModel, options: PlotOptions = {}): SVGElem
     for (const g of st.grid) root.append(bar(g, "plot-grid"));
     root.append(bar({ x1: st.x, y1: 200, x2: st.x + st.width, y2: 200 }, "plot-axis"));
     for (const t of st.ticks) root.append(textEl(t, "plot-tick"));
-  }
-
-  for (const band of model.bands) {
-    root.append(svg("rect", { class: "plot-band", x: band.x, y: band.y, width: band.width, height: band.height }));
-    root.append(bar(band.line, "plot-bar"));
-    const attrs: Record<string, string | number> = {
-      class: "plot-note",
-      x: band.labelX,
-      y: band.labelY,
-      "text-anchor": "middle",
-    };
-    if (band.rotate !== 0) attrs["transform"] = `rotate(${band.rotate} ${band.labelX} ${band.labelY})`;
-    root.append(svg("text", attrs, band.label));
   }
 
   if (dm && showQ && showD) {
