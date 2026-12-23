@@ -7,6 +7,9 @@ PR: https://github.com/doyled-it/fourfold/pull/54 (branch `doyled-it/fourfold-ga
 - Compare fixes, scorer (`scripts/gallery/score.py`), gallery UI, README and changelog, screen gate draft (`2026-12-22-example-gallery-screens.md`), Opus 4.8 review round 1 (no blockers, 3 nits handled). One of the two allowed Opus 4.8 rounds is used.
 - 8 texts scored on `claude-haiku-5-5`: Mussolini, Bakunin, Bastiat, Marx and Engels, Mill, Burke, Reason (billionaire tax, against), The Hill by Maureen Kennedy (billionaire tax, for). Spend $1.23 of the $8 cap (ledger at `calibration-out/gallery-ledger.json`, git-ignored; each text costs about $0.04 to $0.23).
 
+## Evidence floor (2026-12-23)
+Rebased on main after #57; results re-derived with `scripts/gallery/rederive.py`, no scoring, no spend. Screens retaken (see the screen report). Gates S and U remain; do not merge.
+
 ## Left (superseded)
 All 12 texts are now scored (2026-12-23). The Berman piece was swapped for Winston (JNS). The steps below are kept as history.
 Four texts block scripts. The owner saves them to `/Users/mdoyle/fourfold-gallery-texts/` as `berman-nyt-zionism`, `beinart-nyt-right-to-exist`, `atlantic-coddling`, `emory-wheel-dei-editorial` (`.pdf` or `.txt`). The folder was still empty at 2026-12-22 about 14:00. When they are in:

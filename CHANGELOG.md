@@ -4,7 +4,7 @@
 
 ### Added
 
-- An example gallery on the site. "See an example" lists stored results for six public-domain classics and three pairs of opposing modern pieces, each scored once on `claude-haiku-5-5` with the questionnaire (3 runs) and direct placement. A picked example opens on the Score tab with a "Stored example" banner (model and date, source link), and "Add to comparison" works for examples. Copyrighted pieces ship as scores and short evidence quotes only. `scripts/gallery/score.py` scores the texts under a cost cap.
+- An example gallery on the site. "See an example" lists stored results for six public-domain classics and three pairs of opposing modern pieces, each scored once on `claude-haiku-5-5` with the questionnaire (3 runs) and direct placement. A picked example opens on the Score tab with a "Stored example" banner (model and date, source link), and "Add to comparison" works for examples. Copyrighted pieces ship as scores and short evidence quotes only. `scripts/gallery/score.py` scores the texts under a cost cap. The stored results are read under the evidence floor, so an axis with too little evidence shows no point; `scripts/gallery/rederive.py` refreshes the derived fields of the stored files without scoring anything.
 
 ### Fixed
 
