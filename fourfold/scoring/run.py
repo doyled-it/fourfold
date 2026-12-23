@@ -18,7 +18,7 @@ import re
 import secrets
 import statistics
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Literal
 
 from pydantic import BaseModel, model_validator
@@ -279,13 +279,15 @@ class DocumentResult:
                 for key, m in data.get("methods", {}).items()
             }
         tests = {
-            key: TestResult(
-                name=t["name"],
-                axes={axis: AxisResult(**a) for axis, a in t["axes"].items()},
-                low_confidence=t["low_confidence"],
-                reasons=list(t["reasons"]),
-                quotes_unverified=t["quotes_unverified"],
-                propositions=[PropositionResult(**p) for p in t["propositions"]],
+            key: _apply_floor(
+                TestResult(
+                    name=t["name"],
+                    axes={axis: AxisResult(**a) for axis, a in t["axes"].items()},
+                    low_confidence=t["low_confidence"],
+                    reasons=list(t["reasons"]),
+                    quotes_unverified=t["quotes_unverified"],
+                    propositions=[PropositionResult(**p) for p in t["propositions"]],
+                )
             )
             for key, t in data["tests"].items()
         }
@@ -372,6 +374,34 @@ def _item_se(
     if len(values) == 1:
         return 1.0
     return statistics.stdev(values) / math.sqrt(len(values))
+
+
+def _apply_floor(test: TestResult) -> TestResult:
+    """Hide the axes of a stored result that fall below the evidence floor.
+
+    A file written before the floor existed (or with a lower one) is read under
+    today's floor, so old results and the gallery obey it. The numbers stay; the
+    axis only loses its point. Reading twice changes nothing more.
+    """
+    conf = load_data().confidence
+    axes = dict(test.axes)
+    reasons = list(test.reasons)
+    changed = False
+    for axis, a in test.axes.items():
+        if a.not_enough_evidence or a.evidence_share >= conf.min_evidence_floor:
+            continue
+        label = f"{test.name}, {axis} axis"
+        reasons = [r for r in reasons if not r.startswith(f"{label}: thin evidence")]
+        reasons.append(
+            f"{label}: not enough evidence. Only {a.evidence_share:.0%} of the "
+            "propositions have a stated or implied basis (the minimum is "
+            f"{conf.min_evidence_floor:.0%}), so it has no score."
+        )
+        axes[axis] = replace(a, not_enough_evidence=True, low_confidence=True)
+        changed = True
+    if not changed:
+        return test
+    return replace(test, axes=axes, reasons=reasons, low_confidence=True)
 
 
 def _aggregate(data: ScoringData, test: str, runs: list[_Run]) -> TestResult:

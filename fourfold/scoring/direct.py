@@ -16,7 +16,7 @@ import random
 import secrets
 import statistics
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from pydantic import BaseModel, field_validator, model_validator
@@ -201,11 +201,13 @@ class DirectResult:
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> DirectResult:
         tests = {
-            key: DirectTestResult(
-                name=t["name"],
-                axes={axis: DirectAxisResult(**a) for axis, a in t["axes"].items()},
-                low_confidence=t["low_confidence"],
-                reasons=list(t["reasons"]),
+            key: _apply_floor(
+                DirectTestResult(
+                    name=t["name"],
+                    axes={axis: DirectAxisResult(**a) for axis, a in t["axes"].items()},
+                    low_confidence=t["low_confidence"],
+                    reasons=list(t["reasons"]),
+                )
             )
             for key, t in data["tests"].items()
         }
@@ -219,6 +221,30 @@ class DirectResult:
             tests=tests,
             samples=[DirectSample(**s) for s in data["samples"]],
         )
+
+
+def _apply_floor(test: DirectTestResult) -> DirectTestResult:
+    """Hide the axes of a stored direct block that fall below the passage floor.
+
+    See ``run._apply_floor``: old files are read under today's floor, the numbers
+    stay, and reading twice changes nothing more.
+    """
+    spec = load_data().direct
+    axes = dict(test.axes)
+    reasons = list(test.reasons)
+    changed = False
+    for axis, a in test.axes.items():
+        if a.not_enough_evidence or a.n_scored >= spec.min_scored_floor:
+            continue
+        reasons = [
+            r for r in reasons if not r.startswith(f"{test.name}, {axis} axis: thin evidence")
+        ]
+        reasons.extend(_reasons(test.name, axis, replace(a, not_enough_evidence=True), spec))
+        axes[axis] = replace(a, not_enough_evidence=True, low_confidence=True)
+        changed = True
+    if not changed:
+        return test
+    return replace(test, axes=axes, reasons=reasons, low_confidence=True)
 
 
 def aggregate_axis(

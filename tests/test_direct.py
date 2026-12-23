@@ -260,3 +260,20 @@ def test_prompt_wording_can_be_replaced_for_robustness_runs():
     backend = Recorder()
     score_direct(DOC, backend, tests=("compass",), seed=1, prompts=prompts)
     assert backend.prompts and all("REWORDED" in p for p in backend.prompts)
+
+
+def test_reading_an_old_direct_block_applies_the_passage_floor():
+    backend = FakeDirectBackend(lambda prompt, pid, text: 60 if pid < 12 else None)
+    body = score_direct(DOC, backend, seed=1).to_dict()
+    econ = body["tests"]["compass"]["axes"]["economic"]
+    econ.update(n_scored=3, evidence_share=0.1, thin=True, low_confidence=True)
+    body["tests"]["compass"]["reasons"] = [
+        "Political Compass, economic axis: thin evidence. Only 3 of 30 passages "
+        "(10%) were scored on this axis (the minimum is 20 passages)."
+    ]
+    t = DirectResult.from_dict(body).tests["compass"]
+    assert t.axes["economic"].not_enough_evidence and not has_point(t.axes["economic"])
+    assert not any("thin evidence" in r and "economic" in r for r in t.reasons)
+    assert any("not enough evidence" in r and "minimum is 8" in r for r in t.reasons)
+    assert t.low_confidence
+

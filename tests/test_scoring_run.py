@@ -264,7 +264,7 @@ def test_one_axis_with_evidence_and_one_without():
 
 def test_thin_evidence_is_flagged_with_share_and_limit():
     spec = load_data().tests["compass"]
-    evidence = {p.id for p in spec.propositions[:10]}  # well under 40% on each axis
+    evidence = {p.id for p in spec.propositions[:20]}  # social 22%: thin, above the floor
 
     def respond(test, pid, call):
         return "agree" if pid in evidence else guess()
@@ -757,3 +757,43 @@ def test_a_schema_2_file_has_no_methods():
         DOC, FakeBackend(fixed("agree")), tests=("compass",), runs=1, seed=1
     )
     assert DocumentResult.from_dict(result.to_dict()).methods == {}
+
+
+def _old_file_with_a_thin_axis(share, direct_scored=None):
+    """A schema 3 file as written before the floor existed: the axis is merely thin."""
+    result = score_document(DOC, FakeBackend(fixed("agree")), tests=("compass",), runs=3, seed=5)
+    body = result.to_dict()
+    t = body["tests"]["compass"]
+    econ = t["axes"]["economic"]
+    econ.update(evidence_share=share, thin=True, low_confidence=True)
+    t["reasons"] = [
+        "Political Compass, economic axis: thin evidence. Only "
+        f"{share:.0%} of the propositions have a stated or implied basis "
+        "(the minimum is 40%)."
+    ]
+    t["low_confidence"] = True
+    return body
+
+
+def test_reading_an_old_file_applies_the_questionnaire_floor():
+    body = _old_file_with_a_thin_axis(0.08)
+    t = DocumentResult.from_dict(body).tests["compass"]
+    econ = t.axes["economic"]
+    assert econ.not_enough_evidence and econ.low_confidence and econ.mean is not None
+    assert not has_point(econ)
+    assert not any("thin evidence" in r for r in t.reasons)
+    assert any("not enough evidence" in r and "minimum is 20%" in r for r in t.reasons)
+    assert t.axes["social"].not_enough_evidence is False
+
+
+def test_reading_a_file_at_the_floor_keeps_the_point():
+    t = DocumentResult.from_dict(_old_file_with_a_thin_axis(0.2)).tests["compass"]
+    assert not t.axes["economic"].not_enough_evidence
+
+
+def test_reading_the_same_file_twice_adds_the_reason_once():
+    body = _old_file_with_a_thin_axis(0.08)
+    once = DocumentResult.from_dict(body)
+    twice = DocumentResult.from_dict(once.to_dict())
+    assert twice.tests["compass"].reasons == once.tests["compass"].reasons
+
