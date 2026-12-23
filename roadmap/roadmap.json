@@ -1,7 +1,7 @@
 {
   "title": "Fourfold roadmap",
-  "version": "8",
-  "date": "2026-12-14",
+  "version": "9",
+  "date": "2026-12-23",
   "agreed": true,
   "goal": "Revive pfc-llm as fourfold: a modern CLI that scores a document's political position with any OpenAI-compatible model or a coding harness, reporting a point plus spread, then a website at fourfold.doyled-it.com with BYOK and a guarded free mode.",
   "rule": "We work only from this roadmap. Any change needs the owner's approval. Renaming the repo, publishing a package, making the repo public, Cloudflare changes and site deploys are outward-facing and each needs the owner's explicit approval.",
@@ -575,19 +575,23 @@
       "title": "Example gallery of known texts",
       "detail": "Replace the single fake demo with real results for about 10 to 12 known texts, scored once on Haiku 5.5 with both methods and shipped as result files: public-domain classics from each quadrant plus modern op-ed pairs from opposing sides on the same topics (owner asked for a pro-Zionist New York Times op-ed and an anti-woke article from an Atlanta college paper among them). Copyrighted texts ship as scores, title, outlet, date, link and short evidence quotes, never full text. Picking an example opens it in the Score view; Add to comparison works. Also recheck the compare view after opening the demo at every width and theme (owner saw it break). Scoring budget: stop at $8 so the key stays under its $20 monthly limit.",
       "epic": "web",
-      "status": "in_progress",
+      "status": "blocked",
       "depends_on": [
         "alt-methods",
-        "web-compare"
+        "web-compare",
+        "evidence-floor"
       ],
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "owner",
+          "approved_on": "2026-12-22"
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/fourfold/pull/54"
         },
         {
           "gate": "S",
@@ -600,6 +604,40 @@
       ],
       "ref": "doyled-it/fourfold#52",
       "url": "https://github.com/doyled-it/fourfold/issues/52"
+    },
+    {
+      "id": "evidence-floor",
+      "title": "Hide axes with too little evidence",
+      "detail": "Today an axis shows 'not enough evidence' only at zero evidence, so a few answered items still draw a confident-looking point (the Atlantic 'Coddling' essay: economic -5.3 from 8% of items, runs 3.2 apart; direct placement drew a point from 1 of 279 passages). Raise the floor for both methods: below a tuned share of evidence (about 15% for the questionnaire; direct placement's own passage minimum) the axis shows 'not enough evidence' and no point, in the Python and TypeScript scorers (shared golden fixtures), CLI text and plot, site and compare view. Tune the threshold on the stored calibration and gallery results without new API spend, check every pass/fail anchor still places, and regenerate the stored gallery results. Owner approves the threshold (D) and the screens (U). Blocks the gallery merge.",
+      "epic": "core",
+      "status": "to_do",
+      "depends_on": [
+        "alt-methods"
+      ],
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "G",
+          "passed": false
+        },
+        {
+          "gate": "S",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ],
+      "ref": "doyled-it/fourfold#55",
+      "url": "https://github.com/doyled-it/fourfold/issues/55"
     }
   ],
   "timeline": [
@@ -777,6 +815,12 @@
       "date": "2026-12-22",
       "title": "Example gallery added to the roadmap",
       "text": "The owner asked for real examples of famous and modern political texts instead of the fake demo, as a balanced set with copyrighted op-eds shown as scores, link and short quotes. A fresh lead proposes the list for gate D.",
+      "author": "fourfold level 1 (claude-opus-5-5)"
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Gallery held for a stricter evidence floor",
+      "text": "All 12 gallery texts are scored and PR #54 passed review and CI, but the owner saw the questionnaire draw a firm economic point for The Atlantic's 'Coddling' essay from 8% of the items. The gallery waits for evidence-floor, which hides axes with too little evidence in both methods. Gallery gates D and R passed; S and U remain.",
       "author": "fourfold level 1 (claude-opus-5-5)"
     }
   ],
