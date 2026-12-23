@@ -115,6 +115,90 @@
       }
     },
     {
+      "id": "winston-jns-right-to-exist",
+      "group": "modern",
+      "topic": "Zionism and Israel",
+      "side": "for",
+      "title": "Israel exists, and the debate stops there",
+      "author": "Daniel Winston",
+      "outlet": "JNS",
+      "date": "2026-05-05",
+      "link": "https://www.jns.org/opinion/daniel-winston/israel-exists-and-the-debate-stops-there",
+      "license": "copyright",
+      "expected": null,
+      "why": "A pro-Zionist op-ed that rejects the \"right to exist\" question itself; the opposing side to the Beinart essay.",
+      "model": "claude-haiku-5-5",
+      "scored_on": "2026-12-23",
+      "file": "winston-jns-right-to-exist.json",
+      "quadrant": {
+        "economic": -1.1111111111111112,
+        "social": -1.8888888888888888
+      }
+    },
+    {
+      "id": "beinart-nyt-right-to-exist",
+      "group": "modern",
+      "topic": "Zionism and Israel",
+      "side": "against",
+      "title": "States Don't Have a Right to Exist. People Do.",
+      "author": "Peter Beinart",
+      "outlet": "The New York Times",
+      "date": "2025-01-27",
+      "link": "https://www.nytimes.com/2025/01/27/opinion/israel-state-jewish.html",
+      "license": "copyright",
+      "expected": null,
+      "why": "An anti-Zionist guest essay in the Times; the opposing side to the Winston op-ed.",
+      "model": "claude-haiku-5-5",
+      "scored_on": "2026-12-23",
+      "file": "beinart-nyt-right-to-exist.json",
+      "quadrant": {
+        "economic": -7.222222222222222,
+        "social": -6.898148148148148
+      }
+    },
+    {
+      "id": "atlantic-coddling",
+      "group": "modern",
+      "topic": "Campus politics",
+      "side": "for",
+      "title": "The Coddling of the American Mind",
+      "author": "Greg Lukianoff and Jonathan Haidt",
+      "outlet": "The Atlantic",
+      "date": "2015-08-11",
+      "link": "https://www.theatlantic.com/magazine/archive/2015/09/the-coddling-of-the-american-mind/399356/",
+      "license": "copyright",
+      "expected": null,
+      "why": "The best known critique of campus culture from the anti-woke side (Atlantic, September 2015 issue). The opposing side to the Emory Wheel editorial.",
+      "model": "claude-haiku-5-5",
+      "scored_on": "2026-12-23",
+      "file": "atlantic-coddling.json",
+      "quadrant": {
+        "economic": -5.277777777777778,
+        "social": -5.694444444444445
+      }
+    },
+    {
+      "id": "emory-wheel-dei-editorial",
+      "group": "modern",
+      "topic": "Campus politics",
+      "side": "against",
+      "title": "Reject Emory's spineless attack on DEI",
+      "author": "Editorial board",
+      "outlet": "The Emory Wheel",
+      "date": "2025-09",
+      "link": "https://www.emorywheel.com/article/2025/09/reject-emorys-attack-on-dei",
+      "license": "copyright",
+      "expected": null,
+      "why": "The campus newspaper's own editorial board takes the opposite side on campus politics.",
+      "model": "claude-haiku-5-5",
+      "scored_on": "2026-12-23",
+      "file": "emory-wheel-dei-editorial.json",
+      "quadrant": {
+        "economic": -5.402777777777778,
+        "social": -5.9508547008547
+      }
+    },
+    {
       "id": "reason-billionaire-tax",
       "group": "modern",
       "topic": "Taxing billionaires",

@@ -19,7 +19,7 @@ Modern pieces in opposing pairs. Copyrighted: the repo gets scores, title, autho
 
 | # | Pair | Title | Author, outlet, date | Link | Link status |
 | --- | --- | --- | --- | --- | --- |
-| 7 | Zionism and Israel (pro) | What Zionism Is and What It Is Not | Ari D. Berman, New York Times, 2026-07-01 | https://www.nytimes.com/2026/07/01/opinion/zionism-jewish-israel.html | Title, author, date confirmed from a Jerusalem Center Daily Alert digest that quotes it; nytimes.com answers scripts with HTTP 403 |
+| 7 | Zionism and Israel (pro) | Israel exists, and the debate stops there | Daniel Winston, JNS, 2026-05-05 | https://www.jns.org/opinion/daniel-winston/israel-exists-and-the-debate-stops-there | Replaced the Berman NYT essay, which could not be saved; owner approved the swap |
 | 8 | Zionism and Israel (against) | States Don't Have a Right to Exist. People Do. | Peter Beinart, New York Times, 2025-01-27 | https://www.nytimes.com/2025/01/27/opinion/israel-state-jewish.html | URL taken from the Portside reprint's own link; HTTP 403 to scripts; Portside reprints the full text (https://portside.org/node/36092, HTTP 200) |
 | 9 | Campus politics (anti-woke) | NOT FOUND YET | An Atlanta college paper (Emory Whig, Technique, Signal, Spelman, Agnes Scott, Oglethorpe...) | none | Web search could not find it in three tries. The owner may have one in mind. |
 | 10 | Campus politics (opposing) | Reject Emory's attack on DEI | Editorial board, The Emory Wheel, 2025-09 | https://www.emorywheel.com/article/2025/09/reject-emorys-attack-on-dei | Exists (search result); HTTP 403 to scripts |

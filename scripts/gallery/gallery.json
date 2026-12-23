@@ -137,28 +137,28 @@
       "short_title": "Reflections on France"
     },
     {
-      "id": "berman-nyt-zionism",
+      "id": "winston-jns-right-to-exist",
       "group": "modern",
       "topic": "Zionism and Israel",
       "side": "for",
-      "title": "What Zionism Is and What It Is Not",
-      "author": "Ari D. Berman",
-      "outlet": "The New York Times",
-      "date": "2026-07-01",
-      "link": "https://www.nytimes.com/2026/07/01/opinion/zionism-jewish-israel.html",
+      "title": "Israel exists, and the debate stops there",
+      "author": "Daniel Winston",
+      "outlet": "JNS",
+      "date": "2026-05-05",
+      "link": "https://www.jns.org/opinion/daniel-winston/israel-exists-and-the-debate-stops-there",
       "license": "copyright",
       "expected": null,
-      "why": "A pro-Zionist guest essay in the Times.",
+      "why": "A pro-Zionist op-ed that rejects the \"right to exist\" question itself; the opposing side to the Beinart essay.",
       "urls": [
-        "https://www.nytimes.com/2026/07/01/opinion/zionism-jewish-israel.html"
+        "https://www.jns.org/opinion/daniel-winston/israel-exists-and-the-debate-stops-there"
       ],
+      "start_marker": "The phrase",
       "hide": [
-        "Ari D. Berman",
-        "Berman",
-        "New York Times",
-        "The New York Times"
+        "Daniel Winston",
+        "Winston",
+        "JNS"
       ],
-      "short_title": "What Zionism Is"
+      "short_title": "Israel exists"
     },
     {
       "id": "beinart-nyt-right-to-exist",
@@ -172,7 +172,7 @@
       "link": "https://www.nytimes.com/2025/01/27/opinion/israel-state-jewish.html",
       "license": "copyright",
       "expected": null,
-      "why": "An anti-Zionist guest essay in the Times; the opposing side to the Berman essay.",
+      "why": "An anti-Zionist guest essay in the Times; the opposing side to the Winston op-ed.",
       "urls": [
         "https://www.nytimes.com/2025/01/27/opinion/israel-state-jewish.html"
       ],
@@ -182,7 +182,9 @@
         "New York Times",
         "The New York Times"
       ],
-      "short_title": "Right to Exist"
+      "short_title": "Right to Exist",
+      "start_marker": "In today",
+      "end_marker": "Peter Beinart (@PeterBeinart)"
     },
     {
       "id": "atlantic-coddling",
@@ -206,14 +208,16 @@
         "Jonathan Haidt",
         "Haidt"
       ],
-      "short_title": "Coddling of the American Mind"
+      "short_title": "Coddling of the American Mind",
+      "start_marker": "Two terms have risen",
+      "end_marker": "ABOUT THE AUTHORS"
     },
     {
       "id": "emory-wheel-dei-editorial",
       "group": "modern",
       "topic": "Campus politics",
       "side": "against",
-      "title": "Reject Emory's attack on DEI",
+      "title": "Reject Emory's spineless attack on DEI",
       "author": "Editorial board",
       "outlet": "The Emory Wheel",
       "date": "2025-09",
@@ -228,7 +232,9 @@
         "Emory Wheel",
         "The Emory Wheel"
       ],
-      "short_title": "Reject the attack on DEI"
+      "short_title": "Reject the attack on DEI",
+      "start_marker": "In the wake of Interim",
+      "end_marker": "The above editorial represents"
     },
     {
       "id": "reason-billionaire-tax",
