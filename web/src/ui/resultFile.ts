@@ -4,8 +4,9 @@
 // when there is no direct block and schema 3 when there is, exactly as the CLI
 // does, so a download works with the command line tools.
 import type { AxisResult, PropositionResult, ResultDict, TestResult } from "../scoring/aggregate";
-import { DIRECT_SCHEMA_VERSION, READABLE_SCHEMAS, SCHEMA_VERSION } from "../scoring/aggregate";
+import { applyFloor, DIRECT_SCHEMA_VERSION, READABLE_SCHEMAS, SCHEMA_VERSION } from "../scoring/aggregate";
 import type { DirectAxis, DirectBlock, DirectSample, DirectTestResult } from "../scoring/direct";
+import { applyDirectFloor } from "../scoring/direct";
 
 export type ParseOutcome = { ok: true; result: ResultDict } | { ok: false; message: string };
 
@@ -168,7 +169,7 @@ function cleanDirect(d: unknown): DirectBlock | null {
   for (const k of testKeys) {
     const t = cleanDirectTest(rawTests[k]);
     if (!t) return null;
-    tests[k] = t;
+    tests[k] = applyDirectFloor(t);
   }
   const samples: DirectSample[] = [];
   for (const s of rawSamples) {
@@ -208,7 +209,7 @@ export function parseResultFile(text: string): ParseOutcome {
   for (const k of testKeys) {
     const t = cleanTest(rawTests[k]);
     if (!t) return malformed;
-    tests[k] = t;
+    tests[k] = applyFloor(t);
   }
   const { source, model, runs, seed } = first;
   if (!strOrNull(source) || !strOrNull(model) || !isNum(runs) || !Number.isInteger(runs) || runs < 1 || runs > MAX_RUNS || !isNum(seed)) {

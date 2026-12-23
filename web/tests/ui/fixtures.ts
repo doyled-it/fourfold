@@ -45,3 +45,8 @@ export function compass(axes: Record<string, AxisResult>, over: Partial<TestResu
 }
 
 export const KEY = "sk-ant-FAKEKEY0123456789abcdef";
+
+/** An axis below the evidence floor: it keeps its numbers but has no point. */
+export function hiddenAxis(over: Partial<AxisResult> = {}): AxisResult {
+  return axis({ mean: 1.5, evidence_share: 0.1, thin: true, low_confidence: true, not_enough_evidence: true, ...over });
+}
