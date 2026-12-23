@@ -90,11 +90,23 @@ def _visible_range(axis: AxisResult) -> tuple[float, float]:
 
 
 def has_point(result: DocumentResult, test: str) -> bool:
-    """True when both plotted axes of ``test`` have a mean to draw."""
+    """True when both plotted axes of ``test`` have a point to draw.
+
+    An axis below the evidence floor keeps its mean but has no point."""
     t = result.tests.get(test)
     return t is not None and all(
-        t.axes[a].mean is not None for a in ("economic", "social")
+        _axis_has_point(t.axes[a]) for a in ("economic", "social")
     )
+
+
+def _axis_has_point(axis) -> bool:
+    return axis.mean is not None and not axis.not_enough_evidence
+
+
+def _hidden_axes(result: DocumentResult, test: str) -> list[str]:
+    """The economic and social axes of ``test`` that have no point to draw."""
+    t = result.tests[test]
+    return [a for a in ("economic", "social") if not _axis_has_point(t.axes[a])]
 
 
 def _direct_axes(result: DocumentResult, test: str):
@@ -105,7 +117,11 @@ def _direct_axes(result: DocumentResult, test: str):
     if t is None:
         return None
     econ, soc = t.axes.get("economic"), t.axes.get("social")
-    if econ is None or soc is None or econ.mean is None or soc.mean is None:
+    if (
+        econ is None
+        or soc is None
+        or not (_axis_has_point(econ) and _axis_has_point(soc))
+    ):
         return None
     return econ, soc
 
@@ -199,7 +215,7 @@ def _thin_names(test: TestResult, result: DocumentResult | None = None) -> list[
     names = [n for n in ("economic", "social") if test.axes[n].thin]
     if result is not None and "sapply" in result.tests:
         progressive = result.tests["sapply"].axes.get("progressive")
-        if progressive is not None and progressive.thin and progressive.mean is not None:
+        if progressive is not None and progressive.thin and _axis_has_point(progressive):
             names.append("progressive")
     return names
 
@@ -209,11 +225,11 @@ def _legend_text(
     runs: int,
     thin_axes: Sequence[str] = (),
     low_confidence: bool = False,
-    no_point: bool = False,
+    no_point: Sequence[str] = (),
 ) -> str:
     notes = []
     if no_point:
-        notes.append("not enough evidence")
+        notes.append("not enough evidence: " + " and ".join(no_point))
     else:
         if runs == 1:
             notes.append("single run")
@@ -569,6 +585,11 @@ def _run_table(result: DocumentResult, test: TestResult) -> str | None:
             )
         )
     lines.append(row("Mean", [_format(c.mean) for c in columns]))
+    hidden = [
+        h for h, c in zip(heads, columns) if c.mean is not None and not _axis_has_point(c)
+    ]
+    if hidden:
+        lines.append("Below the evidence floor, not plotted: " + ", ".join(hidden))
     return "\n".join(lines)
 
 
@@ -602,7 +623,7 @@ def _draw_progressive(
             continue
         colour, marker = styles[i]
         x = slot / (len(drawn) + 1)
-        if axis.mean is None:
+        if not _axis_has_point(axis):
             ax.text(
                 x,
                 0.5,
@@ -737,7 +758,9 @@ def build_figure(
                     [],
                     linestyle="none",
                     marker="",
-                    label=_legend_text(name, result.runs, no_point=True),
+                    label=_legend_text(
+                        name, result.runs, no_point=_hidden_axes(result, test)
+                    ),
                 )
             )
             continue

@@ -10,6 +10,7 @@ import typer
 from rich import box, print
 from rich.console import Console
 from rich.table import Table
+from rich.text import Text
 
 from fourfold.backends import BackendError, make_backend, redact
 from fourfold.extract import ExtractionError, extract
@@ -36,6 +37,29 @@ def _fail(message: str, secrets: tuple[str | None, ...] = ()) -> typer.Exit:
     return typer.Exit(1)
 
 
+FLOOR_NOTE = "below the evidence floor"
+
+
+def _score_cell(axis) -> Text:
+    """The score, or grey with the floor note when the axis has no point.
+
+    An axis below the floor keeps its number (so a reader can see it) but is
+    never drawn and never compared. An axis with no number says why.
+    """
+    if axis.mean is None:
+        return Text("not enough evidence")
+    if axis.not_enough_evidence:
+        return Text(f"{axis.mean:+.1f} ({FLOOR_NOTE})", style="dim")
+    return Text(f"{axis.mean:+.1f}")
+
+
+def _range_cell(axis) -> Text:
+    if axis.range is None:
+        return Text("-")
+    text = f"{axis.range[0]:+.1f} to {axis.range[1]:+.1f}"
+    return Text(text, style="dim" if axis.not_enough_evidence else "")
+
+
 def _summary(result) -> Table:
     """Scores per axis: the mean, the plausible range and how much evidence backed it."""
     table = Table(box=box.SIMPLE, pad_edge=False)
@@ -43,10 +67,8 @@ def _summary(result) -> Table:
         table.add_column(column, no_wrap=True)
     for key, test in result.tests.items():
         for axis, a in test.axes.items():
-            score = "not enough evidence" if a.mean is None else f"{a.mean:+.1f}"
-            span = "-" if a.range is None else f"{a.range[0]:+.1f} to {a.range[1]:+.1f}"
             evidence = f"{a.evidence_share:.0%}" + (" thin" if a.thin else "")
-            table.add_row(key, axis, score, span, evidence)
+            table.add_row(key, axis, _score_cell(a), _range_cell(a), evidence)
     return table
 
 
@@ -57,10 +79,8 @@ def _direct_summary(result) -> Table:
         table.add_column(column, no_wrap=True)
     for key, test in result.methods["direct"].tests.items():
         for axis, a in test.axes.items():
-            score = "not enough evidence" if a.mean is None else f"{a.mean:+.1f}"
-            span = "-" if a.range is None else f"{a.range[0]:+.1f} to {a.range[1]:+.1f}"
             passages = f"{a.n_scored} of {a.n_passages}" + (" thin" if a.thin else "")
-            table.add_row(key, axis, score, span, passages)
+            table.add_row(key, axis, _score_cell(a), _range_cell(a), passages)
     return table
 
 
@@ -68,7 +88,9 @@ def _agreement_lines(result) -> list[str]:
     min_gap = load_data().direct.agreement.min_gap
     lines: list[str] = []
     for key, agreement in compare_direct(result, min_gap).items():
-        states = ", ".join(f"{axis} {state}" for axis, state in agreement.axes.items())
+        states = ", ".join(
+            f"{axis} {state.replace('_', ' ')}" for axis, state in agreement.axes.items()
+        )
         lines.append(f"Agreement, {key}: {states}.")
         if agreement.quadrant:
             lines.append(agreement.quadrant)

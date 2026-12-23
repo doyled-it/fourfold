@@ -578,6 +578,52 @@ def test_summary_says_not_enough_evidence_for_a_null_axis(doc, monkeypatch):
     assert data["tests"]["compass"]["axes"]["economic"]["mean"] is None
 
 
+def test_summary_greys_an_axis_below_the_floor_and_keeps_its_numbers():
+    from fakes import DOC as _DOC  # noqa: F401
+    from rich.console import Console
+
+    from fourfold.scoring import score_document
+
+    result = score_document(DOC, FakeBackend(), tests=("compass",), runs=2, seed=1)
+    data = result.to_dict()
+    data["tests"]["compass"]["axes"]["economic"].update(
+        evidence_share=0.08, thin=True, low_confidence=True
+    )
+    from fourfold.scoring import DocumentResult
+
+    loaded = DocumentResult.from_dict(data)
+    mean = loaded.tests["compass"].axes["economic"].mean
+    console = Console(width=120, record=True, force_terminal=False)
+    console.print(cli_module._summary(loaded))
+    text = console.export_text()
+    row = next(line for line in text.splitlines() if " economic " in line)
+    assert f"{mean:+.1f}" in row and "below the evidence floor" in row
+    other = next(line for line in text.splitlines() if " social " in line)
+    assert "below the evidence floor" not in other
+
+
+def test_agreement_lines_say_not_compared_for_an_axis_with_no_point():
+    from dataclasses import replace
+
+    from fourfold.scoring import DocumentResult
+    from fourfold.scoring.direct import score_direct
+    from tests.fakes import FakeDirectBackend
+
+    base = FakeBackend(lambda t, p, c: "agree")
+    from fourfold.scoring import score_document
+
+    result = score_document(DOC, base, tests=("compass",), runs=2, seed=1)
+    data = result.to_dict()
+    data["tests"]["compass"]["axes"]["economic"].update(evidence_share=0.05, thin=True)
+    result = DocumentResult.from_dict(data)
+    direct = score_direct(
+        DOC, FakeDirectBackend(lambda p, i, t: 70), tests=("compass",), seed=1
+    )
+    result = replace(result, methods={"direct": direct})
+    lines = cli_module._agreement_lines(result)
+    assert any("economic not compared" in line for line in lines)
+
+
 def test_score_plot_is_skipped_with_a_note_when_nothing_can_be_drawn(
     doc, tmp_path, monkeypatch
 ):
