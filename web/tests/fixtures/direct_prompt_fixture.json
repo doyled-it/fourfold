@@ -1,5 +1,5 @@
 {
-  "data_version": 2,
+  "data_version": 3,
   "cases": [
     {
       "prompt_id": "economic",
@@ -236,8 +236,8 @@
             "name": "Political Compass",
             "low_confidence": true,
             "reasons": [
-              "Political Compass, economic axis: thin evidence. Only 3 of 4 passages (75%) were scored on this axis (the minimum is 20 passages).",
-              "Political Compass, social axis: thin evidence. Only 3 of 4 passages (75%) were scored on this axis (the minimum is 20 passages)."
+              "Political Compass, economic axis: not enough evidence. Only 3 of 4 passages (75%) were scored on this axis (the minimum is 8 passages), so it has no score.",
+              "Political Compass, social axis: not enough evidence. Only 3 of 4 passages (75%) were scored on this axis (the minimum is 8 passages), so it has no score."
             ],
             "axes": {
               "economic": {
@@ -255,7 +255,7 @@
                 ],
                 "thin": true,
                 "low_confidence": true,
-                "not_enough_evidence": false,
+                "not_enough_evidence": true,
                 "n_scored": 3,
                 "n_passages": 4,
                 "passage_sd": 8.029943959953894
@@ -275,7 +275,7 @@
                 ],
                 "thin": true,
                 "low_confidence": true,
-                "not_enough_evidence": false,
+                "not_enough_evidence": true,
                 "n_scored": 3,
                 "n_passages": 4,
                 "passage_sd": 8.029943959953894
@@ -286,9 +286,9 @@
             "name": "SapplyValues",
             "low_confidence": true,
             "reasons": [
-              "SapplyValues, economic axis: thin evidence. Only 3 of 4 passages (75%) were scored on this axis (the minimum is 20 passages).",
-              "SapplyValues, social axis: thin evidence. Only 3 of 4 passages (75%) were scored on this axis (the minimum is 20 passages).",
-              "SapplyValues, progressive axis: thin evidence. Only 3 of 4 passages (75%) were scored on this axis (the minimum is 20 passages)."
+              "SapplyValues, economic axis: not enough evidence. Only 3 of 4 passages (75%) were scored on this axis (the minimum is 8 passages), so it has no score.",
+              "SapplyValues, social axis: not enough evidence. Only 3 of 4 passages (75%) were scored on this axis (the minimum is 8 passages), so it has no score.",
+              "SapplyValues, progressive axis: not enough evidence. Only 3 of 4 passages (75%) were scored on this axis (the minimum is 8 passages), so it has no score."
             ],
             "axes": {
               "economic": {
@@ -306,7 +306,7 @@
                 ],
                 "thin": true,
                 "low_confidence": true,
-                "not_enough_evidence": false,
+                "not_enough_evidence": true,
                 "n_scored": 3,
                 "n_passages": 4,
                 "passage_sd": 8.029943959953894
@@ -326,7 +326,7 @@
                 ],
                 "thin": true,
                 "low_confidence": true,
-                "not_enough_evidence": false,
+                "not_enough_evidence": true,
                 "n_scored": 3,
                 "n_passages": 4,
                 "passage_sd": 8.029943959953894
@@ -346,7 +346,7 @@
                 ],
                 "thin": true,
                 "low_confidence": true,
-                "not_enough_evidence": false,
+                "not_enough_evidence": true,
                 "n_scored": 3,
                 "n_passages": 4,
                 "passage_sd": 3.8279672586548243
