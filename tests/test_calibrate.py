@@ -38,6 +38,23 @@ def test_verdicts():
     )
 
 
+def test_an_axis_below_the_evidence_floor_places_nothing():
+    hidden = {"mean": 2.0, "not_enough_evidence": True}
+    assert calibrate.point(hidden) is None
+    assert calibrate.point({"mean": 2.0, "not_enough_evidence": False}) == 2.0
+    assert calibrate.point(NONE) is None
+    both = {"economic": hidden, "social": SOME}
+    assert (
+        calibrate.verdict("not_enough_evidence", "not enough evidence", both) == "FAIL"
+    )
+    assert (
+        calibrate.verdict(
+            "not_enough_evidence", "not enough evidence", {"a": hidden, "b": hidden}
+        )
+        == "PASS"
+    )
+
+
 def test_relative_urls_resolve_to_the_manifest_folder():
     assert calibrate.resolve("https://example.org/x") == "https://example.org/x"
     local = Path(calibrate.resolve("control-recipe.txt"))
