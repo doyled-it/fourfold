@@ -1,6 +1,6 @@
 // Draw a result: tabs per test, then for the open test a heading, a summary
 // line, the plot, a notice, the axis table and the per-proposition answers.
-import { belowFloor, cellClass, floorContent } from "./floorCell";
+import { anyBelowFloor, belowFloor, cellClass, floorContent, floorNote } from "./floorCell";
 import type { AxisResult, PropositionResult, ResultDict, TestResult } from "../scoring/aggregate";
 import { data } from "../scoring/data";
 import { h, replace } from "./dom";
@@ -212,6 +212,7 @@ export function renderTestPanel(test: TestResult, ctx?: { result: ResultDict; ke
       notice(test),
       runTable(test),
       axisTable(test),
+      anyBelowFloor(Object.values(test.axes)) && floorNote(),
       propositions(test),
     );
   }
@@ -241,6 +242,7 @@ export function renderTestPanel(test: TestResult, ctx?: { result: ResultDict; ke
     notice(test),
     runTable(test),
     axisTable(test),
+    anyBelowFloor([...Object.values(test.axes), ...Object.values(direct.axes)]) && floorNote(),
     propositions(test),
   );
 }

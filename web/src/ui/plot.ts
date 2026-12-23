@@ -41,6 +41,8 @@ const MIN_BAND = 10;
 const RUN_RADIUS = 9;
 const MEAN_RADIUS = 10;
 const TICKS = [-5, 5] as const;
+/** The no-evidence message sits above the centre line; the tick numbers sit just below it. */
+const MESSAGE_Y = CENTER - 14;
 
 export interface Label {
   text: string;
@@ -258,7 +260,7 @@ export function plotModel(test: TestResult, directTest: DirectTestResult | null 
       rotate: -90,
     });
   } else {
-    message = { text: "Not enough evidence on either axis", x: CENTER, y: CENTER };
+    message = { text: "Not enough evidence on either axis", x: CENTER, y: MESSAGE_Y };
   }
 
   let strip: Strip | null = null;

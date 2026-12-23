@@ -2,7 +2,7 @@
 // first page load carries only the store. The view redraws as a block when the
 // store or the chosen test changes, and puts focus back on the control that
 // had it (found by its data-fk key), so keyboard use is never interrupted.
-import { belowFloor, cellClass, floorContent } from "./floorCell";
+import { anyBelowFloor, belowFloor, cellClass, floorContent, floorNote } from "./floorCell";
 import type { AxisResult, TestResult } from "../scoring/aggregate";
 import { SHAPES, compareModel, exportCompareSvg, markerEl, mountCompare, type CompareMethod, type CompareView, type LegendItem, type SeriesInput } from "./comparePlot";
 import { MAX_NAME, MAX_SETS, defaultSetName, type CompareSet, type CompareStore } from "./compareStore";
@@ -253,6 +253,13 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
     ];
   }
 
+  /** True when any set has an axis, in either method, that keeps numbers but has no point. */
+  function hasHiddenAxis(key: string): boolean {
+    return store.sets().some((s) =>
+      anyBelowFloor([...Object.values(s.result.tests[key]?.axes ?? {}), ...Object.values(s.result.methods?.direct?.tests[key]?.axes ?? {})]),
+    );
+  }
+
   /** One table per axis, a row per set (and a direct row under it when the set has one). This is the text version of the plot. */
   function axisTables(key: string): HTMLElement[] {
     const axes: string[] = [];
@@ -449,6 +456,7 @@ export function createCompare(root: HTMLElement, deps: CompareDeps): Compare {
           h("span", { class: "muted" }, "Saves the plot as it is now, with the legend, as one image."),
         ),
         axisTables(key),
+        hasHiddenAxis(key) && floorNote(),
         agreementSection(key),
       ),
     );

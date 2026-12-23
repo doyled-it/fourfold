@@ -70,6 +70,8 @@ describe("single plot", () => {
   it("names the missing point when direct placement still has one", () => {
     const m = plotModel(compass({ economic: hiddenAxis(), social: hiddenAxis() }), dTest(dAxis(), dAxis({ mean: -1 })));
     expect(m.message?.text).toBe("No questionnaire point");
+    // Baseline above the centre line: the tick numbers sit below it (y = 213).
+    expect(m.message!.y).toBeLessThanOrEqual(188);
     expect(m.notes).toEqual(["No questionnaire point (economic and social axes below the evidence floor); direct placement still has a point."]);
     expect(m.direct?.compass).not.toBeNull();
   });
@@ -116,13 +118,28 @@ describe("compare plot", () => {
   });
 });
 
+describe("floor footnote", () => {
+  it("explains the short label under a test panel that has a hidden axis", () => {
+    const panel = renderTestPanel(hiddenEcon());
+    const note = panel.querySelector(".floor-note");
+    expect(note?.textContent).toContain("Below floor");
+    expect(note?.textContent).toContain("no point");
+  });
+  it("is absent when no axis is hidden", () => {
+    const panel = renderTestPanel(compass({ economic: axis({ mean: 1 }), social: axis({ mean: 2 }) }));
+    expect(panel.querySelector(".floor-note")).toBeNull();
+  });
+});
+
 describe("tables", () => {
   it("shows a hidden axis in grey with its number and a floor label", () => {
     const panel = renderTestPanel(hiddenEcon());
     const cells = panel.querySelectorAll("table.axes tbody tr")[0]!.querySelectorAll("td");
     expect(cells[0]?.classList.contains("below-floor")).toBe(true);
     expect(cells[0]?.textContent).toContain("1.5");
-    expect(cells[0]?.textContent).toContain("below the evidence floor");
+    expect(cells[0]?.textContent).toContain("below floor");
+    expect(cells[0]?.textContent).not.toContain("evidence floor");
+    expect(cells[0]?.querySelector(".floor-label")?.getAttribute("title")).toBe("below the evidence floor");
     expect(cells[4]?.textContent).toBe("Not enough evidence");
     expect(panel.querySelectorAll('[data-mean][role="button"]')).toHaveLength(0);
   });
@@ -134,7 +151,7 @@ describe("tables", () => {
     const mean = table.querySelector("tr.mean-row")!.querySelectorAll("td")[0]!;
     expect(mean.classList.contains("below-floor")).toBe(true);
     expect(mean.textContent).toContain("1.5");
-    expect(mean.textContent).toContain("below the evidence floor");
+    expect(mean.textContent).toContain("below floor");
     expect(table.querySelector("tr.mean-row")!.querySelectorAll("td")[1]?.classList.contains("below-floor")).toBe(false);
   });
 });
@@ -166,7 +183,7 @@ describe("agreement", () => {
     const q = panel.querySelector('tr[data-method="questionnaire"] td')!;
     expect(q.classList.contains("below-floor")).toBe(true);
     expect(q.textContent).toContain("1.5");
-    expect(q.textContent).toContain("below the evidence floor");
+    expect(q.textContent).toContain("below floor");
     expect(q.textContent).toContain("range");
     const d = panel.querySelector('tr[data-method="direct"] td')!;
     expect(d.classList.contains("below-floor")).toBe(true);
@@ -190,7 +207,11 @@ describe("compare tables", () => {
     createCompare(root, { store, saveFile: () => undefined });
     const q = root.querySelector("tr[data-method='questionnaire'] td.below-floor");
     expect(q?.textContent).toContain("1.5");
-    expect(q?.textContent).toContain("below the evidence floor");
+    expect(q?.textContent).toContain("below floor");
+    const note = root.querySelector(".floor-note");
+    expect(note?.textContent).toContain("Below floor");
+    expect(note?.textContent).toContain("20%");
+    expect(note?.textContent).toContain("8 passages");
     const runs = root.querySelector("tr[data-method='questionnaire'] td.runs-cell");
     expect(runs?.classList.contains("below-floor")).toBe(true);
     expect(runs?.textContent).toBe("-0.5, 0.0, 0.5");

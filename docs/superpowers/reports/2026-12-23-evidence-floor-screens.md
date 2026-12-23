@@ -36,11 +36,19 @@ CLI plot:
 
 - Coddling has no marker and is named in the legend: "not enough evidence: economic and social". The command also prints that on the terminal. The progressive side strip shows "not enough evidence" for it. Bastiat is unchanged.
 
-## Findings
+## Findings, first pass
 
-1. Fixed: the sentence under the agreement row said "a method has no score, or a score of exactly zero". A hidden axis still has a score, only no point. Changed to "no point" in Python and TypeScript (commit after this report was drafted).
-2. Fixed: the Methods table dropped the range line for a hidden axis, while the axis tables and the compare tables kept it (the Opus review found the same gap, review round 1). The Methods table now shows the grey range too ("-5.3, below the evidence floor, range -10.0 to 0.8, evidence 8%"). The single-result screens were retaken after the fix. First draft of this report wrongly said the Range cells in the axis tables were not grey; the computed colour is rgb(77, 83, 92), the same grey as the Point cell, the difference is only hard to see at this scale. Spread and Evidence share stay in normal ink on purpose: they describe the evidence, they are not the number that lost its point.
-3. Minor, not fixed: the centre message "No questionnaire point" overlaps the "-5" and "5" tick labels on the single plot, and the "bastiat-the-law" label touches the "-5" tick on the compare plot. The compare label overlap is old behaviour; the single-plot message is new and sits on the axis crossing.
-4. Observation: the compare tables are wider than their wrapper at 1280 (833 px against 738 px) and scroll sideways inside it, so the Status column is clipped until scrolled. I did not check whether main behaves the same, so I am not calling this new.
+1. Fixed: the sentence under the agreement row said "a method has no score, or a score of exactly zero". A hidden axis still has a score, only no point. It now says "no point" (Python and TypeScript).
+2. Fixed: the Methods table dropped the range line for a hidden axis, while the axis and compare tables kept it. It now shows the grey range too. (An early draft of this report wrongly said the Range cells in the axis tables were not grey. The computed colour is rgb(77, 83, 92), the same as the Point cell.)
+3. The centre message "No questionnaire point" overlapped the "-5" and "5" tick labels.
+4. The compare tables at 1280 were wider than their wrapper and clipped the Status column.
 
-Finding 3 goes to level 1 with the PR so the owner can say whether they matter for U.
+## Owner review round: three cosmetic fixes (all fixed, screens retaken)
+
+1. Plot message off the tick numbers. The message now sits 14 viewBox units above the centre line (y 186 instead of 200), in the clear band above the horizontal axis, and the tick numbers sit below it. I measured the message's bounding box against every `.plot-tick` in the browser at 1280: no overlap. It applies to "No questionnaire point" and to "Not enough evidence on either axis", which share the code. The compare plot has no centre message (it uses legend chips and notes), so there was nothing to move there. The "bastiat-the-law" mark label touching the "-5" tick on the compare plot is the label of a real marker, not this message. It was already like that on main and I left it.
+2. Compare tables fit at 1280. Main has the same clipping: with the same two sets, main's tables are 815 px and 804 px wide in a 738 px wrapper, so the Status column was already cut off there (this branch had made it 18 px worse with the longer label). Fix: 6 px side padding instead of 12 px on compare table cells, Runs minimum width 6.5rem (was 9rem), Status minimum 7rem (was 8rem), and the label no longer wraps. Both tables now measure 738 px in a 738 px wrapper, so nothing scrolls or clips at 1280. At 390 px the tables are stacked cards and the page has no horizontal overflow (page width 390, wrapper 340).
+3. Shorter label. Table cells now read "below floor" on one line (it was "below the evidence floor", up to four lines in a narrow Point column). The full phrase is the cell's `title`, and a footnote under the tables says what it means: "Below floor: this axis has less evidence than the minimum (20% of the propositions for the questionnaire, 8 passages for direct placement), so it has no point on the plot. Its numbers are kept for reference." The footnote takes its numbers from the data file and shows only when an axis is hidden (single result and compare view). The prose notes elsewhere (plot notes, risk box) keep the full phrase because they are not in narrow cells.
+
+Screens retaken after this round: all four single-result screens and all four compare screens. The CLI plot is unchanged by this round.
+
+Tests added or changed first and watched fail: plot message position (two tests), the label text and title, and the footnote on the test panel (shown, and absent when no axis is hidden) and on the compare view.
